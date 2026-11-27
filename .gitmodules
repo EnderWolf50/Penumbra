@@ -12,5 +12,5 @@
 	branch = main
 [submodule "Penumbra.GameData"]
 	path = Penumbra.GameData
-	url = https://github.com/Ottermandias/Penumbra.GameData.git
-	branch = main
+	url = https://github.com/EnderWolf50/Penumbra.GameData.git
+	branch = api13
