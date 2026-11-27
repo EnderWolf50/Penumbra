@@ -11,7 +11,7 @@
 
     <PropertyGroup>
         <DefineConstants>PROFILING;</DefineConstants>
-        <Use_DalamudPackager>false</Use_DalamudPackager>
+        <Use_DalamudPackager>true</Use_DalamudPackager>
     </PropertyGroup>
 
     <ItemGroup>
