@@ -1,4 +1,6 @@
+using Dalamud.Game;
 using Dalamud.Hooking;
+using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Graphics.Kernel;
 using FFXIVClientStructs.FFXIV.Client.Graphics.Render;
 using FFXIVClientStructs.FFXIV.Client.Graphics.Scene;
@@ -66,6 +68,7 @@ public sealed unsafe class ShaderReplacementFixer : IDisposable, IRequiredServic
     private readonly ResourceHandleDestructor _resourceHandleDestructor;
     private readonly CommunicatorService      _communicator;
     private readonly HumanSetupScalingHook    _humanSetupScalingHook;
+    private readonly bool                     _taiwan;
 
     private readonly ModdedShaderPackageState _skinState;
     private readonly ModdedShaderPackageState _characterStockingsState;
@@ -107,11 +110,13 @@ public sealed unsafe class ShaderReplacementFixer : IDisposable, IRequiredServic
         => _hairMaskState.MaterialCount;
 
     public ShaderReplacementFixer(ResourceHandleDestructor resourceHandleDestructor, CharacterUtility utility, ModelRenderer modelRenderer,
-        CommunicatorService communicator, HookManager hooks, CharacterBaseVTables vTables, HumanSetupScalingHook humanSetupScalingHook)
+        CommunicatorService communicator, HookManager hooks, CharacterBaseVTables vTables, HumanSetupScalingHook humanSetupScalingHook,
+        IDataManager gameData)
     {
         _resourceHandleDestructor = resourceHandleDestructor;
         _communicator             = communicator;
         _humanSetupScalingHook    = humanSetupScalingHook;
+        _taiwan                   = gameData.Language is ClientLanguage.TraditionalChinese;
 
         _skinState = new ModdedShaderPackageState(
             () => (ShaderPackageResourceHandle**)&utility.Address->SkinShpkResource,
@@ -199,7 +204,9 @@ public sealed unsafe class ShaderReplacementFixer : IDisposable, IRequiredServic
          ?? GetStateForModelRendererRender(shpkName)
          ?? GetStateForModelRendererUnk(shpkName) ?? GetStateForColorTable(shpkName);
 
-        if (shpkState != null && shpk != shpkState.DefaultShaderPackage)
+        // The Taiwan client loads built-in shader packages through handles other than the renderer's default,
+        // so only a redirected (rooted) package counts as modded there; otherwise renderer references get swapped without any mod.
+        if (shpkState != null && shpk != shpkState.DefaultShaderPackage && (!_taiwan || Utf8GamePath.IsRooted(shpk->FileName.AsSpan())))
             shpkState.TryAddMaterial(mtrlResourceHandle);
     }
 
