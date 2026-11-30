@@ -60,7 +60,7 @@ Pending in the Taiwan client:
 - Skin, iris, hair-mask and character shader-package mods render, and logging in with no mods does not crash.
 - Individual collection assignments for Taiwan players (by current target, by name and world, and after a reload) and the "Your Character" assignment.
 - Glamourer, Customize+ and LoporritSync reach Penumbra over IPC.
-- Fixed memory layouts the plugin defines itself, outside ClientStructs, which no scan covers: `Penumbra/Interop/Structs/*.cs`, the `VolatileOffsets` reads in `Penumbra/Interop/Hooks/Animation/ApricotListenerSoundPlay.cs`, `SomePapLoad.cs` and `Penumbra/Interop/Hooks/Meta/UpdateModel.cs`, the `Human` virtual-table indices 4, 58, 59, 64 and 101, and the `0xE8`/`0x24` offsets in `ShaderReplacementFixer.GetMaterialResourceHandle`. None of them changed between the reference fork's merge base and this base, and the reference fork runs with them.
+- Fixed memory layouts the plugin defines itself, outside ClientStructs, which no scan covers: `Penumbra/Interop/Structs/*.cs`, the `VolatileOffsets` reads in `Penumbra/Interop/Hooks/Animation/ApricotListenerSoundPlay.cs`, `SomePapLoad.cs` and `Penumbra/Interop/Hooks/Meta/UpdateModel.cs`, the `Human` virtual-table indices 4, 58, 59, 64 and 101, and the `0xE8`/`0x24` offsets in `ShaderReplacementFixer.GetMaterialResourceHandle`. Between the reference fork's merge base `be8987a` and this base only `Penumbra/Interop/Structs/StructExtensions.cs` changed: `ResolveKdbPathAsByteString` calls ClientStructs' `ResolveKdbPath` instead of reading `CharacterBase` virtual-table index 80. No record says how the reference fork's build behaves with these layouts on the Taiwan client.
 
 ## Rebase policy
 
