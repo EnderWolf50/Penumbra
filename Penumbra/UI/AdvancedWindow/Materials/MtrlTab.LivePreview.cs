@@ -23,7 +23,7 @@ public partial class MtrlTab
         if (disabled)
             return;
 
-        if (ImUtf8.Button("Reload live preview"u8))
+        if (ImUtf8.Button(Loc.T("Reload live preview")))
             BindToMaterialInstances();
 
         if (_materialPreviewers.Count != 0 || _colorTablePreviewers.Count != 0)
@@ -32,7 +32,7 @@ public partial class MtrlTab
         ImGui.SameLine();
         using var c = ImRaii.PushColor(ImGuiCol.Text, Colors.RegexWarningBorder);
         ImUtf8.Text(
-            "The current material has not been found on your character. Please check the Import from Screen tab for more information."u8);
+            Loc.T("The current material has not been found on your character. Please check the Import from Screen tab for more information."));
     }
 
     private unsafe void BindToMaterialInstances()

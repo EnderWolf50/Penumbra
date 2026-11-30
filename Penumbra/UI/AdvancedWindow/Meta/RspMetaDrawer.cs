@@ -38,7 +38,7 @@ public sealed class RspMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
-        var tt     = canAdd ? "Stage this edit."u8 : "This entry is already edited."u8;
+        var tt     = canAdd ? Loc.T("Stage this edit.") : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, Entry);
 
@@ -81,11 +81,11 @@ public sealed class RspMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     {
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.SubRace.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Model Set ID"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Set ID"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Attribute.ToFullString(), FrameColor);
-        ImUtf8.HoverTooltip("Equip Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
     }
 
     private static bool DrawEntry(RspEntry defaultEntry, ref RspEntry entry, bool disabled)
@@ -102,7 +102,7 @@ public sealed class RspMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawSubRace(ref RspIdentifier identifier, float unscaledWidth = 150)
     {
         var ret = Combos.SubRace("##rspSubRace", identifier.SubRace, out var subRace, unscaledWidth);
-        ImUtf8.HoverTooltip("Racial Clan"u8);
+        ImUtf8.HoverTooltip(Loc.T("Racial Clan"));
         if (ret)
             identifier = identifier with { SubRace = subRace };
         return ret;
@@ -111,7 +111,7 @@ public sealed class RspMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawAttribute(ref RspIdentifier identifier, float unscaledWidth = 200)
     {
         var ret = Combos.RspAttribute("##rspAttribute", identifier.Attribute, out var attribute, unscaledWidth);
-        ImUtf8.HoverTooltip("Scaling Attribute"u8);
+        ImUtf8.HoverTooltip(Loc.T("Scaling Attribute"));
         if (ret)
             identifier = identifier with { Attribute = attribute };
         return ret;

@@ -45,10 +45,10 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier) && _identifierValid;
         var tt = canAdd
-            ? "Stage this edit."u8
+            ? Loc.T("Stage this edit.")
             : _identifierValid
-                ? "This entry does not contain a valid attribute."u8
-                : "This entry is already edited."u8;
+                ? Loc.T("This entry does not contain a valid attribute.")
+                : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, AtrEntry.False);
 
@@ -96,25 +96,25 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.TableNextColumn();
 
         ImUtf8.TextFramed(ShpMetaDrawer.SlotName(identifier.Slot), FrameColor);
-        ImUtf8.HoverTooltip("Model Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Slot"));
 
         ImGui.TableNextColumn();
         if (identifier.GenderRaceCondition is not GenderRace.Unknown)
         {
             ImUtf8.TextFramed($"{identifier.GenderRaceCondition.ToName()} ({identifier.GenderRaceCondition.ToRaceCode()})", FrameColor);
-            ImUtf8.HoverTooltip("Gender & Race Code for this attribute to be set.");
+            ImUtf8.HoverTooltip(Loc.T("Gender & Race Code for this attribute to be set."));
         }
         else
         {
-            ImUtf8.TextFramed("Any Gender & Race"u8, FrameColor);
+            ImUtf8.TextFramed(Loc.T("Any Gender & Race"), FrameColor);
         }
 
         ImGui.TableNextColumn();
         if (identifier.Id.HasValue)
             ImUtf8.TextFramed($"{identifier.Id.Value.Id}", FrameColor);
         else
-            ImUtf8.TextFramed("All IDs"u8, FrameColor);
-        ImUtf8.HoverTooltip("Primary ID"u8);
+            ImUtf8.TextFramed(Loc.T("All IDs"), FrameColor);
+        ImUtf8.HoverTooltip(Loc.T("Primary ID"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Attribute.AsSpan, FrameColor);
@@ -128,7 +128,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         var changes = ImUtf8.Checkbox("##atrEntry"u8, ref value);
         if (changes)
             entry = new AtrEntry(value);
-        ImUtf8.HoverTooltip("Whether to enable or disable this attribute for the selected items.");
+        ImUtf8.HoverTooltip(Loc.T("Whether to enable or disable this attribute for the selected items."));
         return changes;
     }
 
@@ -147,14 +147,14 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         }
 
         ImUtf8.HoverTooltip(allSlots
-            ? "When using all slots, you also need to use all IDs."u8
-            : "Enable this attribute for all model IDs."u8);
+            ? Loc.T("When using all slots, you also need to use all IDs.")
+            : Loc.T("Enable this attribute for all model IDs."));
 
         ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
         if (all)
         {
             using var style = ImRaii.PushStyle(ImGuiStyleVar.ButtonTextAlign, new Vector2(0.05f, 0.5f));
-            ImUtf8.TextFramed("All IDs"u8, ImGui.GetColorU32(ImGuiCol.FrameBg, all || allSlots ? ImGui.GetStyle().DisabledAlpha : 1f),
+            ImUtf8.TextFramed(Loc.T("All IDs"), ImGui.GetColorU32(ImGuiCol.FrameBg, all || allSlots ? ImGui.GetStyle().DisabledAlpha : 1f),
                 new Vector2(unscaledWidth, 0), ImGui.GetColorU32(ImGuiCol.TextDisabled));
         }
         else
@@ -208,7 +208,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
                 }
         }
 
-        ImUtf8.HoverTooltip("Model Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Slot"));
         return ret;
     }
      
@@ -219,12 +219,12 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
         using (var combo = ImUtf8.Combo("##shpGenderRace"u8,
                    identifier.GenderRaceCondition is GenderRace.Unknown
-                       ? "Any Gender & Race"
+                       ? Loc.T("Any Gender & Race")
                        : $"{identifier.GenderRaceCondition.ToName()} ({identifier.GenderRaceCondition.ToRaceCode()})"))
         {
             if (combo)
             {
-                if (ImUtf8.Selectable("Any Gender & Race"u8, identifier.GenderRaceCondition is GenderRace.Unknown)
+                if (ImUtf8.Selectable(Loc.T("Any Gender & Race"), identifier.GenderRaceCondition is GenderRace.Unknown)
                  && identifier.GenderRaceCondition is not GenderRace.Unknown)
                 {
                     identifier = identifier with { GenderRaceCondition = GenderRace.Unknown };
@@ -244,7 +244,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         }
 
         ImUtf8.HoverTooltip(
-            "Only activate this attribute for this gender & race code."u8);
+            Loc.T("Only activate this attribute for this gender & race code."));
 
         return ret;
     }
@@ -268,7 +268,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
             }
         }
 
-        ImUtf8.HoverTooltip("Supported attribute need to have the format `atrx_*` and a maximum length of 30 characters."u8);
+        ImUtf8.HoverTooltip(Loc.T("Supported attribute need to have the format `atrx_*` and a maximum length of 30 characters."));
         return ret;
     }
 }

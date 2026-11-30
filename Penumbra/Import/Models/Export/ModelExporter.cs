@@ -44,7 +44,7 @@ public class ModelExporter
             for (ushort meshOffset = 0; meshOffset < lod.MeshCount; meshOffset++)
             {
                 var meshIndex = (ushort)(lod.MeshIndex + meshOffset);
-                var mesh = MeshExporter.Export(config, mdl, lodIndex, meshIndex, materials, skeleton, notifier.WithContext($"Mesh {meshIndex}"));
+                var mesh = MeshExporter.Export(config, mdl, lodIndex, meshIndex, materials, skeleton, notifier.WithContext(Loc.F("Mesh {0}", meshIndex)));
                 meshes.Add(mesh);
             }
         }
@@ -58,9 +58,9 @@ public class ModelExporter
             .Select(name => 
             {
                 if (rawMaterials.TryGetValue(name, out var rawMaterial))
-                    return MaterialExporter.Export(rawMaterial, name, notifier.WithContext($"Material {name}"));
+                    return MaterialExporter.Export(rawMaterial, name, notifier.WithContext(Loc.F("Material {0}", name)));
 
-                notifier.Warning($"Material \"{name}\" missing, using blank fallback.");
+                notifier.Warning(Loc.F("Material \"{0}\" missing, using blank fallback.", name));
                 return MaterialExporter.Unknown;
             })
             .ToArray();

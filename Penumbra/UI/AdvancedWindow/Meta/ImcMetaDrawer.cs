@@ -39,7 +39,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         CopyToClipboardButton("Copy all current IMC manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Imc)));
         ImGui.TableNextColumn();
         var canAdd = _fileExists && !Editor.Contains(Identifier);
-        var tt     = canAdd ? "Stage this edit."u8 : !_fileExists ? "This IMC file does not exist."u8 : "This entry is already edited."u8;
+        var tt     = canAdd ? Loc.T("Stage this edit.") : !_fileExists ? Loc.T("This IMC file does not exist.") : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, Entry);
 
@@ -89,33 +89,33 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     {
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.ObjectType.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Object Type"u8);
+        ImUtf8.HoverTooltip(Loc.T("Object Type"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed($"{identifier.PrimaryId.Id}", FrameColor);
-        ImUtf8.HoverTooltip("Primary ID");
+        ImUtf8.HoverTooltip(Loc.T("Primary ID"));
 
         ImGui.TableNextColumn();
         if (identifier.ObjectType is ObjectType.Equipment or ObjectType.Accessory)
         {
             ImUtf8.TextFramed(identifier.EquipSlot.ToName(), FrameColor);
-            ImUtf8.HoverTooltip("Equip Slot"u8);
+            ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
         }
         else
         {
             ImUtf8.TextFramed($"{identifier.SecondaryId.Id}", FrameColor);
-            ImUtf8.HoverTooltip("Secondary ID"u8);
+            ImUtf8.HoverTooltip(Loc.T("Secondary ID"));
         }
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed($"{identifier.Variant.Id}", FrameColor);
-        ImUtf8.HoverTooltip("Variant"u8);
+        ImUtf8.HoverTooltip(Loc.T("Variant"));
 
         ImGui.TableNextColumn();
         if (identifier.ObjectType is ObjectType.DemiHuman)
         {
             ImUtf8.TextFramed(identifier.EquipSlot.ToName(), FrameColor);
-            ImUtf8.HoverTooltip("Equip Slot"u8);
+            ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
         }
     }
 
@@ -155,7 +155,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawObjectType(ref ImcIdentifier identifier, float width = 110)
     {
         var ret = Combos.ImcType("##imcType", identifier.ObjectType, out var type, width);
-        ImUtf8.HoverTooltip("Object Type"u8);
+        ImUtf8.HoverTooltip(Loc.T("Object Type"));
 
         if (ret)
         {
@@ -192,7 +192,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawSecondaryId(ref ImcIdentifier identifier, float unscaledWidth = 100)
     {
         var ret = IdInput("##imcSecondaryId"u8, unscaledWidth, identifier.SecondaryId.Id, out var newId, 0, ushort.MaxValue, false);
-        ImUtf8.HoverTooltip("Secondary ID"u8);
+        ImUtf8.HoverTooltip(Loc.T("Secondary ID"));
         if (ret)
             identifier = identifier with { SecondaryId = newId };
         return ret;
@@ -201,7 +201,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawVariant(ref ImcIdentifier identifier, float unscaledWidth = 45)
     {
         var ret = IdInput("##imcVariant"u8, unscaledWidth, identifier.Variant.Id, out var newId, 0, byte.MaxValue, false);
-        ImUtf8.HoverTooltip("Variant ID"u8);
+        ImUtf8.HoverTooltip(Loc.T("Variant ID"));
         if (ret)
             identifier = identifier with { Variant = (byte)newId };
         return ret;
@@ -223,7 +223,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
             default: return false;
         }
 
-        ImUtf8.HoverTooltip("Equip Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
         if (ret)
             identifier = identifier with { EquipSlot = slot };
         return ret;

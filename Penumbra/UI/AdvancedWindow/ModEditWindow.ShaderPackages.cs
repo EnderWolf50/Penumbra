@@ -31,10 +31,10 @@ public partial class ModEditWindow
 
         var ret = false;
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
-        ret |= DrawShaderPackageShaderArray(file, "Vertex Shader", file.Shpk.VertexShaders, disabled);
+        ret |= DrawShaderPackageShaderArray(file, Loc.T("Vertex Shader"), file.Shpk.VertexShaders, disabled);
 
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
-        ret |= DrawShaderPackageShaderArray(file, "Pixel Shader", file.Shpk.PixelShaders, disabled);
+        ret |= DrawShaderPackageShaderArray(file, Loc.T("Pixel Shader"), file.Shpk.PixelShaders, disabled);
 
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
         ret |= DrawShaderPackageMaterialParamLayout(file, disabled);
@@ -56,17 +56,17 @@ public partial class ModEditWindow
     private static void DrawShaderPackageSummary(ShpkTab tab)
     {
         if (tab.Shpk.IsLegacy)
-            ImUtf8.Text("This legacy shader package will not work in the current version of the game. Do not attempt to load it.",
+            ImUtf8.Text(Loc.T("This legacy shader package will not work in the current version of the game. Do not attempt to load it."),
                 ImGuiUtil.HalfBlendText(0x80u)); // Half red
         ImUtf8.Text(tab.Header);
         if (!tab.Shpk.Disassembled)
-            ImUtf8.Text("Your system doesn't support disassembling shaders. Some functionality will be missing.",
+            ImUtf8.Text(Loc.T("Your system doesn't support disassembling shaders. Some functionality will be missing."),
                 ImGuiUtil.HalfBlendText(0x80u)); // Half red
     }
 
     private static void DrawShaderExportButton(ShpkTab tab, string objectName, Shader shader, int idx)
     {
-        if (!ImUtf8.Button($"Export Shader Program Blob ({shader.Blob.Length} bytes)"))
+        if (!ImUtf8.Button(Loc.F("Export Shader Program Blob ({0} bytes)", shader.Blob.Length)))
             return;
 
         var defaultName = objectName[0] switch
@@ -102,7 +102,7 @@ public partial class ModEditWindow
 
     private static void DrawShaderImportButton(ShpkTab tab, string objectName, Shader[] shaders, int idx)
     {
-        if (!ImUtf8.Button("Replace Shader Program Blob"u8))
+        if (!ImUtf8.Button(Loc.T("Replace Shader Program Blob")))
             return;
 
         tab.FileDialog.OpenFilePicker($"Replace {objectName} #{idx} Program Blob...", "Shader Program Blobs{.o,.cso,.dxbc,.dxil}",
@@ -141,7 +141,7 @@ public partial class ModEditWindow
 
     private static unsafe void DrawRawDisassembly(Shader shader)
     {
-        using var tree = ImUtf8.TreeNode("Raw Program Disassembly"u8);
+        using var tree = ImUtf8.TreeNode(Loc.T("Raw Program Disassembly"));
         if (!tree)
             return;
 
@@ -154,60 +154,60 @@ public partial class ModEditWindow
 
     private static void DrawShaderUsage(ShpkTab tab, Shader shader)
     {
-        using (var node = ImUtf8.TreeNode("Used with Shader Keys"u8))
+        using (var node = ImUtf8.TreeNode(Loc.T("Used with Shader Keys")))
         {
             if (node)
             {
                 foreach (var (key, keyIdx) in shader.SystemValues!.WithIndex())
                 {
                     ImUtf8.TreeNode(
-                        $"Used with System Key {tab.TryResolveName(tab.Shpk.SystemKeys[keyIdx].Id)} \u2208 {{ {tab.NameSetToString(key)} }}",
+                        Loc.F("Used with System Key {0} \u2208 {{ {1} }}", tab.TryResolveName(tab.Shpk.SystemKeys[keyIdx].Id), tab.NameSetToString(key)),
                         ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
                 }
 
                 foreach (var (key, keyIdx) in shader.SceneValues!.WithIndex())
                 {
                     ImUtf8.TreeNode(
-                        $"Used with Scene Key {tab.TryResolveName(tab.Shpk.SceneKeys[keyIdx].Id)} \u2208 {{ {tab.NameSetToString(key)} }}",
+                        Loc.F("Used with Scene Key {0} \u2208 {{ {1} }}", tab.TryResolveName(tab.Shpk.SceneKeys[keyIdx].Id), tab.NameSetToString(key)),
                         ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
                 }
 
                 foreach (var (key, keyIdx) in shader.MaterialValues!.WithIndex())
                 {
                     ImUtf8.TreeNode(
-                        $"Used with Material Key {tab.TryResolveName(tab.Shpk.MaterialKeys[keyIdx].Id)} \u2208 {{ {tab.NameSetToString(key)} }}",
+                        Loc.F("Used with Material Key {0} \u2208 {{ {1} }}", tab.TryResolveName(tab.Shpk.MaterialKeys[keyIdx].Id), tab.NameSetToString(key)),
                         ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
                 }
 
                 foreach (var (key, keyIdx) in shader.SubViewValues!.WithIndex())
                 {
-                    ImUtf8.TreeNode($"Used with Sub-View Key #{keyIdx} \u2208 {{ {tab.NameSetToString(key)} }}",
+                    ImUtf8.TreeNode(Loc.F("Used with Sub-View Key #{0} \u2208 {{ {1} }}", keyIdx, tab.NameSetToString(key)),
                         ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
                 }
             }
         }
 
-        ImUtf8.TreeNode($"Used in Passes: {tab.NameSetToString(shader.Passes)}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
+        ImUtf8.TreeNode(Loc.F("Used in Passes: {0}", tab.NameSetToString(shader.Passes)), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
     }
 
     private static void DrawShaderPackageFilterSection(ShpkTab tab)
     {
-        if (!ImUtf8.CollapsingHeader(tab.FilterPopCount == tab.FilterMaximumPopCount ? "Filters###Filters"u8 : "Filters (ACTIVE)###Filters"u8))
+        if (!ImUtf8.CollapsingHeader(tab.FilterPopCount == tab.FilterMaximumPopCount ? Loc.T("Filters###Filters") : Loc.T("Filters (ACTIVE)###Filters")))
             return;
 
         foreach (var (key, keyIdx) in tab.Shpk.SystemKeys.WithIndex())
-            DrawShaderPackageFilterSet(tab, $"System Key {tab.TryResolveName(key.Id)}", ref tab.FilterSystemValues[keyIdx]);
+            DrawShaderPackageFilterSet(tab, Loc.F("System Key {0}", tab.TryResolveName(key.Id)), ref tab.FilterSystemValues[keyIdx]);
 
         foreach (var (key, keyIdx) in tab.Shpk.SceneKeys.WithIndex())
-            DrawShaderPackageFilterSet(tab, $"Scene Key {tab.TryResolveName(key.Id)}", ref tab.FilterSceneValues[keyIdx]);
+            DrawShaderPackageFilterSet(tab, Loc.F("Scene Key {0}", tab.TryResolveName(key.Id)), ref tab.FilterSceneValues[keyIdx]);
 
         foreach (var (key, keyIdx) in tab.Shpk.MaterialKeys.WithIndex())
-            DrawShaderPackageFilterSet(tab, $"Material Key {tab.TryResolveName(key.Id)}", ref tab.FilterMaterialValues[keyIdx]);
+            DrawShaderPackageFilterSet(tab, Loc.F("Material Key {0}", tab.TryResolveName(key.Id)), ref tab.FilterMaterialValues[keyIdx]);
 
         foreach (var (_, keyIdx) in tab.Shpk.SubViewKeys.WithIndex())
-            DrawShaderPackageFilterSet(tab, $"Sub-View Key #{keyIdx}", ref tab.FilterSubViewValues[keyIdx]);
+            DrawShaderPackageFilterSet(tab, Loc.F("Sub-View Key #{0}", keyIdx), ref tab.FilterSubViewValues[keyIdx]);
 
-        DrawShaderPackageFilterSet(tab, "Passes", ref tab.FilterPasses);
+        DrawShaderPackageFilterSet(tab, Loc.T("Passes"), ref tab.FilterPasses);
     }
 
     private static void DrawShaderPackageFilterSet(ShpkTab tab, string label, ref SharedSet<uint, uint> values)
@@ -270,20 +270,20 @@ public partial class ModEditWindow
                 DrawShaderImportButton(tab, objectName, shaders, idx);
             }
 
-            ret |= DrawShaderPackageResourceArray("Constant Buffers", "slot", true,  shader.Constants, false, true);
-            ret |= DrawShaderPackageResourceArray("Samplers",         "slot", false, shader.Samplers,  false, true);
+            ret |= DrawShaderPackageResourceArray(Loc.T("Constant Buffers"), Loc.T("slot"), true,  shader.Constants, false, true);
+            ret |= DrawShaderPackageResourceArray(Loc.T("Samplers"),         Loc.T("slot"), false, shader.Samplers,  false, true);
             if (!tab.Shpk.IsLegacy)
-                ret |= DrawShaderPackageResourceArray("Textures", "slot", false, shader.Textures, false, true);
-            ret |= DrawShaderPackageResourceArray("Unordered Access Views", "slot", true, shader.Uavs, false, true);
+                ret |= DrawShaderPackageResourceArray(Loc.T("Textures"), Loc.T("slot"), false, shader.Textures, false, true);
+            ret |= DrawShaderPackageResourceArray(Loc.T("Unordered Access Views"), Loc.T("slot"), true, shader.Uavs, false, true);
 
             if (shader.DeclaredInputs != 0)
-                ImUtf8.TreeNode($"Declared Inputs: {shader.DeclaredInputs}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
+                ImUtf8.TreeNode(Loc.F("Declared Inputs: {0}", shader.DeclaredInputs), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             if (shader.UsedInputs != 0)
-                ImUtf8.TreeNode($"Used Inputs: {shader.UsedInputs}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
+                ImUtf8.TreeNode(Loc.F("Used Inputs: {0}", shader.UsedInputs), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
 
             if (shader.AdditionalHeader.Length > 8)
             {
-                using var t2 = ImUtf8.TreeNode($"Additional Header (Size: {shader.AdditionalHeader.Length})###AdditionalHeader");
+                using var t2 = ImUtf8.TreeNode(Loc.F("Additional Header (Size: {0})###AdditionalHeader", shader.AdditionalHeader.Length));
                 if (t2)
                     Widget.DrawHexViewer(shader.AdditionalHeader);
             }
@@ -313,21 +313,21 @@ public partial class ModEditWindow
         var usedString = UsedComponentString(withSize, false, resource);
         if (usedString.Length > 0)
         {
-            ImUtf8.TreeNode(hasFilter ? $"Globally Used: {usedString}" : $"Used: {usedString}",
+            ImUtf8.TreeNode(hasFilter ? Loc.F("Globally Used: {0}", usedString) : Loc.F("Used: {0}", usedString),
                 ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             if (hasFilter)
             {
                 var filteredUsedString = UsedComponentString(withSize, true, resource);
                 if (filteredUsedString.Length > 0)
-                    ImUtf8.TreeNode($"Used within Filters: {filteredUsedString}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet)
+                    ImUtf8.TreeNode(Loc.F("Used within Filters: {0}", filteredUsedString), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet)
                         .Dispose();
                 else
-                    ImUtf8.TreeNode("Unused within Filters"u8, ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
+                    ImUtf8.TreeNode(Loc.T("Unused within Filters"), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             }
         }
         else
         {
-            ImUtf8.TreeNode(hasFilter ? "Globally Unused"u8 : "Unused"u8, ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
+            ImUtf8.TreeNode(hasFilter ? Loc.T("Globally Unused") : Loc.T("Unused"), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
         }
 
         return ret;
@@ -347,8 +347,8 @@ public partial class ModEditWindow
         for (var idx = 0; idx < resources.Length; ++idx)
         {
             ref var buf = ref resources[idx];
-            var name = $"#{idx}: {buf.Name} (ID: 0x{buf.Id:X8}), {slotLabel}: {buf.Slot}"
-              + (withSize ? $", size: {buf.Size} registers###{idx}: {buf.Name} (ID: 0x{buf.Id:X8})" : string.Empty);
+            var name = Loc.F("#{0}: {1} (ID: 0x{2:X8}), {3}: {4}", idx, buf.Name, buf.Id, slotLabel, buf.Slot)
+              + (withSize ? Loc.F(", size: {0} registers###{1}: {2} (ID: 0x{3:X8})", buf.Size, idx, buf.Name, buf.Id) : string.Empty);
             using var font = ImRaii.PushFont(UiBuilder.MonoFont);
             using var t2   = ImUtf8.TreeNode(name, !disabled || buf.Used != null ? 0 : ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet);
             font.Pop();
@@ -368,7 +368,7 @@ public partial class ModEditWindow
 
         var ret = ImUtf8.CollapsingHeader(label);
         ImGui.GetWindowDrawList()
-            .AddText(UiBuilder.DefaultFont, UiBuilder.DefaultFont.FontSize, pos, ImGui.GetColorU32(ImGuiCol.Text), "Layout");
+            .AddText(UiBuilder.DefaultFont, UiBuilder.DefaultFont.FontSize, pos, ImGui.GetColorU32(ImGuiCol.Text), Loc.T("Layout"));
         return ret;
     }
 
@@ -380,16 +380,16 @@ public partial class ModEditWindow
             return true;
 
         ImUtf8.Text(materialParams.HasValue
-            ? $"Buffer size mismatch: {file.MaterialParamsSize} bytes ≠ {materialParams.Value.Size} registers ({materialParams.Value.Size << 4} bytes)"
-            : $"Buffer size mismatch: {file.MaterialParamsSize} bytes, not a multiple of 16");
+            ? Loc.F("Buffer size mismatch: {0} bytes ≠ {1} registers ({2} bytes)", file.MaterialParamsSize, materialParams.Value.Size, materialParams.Value.Size << 4)
+            : Loc.F("Buffer size mismatch: {0} bytes, not a multiple of 16", file.MaterialParamsSize));
         return false;
     }
 
     private static bool DrawShaderPackageMaterialMatrix(ShpkTab tab, bool disabled)
     {
         ImUtf8.Text(tab.Shpk.Disassembled
-            ? "Parameter positions (continuations are grayed out, globally unused values are red, unused values within filters are yellow):"
-            : "Parameter positions (continuations are grayed out):");
+            ? Loc.T("Parameter positions (continuations are grayed out, globally unused values are red, unused values within filters are yellow):")
+            : Loc.T("Parameter positions (continuations are grayed out):"));
 
         using var table = ImRaii.Table("##MaterialParamLayout", 5,
             ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.RowBg);
@@ -440,7 +440,7 @@ public partial class ModEditWindow
                 }
 
                 if (deletable)
-                    ImUtf8.HoverTooltip("\nControl + Right-Click to remove."u8);
+                    ImUtf8.HoverTooltip(Loc.T("\nControl + Right-Click to remove."));
             }
         }
 
@@ -480,7 +480,7 @@ public partial class ModEditWindow
 
     private static void DrawShaderPackageMisalignedParameters(ShpkTab tab)
     {
-        using var t = ImUtf8.TreeNode("Misaligned / Overflowing Parameters"u8);
+        using var t = ImUtf8.TreeNode(Loc.T("Misaligned / Overflowing Parameters"));
         if (!t)
             return;
 
@@ -505,7 +505,7 @@ public partial class ModEditWindow
         }
 
         ImGui.SameLine();
-        ImUtf8.Text("Start"u8);
+        ImUtf8.Text(Loc.T("Start"));
     }
 
     private static void DrawShaderPackageEndCombo(ShpkTab tab)
@@ -531,7 +531,7 @@ public partial class ModEditWindow
         }
 
         ImGui.SameLine();
-        ImUtf8.Text("End"u8);
+        ImUtf8.Text(Loc.T("End"));
     }
 
     private static bool DrawShaderPackageNewParameter(ShpkTab tab)
@@ -544,13 +544,13 @@ public partial class ModEditWindow
 
         ImGui.SetNextItemWidth(UiHelpers.Scale * 400);
         var newName = tab.NewMaterialParamName.Value!;
-        if (ImUtf8.InputText("Name", ref newName))
+        if (ImUtf8.InputText(Loc.T("Name"), ref newName))
             tab.NewMaterialParamName = newName;
 
         var tooltip = tab.UsedIds.Contains(tab.NewMaterialParamName.Crc32)
-            ? "The ID is already in use. Please choose a different name."u8
-            : ""u8;
-        if (!ImUtf8.ButtonEx($"Add {tab.NewMaterialParamName} (0x{tab.NewMaterialParamName.Crc32:X8})", tooltip,
+            ? Loc.T("The ID is already in use. Please choose a different name.")
+            : string.Empty;
+        if (!ImUtf8.ButtonEx(Loc.F("Add {0} (0x{1:X8})", tab.NewMaterialParamName, tab.NewMaterialParamName.Crc32), tooltip,
                 new Vector2(400 * UiHelpers.Scale, ImGui.GetFrameHeight()), tooltip.Length > 0))
             return false;
 
@@ -570,7 +570,7 @@ public partial class ModEditWindow
         var ret = false;
 
         var materialParams = tab.Shpk.GetConstantById(MaterialParamsConstantId);
-        if (!DrawMaterialParamLayoutHeader(materialParams?.Name ?? "Material Parameter"))
+        if (!DrawMaterialParamLayoutHeader(materialParams?.Name ?? Loc.T("Material Parameter")))
             return false;
 
         var sizeWellDefined = DrawMaterialParamLayoutBufferSize(tab.Shpk, materialParams);
@@ -592,15 +592,15 @@ public partial class ModEditWindow
     {
         var ret = false;
 
-        if (!ImUtf8.CollapsingHeader("Shader Resources"u8))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Shader Resources")))
             return false;
 
         var hasFilters = tab.FilterPopCount != tab.FilterMaximumPopCount;
-        ret |= DrawShaderPackageResourceArray("Constant Buffers", "type", true,  tab.Shpk.Constants, hasFilters, disabled);
-        ret |= DrawShaderPackageResourceArray("Samplers",         "type", false, tab.Shpk.Samplers,  hasFilters, disabled);
+        ret |= DrawShaderPackageResourceArray(Loc.T("Constant Buffers"), Loc.T("type"), true,  tab.Shpk.Constants, hasFilters, disabled);
+        ret |= DrawShaderPackageResourceArray(Loc.T("Samplers"),         Loc.T("type"), false, tab.Shpk.Samplers,  hasFilters, disabled);
         if (!tab.Shpk.IsLegacy)
-            ret |= DrawShaderPackageResourceArray("Textures", "type", false, tab.Shpk.Textures, hasFilters, disabled);
-        ret |= DrawShaderPackageResourceArray("Unordered Access Views", "type", false, tab.Shpk.Uavs, hasFilters, disabled);
+            ret |= DrawShaderPackageResourceArray(Loc.T("Textures"), Loc.T("type"), false, tab.Shpk.Textures, hasFilters, disabled);
+        ret |= DrawShaderPackageResourceArray(Loc.T("Unordered Access Views"), Loc.T("type"), false, tab.Shpk.Uavs, hasFilters, disabled);
 
         return ret;
     }
@@ -620,9 +620,9 @@ public partial class ModEditWindow
             using var t2 = ImUtf8.TreeNode(withId ? $"#{idx}: {tab.TryResolveName(key.Id)} (0x{key.Id:X8})" : $"#{idx}");
             if (t2)
             {
-                ImUtf8.TreeNode($"Default Value: {tab.TryResolveName(key.DefaultValue)} (0x{key.DefaultValue:X8})",
+                ImUtf8.TreeNode(Loc.F("Default Value: {0} (0x{1:X8})", tab.TryResolveName(key.DefaultValue), key.DefaultValue),
                     ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
-                ImUtf8.TreeNode($"Known Values: {tab.NameSetToString(key.Values, true)}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet)
+                ImUtf8.TreeNode(Loc.F("Known Values: {0}", tab.NameSetToString(key.Values, true)), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet)
                     .Dispose();
             }
         }
@@ -633,7 +633,7 @@ public partial class ModEditWindow
         if (tab.Shpk.Nodes.Length <= 0)
             return;
 
-        using var t = ImUtf8.TreeNode($"Nodes ({tab.Shpk.Nodes.Length})###Nodes");
+        using var t = ImUtf8.TreeNode(Loc.F("Nodes ({0})###Nodes", tab.Shpk.Nodes.Length));
         if (!t)
             return;
 
@@ -644,44 +644,44 @@ public partial class ModEditWindow
             if (!tab.IsFilterMatch(node))
                 continue;
 
-            using var t2 = ImUtf8.TreeNode($"#{idx:D4}: Selector: 0x{node.Selector:X8}");
+            using var t2 = ImUtf8.TreeNode(Loc.F("#{0:D4}: Selector: 0x{1:X8}", idx, node.Selector));
             if (!t2)
                 continue;
 
             foreach (var (key, keyIdx) in node.SystemKeys.WithIndex())
             {
                 ImUtf8.TreeNode(
-                    $"System Key {tab.TryResolveName(tab.Shpk.SystemKeys[keyIdx].Id)} = {tab.TryResolveName(key)} / \u2208 {{ {tab.NameSetToString(node.SystemValues![keyIdx])} }}",
+                    Loc.F("System Key {0} = {1} / \u2208 {{ {2} }}", tab.TryResolveName(tab.Shpk.SystemKeys[keyIdx].Id), tab.TryResolveName(key), tab.NameSetToString(node.SystemValues![keyIdx])),
                     ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             }
 
             foreach (var (key, keyIdx) in node.SceneKeys.WithIndex())
             {
                 ImUtf8.TreeNode(
-                    $"Scene Key {tab.TryResolveName(tab.Shpk.SceneKeys[keyIdx].Id)} = {tab.TryResolveName(key)} / \u2208 {{ {tab.NameSetToString(node.SceneValues![keyIdx])} }}",
+                    Loc.F("Scene Key {0} = {1} / \u2208 {{ {2} }}", tab.TryResolveName(tab.Shpk.SceneKeys[keyIdx].Id), tab.TryResolveName(key), tab.NameSetToString(node.SceneValues![keyIdx])),
                     ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             }
 
             foreach (var (key, keyIdx) in node.MaterialKeys.WithIndex())
             {
                 ImUtf8.TreeNode(
-                    $"Material Key {tab.TryResolveName(tab.Shpk.MaterialKeys[keyIdx].Id)} = {tab.TryResolveName(key)} / \u2208 {{ {tab.NameSetToString(node.MaterialValues![keyIdx])} }}",
+                    Loc.F("Material Key {0} = {1} / \u2208 {{ {2} }}", tab.TryResolveName(tab.Shpk.MaterialKeys[keyIdx].Id), tab.TryResolveName(key), tab.NameSetToString(node.MaterialValues![keyIdx])),
                     ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             }
 
             foreach (var (key, keyIdx) in node.SubViewKeys.WithIndex())
             {
                 ImUtf8.TreeNode(
-                    $"Sub-View Key #{keyIdx} = {tab.TryResolveName(key)} / \u2208 {{ {tab.NameSetToString(node.SubViewValues![keyIdx])} }}",
+                    Loc.F("Sub-View Key #{0} = {1} / \u2208 {{ {2} }}", keyIdx, tab.TryResolveName(key), tab.NameSetToString(node.SubViewValues![keyIdx])),
                     ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             }
 
-            ImUtf8.TreeNode($"Pass Indices: {string.Join(' ', node.PassIndices.Select(c => $"{c:X2}"))}",
+            ImUtf8.TreeNode(Loc.F("Pass Indices: {0}", string.Join(' ', node.PassIndices.Select(c => $"{c:X2}"))),
                 ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
             foreach (var (pass, passIdx) in node.Passes.WithIndex())
             {
                 ImUtf8.TreeNode(
-                        $"Pass #{passIdx}: ID: {tab.TryResolveName(pass.Id)}, Vertex Shader #{pass.VertexShader}, Pixel Shader #{pass.PixelShader}",
+                        Loc.F("Pass #{0}: ID: {1}, Vertex Shader #{2}, Pixel Shader #{3}", passIdx, tab.TryResolveName(pass.Id), pass.VertexShader, pass.PixelShader),
                         ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet)
                     .Dispose();
             }
@@ -690,22 +690,22 @@ public partial class ModEditWindow
 
     private static void DrawShaderPackageSelection(ShpkTab tab)
     {
-        if (!ImUtf8.CollapsingHeader("Shader Selection"u8))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Shader Selection")))
             return;
 
-        DrawKeyArray(tab, "System Keys",   true,  tab.Shpk.SystemKeys);
-        DrawKeyArray(tab, "Scene Keys",    true,  tab.Shpk.SceneKeys);
-        DrawKeyArray(tab, "Material Keys", true,  tab.Shpk.MaterialKeys);
-        DrawKeyArray(tab, "Sub-View Keys", false, tab.Shpk.SubViewKeys);
+        DrawKeyArray(tab, Loc.T("System Keys"),   true,  tab.Shpk.SystemKeys);
+        DrawKeyArray(tab, Loc.T("Scene Keys"),    true,  tab.Shpk.SceneKeys);
+        DrawKeyArray(tab, Loc.T("Material Keys"), true,  tab.Shpk.MaterialKeys);
+        DrawKeyArray(tab, Loc.T("Sub-View Keys"), false, tab.Shpk.SubViewKeys);
 
         DrawShaderPackageNodes(tab);
-        using var t = ImUtf8.TreeNode($"Node Selectors ({tab.Shpk.NodeSelectors.Count})###NodeSelectors");
+        using var t = ImUtf8.TreeNode(Loc.F("Node Selectors ({0})###NodeSelectors", tab.Shpk.NodeSelectors.Count));
         if (t)
         {
             using var font = ImRaii.PushFont(UiBuilder.MonoFont);
             foreach (var selector in tab.Shpk.NodeSelectors)
             {
-                ImUtf8.TreeNode($"#{selector.Value:D4}: Selector: 0x{selector.Key:X8}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet)
+                ImUtf8.TreeNode(Loc.F("#{0:D4}: Selector: 0x{1:X8}", selector.Value, selector.Key), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet)
                     .Dispose();
             }
         }
@@ -713,14 +713,14 @@ public partial class ModEditWindow
 
     private static void DrawOtherShaderPackageDetails(ShpkTab tab)
     {
-        if (!ImUtf8.CollapsingHeader("Further Content"u8))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Further Content")))
             return;
 
-        ImUtf8.TreeNode($"Version: 0x{tab.Shpk.Version:X8}", ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
+        ImUtf8.TreeNode(Loc.F("Version: 0x{0:X8}", tab.Shpk.Version), ImGuiTreeNodeFlags.Leaf | ImGuiTreeNodeFlags.Bullet).Dispose();
 
         if (tab.Shpk.AdditionalData.Length > 0)
         {
-            using var t = ImUtf8.TreeNode($"Additional Data (Size: {tab.Shpk.AdditionalData.Length})###AdditionalData");
+            using var t = ImUtf8.TreeNode(Loc.F("Additional Data (Size: {0})###AdditionalData", tab.Shpk.AdditionalData.Length));
             if (t)
                 Widget.DrawHexViewer(tab.Shpk.AdditionalData);
         }
@@ -770,16 +770,16 @@ public partial class ModEditWindow
         {
             var components = (used is { Length: > 0 } ? used[0] : 0) | (usedDynamically ?? 0);
             if ((components & DisassembledShader.VectorComponents.X) != 0)
-                sb.Append("Red, ");
+                sb.Append(Loc.T("Red, "));
 
             if ((components & DisassembledShader.VectorComponents.Y) != 0)
-                sb.Append("Green, ");
+                sb.Append(Loc.T("Green, "));
 
             if ((components & DisassembledShader.VectorComponents.Z) != 0)
-                sb.Append("Blue, ");
+                sb.Append(Loc.T("Blue, "));
 
             if ((components & DisassembledShader.VectorComponents.W) != 0)
-                sb.Append("Alpha, ");
+                sb.Append(Loc.T("Alpha, "));
         }
 
         return sb.Length == 0 ? string.Empty : sb.ToString(0, sb.Length - 2);

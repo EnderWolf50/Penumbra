@@ -24,19 +24,19 @@ public partial class ModEditWindow
 
     private static readonly (string, string)[] SaveAsStrings =
     {
-        ("As Is", "Save the current texture with its own format without additional conversion or compression, if possible."),
-        ("RGBA (Uncompressed)",
-            "Save the current texture as an uncompressed BGRA bitmap.\nThis requires the most space but technically offers the best quality."),
-        ("BC1 (Simple Compression for Opaque RGB)",
-            "Save the current texture compressed via BC1/DXT1 compression.\nThis offers a 8:1 compression ratio and is quick with acceptable quality, but only supports RGB, without Alpha.\n\nCan be used for diffuse maps and equipment textures to save extra space."),
-        ("BC3 (Simple Compression for RGBA)",
-            "Save the current texture compressed via BC3/DXT5 compression.\nThis offers a 4:1 compression ratio and is quick with acceptable quality, and fully supports RGBA.\n\nGeneric format that can be used for most textures."),
-        ("BC4 (Simple Compression for Opaque Grayscale)",
-            "Save the current texture compressed via BC4 compression.\nThis offers a 8:1 compression ratio and has almost indistinguishable quality, but only supports Grayscale, without Alpha.\n\nCan be used for face paints and legacy marks."),
-        ("BC5 (Simple Compression for Opaque RG)",
-            "Save the current texture compressed via BC5 compression.\nThis offers a 4:1 compression ratio and has almost indistinguishable quality, but only supports RG, without B or Alpha.\n\nRecommended for index maps, unrecommended for normal maps."),
-        ("BC7 (Complex Compression for RGBA)",
-            "Save the current texture compressed via BC7 compression.\nThis offers a 4:1 compression ratio and has almost indistinguishable quality, but may take a while.\n\nGeneric format that can be used for most textures."),
+        (Loc.T("As Is"), Loc.T("Save the current texture with its own format without additional conversion or compression, if possible.")),
+        (Loc.T("RGBA (Uncompressed)"),
+            Loc.T("Save the current texture as an uncompressed BGRA bitmap.\nThis requires the most space but technically offers the best quality.")),
+        (Loc.T("BC1 (Simple Compression for Opaque RGB)"),
+            Loc.T("Save the current texture compressed via BC1/DXT1 compression.\nThis offers a 8:1 compression ratio and is quick with acceptable quality, but only supports RGB, without Alpha.\n\nCan be used for diffuse maps and equipment textures to save extra space.")),
+        (Loc.T("BC3 (Simple Compression for RGBA)"),
+            Loc.T("Save the current texture compressed via BC3/DXT5 compression.\nThis offers a 4:1 compression ratio and is quick with acceptable quality, and fully supports RGBA.\n\nGeneric format that can be used for most textures.")),
+        (Loc.T("BC4 (Simple Compression for Opaque Grayscale)"),
+            Loc.T("Save the current texture compressed via BC4 compression.\nThis offers a 8:1 compression ratio and has almost indistinguishable quality, but only supports Grayscale, without Alpha.\n\nCan be used for face paints and legacy marks.")),
+        (Loc.T("BC5 (Simple Compression for Opaque RG)"),
+            Loc.T("Save the current texture compressed via BC5 compression.\nThis offers a 4:1 compression ratio and has almost indistinguishable quality, but only supports RG, without B or Alpha.\n\nRecommended for index maps, unrecommended for normal maps.")),
+        (Loc.T("BC7 (Complex Compression for RGBA)"),
+            Loc.T("Save the current texture compressed via BC7 compression.\nThis offers a 4:1 compression ratio and has almost indistinguishable quality, but may take a while.\n\nGeneric format that can be used for most textures.")),
     };
 
     private void DrawInputChild(string label, Texture tex, Vector2 size, Vector2 imageSize)
@@ -52,10 +52,10 @@ public partial class ModEditWindow
 
             using (var disabled = ImRaii.Disabled(!_center.SaveTask.IsCompleted))
             {
-                TextureDrawer.PathInputBox(_textures, tex, ref tex.TmpPath, "##input", "Import Image...",
-                    "Can import game paths as well as your own files.", Mod!.ModPath.FullName, _fileDialog, _config.DefaultModImportPath);
+                TextureDrawer.PathInputBox(_textures, tex, ref tex.TmpPath, "##input", Loc.T("Import Image..."),
+                    Loc.T("Can import game paths as well as your own files."), Mod!.ModPath.FullName, _fileDialog, _config.DefaultModImportPath);
                 if (_textureSelectCombo.Draw("##combo",
-                        "Select the textures included in this mod on your drive or the ones they replace from the game files.", tex.Path,
+                        Loc.T("Select the textures included in this mod on your drive or the ones they replace from the game files."), tex.Path,
                         Mod.ModPath.FullName.Length + 1, out var newPath)
                  && newPath != tex.Path)
                     tex.Load(_textures, newPath);
@@ -97,20 +97,20 @@ public partial class ModEditWindow
     private void RedrawOnSaveBox()
     {
         var redraw = _config.Ephemeral.ForceRedrawOnFileChange;
-        if (ImGui.Checkbox("Redraw on Save", ref redraw))
+        if (ImGui.Checkbox(Loc.T("Redraw on Save"), ref redraw))
         {
             _config.Ephemeral.ForceRedrawOnFileChange = redraw;
             _config.Ephemeral.Save();
         }
 
-        ImGuiUtil.HoverTooltip("Force a redraw of your player character whenever you save a file here.");
+        ImGuiUtil.HoverTooltip(Loc.T("Force a redraw of your player character whenever you save a file here."));
     }
 
     private void MipMapInput()
     {
         ImGui.Checkbox("##mipMaps", ref _addMipMaps);
         ImGuiUtil.HoverTooltip(
-            "Add the appropriate number of MipMaps to the file.");
+            Loc.T("Add the appropriate number of MipMaps to the file."));
     }
 
     private bool _forceTextureStartPath = true;
@@ -132,12 +132,12 @@ public partial class ModEditWindow
             var canSaveInPlace = Path.IsPathRooted(_left.Path) && _left.Type is TextureType.Tex or TextureType.Dds or TextureType.Png;
             var isActive       = _config.DeleteModModifier.IsActive();
             var tt = isActive
-                ? "This saves the texture in place. This is not revertible."
-                : $"This saves the texture in place. This is not revertible. Hold {_config.DeleteModModifier} to save.";
+                ? Loc.T("This saves the texture in place. This is not revertible.")
+                : Loc.F("This saves the texture in place. This is not revertible. Hold {0} to save.", _config.DeleteModModifier);
 
             var buttonSize2 = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2,     0);
             var buttonSize3 = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X * 2) / 3, 0);
-            if (ImGuiUtil.DrawDisabledButton("Save in place", buttonSize2,
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Save in place"), buttonSize2,
                     tt, !isActive || !canSaveInPlace || _center.IsLeftCopy && _currentSaveAs == (int)CombinedTexture.TextureSaveType.AsIs))
             {
                 _center.SaveAs(_left.Type, _textures, _left.Path, (CombinedTexture.TextureSaveType)_currentSaveAs, _addMipMaps);
@@ -146,23 +146,23 @@ public partial class ModEditWindow
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("Save as TEX", buttonSize2))
+            if (ImGui.Button(Loc.T("Save as TEX"), buttonSize2))
                 OpenSaveAsDialog(".tex");
 
-            if (ImGui.Button("Export as TGA", buttonSize3))
+            if (ImGui.Button(Loc.T("Export as TGA"), buttonSize3))
                 OpenSaveAsDialog(".tga");
             ImGui.SameLine();
-            if (ImGui.Button("Export as PNG", buttonSize3))
+            if (ImGui.Button(Loc.T("Export as PNG"), buttonSize3))
                 OpenSaveAsDialog(".png");
             ImGui.SameLine();
-            if (ImGui.Button("Export as DDS", buttonSize3))
+            if (ImGui.Button(Loc.T("Export as DDS"), buttonSize3))
                 OpenSaveAsDialog(".dds");
             ImGui.NewLine();
 
             var canConvertInPlace = canSaveInPlace && _left.Type is TextureType.Tex && _center.IsLeftCopy;
 
-            if (ImGuiUtil.DrawDisabledButton("Convert to BC7", buttonSize3,
-                    "This converts the texture to BC7 format in place. This is not revertible.",
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Convert to BC7"), buttonSize3,
+                    Loc.T("This converts the texture to BC7 format in place. This is not revertible."),
                     !canConvertInPlace || _left.Format is DXGIFormat.BC7Typeless or DXGIFormat.BC7UNorm or DXGIFormat.BC7UNormSRGB))
             {
                 _center.SaveAsTex(_textures, _left.Path, CombinedTexture.TextureSaveType.BC7, _left.MipMaps > 1);
@@ -171,8 +171,8 @@ public partial class ModEditWindow
             }
 
             ImGui.SameLine();
-            if (ImGuiUtil.DrawDisabledButton("Convert to BC3", buttonSize3,
-                    "This converts the texture to BC3 format in place. This is not revertible.",
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Convert to BC3"), buttonSize3,
+                    Loc.T("This converts the texture to BC3 format in place. This is not revertible."),
                     !canConvertInPlace || _left.Format is DXGIFormat.BC3Typeless or DXGIFormat.BC3UNorm or DXGIFormat.BC3UNormSRGB))
             {
                 _center.SaveAsTex(_textures, _left.Path, CombinedTexture.TextureSaveType.BC3, _left.MipMaps > 1);
@@ -181,8 +181,8 @@ public partial class ModEditWindow
             }
 
             ImGui.SameLine();
-            if (ImGuiUtil.DrawDisabledButton("Convert to RGBA", buttonSize3,
-                    "This converts the texture to RGBA format in place. This is not revertible.",
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Convert to RGBA"), buttonSize3,
+                    Loc.T("This converts the texture to RGBA format in place. This is not revertible."),
                     !canConvertInPlace
                  || _left.Format is DXGIFormat.B8G8R8A8UNorm or DXGIFormat.B8G8R8A8Typeless or DXGIFormat.B8G8R8A8UNormSRGB))
             {
@@ -203,9 +203,9 @@ public partial class ModEditWindow
             case TaskStatus.Canceled:
             case TaskStatus.Faulted:
             {
-                ImGui.TextUnformatted("Could not save file:");
+                ImGui.TextUnformatted(Loc.T("Could not save file:"));
                 using var color = ImRaii.PushColor(ImGuiCol.Text, 0xFF0000FF);
-                ImGuiUtil.TextWrapped(_center.SaveTask.Exception?.ToString() ?? "Unknown Error");
+                ImGuiUtil.TextWrapped(_center.SaveTask.Exception?.ToString() ?? Loc.T("Unknown Error"));
                 break;
             }
             default:
@@ -293,7 +293,7 @@ public partial class ModEditWindow
 
     private void DrawTextureTab()
     {
-        using var tab = ImRaii.TabItem("Textures");
+        using var tab = ImRaii.TabItem(Loc.T("Textures"));
         if (!tab)
             return;
 
@@ -305,18 +305,18 @@ public partial class ModEditWindow
                     if (!GetFirstTexture(m.Files, out var file))
                         return false;
 
-                    ImGui.TextUnformatted($"Dragging texture for editing: {Path.GetFileName(file)}");
+                    ImGui.TextUnformatted(Loc.F("Dragging texture for editing: {0}", Path.GetFileName(file)));
                     return true;
                 });
             var childWidth = GetChildWidth();
             var imageSize  = new Vector2(childWidth.X - ImGui.GetStyle().FramePadding.X * 2);
-            DrawInputChild("Input Texture", _left, childWidth, imageSize);
+            DrawInputChild(Loc.T("Input Texture"), _left, childWidth, imageSize);
             ImGui.SameLine();
             DrawOutputChild(childWidth, imageSize);
             if (!_overlayCollapsed)
             {
                 ImGui.SameLine();
-                DrawInputChild("Overlay Texture", _right, childWidth, imageSize);
+                DrawInputChild(Loc.T("Overlay Texture"), _right, childWidth, imageSize);
             }
 
             ImGui.SameLine();
@@ -331,8 +331,8 @@ public partial class ModEditWindow
     private void DrawOverlayCollapseButton()
     {
         var (label, tooltip) = _overlayCollapsed
-            ? (">", "Show a third panel in which you can import an additional texture as an overlay for the primary texture.")
-            : ("<", "Hide the overlay texture panel and clear the currently loaded overlay texture, if any.");
+            ? (">", Loc.T("Show a third panel in which you can import an additional texture as an overlay for the primary texture."))
+            : ("<", Loc.T("Hide the overlay texture panel and clear the currently loaded overlay texture, if any."));
         if (ImGui.Button(label, new Vector2(ImGui.GetTextLineHeight(), ImGui.GetContentRegionAvail().Y)))
             _overlayCollapsed = !_overlayCollapsed;
 

@@ -69,25 +69,25 @@ public partial class MtrlTab
         ImGui.TableNextColumn();
         ImUtf8.TableHeader(""u8);
         ImGui.TableNextColumn();
-        ImUtf8.TableHeader("Row"u8);
+        ImUtf8.TableHeader(Loc.T("Row"));
         ImGui.TableNextColumn();
-        ImUtf8.TableHeader("Diffuse"u8);
+        ImUtf8.TableHeader(Loc.T("Diffuse"));
         ImGui.TableNextColumn();
-        ImUtf8.TableHeader("Specular"u8);
+        ImUtf8.TableHeader(Loc.T("Specular"));
         ImGui.TableNextColumn();
-        ImUtf8.TableHeader("Emissive"u8);
+        ImUtf8.TableHeader(Loc.T("Emissive"));
         ImGui.TableNextColumn();
-        ImUtf8.TableHeader("Gloss"u8);
+        ImUtf8.TableHeader(Loc.T("Gloss"));
         ImGui.TableNextColumn();
-        ImUtf8.TableHeader("Tile"u8);
+        ImUtf8.TableHeader(Loc.T("Tile"));
         ImGui.TableNextColumn();
-        ImUtf8.TableHeader("Repeat / Skew"u8);
+        ImUtf8.TableHeader(Loc.T("Repeat / Skew"));
         if (hasDyeTable)
         {
             ImGui.TableNextColumn();
-            ImUtf8.TableHeader("Dye"u8);
+            ImUtf8.TableHeader(Loc.T("Dye"));
             ImGui.TableNextColumn();
-            ImUtf8.TableHeader("Dye Preview"u8);
+            ImUtf8.TableHeader(Loc.T("Dye Preview"));
         }
     }
 
@@ -188,7 +188,7 @@ public partial class MtrlTab
                 ret                       = true;
             }
 
-            ImGuiUtil.HoverTooltip("Dye Template", ImGuiHoveredFlags.AllowWhenDisabled);
+            ImGuiUtil.HoverTooltip(Loc.T("Dye Template"), ImGuiHoveredFlags.AllowWhenDisabled);
 
             ImGui.TableNextColumn();
             ret |= DrawLegacyDyePreview(rowIdx, disabled, dye, floatSize);
@@ -303,7 +303,7 @@ public partial class MtrlTab
                 ret                       = true;
             }
 
-            ImGuiUtil.HoverTooltip("Dye Template", ImGuiHoveredFlags.AllowWhenDisabled);
+            ImGuiUtil.HoverTooltip(Loc.T("Dye Template"), ImGuiHoveredFlags.AllowWhenDisabled);
 
             ImGui.TableNextColumn();
             ret |= DrawLegacyDyePreview(rowIdx, disabled, dye, floatSize);
@@ -321,7 +321,7 @@ public partial class MtrlTab
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing / 2);
 
         var ret = ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.PaintBrush.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-            "Apply the selected dye to this row.", disabled, true);
+            Loc.T("Apply the selected dye to this row."), disabled, true);
 
         ret = ret && Mtrl.ApplyDyeToRow(_stainService.LegacyStmFile, [stain], rowIdx);
 
@@ -340,7 +340,7 @@ public partial class MtrlTab
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing / 2);
 
         var ret = ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.PaintBrush.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-            "Apply the selected dye to this row.", disabled, true);
+            Loc.T("Apply the selected dye to this row."), disabled, true);
 
         ret = ret
          && Mtrl.ApplyDyeToRow(_stainService.LegacyStmFile, [

@@ -44,10 +44,10 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier) && _identifierValid;
         var tt = canAdd
-            ? "Stage this edit."u8
+            ? Loc.T("Stage this edit.")
             : _identifierValid
-                ? "This entry does not contain a valid shape key."u8
-                : "This entry is already edited."u8;
+                ? Loc.T("This entry does not contain a valid shape key.")
+                : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, ShpEntry.True);
 
@@ -99,25 +99,25 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.TableNextColumn();
 
         ImUtf8.TextFramed(SlotName(identifier.Slot), FrameColor);
-        ImUtf8.HoverTooltip("Model Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Slot"));
 
         ImGui.TableNextColumn();
         if (identifier.GenderRaceCondition is not GenderRace.Unknown)
         {
             ImUtf8.TextFramed($"{identifier.GenderRaceCondition.ToName()} ({identifier.GenderRaceCondition.ToRaceCode()})", FrameColor);
-            ImUtf8.HoverTooltip("Gender & Race Code for this shape key to be set.");
+            ImUtf8.HoverTooltip(Loc.T("Gender & Race Code for this shape key to be set."));
         }
         else
         {
-            ImUtf8.TextFramed("Any Gender & Race"u8, FrameColor);
+            ImUtf8.TextFramed(Loc.T("Any Gender & Race"), FrameColor);
         }
 
         ImGui.TableNextColumn();
         if (identifier.Id.HasValue)
             ImUtf8.TextFramed($"{identifier.Id.Value.Id}", FrameColor);
         else
-            ImUtf8.TextFramed("All IDs"u8, FrameColor);
-        ImUtf8.HoverTooltip("Primary ID"u8);
+            ImUtf8.TextFramed(Loc.T("All IDs"), FrameColor);
+        ImUtf8.HoverTooltip(Loc.T("Primary ID"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Shape.AsSpan, FrameColor);
@@ -126,7 +126,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         if (identifier.ConnectorCondition is not ShapeConnectorCondition.None)
         {
             ImUtf8.TextFramed($"{identifier.ConnectorCondition}", FrameColor);
-            ImUtf8.HoverTooltip("Connector condition for this shape to be activated.");
+            ImUtf8.HoverTooltip(Loc.T("Connector condition for this shape to be activated."));
         }
     }
 
@@ -138,7 +138,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         var changes = ImUtf8.Checkbox("##shpEntry"u8, ref value);
         if (changes)
             entry = new ShpEntry(value);
-        ImUtf8.HoverTooltip("Whether to enable or disable this shape key for the selected items.");
+        ImUtf8.HoverTooltip(Loc.T("Whether to enable or disable this shape key for the selected items."));
         return changes;
     }
 
@@ -156,13 +156,13 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
             }
         }
 
-        ImUtf8.HoverTooltip(allSlots ? "When using all slots, you also need to use all IDs."u8 : "Enable this shape key for all model IDs."u8);
+        ImUtf8.HoverTooltip(allSlots ? Loc.T("When using all slots, you also need to use all IDs.") : Loc.T("Enable this shape key for all model IDs."));
 
         ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
         if (all)
         {
             using var style = ImRaii.PushStyle(ImGuiStyleVar.ButtonTextAlign, new Vector2(0.05f, 0.5f));
-            ImUtf8.TextFramed("All IDs"u8, ImGui.GetColorU32(ImGuiCol.FrameBg, all || allSlots ? ImGui.GetStyle().DisabledAlpha : 1f),
+            ImUtf8.TextFramed(Loc.T("All IDs"), ImGui.GetColorU32(ImGuiCol.FrameBg, all || allSlots ? ImGui.GetStyle().DisabledAlpha : 1f),
                 new Vector2(unscaledWidth, 0), ImGui.GetColorU32(ImGuiCol.TextDisabled));
         }
         else
@@ -223,7 +223,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
                 }
         }
 
-        ImUtf8.HoverTooltip("Model Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Slot"));
         return ret;
     }
 
@@ -246,7 +246,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
             }
         }
 
-        ImUtf8.HoverTooltip("Supported shape keys need to have the format `shpx_*` and a maximum length of 30 characters."u8);
+        ImUtf8.HoverTooltip(Loc.T("Supported shape keys need to have the format `shpx_*` and a maximum length of 30 characters."));
         return ret;
     }
 
@@ -268,22 +268,22 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         {
             if (combo)
             {
-                if (ImUtf8.Selectable("None"u8, identifier.ConnectorCondition is ShapeConnectorCondition.None))
+                if (ImUtf8.Selectable(Loc.T("None"), identifier.ConnectorCondition is ShapeConnectorCondition.None))
                     identifier = identifier with { ConnectorCondition = ShapeConnectorCondition.None };
 
-                if (showWrists && ImUtf8.Selectable("Wrists"u8, identifier.ConnectorCondition is ShapeConnectorCondition.Wrists))
+                if (showWrists && ImUtf8.Selectable(Loc.T("Wrists"), identifier.ConnectorCondition is ShapeConnectorCondition.Wrists))
                     identifier = identifier with { ConnectorCondition = ShapeConnectorCondition.Wrists };
 
-                if (showWaist && ImUtf8.Selectable("Waist"u8, identifier.ConnectorCondition is ShapeConnectorCondition.Waist))
+                if (showWaist && ImUtf8.Selectable(Loc.T("Waist"), identifier.ConnectorCondition is ShapeConnectorCondition.Waist))
                     identifier = identifier with { ConnectorCondition = ShapeConnectorCondition.Waist };
 
-                if (showAnkles && ImUtf8.Selectable("Ankles"u8, identifier.ConnectorCondition is ShapeConnectorCondition.Ankles))
+                if (showAnkles && ImUtf8.Selectable(Loc.T("Ankles"), identifier.ConnectorCondition is ShapeConnectorCondition.Ankles))
                     identifier = identifier with { ConnectorCondition = ShapeConnectorCondition.Ankles };
             }
         }
 
         ImUtf8.HoverTooltip(
-            "Only activate this shape key if any custom connector shape keys (shpx_[wr|wa|an]_*) are also enabled through matching attributes."u8);
+            Loc.T("Only activate this shape key if any custom connector shape keys (shpx_[wr|wa|an]_*) are also enabled through matching attributes."));
         return ret;
     }
 
@@ -293,12 +293,12 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.SetNextItemWidth(unscaledWidth * ImUtf8.GlobalScale);
 
         using (var combo = ImUtf8.Combo("##shpGenderRace"u8, identifier.GenderRaceCondition is GenderRace.Unknown
-                   ? "Any Gender & Race"
+                   ? Loc.T("Any Gender & Race")
                    : $"{identifier.GenderRaceCondition.ToName()} ({identifier.GenderRaceCondition.ToRaceCode()})"))
         {
             if (combo)
             {
-                if (ImUtf8.Selectable("Any Gender & Race"u8, identifier.GenderRaceCondition is GenderRace.Unknown)
+                if (ImUtf8.Selectable(Loc.T("Any Gender & Race"), identifier.GenderRaceCondition is GenderRace.Unknown)
                  && identifier.GenderRaceCondition is not GenderRace.Unknown)
                 {
                     identifier = identifier with { GenderRaceCondition = GenderRace.Unknown };
@@ -318,7 +318,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         }
 
         ImUtf8.HoverTooltip(
-            "Only activate this shape key for this gender & race code."u8);
+            Loc.T("Only activate this shape key for this gender & race code."));
 
         return ret;
     }

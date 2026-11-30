@@ -159,25 +159,25 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         });
         sb.Append(Mod!.Name);
         if (subMods > 1)
-            sb.Append($"   |   {subMods} Options");
+            sb.Append(Loc.F("   |   {0} Options", subMods));
 
         if (size > 0)
-            sb.Append($"   |   {_editor.Files.Available.Count} Files ({Functions.HumanReadableSize(size)})");
+            sb.Append(Loc.F("   |   {0} Files ({1})", _editor.Files.Available.Count, Functions.HumanReadableSize(size)));
 
         if (unused > 0)
-            sb.Append($"   |   {unused} Unused Files");
+            sb.Append(Loc.F("   |   {0} Unused Files", unused));
 
         if (_editor.Files.Missing.Count > 0)
-            sb.Append($"   |   {_editor.Files.Missing.Count} Missing Files");
+            sb.Append(Loc.F("   |   {0} Missing Files", _editor.Files.Missing.Count));
 
         if (redirections > 0)
-            sb.Append($"   |   {redirections} Redirections");
+            sb.Append(Loc.F("   |   {0} Redirections", redirections));
 
         if (manipulations > 0)
-            sb.Append($"   |   {manipulations} Manipulations");
+            sb.Append(Loc.F("   |   {0} Manipulations", manipulations));
 
         if (swaps > 0)
-            sb.Append($"   |   {swaps} Swaps");
+            sb.Append(Loc.F("   |   {0} Swaps", swaps));
 
         _allowReduplicate = redirections != _editor.Files.Available.Count || _editor.Files.Missing.Count > 0 || unused > 0;
         sb.Append(WindowBaseLabel);
@@ -256,7 +256,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         private static string RaceCodeName(GenderRace raceCode)
         {
             if (raceCode == GenderRace.Unknown)
-                return "All Races and Genders";
+                return Loc.T("All Races and Genders");
 
             var (gender, race) = raceCode.Split();
             return $"({raceCode.ToRaceCode()}) {race.ToName()} {gender.ToName()} ";
@@ -288,36 +288,36 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
             ImGui.SameLine();
             var disabled = !MdlMaterialEditor.ValidString(_materialSuffixTo);
             var tt = _materialSuffixTo.Length == 0
-                ? "Please enter a target suffix."
+                ? Loc.T("Please enter a target suffix.")
                 : _materialSuffixFrom == _materialSuffixTo
-                    ? "The source and target are identical."
+                    ? Loc.T("The source and target are identical.")
                     : disabled
-                        ? "The suffix is invalid."
+                        ? Loc.T("The suffix is invalid.")
                         : _materialSuffixFrom.Length == 0
                             ? _raceCode == GenderRace.Unknown
-                                ? "Convert all skin material suffices to the target."
-                                : "Convert all skin material suffices for the given race code to the target."
+                                ? Loc.T("Convert all skin material suffices to the target.")
+                                : Loc.T("Convert all skin material suffices for the given race code to the target.")
                             : _raceCode == GenderRace.Unknown
-                                ? $"Convert all skin material suffices that are currently '{_materialSuffixFrom}' to '{_materialSuffixTo}'."
-                                : $"Convert all skin material suffices for the given race code that are currently '{_materialSuffixFrom}' to '{_materialSuffixTo}'.";
-            if (ImGuiUtil.DrawDisabledButton("Change Material Suffix", buttonSize, tt, disabled))
+                                ? Loc.F("Convert all skin material suffices that are currently '{0}' to '{1}'.", _materialSuffixFrom, _materialSuffixTo)
+                                : Loc.F("Convert all skin material suffices for the given race code that are currently '{0}' to '{1}'.", _materialSuffixFrom, _materialSuffixTo);
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Change Material Suffix"), buttonSize, tt, disabled))
                 editor.MdlMaterialEditor.ReplaceAllMaterials(_materialSuffixTo, _materialSuffixFrom, _raceCode);
 
             var anyChanges = editor.MdlMaterialEditor.ModelFiles.Any(m => m.Changed);
-            if (ImGuiUtil.DrawDisabledButton("Save All Changes", buttonSize,
-                    anyChanges ? "Irreversibly rewrites all currently applied changes to model files." : "No changes made yet.", !anyChanges))
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Save All Changes"), buttonSize,
+                    anyChanges ? Loc.T("Irreversibly rewrites all currently applied changes to model files.") : Loc.T("No changes made yet."), !anyChanges))
                 editor.MdlMaterialEditor.SaveAllModels(editor.Compactor);
 
             ImGui.SameLine();
-            if (ImGuiUtil.DrawDisabledButton("Revert All Changes", buttonSize,
-                    anyChanges ? "Revert all currently made and unsaved changes." : "No changes made yet.", !anyChanges))
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Revert All Changes"), buttonSize,
+                    anyChanges ? Loc.T("Revert all currently made and unsaved changes.") : Loc.T("No changes made yet."), !anyChanges))
                 editor.MdlMaterialEditor.RestoreAllModels();
 
             ImGui.SameLine();
             ImGuiComponents.HelpMarker(
-                "Model files refer to the skin material they should use. This skin material is always the same, but modders have started using different suffices to differentiate between body types.\n"
-              + "This option allows you to switch the suffix of all model files to another. This changes the files, so you do this on your own risk.\n"
-              + "If you do not know what the currently used suffix of this mod is, you can leave 'From' blank and it will replace all suffices with 'To', instead of only the matching ones.");
+                Loc.T("Model files refer to the skin material they should use. This skin material is always the same, but modders have started using different suffices to differentiate between body types.\n")
+              + Loc.T("This option allows you to switch the suffix of all model files to another. This changes the files, so you do this on your own risk.\n")
+              + Loc.T("If you do not know what the currently used suffix of this mod is, you can leave 'From' blank and it will replace all suffices with 'To', instead of only the matching ones."));
         }
     }
 
@@ -326,12 +326,12 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         if (_editor.Files.Missing.Count == 0)
             return;
 
-        using var tab = ImRaii.TabItem("Missing Files");
+        using var tab = ImRaii.TabItem(Loc.T("Missing Files"));
         if (!tab)
             return;
 
         ImGui.NewLine();
-        if (ImGui.Button("Remove Missing Files from Mod"))
+        if (ImGui.Button(Loc.T("Remove Missing Files from Mod")))
             _editor.FileEditor.RemoveMissingPaths(Mod!, _editor.Option!);
 
         using var child = ImRaii.Child("##unusedFiles", -Vector2.One, true);
@@ -351,31 +351,31 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
 
     private void DrawDuplicatesTab()
     {
-        using var tab = ImRaii.TabItem("Duplicates");
+        using var tab = ImRaii.TabItem(Loc.T("Duplicates"));
         if (!tab)
             return;
 
         if (_editor.Duplicates.Worker.IsCompleted)
         {
-            if (ImGuiUtil.DrawDisabledButton("Scan for Duplicates", Vector2.Zero,
-                    "Search for identical files in this mod. This may take a while.", false))
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Scan for Duplicates"), Vector2.Zero,
+                    Loc.T("Search for identical files in this mod. This may take a while."), false))
                 _editor.Duplicates.StartDuplicateCheck(_editor.Files.Available);
         }
         else
         {
-            if (ImGuiUtil.DrawDisabledButton("Cancel Scanning for Duplicates", Vector2.Zero, "Cancel the current scanning operation...", false))
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Cancel Scanning for Duplicates"), Vector2.Zero, Loc.T("Cancel the current scanning operation..."), false))
                 _editor.Duplicates.Clear();
         }
 
-        const string desc =
-            "Tries to create a unique copy of a file for every game path manipulated and put them in [Groupname]/[Optionname]/[GamePath] order.\n"
-          + "This will also delete all unused files and directories if it succeeds.\n"
-          + "Care was taken that a failure should not destroy the mod but revert to its original state, but you use this at your own risk anyway.";
+        var desc =
+            Loc.T("Tries to create a unique copy of a file for every game path manipulated and put them in [Groupname]/[Optionname]/[GamePath] order.\n")
+          + Loc.T("This will also delete all unused files and directories if it succeeds.\n")
+          + Loc.T("Care was taken that a failure should not destroy the mod but revert to its original state, but you use this at your own risk anyway.");
 
         var modifier = _config.DeleteModModifier.IsActive();
 
         var tt = _allowReduplicate ? desc :
-            modifier ? desc : desc + $"\n\nNo duplicates detected! Hold {_config.DeleteModModifier} to force normalization anyway.";
+            modifier ? desc : desc + Loc.F("\n\nNo duplicates detected! Hold {0} to force normalization anyway.", _config.DeleteModModifier);
 
         if (_editor.ModNormalizer.Running)
         {
@@ -383,7 +383,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
                 new Vector2(300 * UiHelpers.Scale, ImGui.GetFrameHeight()),
                 $"{_editor.ModNormalizer.Step} / {_editor.ModNormalizer.TotalSteps}");
         }
-        else if (ImGuiUtil.DrawDisabledButton("Re-Duplicate and Normalize Mod", Vector2.Zero, tt, !_allowReduplicate && !modifier))
+        else if (ImGuiUtil.DrawDisabledButton(Loc.T("Re-Duplicate and Normalize Mod"), Vector2.Zero, tt, !_allowReduplicate && !modifier))
         {
             _editor.ModNormalizer.Normalize(Mod!);
             _editor.ModNormalizer.Worker.ContinueWith(_ => _editor.LoadMod(Mod!, _editor.GroupIdx, _editor.DataIdx), TaskScheduler.Default);
@@ -395,17 +395,17 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         if (_editor.Duplicates.Duplicates.Count == 0)
         {
             ImGui.NewLine();
-            ImGui.TextUnformatted("No duplicates found.");
+            ImGui.TextUnformatted(Loc.T("No duplicates found."));
             return;
         }
 
-        if (ImGui.Button("Delete and Redirect Duplicates"))
+        if (ImGui.Button(Loc.T("Delete and Redirect Duplicates")))
             _editor.Duplicates.DeleteDuplicates(_editor.Files, _editor.Mod!, _editor.Option!, true);
 
         if (_editor.Duplicates.SavedSpace > 0)
         {
             ImGui.SameLine();
-            ImGui.TextUnformatted($"Frees up {Functions.HumanReadableSize(_editor.Duplicates.SavedSpace)} from your hard drive.");
+            ImGui.TextUnformatted(Loc.F("Frees up {0} from your hard drive.", Functions.HumanReadableSize(_editor.Duplicates.SavedSpace)));
         }
 
         using var child = ImRaii.Child("##duptable", -Vector2.One, true);
@@ -459,7 +459,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero).Push(ImGuiStyleVar.FrameRounding, 0);
         var       width = new Vector2(ImGui.GetContentRegionAvail().X / 3, 0);
         var       ret   = false;
-        if (ImUtf8.ButtonEx("Default Option"u8, "Switch to the default option for the mod.\nThis resets unsaved changes."u8, width,
+        if (ImUtf8.ButtonEx(Loc.T("Default Option"), Loc.T("Switch to the default option for the mod.\nThis resets unsaved changes."), width,
                 _editor.Option is DefaultSubMod))
         {
             _editor.LoadOption(-1, 0).Wait();
@@ -467,7 +467,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         }
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Refresh Data"u8, "Refresh data for the current option.\nThis resets unsaved changes."u8, width))
+        if (ImUtf8.ButtonEx(Loc.T("Refresh Data"), Loc.T("Refresh data for the current option.\nThis resets unsaved changes."), width))
         {
             _editor.LoadMod(_editor.Mod!, _editor.GroupIdx, _editor.DataIdx).Wait();
             ret = true;
@@ -489,28 +489,28 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
 
     private void DrawSwapTab()
     {
-        using var tab = ImRaii.TabItem("File Swaps");
+        using var tab = ImRaii.TabItem(Loc.T("File Swaps"));
         if (!tab)
             return;
 
         DrawOptionSelectHeader();
 
         var setsEqual = !_editor.SwapEditor.Changes;
-        var tt        = setsEqual ? "No changes staged." : "Apply the currently staged changes to the option.";
+        var tt        = setsEqual ? Loc.T("No changes staged.") : Loc.T("Apply the currently staged changes to the option.");
         ImGui.NewLine();
-        if (ImGuiUtil.DrawDisabledButton("Apply Changes", Vector2.Zero, tt, setsEqual))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply Changes"), Vector2.Zero, tt, setsEqual))
             _editor.SwapEditor.Apply(_editor.Option!);
 
         ImGui.SameLine();
-        tt = setsEqual ? "No changes staged." : "Revert all currently staged changes.";
-        if (ImGuiUtil.DrawDisabledButton("Revert Changes", Vector2.Zero, tt, setsEqual))
+        tt = setsEqual ? Loc.T("No changes staged.") : Loc.T("Revert all currently staged changes.");
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Revert Changes"), Vector2.Zero, tt, setsEqual))
             _editor.SwapEditor.Revert(_editor.Option!);
 
         var otherSwaps = _editor.Mod!.TotalSwapCount - _editor.Option!.FileSwaps.Count;
         if (otherSwaps > 0)
         {
             ImGui.SameLine();
-            ImGuiUtil.DrawTextButton($"There are {otherSwaps} file swaps configured in other options.", Vector2.Zero,
+            ImGuiUtil.DrawTextButton(Loc.F("There are {0} file swaps configured in other options.", otherSwaps), Vector2.Zero,
                 ColorId.RedundantAssignment.Value());
         }
 
@@ -533,7 +533,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         {
             using var id = ImRaii.PushId(idx++);
             ImGui.TableNextColumn();
-            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), iconSize, "Delete this swap.", false, true))
+            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), iconSize, Loc.T("Delete this swap."), false, true))
                 _editor.SwapEditor.Remove(gamePath);
 
             ImGui.TableNextColumn();
@@ -557,7 +557,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
          && _newSwapValue.Length > 0
          && _newSwapValue != _newSwapKey
          && !_editor.SwapEditor.Swaps.ContainsKey(newPath);
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), iconSize, "Add a new file swap to this option.", !addable,
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), iconSize, Loc.T("Add a new file swap to this option."), !addable,
                 true))
         {
             _editor.SwapEditor.Add(newPath, new FullPath(_newSwapValue));
@@ -567,10 +567,10 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(-1);
-        ImGui.InputTextWithHint("##swapKey", "Load this file...", ref _newSwapValue, Utf8GamePath.MaxGamePathLength);
+        ImGui.InputTextWithHint("##swapKey", Loc.T("Load this file..."), ref _newSwapValue, Utf8GamePath.MaxGamePathLength);
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(-1);
-        ImGui.InputTextWithHint("##swapValue", "... instead of this file.", ref _newSwapKey, Utf8GamePath.MaxGamePathLength);
+        ImGui.InputTextWithHint("##swapValue", Loc.T("... instead of this file."), ref _newSwapKey, Utf8GamePath.MaxGamePathLength);
     }
 
     /// <summary>
@@ -650,17 +650,17 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         _framework         = framework;
         _metaDrawers       = metaDrawers;
         _optionSelect      = new OptionSelectCombo(editor, this);
-        _materialTab = new FileEditor<MtrlTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, "Materials", ".mtrl",
+        _materialTab = new FileEditor<MtrlTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, Loc.T("Materials"), ".mtrl",
             () => PopulateIsOnPlayer(_editor.Files.Mtrl, ResourceType.Mtrl), DrawMaterialPanel, () => Mod?.ModPath.FullName ?? string.Empty,
             (bytes, path, writable) => mtrlTabFactory.Create(this, new MtrlFile(bytes), path, writable));
-        _modelTab = new FileEditor<MdlTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, "Models", ".mdl",
+        _modelTab = new FileEditor<MdlTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, Loc.T("Models"), ".mdl",
             () => PopulateIsOnPlayer(_editor.Files.Mdl, ResourceType.Mdl), DrawModelPanel, () => Mod?.ModPath.FullName ?? string.Empty,
             (bytes, path, _) => new MdlTab(this, bytes, path));
-        _shaderPackageTab = new FileEditor<ShpkTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, "Shaders", ".shpk",
+        _shaderPackageTab = new FileEditor<ShpkTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, Loc.T("Shaders"), ".shpk",
             () => PopulateIsOnPlayer(_editor.Files.Shpk, ResourceType.Shpk), DrawShaderPackagePanel,
             () => Mod?.ModPath.FullName ?? string.Empty,
             (bytes, path, _) => new ShpkTab(_fileDialog, bytes, path));
-        _pbdTab = new FileEditor<PbdTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, "Deformers", ".pbd",
+        _pbdTab = new FileEditor<PbdTab>(this, _communicator, gameData, config, _editor.Compactor, _fileDialog, Loc.T("Deformers"), ".pbd",
             () => _editor.Files.Pbd, DrawDeformerPanel,
             () => Mod?.ModPath.FullName ?? string.Empty,
             (bytes, path, _) => new PbdTab(bytes, path));

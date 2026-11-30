@@ -36,7 +36,7 @@ public partial class ModEditWindow
 
     private void DrawFileTab()
     {
-        using var tab = ImRaii.TabItem("File Redirections");
+        using var tab = ImRaii.TabItem(Loc.T("File Redirections"));
         if (!tab)
             return;
 
@@ -80,7 +80,7 @@ public partial class ModEditWindow
         {
             var file = f.RelPath.ToString();
             return f.SubModUsage.Count == 0
-                ? Enumerable.Repeat((file, "Unused", string.Empty, 0x40000080u), 1)
+                ? Enumerable.Repeat((file, Loc.T("Unused"), string.Empty, 0x40000080u), 1)
                 : f.SubModUsage.Select(s => (file, s.Item2.ToString(), s.Item1.GetFullName(),
                     _editor.Option! == s.Item1 && Mod!.HasOptions ? 0x40008000u : 0u));
         });
@@ -165,10 +165,10 @@ public partial class ModEditWindow
 
         return (groupCount, registry.SubModUsage.Count) switch
         {
-            (0, 0)   => "(unused)",
-            (1, 1)   => "(used 1 time)",
-            (1, > 1) => $"(used {registry.SubModUsage.Count} times in 1 group)",
-            _        => $"(used {registry.SubModUsage.Count} times over {groupCount} groups)",
+            (0, 0)   => Loc.T("(unused)"),
+            (1, 1)   => Loc.T("(used 1 time)"),
+            (1, > 1) => Loc.F("(used {0} times in 1 group)", registry.SubModUsage.Count),
+            _        => Loc.F("(used {0} times over {1} groups)", registry.SubModUsage.Count, groupCount),
         };
 
         (IEnumerable<string>, int) GetMulti()
@@ -211,12 +211,12 @@ public partial class ModEditWindow
         if (!context)
             return;
 
-        if (ImUtf8.Selectable("Copy Full File Path"))
+        if (ImUtf8.Selectable(Loc.T("Copy Full File Path")))
             ImUtf8.SetClipboardText(registry.File.FullName);
 
         using (ImRaii.Disabled(registry.CurrentUsage == 0))
         {
-            if (ImUtf8.Selectable("Copy Game Paths"u8))
+            if (ImUtf8.Selectable(Loc.T("Copy Game Paths")))
             {
                 _cutPaths.Clear();
                 for (var j = 0; j < registry.SubModUsage.Count; ++j)
@@ -231,7 +231,7 @@ public partial class ModEditWindow
 
         using (ImRaii.Disabled(registry.CurrentUsage == 0))
         {
-            if (ImUtf8.Selectable("Cut Game Paths"u8))
+            if (ImUtf8.Selectable(Loc.T("Cut Game Paths")))
             {
                 _cutPaths.Clear();
                 for (var j = 0; j < registry.SubModUsage.Count; ++j)
@@ -247,7 +247,7 @@ public partial class ModEditWindow
 
         using (ImRaii.Disabled(_cutPaths.Count == 0))
         {
-            if (ImUtf8.Selectable("Paste Game Paths"u8))
+            if (ImUtf8.Selectable(Loc.T("Paste Game Paths")))
                 foreach (var path in _cutPaths)
                     _editor.FileEditor.SetGamePath(_editor.Option!, i, -1, path);
         }
@@ -267,7 +267,7 @@ public partial class ModEditWindow
             _gamePathEdit = tmp;
         }
 
-        ImGuiUtil.HoverTooltip("Clear completely to remove the path from this mod.");
+        ImGuiUtil.HoverTooltip(Loc.T("Clear completely to remove the path from this mod."));
 
         if (ImGui.IsItemDeactivatedAfterEdit())
         {
@@ -296,7 +296,7 @@ public partial class ModEditWindow
                 ImGuiUtil.TextColored(0xFF00B0B0, FontAwesomeIcon.ExclamationCircle.ToIconString());
             }
 
-            ImUtf8.HoverTooltip("The game path and the file do not have the same extension."u8);
+            ImUtf8.HoverTooltip(Loc.T("The game path and the file do not have the same extension."));
         }
     }
 
@@ -305,7 +305,7 @@ public partial class ModEditWindow
         var tmp = _fileIdx == i && _pathIdx == -1 ? _gamePathEdit : string.Empty;
         var pos = ImGui.GetCursorPosX() - ImGui.GetFrameHeight();
         ImGui.SetNextItemWidth(-1);
-        if (ImGui.InputTextWithHint("##new", "Add New Path...", ref tmp, Utf8GamePath.MaxGamePathLength))
+        if (ImGui.InputTextWithHint("##new", Loc.T("Add New Path..."), ref tmp, Utf8GamePath.MaxGamePathLength))
         {
             _fileIdx      = i;
             _pathIdx      = -1;
@@ -339,7 +339,7 @@ public partial class ModEditWindow
                 ImGuiUtil.TextColored(0xFF00B0B0, FontAwesomeIcon.ExclamationCircle.ToIconString());
             }
 
-            ImUtf8.HoverTooltip("The game path and the file do not have the same extension."u8);
+            ImUtf8.HoverTooltip(Loc.T("The game path and the file do not have the same extension."));
         }
     }
 
@@ -350,39 +350,39 @@ public partial class ModEditWindow
         using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(3 * UiHelpers.Scale, 0));
         ImGui.SetNextItemWidth(30 * UiHelpers.Scale);
         ImGui.DragInt("##skippedFolders", ref _folderSkip, 0.01f, 0, 10);
-        ImGuiUtil.HoverTooltip("Skip the first N folders when automatically constructing the game path from the file path.");
+        ImGuiUtil.HoverTooltip(Loc.T("Skip the first N folders when automatically constructing the game path from the file path."));
         ImGui.SameLine();
         spacing.Pop();
-        if (ImGui.Button("Add Paths"))
+        if (ImGui.Button(Loc.T("Add Paths")))
             _editor.FileEditor.AddPathsToSelected(_editor.Option!, _editor.Files.Available.Where(_selectedFiles.Contains), _folderSkip);
 
         ImGuiUtil.HoverTooltip(
-            "Add the file path converted to a game path to all selected files for the current option, optionally skipping the first N folders.");
+            Loc.T("Add the file path converted to a game path to all selected files for the current option, optionally skipping the first N folders."));
 
 
         ImGui.SameLine();
-        if (ImGui.Button("Remove Paths"))
+        if (ImGui.Button(Loc.T("Remove Paths")))
             _editor.FileEditor.RemovePathsFromSelected(_editor.Option!, _editor.Files.Available.Where(_selectedFiles.Contains));
 
-        ImGuiUtil.HoverTooltip("Remove all game paths associated with the selected files in the current option.");
+        ImGuiUtil.HoverTooltip(Loc.T("Remove all game paths associated with the selected files in the current option."));
 
 
         ImGui.SameLine();
         var active = _config.DeleteModModifier.IsActive();
         var tt =
-            "Delete all selected files entirely from your filesystem, but not their file associations in the mod.\n!!!This can not be reverted!!!";
+            Loc.T("Delete all selected files entirely from your filesystem, but not their file associations in the mod.\n!!!This can not be reverted!!!");
         if (_selectedFiles.Count == 0)
-            tt += "\n\nNo files selected.";
+            tt += Loc.T("\n\nNo files selected.");
         else if (!active)
-            tt += $"\n\nHold {_config.DeleteModModifier} to delete.";
+            tt += Loc.F("\n\nHold {0} to delete.", _config.DeleteModModifier);
 
-        if (ImGuiUtil.DrawDisabledButton("Delete Selected Files", Vector2.Zero, tt, _selectedFiles.Count == 0 || !active))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Delete Selected Files"), Vector2.Zero, tt, _selectedFiles.Count == 0 || !active))
             _editor.FileEditor.DeleteFiles(_editor.Mod!, _editor.Option!, _editor.Files.Available.Where(_selectedFiles.Contains));
 
         ImGui.SameLine();
         var changes = _editor.FileEditor.Changes;
-        tt = changes ? "Apply the current file setup to the currently selected option." : "No changes made.";
-        if (ImGuiUtil.DrawDisabledButton("Apply Changes", Vector2.Zero, tt, !changes))
+        tt = changes ? Loc.T("Apply the current file setup to the currently selected option.") : Loc.T("No changes made.");
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Apply Changes"), Vector2.Zero, tt, !changes))
         {
             var failedFiles = _editor.FileEditor.Apply(_editor.Mod!, _editor.Option!);
             if (failedFiles > 0)
@@ -391,42 +391,42 @@ public partial class ModEditWindow
 
 
         ImGui.SameLine();
-        var label  = changes ? "Revert Changes" : "Reload Files";
-        var length = new Vector2(ImGui.CalcTextSize("Revert Changes").X, 0);
+        var label  = changes ? Loc.T("Revert Changes") : Loc.T("Reload Files");
+        var length = new Vector2(ImGui.CalcTextSize(Loc.T("Revert Changes")).X, 0);
         if (ImGui.Button(label, length))
             _editor.FileEditor.Revert(_editor.Mod!, _editor.Option!);
 
-        ImGuiUtil.HoverTooltip("Revert all revertible changes since the last file or option reload or data refresh.");
+        ImGuiUtil.HoverTooltip(Loc.T("Revert all revertible changes since the last file or option reload or data refresh."));
 
         ImGui.SameLine();
-        ImGui.Checkbox("Overview Mode", ref _overviewMode);
+        ImGui.Checkbox(Loc.T("Overview Mode"), ref _overviewMode);
     }
 
     private void DrawFileManagementNormal()
     {
         ImGui.SetNextItemWidth(250 * UiHelpers.Scale);
-        LowerString.InputWithHint("##filter", "Filter paths...", ref _fileFilter, Utf8GamePath.MaxGamePathLength);
+        LowerString.InputWithHint("##filter", Loc.T("Filter paths..."), ref _fileFilter, Utf8GamePath.MaxGamePathLength);
         ImGui.SameLine();
-        ImGui.Checkbox("Show Game Paths", ref _showGamePaths);
+        ImGui.Checkbox(Loc.T("Show Game Paths"), ref _showGamePaths);
         ImGui.SameLine();
-        if (ImGui.Button("Unselect All"))
+        if (ImGui.Button(Loc.T("Unselect All")))
             _selectedFiles.Clear();
 
         ImGui.SameLine();
-        if (ImGui.Button("Select Visible"))
+        if (ImGui.Button(Loc.T("Select Visible")))
             _selectedFiles.UnionWith(_editor.Files.Available.Where(CheckFilter));
 
         ImGui.SameLine();
-        if (ImGui.Button("Select Unused"))
+        if (ImGui.Button(Loc.T("Select Unused")))
             _selectedFiles.UnionWith(_editor.Files.Available.Where(f => f.SubModUsage.Count == 0));
 
         ImGui.SameLine();
-        if (ImGui.Button("Select Used Here"))
+        if (ImGui.Button(Loc.T("Select Used Here")))
             _selectedFiles.UnionWith(_editor.Files.Available.Where(f => f.CurrentUsage > 0));
 
         ImGui.SameLine();
 
-        ImGuiUtil.RightAlign($"{_selectedFiles.Count} / {_editor.Files.Available.Count} Files Selected");
+        ImGuiUtil.RightAlign(Loc.F("{0} / {1} Files Selected", _selectedFiles.Count, _editor.Files.Available.Count));
     }
 
     private void DrawFileManagementOverview()
@@ -438,12 +438,12 @@ public partial class ModEditWindow
         var width = ImGui.GetContentRegionAvail().X / 8;
 
         ImGui.SetNextItemWidth(width * 3);
-        LowerString.InputWithHint("##fileFilter", "Filter file...", ref _fileOverviewFilter1, Utf8GamePath.MaxGamePathLength);
+        LowerString.InputWithHint("##fileFilter", Loc.T("Filter file..."), ref _fileOverviewFilter1, Utf8GamePath.MaxGamePathLength);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(width * 3);
-        LowerString.InputWithHint("##pathFilter", "Filter path...", ref _fileOverviewFilter2, Utf8GamePath.MaxGamePathLength);
+        LowerString.InputWithHint("##pathFilter", Loc.T("Filter path..."), ref _fileOverviewFilter2, Utf8GamePath.MaxGamePathLength);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(width * 2);
-        LowerString.InputWithHint("##optionFilter", "Filter option...", ref _fileOverviewFilter3, Utf8GamePath.MaxGamePathLength);
+        LowerString.InputWithHint("##optionFilter", Loc.T("Filter option..."), ref _fileOverviewFilter3, Utf8GamePath.MaxGamePathLength);
     }
 }

@@ -87,7 +87,7 @@ public class SubMeshImporter
         {
             < 32 => (1u << metaAttributes.Length) - 1,
             32   => uint.MaxValue,
-            > 32 => throw _notifier.Exception("Models may utilise a maximum of 32 attributes."),
+            > 32 => throw _notifier.Exception(Loc.T("Models may utilise a maximum of 32 attributes.")),
         };
 
         return new SubMesh()
@@ -119,12 +119,12 @@ public class SubMeshImporter
         var vertexOffset = _vertexCount;
         var indexOffset  = _indices.Count;
 
-        var primitive = PrimitiveImporter.Import(meshPrimitive, _nodeBoneMap, _notifier.WithContext($"Primitive {index}"));
+        var primitive = PrimitiveImporter.Import(meshPrimitive, _nodeBoneMap, _notifier.WithContext(Loc.F("Primitive {0}", index)));
 
         // Material
         _material ??= primitive.Material;
         if (primitive.Material != null && _material != primitive.Material)
-            _notifier.Warning($"Meshes may only reference one material. Primitive {index} material \"{primitive.Material}\" has been ignored.");
+            _notifier.Warning(Loc.F("Meshes may only reference one material. Primitive {0} material \"{1}\" has been ignored.", index, primitive.Material));
 
         // Vertex metadata
         if (_vertexDeclaration == null)

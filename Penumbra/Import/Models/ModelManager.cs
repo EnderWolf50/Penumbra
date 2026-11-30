@@ -124,14 +124,14 @@ public sealed class ModelManager(IFramework framework, MetaFileManager metaFileM
 
         if (absolutePath == null)
         {
-            notifier.Warning($"Material path \"{rawPath}\" could not be resolved.");
+            notifier.Warning(Loc.F("Material path \"{0}\" could not be resolved.", rawPath));
             return null;
         }
 
         var info = parser.GetFileInfo(absolutePath);
         if (info.FileType is not FileType.Material)
         {
-            notifier.Warning($"Material path {rawPath} does not conform to material conventions.");
+            notifier.Warning(Loc.F("Material path {0} does not conform to material conventions.", rawPath));
             return null;
         }
 

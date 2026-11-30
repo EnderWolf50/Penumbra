@@ -49,7 +49,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
             => obj.ToName();
     }
 
-    private sealed class RaceCodeException(string filePath) : Exception($"Could not identify race code from path {filePath}.");
+    private sealed class RaceCodeException(string filePath) : Exception(Loc.F("Could not identify race code from path {0}.", filePath));
 
     public void ImportFile(string filePath)
     {
@@ -82,13 +82,13 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
         }
         catch (RaceCodeException ex)
         {
-            Penumbra.Messager.AddMessage(new Notification(ex, "The imported .atch file does not contain a race code (cXXXX) in its name.",
-                "Could not import .atch file:",
+            Penumbra.Messager.AddMessage(new Notification(ex, Loc.T("The imported .atch file does not contain a race code (cXXXX) in its name."),
+                Loc.T("Could not import .atch file:"),
                 NotificationType.Warning));
         }
         catch (Exception ex)
         {
-            Penumbra.Messager.AddMessage(new Notification(ex, "Unable to import .atch file.", "Could not import .atch file:",
+            Penumbra.Messager.AddMessage(new Notification(ex, Loc.T("Unable to import .atch file."), Loc.T("Could not import .atch file:"),
                 NotificationType.Warning));
         }
     }
@@ -102,7 +102,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
-        var tt     = canAdd ? "Stage this edit."u8 : "This entry is already edited."u8;
+        var tt     = canAdd ? Loc.T("Stage this edit.") : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, Entry);
 
@@ -183,18 +183,18 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
     {
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Race.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Model Race"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Race"));
 
         ImGui.TableNextColumn();
         DrawGender(ref identifier, true);
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Type.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Attachment Point Type"u8);
+        ImUtf8.HoverTooltip(Loc.T("Attachment Point Type"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.EntryIndex.ToString(), FrameColor);
-        ImUtf8.HoverTooltip("State Entry Index"u8);
+        ImUtf8.HoverTooltip(Loc.T("State Entry Index"));
     }
 
     private static bool DrawEntry(in AtchEntry defaultEntry, ref AtchEntry entry, bool disabled)
@@ -212,35 +212,35 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
             changes = true;
         }
 
-        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Bone Name"u8);
+        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Bone Name"));
 
         ImGui.SetNextItemWidth(200 * ImUtf8.GlobalScale);
         changes |= ImUtf8.InputScalar("##AtchScale"u8, ref entry.Scale);
-        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Scale"u8);
+        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Scale"));
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(120 * ImUtf8.GlobalScale);
         changes |= ImUtf8.InputScalar("##AtchOffsetX"u8, ref entry.OffsetX);
-        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Offset X-Coordinate"u8);
+        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Offset X-Coordinate"));
         ImGui.SetNextItemWidth(120 * ImUtf8.GlobalScale);
         changes |= ImUtf8.InputScalar("##AtchRotationX"u8, ref entry.RotationX);
-        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Rotation X-Axis"u8);
+        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Rotation X-Axis"));
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(120 * ImUtf8.GlobalScale);
         changes |= ImUtf8.InputScalar("##AtchOffsetY"u8, ref entry.OffsetY);
-        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Offset Y-Coordinate"u8);
+        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Offset Y-Coordinate"));
         ImGui.SetNextItemWidth(120 * ImUtf8.GlobalScale);
         changes |= ImUtf8.InputScalar("##AtchRotationY"u8, ref entry.RotationY);
-        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Rotation Y-Axis"u8);
+        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Rotation Y-Axis"));
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(120 * ImUtf8.GlobalScale);
         changes |= ImUtf8.InputScalar("##AtchOffsetZ"u8, ref entry.OffsetZ);
-        ImUtf8.HoverTooltip("Offset Z-Coordinate"u8);
+        ImUtf8.HoverTooltip(Loc.T("Offset Z-Coordinate"));
         ImGui.SetNextItemWidth(120 * ImUtf8.GlobalScale);
         changes |= ImUtf8.InputScalar("##AtchRotationZ"u8, ref entry.RotationZ);
-        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Rotation Z-Axis"u8);
+        ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Rotation Z-Axis"));
 
         return changes;
     }
@@ -248,7 +248,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
     private static bool DrawRace(ref AtchIdentifier identifier, float unscaledWidth = 100)
     {
         var ret = Combos.Race("##atchRace", identifier.Race, out var race, unscaledWidth);
-        ImUtf8.HoverTooltip("Model Race"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Race"));
         if (ret)
             identifier = identifier with { GenderRace = Names.CombinedRace(identifier.Gender, race) };
 
@@ -259,7 +259,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
     {
         var isMale = identifier.Gender is Gender.Male;
 
-        if (!ImUtf8.IconButton(isMale ? FontAwesomeIcon.Mars : FontAwesomeIcon.Venus, "Gender"u8, buttonColor: disabled ? 0x000F0000u : 0)
+        if (!ImUtf8.IconButton(isMale ? FontAwesomeIcon.Mars : FontAwesomeIcon.Venus, Loc.T("Gender"), buttonColor: disabled ? 0x000F0000u : 0)
          || disabled)
             return false;
 
@@ -269,7 +269,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
 
     private static bool DrawPointInput(ref AtchIdentifier identifier, AtchPointCombo combo)
     {
-        if (!combo.Draw("##AtchPoint", identifier.Type.ToName(), "Attachment Point Type", 160 * ImUtf8.GlobalScale,
+        if (!combo.Draw("##AtchPoint", identifier.Type.ToName(), Loc.T("Attachment Point Type"), 160 * ImUtf8.GlobalScale,
                 ImGui.GetTextLineHeightWithSpacing()))
             return false;
 
@@ -283,7 +283,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
         ImGui.SetNextItemWidth(40 * ImUtf8.GlobalScale);
         var ret = ImUtf8.DragScalar("##AtchEntry"u8, ref index, 0, (ushort)(currentAtchPoint.Entries.Length - 1), 0.05f,
             ImGuiSliderFlags.AlwaysClamp);
-        ImUtf8.HoverTooltip("State Entry Index"u8);
+        ImUtf8.HoverTooltip(Loc.T("State Entry Index"));
         if (!ret)
             return false;
 

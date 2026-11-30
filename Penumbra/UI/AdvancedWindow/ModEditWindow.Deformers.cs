@@ -88,7 +88,7 @@ public partial class ModEditWindow
 
         if (_pbdData.SelectedDeformer.IsEmpty)
         {
-            ImUtf8.Text("<Empty>"u8);
+            ImUtf8.Text(Loc.T("<Empty>"));
         }
         else
         {
@@ -141,7 +141,7 @@ public partial class ModEditWindow
     private bool DrawAddNewBone(PbdTab tab, bool disabled, in TransformMatrix matrix, float width)
     {
         var ret = false;
-        ImUtf8.TextFrameAligned("Copy the values of the bone "u8);
+        ImUtf8.TextFrameAligned(Loc.T("Copy the values of the bone "));
         ImGui.SameLine(0, 0);
         using (ImRaii.PushColor(ImGuiCol.Text, ColorId.NewMod.Value()))
         {
@@ -149,14 +149,14 @@ public partial class ModEditWindow
         }
 
         ImGui.SameLine(0, 0);
-        ImUtf8.TextFrameAligned(" to a new bone of name"u8);
+        ImUtf8.TextFrameAligned(Loc.T(" to a new bone of name"));
 
         var fullWidth = width * 4 + ImGui.GetStyle().ItemSpacing.X * 3;
         ImGui.SetNextItemWidth(fullWidth);
-        ImUtf8.InputText("##newBone"u8, ref _pbdData.NewBoneName, "New Bone Name..."u8);
-        ImUtf8.TextFrameAligned("for all races that have a corresponding bone."u8);
+        ImUtf8.InputText("##newBone"u8, ref _pbdData.NewBoneName, Loc.T("New Bone Name..."));
+        ImUtf8.TextFrameAligned(Loc.T("for all races that have a corresponding bone."));
         ImGui.SameLine(0, fullWidth - width - ImGui.GetItemRectSize().X);
-        if (ImUtf8.ButtonEx("Apply"u8, ""u8, new Vector2(width, 0),
+        if (ImUtf8.ButtonEx(Loc.T("Apply"), ""u8, new Vector2(width, 0),
                 disabled || _pbdData.NewBoneName.Length == 0 || _pbdData.SelectedBone == null))
         {
             foreach (var deformer in tab.File.Deformers)
@@ -168,7 +168,7 @@ public partial class ModEditWindow
                  && deformer.RacialDeformer.DeformMatrices.TryGetValue(_pbdData.NewBoneName, out var newBoneMatrix)
                  && !newBoneMatrix.Equals(existingMatrix))
                     Penumbra.Messager.AddMessage(new Notification(
-                        $"Could not add deformer matrix to {deformer.GenderRace.ToName()}, Bone {_pbdData.NewBoneName} because it already has a deformer that differs from the intended one.",
+                        Loc.F("Could not add deformer matrix to {0}, Bone {1} because it already has a deformer that differs from the intended one.", deformer.GenderRace.ToName(), _pbdData.NewBoneName),
                         NotificationType.Warning));
                 else
                     ret = true;
@@ -177,7 +177,7 @@ public partial class ModEditWindow
             _pbdData.NewBoneName = string.Empty;
         }
 
-        if (ImUtf8.ButtonEx("Copy Values to Single New Bone Entry"u8, ""u8, new Vector2(fullWidth, 0),
+        if (ImUtf8.ButtonEx(Loc.T("Copy Values to Single New Bone Entry"), ""u8, new Vector2(fullWidth, 0),
                 disabled || _pbdData.NewBoneName.Length == 0 || _pbdData.SelectedDeformer!.DeformMatrices.ContainsKey(_pbdData.NewBoneName)))
         {
             _pbdData.SelectedDeformer!.DeformMatrices[_pbdData.NewBoneName] = matrix;
@@ -219,13 +219,13 @@ public partial class ModEditWindow
     private bool DrawCopyPasteButtons(bool disabled, in TransformMatrix matrix, float width)
     {
         var size = new Vector2(width, 0);
-        if (ImUtf8.Button("Copy Values"u8, size))
+        if (ImUtf8.Button(Loc.T("Copy Values"), size))
             _pbdData.CopiedMatrix = matrix;
 
         ImGui.SameLine();
 
         var ret = false;
-        if (ImUtf8.ButtonEx("Paste Values"u8, ""u8, size, disabled || !_pbdData.CopiedMatrix.HasValue))
+        if (ImUtf8.ButtonEx(Loc.T("Paste Values"), ""u8, size, disabled || !_pbdData.CopiedMatrix.HasValue))
         {
             _pbdData.SelectedDeformer!.DeformMatrices[_pbdData.SelectedBone!] = _pbdData.CopiedMatrix!.Value;
             ret                                                               = true;
@@ -235,7 +235,7 @@ public partial class ModEditWindow
         ImGui.SameLine();
         if (modifier)
         {
-            if (ImUtf8.ButtonEx("Delete"u8, "Delete this bone entry."u8, size, disabled))
+            if (ImUtf8.ButtonEx(Loc.T("Delete"), Loc.T("Delete this bone entry."), size, disabled))
             {
                 ret                   |= _pbdData.SelectedDeformer!.DeformMatrices.Remove(_pbdData.SelectedBone!);
                 _pbdData.SelectedBone =  null;
@@ -243,7 +243,7 @@ public partial class ModEditWindow
         }
         else
         {
-            ImUtf8.ButtonEx("Delete"u8, $"Delete this bone entry. Hold {_config.DeleteModModifier} to delete.", size, true);
+            ImUtf8.ButtonEx(Loc.T("Delete"), Loc.F("Delete this bone entry. Hold {0} to delete.", _config.DeleteModModifier), size, true);
         }
 
         return ret;
@@ -304,9 +304,9 @@ public partial class ModEditWindow
         ImGui.SameLine();
         using (ImUtf8.Group())
         {
-            ImUtf8.TextFrameAligned("Scale"u8);
-            ImUtf8.TextFrameAligned("Translation"u8);
-            ImUtf8.TextFrameAligned("Rotation (Quaternion, rijk)"u8);
+            ImUtf8.TextFrameAligned(Loc.T("Scale"));
+            ImUtf8.TextFrameAligned(Loc.T("Translation"));
+            ImUtf8.TextFrameAligned(Loc.T("Rotation (Quaternion, rijk)"));
         }
 
         if (ret)

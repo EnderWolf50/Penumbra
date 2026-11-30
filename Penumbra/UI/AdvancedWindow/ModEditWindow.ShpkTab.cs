@@ -49,7 +49,7 @@ public partial class ModEditWindow
 
             FilePath = filePath;
 
-            Header = $"Shader Package for DirectX {(int)Shpk.DirectXVersion}";
+            Header = Loc.F("Shader Package for DirectX {0}", (int)Shpk.DirectXVersion);
             Extension = Shpk.DirectXVersion switch
             {
                 ShpkFile.DxVersion.DirectX9  => ".cso",
@@ -190,7 +190,7 @@ public partial class ModEditWindow
                 if ((param.ByteOffset & 0x3) != 0 || (param.ByteSize & 0x3) != 0)
                 {
                     MalformedParameters.Add(
-                        $"ID: {TryResolveName(param.Id)} (0x{param.Id:X8}), offset: 0x{param.ByteOffset:X4}, size: 0x{param.ByteSize:X4}");
+                        Loc.F("ID: {0} (0x{1:X8}), offset: 0x{2:X4}, size: 0x{3:X4}", TryResolveName(param.Id), param.Id, param.ByteOffset, param.ByteSize));
                     continue;
                 }
 
@@ -211,7 +211,7 @@ public partial class ModEditWindow
                             $"{MtrlTab.MaterialParamRangeName(materialParams?.Name ?? string.Empty, param.ByteOffset >> 2, param.ByteSize >> 2).Item1} ({TryResolveName(param.Id)}, 0x{param.Id:X8})";
                         if (component < defaultFloats.Length)
                             tt +=
-                                $"\n\nDefault value: {defaultFloats[component]} ({defaults[component << 2]:X2} {defaults[(component << 2) | 1]:X2} {defaults[(component << 2) | 2]:X2} {defaults[(component << 2) | 3]:X2})";
+                                Loc.F("\n\nDefault value: {0} ({1:X2} {2:X2} {3:X2} {4:X2})", defaultFloats[component], defaults[component << 2], defaults[(component << 2) | 1], defaults[(component << 2) | 2], defaults[(component << 2) | 3]);
                         Matrix[i, j] = (TryResolveName(param.Id).ToString(), tt, (short)idx, 0);
                     }
                 }
@@ -265,7 +265,7 @@ public partial class ModEditWindow
                     if (!Matrix[i, j].Name.IsNullOrEmpty())
                         continue;
 
-                    Matrix[i, j] = ("(none)", string.Empty, -1, 0);
+                    Matrix[i, j] = (Loc.T("(none)"), string.Empty, -1, 0);
                     var linear = (short)(4 * i + j);
                     if (oldStart == linear)
                         newMaterialParamStart = (short)Orphans.Count;

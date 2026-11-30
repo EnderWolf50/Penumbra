@@ -38,7 +38,7 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
-        var tt     = canAdd ? "Stage this edit."u8 : "This entry is already edited."u8;
+        var tt     = canAdd ? Loc.T("Stage this edit.") : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, Entry);
 
@@ -89,19 +89,19 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     {
         ImGui.TableNextColumn();
         ImUtf8.TextFramed($"{identifier.SetId.Id}", FrameColor);
-        ImUtf8.HoverTooltip("Model Set ID"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Set ID"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Race.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Model Race"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Race"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Gender.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Gender"u8);
+        ImUtf8.HoverTooltip(Loc.T("Gender"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Slot.ToString(), FrameColor);
-        ImUtf8.HoverTooltip("Extra Skeleton Type"u8);
+        ImUtf8.HoverTooltip(Loc.T("Extra Skeleton Type"));
     }
 
     private static bool DrawEntry(EstEntry defaultEntry, ref EstEntry entry, bool disabled)
@@ -129,7 +129,7 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawRace(ref EstIdentifier identifier, float unscaledWidth = 100)
     {
         var ret = Combos.Race("##estRace", identifier.Race, out var race, unscaledWidth);
-        ImUtf8.HoverTooltip("Model Race"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Race"));
         if (ret)
             identifier = identifier with { GenderRace = Names.CombinedRace(identifier.Gender, race) };
         return ret;
@@ -138,7 +138,7 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawGender(ref EstIdentifier identifier, float unscaledWidth = 120)
     {
         var ret = Combos.Gender("##estGender", identifier.Gender, out var gender, unscaledWidth);
-        ImUtf8.HoverTooltip("Gender"u8);
+        ImUtf8.HoverTooltip(Loc.T("Gender"));
         if (ret)
             identifier = identifier with { GenderRace = Names.CombinedRace(gender, identifier.Race) };
         return ret;
@@ -147,7 +147,7 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static bool DrawSlot(ref EstIdentifier identifier, float unscaledWidth = 200)
     {
         var ret = Combos.EstSlot("##estSlot", identifier.Slot, out var slot, unscaledWidth);
-        ImUtf8.HoverTooltip("Extra Skeleton Type"u8);
+        ImUtf8.HoverTooltip(Loc.T("Extra Skeleton Type"));
         if (ret)
             identifier = identifier with { Slot = slot };
         return ret;

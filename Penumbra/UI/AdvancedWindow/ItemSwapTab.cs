@@ -52,16 +52,16 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
         _selectors = new Dictionary<SwapType, (ItemSelector Source, ItemSelector Target, string TextFrom, string TextTo)>
         {
             // @formatter:off
-            [SwapType.Hat]      = (new ItemSelector(a, itemService, selector, FullEquipType.Head),    new ItemSelector(a, itemService, null, FullEquipType.Head),    "Take this Hat",        "and put it on this one" ),
-            [SwapType.Top]      = (new ItemSelector(a, itemService, selector, FullEquipType.Body),    new ItemSelector(a, itemService, null, FullEquipType.Body),    "Take this Top",        "and put it on this one" ),
-            [SwapType.Gloves]   = (new ItemSelector(a, itemService, selector, FullEquipType.Hands),   new ItemSelector(a, itemService, null, FullEquipType.Hands),   "Take these Gloves",    "and put them on these"  ),
-            [SwapType.Pants]    = (new ItemSelector(a, itemService, selector, FullEquipType.Legs),    new ItemSelector(a, itemService, null, FullEquipType.Legs),    "Take these Pants",     "and put them on these"  ),
-            [SwapType.Shoes]    = (new ItemSelector(a, itemService, selector, FullEquipType.Feet),    new ItemSelector(a, itemService, null, FullEquipType.Feet),    "Take these Shoes",     "and put them on these"  ),
-            [SwapType.Earrings] = (new ItemSelector(a, itemService, selector, FullEquipType.Ears),    new ItemSelector(a, itemService, null, FullEquipType.Ears),    "Take these Earrings",  "and put them on these"  ),
-            [SwapType.Necklace] = (new ItemSelector(a, itemService, selector, FullEquipType.Neck),    new ItemSelector(a, itemService, null, FullEquipType.Neck),    "Take this Necklace",   "and put it on this one" ),
-            [SwapType.Bracelet] = (new ItemSelector(a, itemService, selector, FullEquipType.Wrists),  new ItemSelector(a, itemService, null, FullEquipType.Wrists),  "Take these Bracelets", "and put them on these"  ),
-            [SwapType.Ring]     = (new ItemSelector(a, itemService, selector, FullEquipType.Finger),  new ItemSelector(a, itemService, null, FullEquipType.Finger),  "Take this Ring",       "and put it on this one" ),
-            [SwapType.Glasses]  = (new ItemSelector(a, itemService, selector, FullEquipType.Glasses), new ItemSelector(a, itemService, null, FullEquipType.Glasses), "Take these Glasses",   "and put them on these" ),
+            [SwapType.Hat]      = (new ItemSelector(a, itemService, selector, FullEquipType.Head),    new ItemSelector(a, itemService, null, FullEquipType.Head),    Loc.T("Take this Hat"),        Loc.T("and put it on this one") ),
+            [SwapType.Top]      = (new ItemSelector(a, itemService, selector, FullEquipType.Body),    new ItemSelector(a, itemService, null, FullEquipType.Body),    Loc.T("Take this Top"),        Loc.T("and put it on this one") ),
+            [SwapType.Gloves]   = (new ItemSelector(a, itemService, selector, FullEquipType.Hands),   new ItemSelector(a, itemService, null, FullEquipType.Hands),   Loc.T("Take these Gloves"),    Loc.T("and put them on these")  ),
+            [SwapType.Pants]    = (new ItemSelector(a, itemService, selector, FullEquipType.Legs),    new ItemSelector(a, itemService, null, FullEquipType.Legs),    Loc.T("Take these Pants"),     Loc.T("and put them on these")  ),
+            [SwapType.Shoes]    = (new ItemSelector(a, itemService, selector, FullEquipType.Feet),    new ItemSelector(a, itemService, null, FullEquipType.Feet),    Loc.T("Take these Shoes"),     Loc.T("and put them on these")  ),
+            [SwapType.Earrings] = (new ItemSelector(a, itemService, selector, FullEquipType.Ears),    new ItemSelector(a, itemService, null, FullEquipType.Ears),    Loc.T("Take these Earrings"),  Loc.T("and put them on these")  ),
+            [SwapType.Necklace] = (new ItemSelector(a, itemService, selector, FullEquipType.Neck),    new ItemSelector(a, itemService, null, FullEquipType.Neck),    Loc.T("Take this Necklace"),   Loc.T("and put it on this one") ),
+            [SwapType.Bracelet] = (new ItemSelector(a, itemService, selector, FullEquipType.Wrists),  new ItemSelector(a, itemService, null, FullEquipType.Wrists),  Loc.T("Take these Bracelets"), Loc.T("and put them on these")  ),
+            [SwapType.Ring]     = (new ItemSelector(a, itemService, selector, FullEquipType.Finger),  new ItemSelector(a, itemService, null, FullEquipType.Finger),  Loc.T("Take this Ring"),       Loc.T("and put it on this one") ),
+            [SwapType.Glasses]  = (new ItemSelector(a, itemService, selector, FullEquipType.Glasses), new ItemSelector(a, itemService, null, FullEquipType.Glasses), Loc.T("Take these Glasses"),   Loc.T("and put them on these") ),
             // @formatter:on
         };
 
@@ -101,7 +101,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
 
         using var table = ImRaii.ListBox("##swaps", -Vector2.One);
         if (_loadException != null)
-            ImGuiUtil.TextWrapped($"Could not load Customization Swap:\n{_loadException}");
+            ImGuiUtil.TextWrapped(Loc.F("Could not load Customization Swap:\n{0}", _loadException));
         else if (_swapData.Loaded)
             foreach (var swap in _swapData.Swaps)
                 DrawSwap(swap);
@@ -276,7 +276,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
         {
             IMetaSwap meta => $"{meta.SwapFromIdentifier}: {meta.SwapFromDefaultEntry} -> {meta.SwapToModdedEntry}",
             FileSwap file =>
-                $"{file.Type}: {file.SwapFromRequestPath} -> {file.SwapToModded.FullName}{(file.DataWasChanged ? " (EDITED)" : string.Empty)}",
+                $"{file.Type}: {file.SwapFromRequestPath} -> {file.SwapToModded.FullName}{(file.DataWasChanged ? Loc.T(" (EDITED)") : string.Empty)}",
             _ => string.Empty,
         };
     }
@@ -415,48 +415,48 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
         var newModAvailable = _loadException == null && _swapData.Loaded;
 
         ImGui.SetNextItemWidth(width);
-        if (ImGui.InputTextWithHint("##newModName", "New Mod Name...", ref _newModName, 64))
+        if (ImGui.InputTextWithHint("##newModName", Loc.T("New Mod Name..."), ref _newModName, 64))
         { }
 
         ImGui.SameLine();
         var tt = !newModAvailable
-            ? "No swap is currently loaded."
+            ? Loc.T("No swap is currently loaded.")
             : _newModName.Length == 0
-                ? "Please enter a name for your mod."
-                : "Create a new mod of the given name containing only the swap.";
-        if (ImGuiUtil.DrawDisabledButton("Create New Mod", new Vector2(width / 2, 0), tt, !newModAvailable || _newModName.Length == 0))
+                ? Loc.T("Please enter a name for your mod.")
+                : Loc.T("Create a new mod of the given name containing only the swap.");
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Create New Mod"), new Vector2(width / 2, 0), tt, !newModAvailable || _newModName.Length == 0))
             CreateMod();
 
         ImGui.SameLine();
         ImGui.SetCursorPosX(ImGui.GetCursorPosX() + 20 * UiHelpers.Scale);
-        ImGui.Checkbox("Use File Swaps", ref _useFileSwaps);
-        ImGuiUtil.HoverTooltip("Instead of writing every single non-default file to the newly created mod or option,\n"
-          + "even those available from game files, use File Swaps to default game files where possible.");
+        ImGui.Checkbox(Loc.T("Use File Swaps"), ref _useFileSwaps);
+        ImGuiUtil.HoverTooltip(Loc.T("Instead of writing every single non-default file to the newly created mod or option,\n")
+          + Loc.T("even those available from game files, use File Swaps to default game files where possible."));
 
         ImGui.SetNextItemWidth((width - ImGui.GetStyle().ItemSpacing.X) / 2);
-        if (ImGui.InputTextWithHint("##groupName", "Group Name...", ref _newGroupName, 32))
+        if (ImGui.InputTextWithHint("##groupName", Loc.T("Group Name..."), ref _newGroupName, 32))
             UpdateOption();
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth((width - ImGui.GetStyle().ItemSpacing.X) / 2);
-        if (ImGui.InputTextWithHint("##optionName", "New Option Name...", ref _newOptionName, 32))
+        if (ImGui.InputTextWithHint("##optionName", Loc.T("New Option Name..."), ref _newOptionName, 32))
             UpdateOption();
 
         ImGui.SameLine();
         tt = !_subModValid
-            ? "An option with that name already exists in that group, or no name is specified."
+            ? Loc.T("An option with that name already exists in that group, or no name is specified.")
             : !newModAvailable
-                ? "Create a new option inside this mod containing only the swap."
-                : "Create a new option (and possibly Multi-Group) inside the currently selected mod containing the swap.";
-        if (ImGuiUtil.DrawDisabledButton("Create New Option", new Vector2(width / 2, 0), tt, !newModAvailable || !_subModValid))
+                ? Loc.T("Create a new option inside this mod containing only the swap.")
+                : Loc.T("Create a new option (and possibly Multi-Group) inside the currently selected mod containing the swap.");
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Create New Option"), new Vector2(width / 2, 0), tt, !newModAvailable || !_subModValid))
             CreateOption();
 
         ImGui.SameLine();
         ImGui.SetCursorPosX(ImGui.GetCursorPosX() + 20 * UiHelpers.Scale);
-        _dirty |= ImGui.Checkbox("Use Entire Collection", ref _useCurrentCollection);
+        _dirty |= ImGui.Checkbox(Loc.T("Use Entire Collection"), ref _useCurrentCollection);
         ImGuiUtil.HoverTooltip(
-            "Use all applied mods from the Selected Collection with their current settings and respecting the enabled state of mods and inheritance,\n"
-          + "instead of using only the selected mod with its current settings in the Selected collection or the default settings, ignoring the enabled state and inheritance.");
+            Loc.T("Use all applied mods from the Selected Collection with their current settings and respecting the enabled state of mods and inheritance,\n")
+          + Loc.T("instead of using only the selected mod with its current settings in the Selected collection or the default settings, ignoring the enabled state and inheritance."));
     }
 
     private void DrawSwapBar()
@@ -483,7 +483,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
 
     private ImRaii.IEndObject DrawTab(SwapType newTab)
     {
-        var tab = ImRaii.TabItem(newTab is SwapType.BetweenSlots ? "Between Slots" : newTab.ToString());
+        var tab = ImRaii.TabItem(newTab is SwapType.BetweenSlots ? Loc.T("Between Slots") : newTab.ToString());
         if (tab)
         {
             _dirty   |= _lastTab != newTab;
@@ -502,12 +502,12 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
             return;
 
         using var table = ImRaii.Table("##settings", 3, ImGuiTableFlags.SizingFixedFit);
-        ImGui.TableSetupColumn("##text", ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("and put them on these").X);
+        ImGui.TableSetupColumn("##text", ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize(Loc.T("and put them on these")).X);
 
         var (article1, article2, selector) = GetAccessorySelector(_slotFrom, true);
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted($"Take {article1}");
+        ImGui.TextUnformatted(Loc.F("Take {0}", article1));
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(100 * UiHelpers.Scale);
@@ -534,7 +534,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
         (article1, _, selector) = GetAccessorySelector(_slotTo, false);
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted($"and put {article2} on {article1}");
+        ImGui.TextUnformatted(Loc.F("and put {0} on {1}", article2, article1));
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(100 * UiHelpers.Scale);
@@ -559,7 +559,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
             return;
 
         ImGui.SameLine();
-        ImGuiUtil.DrawTextButton($"which will also affect {_affectedItems.Count - 1} other Items.", Vector2.Zero,
+        ImGuiUtil.DrawTextButton(Loc.F("which will also affect {0} other Items.", _affectedItems.Count - 1), Vector2.Zero,
             Colors.PressEnterWarningBg);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(string.Join('\n', _affectedItems.Where(i => !ReferenceEquals(i.Name, selector.CurrentSelection.Item.Name))
@@ -570,14 +570,14 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
     {
         var (type, article1, article2) = slot switch
         {
-            BetweenSlotTypes.Hat       => (SwapType.Hat, "this", "it"),
-            BetweenSlotTypes.Earrings  => (SwapType.Earrings, "these", "them"),
-            BetweenSlotTypes.Necklace  => (SwapType.Necklace, "this", "it"),
-            BetweenSlotTypes.Bracelets => (SwapType.Bracelet, "these", "them"),
-            BetweenSlotTypes.RightRing => (SwapType.Ring, "this", "it"),
-            BetweenSlotTypes.LeftRing  => (SwapType.Ring, "this", "it"),
-            BetweenSlotTypes.Glasses   => (SwapType.Glasses, "these", "them"),
-            _                          => (SwapType.Ring, "this", "it"),
+            BetweenSlotTypes.Hat       => (SwapType.Hat, Loc.T("this"), Loc.T("it")),
+            BetweenSlotTypes.Earrings  => (SwapType.Earrings, Loc.T("these"), Loc.T("them")),
+            BetweenSlotTypes.Necklace  => (SwapType.Necklace, Loc.T("this"), Loc.T("it")),
+            BetweenSlotTypes.Bracelets => (SwapType.Bracelet, Loc.T("these"), Loc.T("them")),
+            BetweenSlotTypes.RightRing => (SwapType.Ring, Loc.T("this"), Loc.T("it")),
+            BetweenSlotTypes.LeftRing  => (SwapType.Ring, Loc.T("this"), Loc.T("it")),
+            BetweenSlotTypes.Glasses   => (SwapType.Glasses, Loc.T("these"), Loc.T("them")),
+            _                          => (SwapType.Ring, Loc.T("this"), Loc.T("it")),
         };
         var (itemSelector, target, _, _) = _selectors[type];
         return (article1, article2, source ? itemSelector : target);
@@ -601,7 +601,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
         if (type == SwapType.Ring)
         {
             ImGui.SameLine();
-            _dirty |= ImGui.Checkbox("Swap Right Ring", ref _useRightRing);
+            _dirty |= ImGui.Checkbox(Loc.T("Swap Right Ring"), ref _useRightRing);
         }
 
         ImGui.TableNextColumn();
@@ -613,14 +613,14 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
         if (type == SwapType.Ring)
         {
             ImGui.SameLine();
-            _dirty |= ImGui.Checkbox("Swap Left Ring", ref _useLeftRing);
+            _dirty |= ImGui.Checkbox(Loc.T("Swap Left Ring"), ref _useLeftRing);
         }
 
         if (_affectedItems is not { Count: > 1 })
             return;
 
         ImGui.SameLine();
-        ImGuiUtil.DrawTextButton($"which will also affect {_affectedItems.Count - 1} other Items.", Vector2.Zero,
+        ImGuiUtil.DrawTextButton(Loc.F("which will also affect {0} other Items.", _affectedItems.Count - 1), Vector2.Zero,
             Colors.PressEnterWarningBg);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(string.Join('\n', _affectedItems.Where(i => !ReferenceEquals(i.Name, targetSelector.CurrentSelection.Item.Name))
@@ -683,7 +683,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
     {
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(text);
+        ImGui.TextUnformatted(Loc.T(text));
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(InputWidth * UiHelpers.Scale);
@@ -697,7 +697,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
     {
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(text);
+        ImGui.TextUnformatted(Loc.T(text));
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(InputWidth * UiHelpers.Scale);
@@ -711,7 +711,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
     {
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(text);
+        ImGui.TextUnformatted(Loc.T(text));
 
         ImGui.TableNextColumn();
         _dirty |= Combos.Gender("##Gender", _currentGender, out _currentGender, InputWidth);
@@ -739,21 +739,21 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
     private string NonExistentText()
         => _lastTab switch
         {
-            SwapType.Hat      => "One of the selected hats does not seem to exist.",
-            SwapType.Top      => "One of the selected tops does not seem to exist.",
-            SwapType.Gloves   => "One of the selected pairs of gloves does not seem to exist.",
-            SwapType.Pants    => "One of the selected pants does not seem to exist.",
-            SwapType.Shoes    => "One of the selected pairs of shoes does not seem to exist.",
-            SwapType.Earrings => "One of the selected earrings does not seem to exist.",
-            SwapType.Necklace => "One of the selected necklaces does not seem to exist.",
-            SwapType.Bracelet => "One of the selected bracelets does not seem to exist.",
-            SwapType.Ring     => "One of the selected rings does not seem to exist.",
-            SwapType.Glasses  => "One of the selected glasses does not seem to exist.",
-            SwapType.Hair     => "One of the selected hairstyles does not seem to exist for this gender and race combo.",
-            SwapType.Face     => "One of the selected faces does not seem to exist for this gender and race combo.",
-            SwapType.Ears     => "One of the selected ear types does not seem to exist for this gender and race combo.",
-            SwapType.Tail     => "One of the selected tails does not seem to exist for this gender and race combo.",
-            SwapType.Weapon   => "One of the selected weapons or tools does not seem to exist.",
+            SwapType.Hat      => Loc.T("One of the selected hats does not seem to exist."),
+            SwapType.Top      => Loc.T("One of the selected tops does not seem to exist."),
+            SwapType.Gloves   => Loc.T("One of the selected pairs of gloves does not seem to exist."),
+            SwapType.Pants    => Loc.T("One of the selected pants does not seem to exist."),
+            SwapType.Shoes    => Loc.T("One of the selected pairs of shoes does not seem to exist."),
+            SwapType.Earrings => Loc.T("One of the selected earrings does not seem to exist."),
+            SwapType.Necklace => Loc.T("One of the selected necklaces does not seem to exist."),
+            SwapType.Bracelet => Loc.T("One of the selected bracelets does not seem to exist."),
+            SwapType.Ring     => Loc.T("One of the selected rings does not seem to exist."),
+            SwapType.Glasses  => Loc.T("One of the selected glasses does not seem to exist."),
+            SwapType.Hair     => Loc.T("One of the selected hairstyles does not seem to exist for this gender and race combo."),
+            SwapType.Face     => Loc.T("One of the selected faces does not seem to exist for this gender and race combo."),
+            SwapType.Ears     => Loc.T("One of the selected ear types does not seem to exist for this gender and race combo."),
+            SwapType.Tail     => Loc.T("One of the selected tails does not seem to exist for this gender and race combo."),
+            SwapType.Weapon   => Loc.T("One of the selected weapons or tools does not seem to exist."),
             _                 => string.Empty,
         };
 
@@ -834,14 +834,14 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
     private static string ToName(BetweenSlotTypes type)
         => type switch
         {
-            BetweenSlotTypes.Hat       => "Hat",
-            BetweenSlotTypes.Earrings  => "Earrings",
-            BetweenSlotTypes.Necklace  => "Necklace",
-            BetweenSlotTypes.Bracelets => "Bracelets",
-            BetweenSlotTypes.RightRing => "Right Ring",
-            BetweenSlotTypes.LeftRing  => "Left Ring",
-            BetweenSlotTypes.Glasses   => "Glasses",
-            _                          => "Unknown",
+            BetweenSlotTypes.Hat       => Loc.T("Hat"),
+            BetweenSlotTypes.Earrings  => Loc.T("Earrings"),
+            BetweenSlotTypes.Necklace  => Loc.T("Necklace"),
+            BetweenSlotTypes.Bracelets => Loc.T("Bracelets"),
+            BetweenSlotTypes.RightRing => Loc.T("Right Ring"),
+            BetweenSlotTypes.LeftRing  => Loc.T("Left Ring"),
+            BetweenSlotTypes.Glasses   => Loc.T("Glasses"),
+            _                          => Loc.T("Unknown"),
         };
 
     private static readonly IReadOnlyList<BetweenSlotTypes> AvailableToTypes =

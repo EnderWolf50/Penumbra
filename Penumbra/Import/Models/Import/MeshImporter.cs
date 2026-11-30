@@ -122,14 +122,14 @@ public class MeshImporter(IEnumerable<Node> nodes, IoNotifier notifier)
 
         var subMeshName = node.Name ?? node.Mesh.Name;
 
-        var subNotifier = notifier.WithContext($"Sub-mesh {subMeshName}");
+        var subNotifier = notifier.WithContext(Loc.F("Sub-mesh {0}", subMeshName));
         var nodeBoneMap = CreateNodeBoneMap(node, subNotifier);
         var subMesh     = SubMeshImporter.Import(node, nodeBoneMap, subNotifier);
 
         _material ??= subMesh.Material;
         if (subMesh.Material != null && _material != subMesh.Material)
             notifier.Warning(
-                $"Meshes may only reference one material. Sub-mesh {subMeshName} material \"{subMesh.Material}\" has been ignored.");
+                Loc.F("Meshes may only reference one material. Sub-mesh {0} material \"{1}\" has been ignored.", subMeshName, subMesh.Material));
 
         // Check that vertex declarations match - we need to combine the buffers, so a mismatch would take a whole load of resolution.
         if (_vertexDeclaration == null)
@@ -200,7 +200,7 @@ public class MeshImporter(IEnumerable<Node> nodes, IoNotifier notifier)
             var weights1Accessor = primitive.GetVertexAccessor("WEIGHTS_1")?.AsVector4Array();
             
             if (joints0Accessor == null || weights0Accessor == null)
-                throw notifier.Exception($"Primitive {primitiveIndex} is skinned but does not contain skinning vertex attributes.");
+                throw notifier.Exception(Loc.F("Primitive {0} is skinned but does not contain skinning vertex attributes.", primitiveIndex));
 
             // Build a set of joints that are referenced by this mesh.
             for (var i = 0; i < joints0Accessor.Count; i++) 

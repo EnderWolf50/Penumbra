@@ -97,7 +97,7 @@ public class MeshExporter
 
         // If there's skinning usages but no bone mapping, there's probably something wrong with the data.
         if (_skinningType != typeof(VertexEmpty) && _boneIndexMap == null)
-            _notifier.Warning($"Skinned vertex usages but no bone information was provided.");
+            _notifier.Warning(Loc.F("Skinned vertex usages but no bone information was provided."));
 
         Penumbra.Log.Debug(
             $"Mesh {meshIndex} using vertex types geometry: {_geometryType.Name}, material: {_materialType.Name}, skinning: {_skinningType.Name}");
@@ -122,14 +122,12 @@ public class MeshExporter
             {
                 if (!_config.GenerateMissingBones)
                     throw _notifier.Exception(
-                        $@"Armature does not contain bone ""{boneName}"".
-                        Ensure all dependencies are enabled in the current collection, and EST entries (if required) are configured.
-                        If this is a known issue with this model and you would like to export anyway, enable the ""Generate missing bones"" option."
+                        Loc.F("Armature does not contain bone \"{0}\".\n                        Ensure all dependencies are enabled in the current collection, and EST entries (if required) are configured.\n                        If this is a known issue with this model and you would like to export anyway, enable the \"Generate missing bones\" option.", boneName)
                     );
 
                 (_, gltfBoneIndex) = skeleton.GenerateBone(boneName);
                 _notifier.Warning(
-                    $"Generated missing bone \"{boneName}\". Vertices weighted to this bone will not move with the rest of the armature.");
+                    Loc.F("Generated missing bone \"{0}\". Vertices weighted to this bone will not move with the rest of the armature.", boneName));
             }
 
             indexMap.Add((ushort)tableIndex, gltfBoneIndex);
@@ -225,7 +223,7 @@ public class MeshExporter
 
                 if (gltfIndex == -1)
                 {
-                    _notifier.Warning($"{name}: Shape {shape.ShapeName} mapping {shapeValueIndex} targets a degenerate triangle, ignoring.");
+                    _notifier.Warning(Loc.F("{0}: Shape {1} mapping {2} targets a degenerate triangle, ignoring.", name, shape.ShapeName, shapeValueIndex));
                     continue;
                 }
 
@@ -248,7 +246,7 @@ public class MeshExporter
                 .Select(index => _mdl.Attributes[index])
                 .ToArray();
         else
-            _notifier.Warning("Invalid attribute data, ignoring.");
+            _notifier.Warning(Loc.T("Invalid attribute data, ignoring."));
 
         return new MeshData
         {
@@ -322,7 +320,7 @@ public class MeshExporter
             MdlFile.VertexType.Half2 => new Vector2((float)reader.ReadHalf(), (float)reader.ReadHalf()),
             MdlFile.VertexType.Half4 => new Vector4((float)reader.ReadHalf(), (float)reader.ReadHalf(), (float)reader.ReadHalf(), (float)reader.ReadHalf()),
             MdlFile.VertexType.UShort4 => reader.ReadBytes(8),
-            var other => throw _notifier.Exception<ArgumentOutOfRangeException>($"Unhandled vertex type {other}"),
+            var other => throw _notifier.Exception<ArgumentOutOfRangeException>(Loc.F("Unhandled vertex type {0}", other)),
         };
     }
 
@@ -330,7 +328,7 @@ public class MeshExporter
     private Type GetGeometryType(IReadOnlyDictionary<MdlFile.VertexUsage, List<MdlFile.VertexType>> usages)
     {
         if (!usages.ContainsKey(MdlFile.VertexUsage.Position))
-            throw _notifier.Exception("Mesh does not contain position vertex elements.");
+            throw _notifier.Exception(Loc.T("Mesh does not contain position vertex elements."));
 
         if (!usages.ContainsKey(MdlFile.VertexUsage.Normal))
             return typeof(VertexPosition);
@@ -368,7 +366,7 @@ public class MeshExporter
             );
         }
 
-        throw _notifier.Exception($"Unknown geometry type {_geometryType}.");
+        throw _notifier.Exception(Loc.F("Unknown geometry type {0}.", _geometryType));
     }
 
     /// <summary> Get the vertex material type for this mesh's vertex usages. </summary>
@@ -385,7 +383,7 @@ public class MeshExporter
                     MdlFile.VertexType.Half4 => 2,
                     MdlFile.VertexType.Single2 => 1,
                     MdlFile.VertexType.Single4 => 2,
-                    _ => throw _notifier.Exception($"Unexpected UV vertex type {type}."),
+                    _ => throw _notifier.Exception(Loc.F("Unexpected UV vertex type {0}.", type)),
                 };
             }
         }
@@ -413,7 +411,7 @@ public class MeshExporter
             (0, 1)  => typeof(VertexColorFfxiv),
             (0, 0) => typeof(VertexEmpty),
 
-            _ => throw _notifier.Exception($"Unhandled UV/color count of {uvCount}/{nColors} encountered."),
+            _ => throw _notifier.Exception(Loc.F("Unhandled UV/color count of {0}/{1} encountered.", uvCount, nColors)),
         };
     }
 
@@ -524,7 +522,7 @@ public class MeshExporter
             );
         }
 
-        throw _notifier.Exception($"Unknown material type {_skinningType}");
+        throw _notifier.Exception(Loc.F("Unknown material type {0}", _skinningType));
     }
 
     /// <summary> Get the vertex skinning type for this mesh's vertex usages. </summary>
@@ -549,7 +547,7 @@ public class MeshExporter
         if (_skinningType == typeof(VertexJoints4) || _skinningType == typeof(VertexJoints8))
         {
             if (_boneIndexMap == null)
-                throw _notifier.Exception("Tried to build skinned vertex but no bone mappings are available.");
+                throw _notifier.Exception(Loc.T("Tried to build skinned vertex but no bone mappings are available."));
 
             var indiciesData = GetFirstSafe(attributes, MdlFile.VertexUsage.BlendIndices);
             var weightsData  = GetFirstSafe(attributes, MdlFile.VertexUsage.BlendWeights);
@@ -562,7 +560,7 @@ public class MeshExporter
                     // NOTE: I've not seen any files that throw this error that aren't completely broken.
                     var xivBoneIndex = indices[bindingIndex];
                     if (!_boneIndexMap.TryGetValue(xivBoneIndex, out var jointIndex))
-                        throw _notifier.Exception($"Vertex contains weight for unknown bone index {xivBoneIndex}.");
+                        throw _notifier.Exception(Loc.F("Vertex contains weight for unknown bone index {0}.", xivBoneIndex));
 
                     return (jointIndex, weights[bindingIndex]);
                 })
@@ -572,11 +570,11 @@ public class MeshExporter
             {
                 4 => new VertexJoints4(bindings),
                 8 => new VertexJoints8(bindings),
-                _ => throw _notifier.Exception($"Invalid number of bone bindings {bindings.Length}.")
+                _ => throw _notifier.Exception(Loc.F("Invalid number of bone bindings {0}.", bindings.Length))
             };
         }
 
-        throw _notifier.Exception($"Unknown skinning type {_skinningType}");
+        throw _notifier.Exception(Loc.F("Unknown skinning type {0}", _skinningType));
     }
 
     /// <summary> Check that the list has length 1 for any case where this is expected and return the one entry. </summary>
@@ -585,7 +583,7 @@ public class MeshExporter
     {
         var list = attributes[usage];
         if (list.Count != 1)
-            throw _notifier.Exception($"Multiple usage indices encountered for {usage}.");
+            throw _notifier.Exception(Loc.F("Multiple usage indices encountered for {0}.", usage));
 
         return list[0];
     }
@@ -596,7 +594,7 @@ public class MeshExporter
     {
         var list = attributes[usage];
         if (list.Count != 2)
-            throw _notifier.Exception($"{list.Count} usage indices encountered for {usage}, but expected 2.");
+            throw _notifier.Exception(Loc.F("{0} usage indices encountered for {1}, but expected 2.", list.Count, usage));
 
         return (list[0], list[1]);
     }

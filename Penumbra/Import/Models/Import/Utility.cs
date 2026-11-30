@@ -42,11 +42,8 @@ public static class Utility
     {
         if (VertexDeclarationMismatch(current, @new))
             throw notifier.Exception(
-                $"""
-                 All sub-meshes of a mesh must have equivalent vertex declarations.
-                 Current: {FormatVertexDeclaration(current)}
-                 New:     {FormatVertexDeclaration(@new)}
-                 """
+                Loc.F("All sub-meshes of a mesh must have equivalent vertex declarations.\nCurrent: {0}\nNew:     {1}", FormatVertexDeclaration(current),
+                    FormatVertexDeclaration(@new))
             );
     }
 

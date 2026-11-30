@@ -123,7 +123,7 @@ public partial class MtrlTab
             return false;
 
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
-        if (!ImGui.CollapsingHeader("Textures and Samplers", ImGuiTreeNodeFlags.DefaultOpen))
+        if (!ImGui.CollapsingHeader(Loc.T("Textures and Samplers"), ImGuiTreeNodeFlags.DefaultOpen))
             return false;
 
         var       frameHeight = ImGui.GetFrameHeight();
@@ -131,8 +131,8 @@ public partial class MtrlTab
         using var table       = ImRaii.Table("##Textures", 3);
 
         ImGui.TableSetupColumn(string.Empty, ImGuiTableColumnFlags.WidthFixed, frameHeight);
-        ImGui.TableSetupColumn("Path",       ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("Name",       ImGuiTableColumnFlags.WidthFixed, TextureLabelWidth * UiHelpers.Scale);
+        ImGui.TableSetupColumn(Loc.T("Path"),       ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("Name"),       ImGuiTableColumnFlags.WidthFixed, TextureLabelWidth * UiHelpers.Scale);
         foreach (var (label, textureI, samplerI, description, monoFont) in Textures)
         {
             using var _        = ImRaii.PushId(samplerI);
@@ -141,7 +141,7 @@ public partial class MtrlTab
             ImGui.TableNextColumn();
             if (ImGuiUtil.DrawDisabledButton((unfolded ? FontAwesomeIcon.CaretDown : FontAwesomeIcon.CaretRight).ToIconString(),
                     new Vector2(frameHeight),
-                    "Settings for this texture and the associated sampler", false, true))
+                    Loc.T("Settings for this texture and the associated sampler"), false, true))
             {
                 unfolded = !unfolded;
                 if (unfolded)
@@ -211,7 +211,7 @@ public partial class MtrlTab
         ref var sampler = ref Mtrl.ShaderPackage.Samplers[samplerIdx];
 
         var dx11 = texture.DX11;
-        if (ImUtf8.Checkbox("Prepend -- to the file name on DirectX 11"u8, ref dx11))
+        if (ImUtf8.Checkbox(Loc.T("Prepend -- to the file name on DirectX 11"), ref dx11))
         {
             texture.DX11 = dx11;
             ret          = true;
@@ -231,8 +231,8 @@ public partial class MtrlTab
             }
 
             ImGui.SameLine();
-            ImUtf8.LabeledHelpMarker("U Address Mode"u8,
-                "Method to use for resolving a U texture coordinate that is outside the 0 to 1 range.");
+            ImUtf8.LabeledHelpMarker(Loc.T("U Address Mode"),
+                Loc.T("Method to use for resolving a U texture coordinate that is outside the 0 to 1 range."));
 
             ImGui.SetNextItemWidth(UiHelpers.Scale * 100.0f);
             addressMode = samplerFlags.VAddressMode;
@@ -244,8 +244,8 @@ public partial class MtrlTab
             }
 
             ImGui.SameLine();
-            ImUtf8.LabeledHelpMarker("V Address Mode"u8,
-                "Method to use for resolving a V texture coordinate that is outside the 0 to 1 range.");
+            ImUtf8.LabeledHelpMarker(Loc.T("V Address Mode"),
+                Loc.T("Method to use for resolving a V texture coordinate that is outside the 0 to 1 range."));
 
             var lodBias = samplerFlags.LodBias;
             ImGui.SetNextItemWidth(UiHelpers.Scale * 100.0f);
@@ -257,8 +257,8 @@ public partial class MtrlTab
             }
 
             ImGui.SameLine();
-            ImUtf8.LabeledHelpMarker("Level of Detail Bias"u8,
-                "Offset from the calculated mipmap level.\n\nHigher means that the texture will start to lose detail nearer.\nLower means that the texture will keep its detail until farther.");
+            ImUtf8.LabeledHelpMarker(Loc.T("Level of Detail Bias"),
+                Loc.T("Offset from the calculated mipmap level.\n\nHigher means that the texture will start to lose detail nearer.\nLower means that the texture will keep its detail until farther."));
 
             var minLod = samplerFlags.MinLod;
             ImGui.SetNextItemWidth(UiHelpers.Scale * 100.0f);
@@ -270,25 +270,25 @@ public partial class MtrlTab
             }
 
             ImGui.SameLine();
-            ImUtf8.LabeledHelpMarker("Minimum Level of Detail"u8,
-                "Most detailed mipmap level to use.\n\n0 is the full-sized texture, 1 is the half-sized texture, 2 is the quarter-sized texture, and so on.\n15 will forcibly reduce the texture to its smallest mipmap.");
+            ImUtf8.LabeledHelpMarker(Loc.T("Minimum Level of Detail"),
+                Loc.T("Most detailed mipmap level to use.\n\n0 is the full-sized texture, 1 is the half-sized texture, 2 is the quarter-sized texture, and so on.\n15 will forcibly reduce the texture to its smallest mipmap."));
         }
         else
         {
-            ImUtf8.Text("This texture does not have a dedicated sampler."u8);
+            ImUtf8.Text(Loc.T("This texture does not have a dedicated sampler."));
         }
 
-        using var t = ImUtf8.TreeNode("Advanced Settings"u8);
+        using var t = ImUtf8.TreeNode(Loc.T("Advanced Settings"));
         if (!t)
             return ret;
 
         ImGui.SetNextItemWidth(UiHelpers.Scale * 100.0f);
-        if (ImUtf8.InputScalar("Texture Flags"u8, ref texture.Flags, "%04X"u8,
+        if (ImUtf8.InputScalar(Loc.T("Texture Flags"), ref texture.Flags, "%04X"u8,
                 flags: disabled ? ImGuiInputTextFlags.ReadOnly : ImGuiInputTextFlags.None))
             ret = true;
 
         ImGui.SetNextItemWidth(UiHelpers.Scale * 100.0f);
-        if (ImUtf8.InputScalar("Sampler Flags"u8, ref sampler.Flags, "%08X"u8,
+        if (ImUtf8.InputScalar(Loc.T("Sampler Flags"), ref sampler.Flags, "%08X"u8,
                 flags: ImGuiInputTextFlags.CharsHexadecimal | (disabled ? ImGuiInputTextFlags.ReadOnly : ImGuiInputTextFlags.None)))
         {
             ret = true;

@@ -37,7 +37,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
-        var tt     = canAdd ? "Stage this edit."u8 : "This entry is already edited."u8;
+        var tt     = canAdd ? Loc.T("Stage this edit.") : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, Entry);
 
@@ -75,7 +75,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     {
         ImGui.TableNextColumn();
         ImUtf8.TextFramed($"{identifier.SetId.Id}", FrameColor);
-        ImUtf8.HoverTooltip("Model Set ID"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Set ID"));
     }
 
     private static bool DrawEntry(GmpEntry defaultEntry, ref GmpEntry entry, bool disabled)
@@ -83,14 +83,14 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         using var dis = ImRaii.Disabled(disabled);
         ImGui.TableNextColumn();
         var changes = false;
-        if (Checkmark("##gmpEnabled"u8, "Gimmick Enabled", entry.Enabled, defaultEntry.Enabled, out var enabled))
+        if (Checkmark("##gmpEnabled"u8, Loc.T("Gimmick Enabled"), entry.Enabled, defaultEntry.Enabled, out var enabled))
         {
             entry   = entry with { Enabled = enabled };
             changes = true;
         }
 
         ImGui.TableNextColumn();
-        if (Checkmark("##gmpAnimated"u8, "Gimmick Animated", entry.Animated, defaultEntry.Animated, out var animated))
+        if (Checkmark("##gmpAnimated"u8, Loc.T("Gimmick Animated"), entry.Animated, defaultEntry.Animated, out var animated))
         {
             entry   = entry with { Animated = animated };
             changes = true;

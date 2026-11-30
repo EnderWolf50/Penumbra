@@ -74,8 +74,8 @@ public sealed partial class MtrlTab : IWritable, IDisposable
         if (disabled || Mtrl.IsDawntrail)
             return false;
 
-        if (!ImUtf8.ButtonEx("Update MTRL Version to Dawntrail"u8,
-                "Try using this if the material can not be loaded or should use legacy shaders.\n\nThis is not revertible."u8,
+        if (!ImUtf8.ButtonEx(Loc.T("Update MTRL Version to Dawntrail"),
+                Loc.T("Try using this if the material can not be loaded or should use legacy shaders.\n\nThis is not revertible."),
                 new Vector2(-0.1f, 0), false, 0, Colors.PressEnterWarningBg))
             return false;
 
@@ -125,7 +125,7 @@ public sealed partial class MtrlTab : IWritable, IDisposable
         var disallowTransparency = Mtrl.ShaderPackage.Name == "characterstockings.shpk";
         using (ImRaii.Disabled(disallowTransparency))
         {
-            if (ImUtf8.Checkbox("Enable Transparency"u8, ref tmp))
+            if (ImUtf8.Checkbox(Loc.T("Enable Transparency"), ref tmp))
             {
                 shaderFlags.EnableTransparency = tmp;
                 ret                            = true;
@@ -135,12 +135,12 @@ public sealed partial class MtrlTab : IWritable, IDisposable
 
         if (disallowTransparency)
         {
-            ImGuiComponents.HelpMarker("Enabling transparency for shader package characterstockings.shpk will crash the game.");
+            ImGuiComponents.HelpMarker(Loc.T("Enabling transparency for shader package characterstockings.shpk will crash the game."));
         }
 
         ImGui.SameLine(200 * UiHelpers.Scale + ImGui.GetStyle().ItemSpacing.X + ImGui.GetStyle().WindowPadding.X);
         tmp = shaderFlags.HideBackfaces;
-        if (ImUtf8.Checkbox("Hide Backfaces"u8, ref tmp))
+        if (ImUtf8.Checkbox(Loc.T("Hide Backfaces"), ref tmp))
         {
             shaderFlags.HideBackfaces = tmp;
             ret                       = true;
@@ -151,7 +151,7 @@ public sealed partial class MtrlTab : IWritable, IDisposable
         {
             ImGui.SameLine(400 * UiHelpers.Scale + 2 * ImGui.GetStyle().ItemSpacing.X + ImGui.GetStyle().WindowPadding.X);
 
-            ImUtf8.Text("Loading shader (.shpk) file. Some functionality will only be available after this is done."u8,
+            ImUtf8.Text(Loc.T("Loading shader (.shpk) file. Some functionality will only be available after this is done."),
                 ImGuiUtil.HalfBlendText(0x808000u)); // Half cyan
         }
 
@@ -160,17 +160,17 @@ public sealed partial class MtrlTab : IWritable, IDisposable
 
     private void DrawOtherMaterialDetails(bool _)
     {
-        if (!ImUtf8.CollapsingHeader("Further Content"u8))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Further Content")))
             return;
 
-        using (var sets = ImUtf8.TreeNode("UV Sets"u8, ImGuiTreeNodeFlags.DefaultOpen))
+        using (var sets = ImUtf8.TreeNode(Loc.T("UV Sets"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (sets)
                 foreach (var set in Mtrl.UvSets)
                     ImUtf8.TreeNode($"#{set.Index:D2} - {set.Name}", ImGuiTreeNodeFlags.Leaf).Dispose();
         }
 
-        using (var sets = ImUtf8.TreeNode("Color Sets"u8, ImGuiTreeNodeFlags.DefaultOpen))
+        using (var sets = ImUtf8.TreeNode(Loc.T("Color Sets"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (sets)
                 foreach (var set in Mtrl.ColorSets)
@@ -180,7 +180,7 @@ public sealed partial class MtrlTab : IWritable, IDisposable
         if (Mtrl.AdditionalData.Length <= 0)
             return;
 
-        using var t = ImUtf8.TreeNode($"Additional Data (Size: {Mtrl.AdditionalData.Length})###AdditionalData");
+        using var t = ImUtf8.TreeNode(Loc.F("Additional Data (Size: {0})###AdditionalData", Mtrl.AdditionalData.Length));
         if (t)
             Widget.DrawHexViewer(Mtrl.AdditionalData);
     }

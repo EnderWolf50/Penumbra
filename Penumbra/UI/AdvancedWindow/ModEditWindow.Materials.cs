@@ -25,7 +25,7 @@ public partial class ModEditWindow
         if (_editor.Files.Mdl.Count == 0)
             return;
 
-        using var tab = ImUtf8.TabItem("Material Reassignment"u8);
+        using var tab = ImUtf8.TabItem(Loc.T("Material Reassignment"));
         if (!tab)
             return;
 
@@ -45,11 +45,11 @@ public partial class ModEditWindow
         {
             using var id = ImRaii.PushId(idx);
             ImGui.TableNextColumn();
-            if (ImUtf8.IconButton(FontAwesomeIcon.Save, "Save the changed mdl file.\nUse at own risk!"u8, disabled: !info.Changed))
+            if (ImUtf8.IconButton(FontAwesomeIcon.Save, Loc.T("Save the changed mdl file.\nUse at own risk!"), disabled: !info.Changed))
                 info.Save(_editor.Compactor);
 
             ImGui.TableNextColumn();
-            if (ImUtf8.IconButton(FontAwesomeIcon.Recycle, "Restore current changes to default."u8, disabled: !info.Changed))
+            if (ImUtf8.IconButton(FontAwesomeIcon.Recycle, Loc.T("Restore current changes to default."), disabled: !info.Changed))
                 info.Restore();
 
             ImGui.TableNextColumn();

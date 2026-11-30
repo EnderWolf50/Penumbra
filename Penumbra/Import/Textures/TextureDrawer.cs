@@ -26,15 +26,15 @@ public static class TextureDrawer
         else if (texture.LoadError != null)
         {
             const string link = "https://aka.ms/vcredist";
-            ImGui.TextUnformatted("Could not load file:");
+            ImGui.TextUnformatted(Loc.T("Could not load file:"));
 
             if (texture.LoadError is DllNotFoundException)
             {
                 ImGuiUtil.TextColored(Colors.RegexWarningBorder,
-                    "A texture handling dependency could not be found. Try installing a current Microsoft VC Redistributable.");
-                if (ImGui.Button("Microsoft VC Redistributables"))
+                    Loc.T("A texture handling dependency could not be found. Try installing a current Microsoft VC Redistributable."));
+                if (ImGui.Button(Loc.T("Microsoft VC Redistributables")))
                     Dalamud.Utility.Util.OpenLink(link);
-                ImGuiUtil.HoverTooltip($"Open {link} in your browser.");
+                ImGuiUtil.HoverTooltip(Loc.F("Open {0} in your browser.", link));
             }
 
             ImGuiUtil.TextColored(Colors.RegexWarningBorder, texture.LoadError.ToString());
@@ -71,7 +71,7 @@ public static class TextureDrawer
 
         ImGui.SameLine();
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Recycle.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-                "Reload the currently selected path.", false,
+                Loc.T("Reload the currently selected path."), false,
                 true))
             current.Reload(textures);
     }
@@ -79,33 +79,33 @@ public static class TextureDrawer
     private static void DrawData(Texture texture)
     {
         using var table = ImRaii.Table("##data", 2, ImGuiTableFlags.SizingFixedFit);
-        ImGuiUtil.DrawTableColumn("Width");
+        ImGuiUtil.DrawTableColumn(Loc.T("Width"));
         ImGuiUtil.DrawTableColumn(texture.TextureWrap!.Width.ToString());
-        ImGuiUtil.DrawTableColumn("Height");
+        ImGuiUtil.DrawTableColumn(Loc.T("Height"));
         ImGuiUtil.DrawTableColumn(texture.TextureWrap!.Height.ToString());
-        ImGuiUtil.DrawTableColumn("File Type");
+        ImGuiUtil.DrawTableColumn(Loc.T("File Type"));
         ImGuiUtil.DrawTableColumn(texture.Type.ToString());
-        ImGuiUtil.DrawTableColumn("Bitmap Size");
-        ImGuiUtil.DrawTableColumn($"{Functions.HumanReadableSize(texture.RgbaPixels.Length)} ({texture.RgbaPixels.Length} Bytes)");
+        ImGuiUtil.DrawTableColumn(Loc.T("Bitmap Size"));
+        ImGuiUtil.DrawTableColumn(Loc.F("{0} ({1} Bytes)", Functions.HumanReadableSize(texture.RgbaPixels.Length), texture.RgbaPixels.Length));
         switch (texture.BaseImage.Image)
         {
             case ScratchImage s:
-                ImGuiUtil.DrawTableColumn("Format");
+                ImGuiUtil.DrawTableColumn(Loc.T("Format"));
                 ImGuiUtil.DrawTableColumn(s.Meta.Format.ToString());
-                ImGuiUtil.DrawTableColumn("Mip Levels");
+                ImGuiUtil.DrawTableColumn(Loc.T("Mip Levels"));
                 ImGuiUtil.DrawTableColumn(s.Meta.MipLevels.ToString());
-                ImGuiUtil.DrawTableColumn("Data Size");
-                ImGuiUtil.DrawTableColumn($"{Functions.HumanReadableSize(s.Pixels.Length)} ({s.Pixels.Length} Bytes)");
-                ImGuiUtil.DrawTableColumn("Number of Images");
+                ImGuiUtil.DrawTableColumn(Loc.T("Data Size"));
+                ImGuiUtil.DrawTableColumn(Loc.F("{0} ({1} Bytes)", Functions.HumanReadableSize(s.Pixels.Length), s.Pixels.Length));
+                ImGuiUtil.DrawTableColumn(Loc.T("Number of Images"));
                 ImGuiUtil.DrawTableColumn(s.Images.Length.ToString());
                 break;
             case TexFile t:
-                ImGuiUtil.DrawTableColumn("Format");
+                ImGuiUtil.DrawTableColumn(Loc.T("Format"));
                 ImGuiUtil.DrawTableColumn(t.Header.Format.ToString());
-                ImGuiUtil.DrawTableColumn("Mip Levels");
+                ImGuiUtil.DrawTableColumn(Loc.T("Mip Levels"));
                 ImGuiUtil.DrawTableColumn(t.Header.MipCount.ToString());
-                ImGuiUtil.DrawTableColumn("Data Size");
-                ImGuiUtil.DrawTableColumn($"{Functions.HumanReadableSize(t.ImageData.Length)} ({t.ImageData.Length} Bytes)");
+                ImGuiUtil.DrawTableColumn(Loc.T("Data Size"));
+                ImGuiUtil.DrawTableColumn(Loc.F("{0} ({1} Bytes)", Functions.HumanReadableSize(t.ImageData.Length), t.ImageData.Length));
                 break;
         }
     }
@@ -132,8 +132,8 @@ public static class TextureDrawer
             }
 
             ImGuiUtil.HoverTooltip(game
-                ? "This is a game path and refers to an unmanipulated file from your game data."
-                : "This is a path to a modded file on your file system.");
+                ? Loc.T("This is a game path and refers to an unmanipulated file from your game data.")
+                : Loc.T("This is a path to a modded file on your file system."));
             return ret;
         }
 
@@ -152,7 +152,7 @@ public static class TextureDrawer
         public bool Draw(string label, string tooltip, string current, int skipPrefix, out string newPath)
         {
             _skipPrefix = skipPrefix;
-            var startPath = current.Length > 0 ? current : "Choose a modded texture from this mod here...";
+            var startPath = current.Length > 0 ? current : Loc.T("Choose a modded texture from this mod here...");
             if (!Draw(label, startPath, tooltip, -0.0001f, ImGui.GetTextLineHeightWithSpacing()))
             {
                 newPath = current;

@@ -74,7 +74,7 @@ public partial class ModEditWindow
 
         ret |= DrawModelMaterialDetails(tab, disabled);
 
-        if (ImGui.CollapsingHeader($"Meshes ({data.LastFile.Meshes.Length})###meshes"))
+        if (ImGui.CollapsingHeader(Loc.F("Meshes ({0})###meshes", data.LastFile.Meshes.Length)))
             for (var i = 0; i < data.LastFile.LodCount; ++i)
                 ret |= DrawModelLodDetails(tab, i, disabled);
 
@@ -88,8 +88,8 @@ public partial class ModEditWindow
         if (disabled || tab.Mdl.Version is not MdlFile.V5)
             return;
 
-        if (!ImUtf8.ButtonEx("Update MDL Version from V5 to V6"u8,
-                "Try using this if the bone weights of a pre-Dawntrail model seem wrong.\n\nThis is not revertible."u8,
+        if (!ImUtf8.ButtonEx(Loc.T("Update MDL Version from V5 to V6"),
+                Loc.T("Try using this if the bone weights of a pre-Dawntrail model seem wrong.\n\nThis is not revertible."),
                 new Vector2(-0.1f, 0), false, 0, Colors.PressEnterWarningBg))
             return;
 
@@ -99,7 +99,7 @@ public partial class ModEditWindow
 
     private void DrawImportExport(MdlTab tab, bool disabled)
     {
-        if (!ImGui.CollapsingHeader("Import / Export"))
+        if (!ImGui.CollapsingHeader(Loc.T("Import / Export")))
             return;
 
         var childSize = new Vector2((ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X) / 2, 0);
@@ -122,16 +122,16 @@ public partial class ModEditWindow
                 if (!GetFirstModel(m.Files, out var file))
                     return false;
 
-                ImGui.TextUnformatted($"Dragging model for editing: {Path.GetFileName(file)}");
+                ImGui.TextUnformatted(Loc.F("Dragging model for editing: {0}", Path.GetFileName(file)));
                 return true;
             });
 
-        using (ImRaii.FramedGroup("Import", size, headerPreIcon: FontAwesomeIcon.FileImport))
+        using (ImRaii.FramedGroup(Loc.T("Import"), size, headerPreIcon: FontAwesomeIcon.FileImport))
         {
-            ImGui.Checkbox("Keep current materials",  ref tab.ImportKeepMaterials);
-            ImGui.Checkbox("Keep current attributes", ref tab.ImportKeepAttributes);
+            ImGui.Checkbox(Loc.T("Keep current materials"),  ref tab.ImportKeepMaterials);
+            ImGui.Checkbox(Loc.T("Keep current attributes"), ref tab.ImportKeepAttributes);
 
-            if (ImGuiUtil.DrawDisabledButton("Import from glTF", Vector2.Zero, "Imports a glTF file, overriding the content of this mdl.",
+            if (ImGuiUtil.DrawDisabledButton(Loc.T("Import from glTF"), Vector2.Zero, Loc.T("Imports a glTF file, overriding the content of this mdl."),
                     tab.PendingIo))
                 _fileDialog.OpenFilePicker("Load model from glTF.", "glTF{.gltf,.glb}", (success, paths) =>
                 {
@@ -150,11 +150,11 @@ public partial class ModEditWindow
     private void DrawExport(MdlTab tab, Vector2 size, bool _)
     {
         using var id    = ImRaii.PushId("export");
-        using var frame = ImRaii.FramedGroup("Export", size, headerPreIcon: FontAwesomeIcon.FileExport);
+        using var frame = ImRaii.FramedGroup(Loc.T("Export"), size, headerPreIcon: FontAwesomeIcon.FileExport);
 
         if (tab.GamePaths == null)
         {
-            ImGui.TextUnformatted(tab.IoExceptions.Count == 0 ? "Resolving model game paths." : "Failed to resolve model game paths.");
+            ImGui.TextUnformatted(tab.IoExceptions.Count == 0 ? Loc.T("Resolving model game paths.") : Loc.T("Failed to resolve model game paths."));
 
             return;
         }
@@ -163,16 +163,16 @@ public partial class ModEditWindow
 
         ImGui.Checkbox("##exportGeneratedMissingBones", ref tab.ExportConfig.GenerateMissingBones);
         ImGui.SameLine();
-        ImGuiUtil.LabeledHelpMarker("Generate missing bones",
-            "WARNING: Enabling this option can result in unusable exported meshes.\n"
-          + "It is primarily intended to allow exporting models weighted to bones that do not exist.\n"
-          + "Before enabling, ensure dependencies are enabled in the current collection, and EST metadata is correctly configured.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Generate missing bones"),
+            Loc.T("WARNING: Enabling this option can result in unusable exported meshes.\n")
+          + Loc.T("It is primarily intended to allow exporting models weighted to bones that do not exist.\n")
+          + Loc.T("Before enabling, ensure dependencies are enabled in the current collection, and EST metadata is correctly configured."));
 
         var gamePath = tab.GamePathIndex >= 0 && tab.GamePathIndex < tab.GamePaths.Count
             ? tab.GamePaths[tab.GamePathIndex]
             : _customGamePath;
 
-        if (ImGuiUtil.DrawDisabledButton("Export to glTF", Vector2.Zero, "Exports this mdl file to glTF, for use in 3D authoring applications.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Export to glTF"), Vector2.Zero, Loc.T("Exports this mdl file to glTF, for use in 3D authoring applications."),
                 tab.PendingIo || gamePath.IsEmpty))
             _fileDialog.OpenSavePicker("Save model as glTF.", ".glb", Path.GetFileNameWithoutExtension(gamePath.Filename().ToString()),
                 ".glb", (valid, path) =>
@@ -196,7 +196,7 @@ public partial class ModEditWindow
             return;
 
         var size = new Vector2(ImGui.GetContentRegionAvail().X, 0);
-        using var frame = ImRaii.FramedGroup("Exceptions", size, headerPreIcon: FontAwesomeIcon.TimesCircle,
+        using var frame = ImRaii.FramedGroup(Loc.T("Exceptions"), size, headerPreIcon: FontAwesomeIcon.TimesCircle,
             borderColor: Colors.RegexWarningBorder);
 
         var spaceAvail = ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X - 100;
@@ -223,7 +223,7 @@ public partial class ModEditWindow
             return;
 
         var       size  = new Vector2(ImGui.GetContentRegionAvail().X, 0);
-        using var frame = ImRaii.FramedGroup("Warnings", size, headerPreIcon: FontAwesomeIcon.ExclamationCircle, borderColor: 0xFF40FFFF);
+        using var frame = ImRaii.FramedGroup(Loc.T("Warnings"), size, headerPreIcon: FontAwesomeIcon.ExclamationCircle, borderColor: 0xFF40FFFF);
 
         var spaceAvail = ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X - 100;
         foreach (var (warning, index) in tab.IoWarnings.WithIndex())
@@ -256,8 +256,8 @@ public partial class ModEditWindow
             return;
         }
 
-        ImGui.TextUnformatted("No associated game path detected. Valid game paths are currently necessary for exporting.");
-        if (!ImGui.InputTextWithHint("##customInput", "Enter custom game path...", ref _customPath, 256))
+        ImGui.TextUnformatted(Loc.T("No associated game path detected. Valid game paths are currently necessary for exporting."));
+        if (!ImGui.InputTextWithHint("##customInput", Loc.T("Enter custom game path..."), ref _customPath, 256))
             return;
 
         if (!Utf8GamePath.FromString(_customPath, out _customGamePath))
@@ -267,7 +267,7 @@ public partial class ModEditWindow
     /// <summary> I disliked the combo with only one selection so turn it into a button in that case. </summary>
     private static void DrawComboButton(MdlTab tab)
     {
-        const string label       = "Game Path";
+        var          label       = Loc.T("Game Path");
         var          preview     = tab.GamePaths![tab.GamePathIndex].ToString();
         var          labelWidth  = ImGui.CalcTextSize(label).X + ImGui.GetStyle().ItemInnerSpacing.X;
         var          buttonWidth = ImGui.GetContentRegionAvail().X - labelWidth - ImGui.GetStyle().ItemSpacing.X;
@@ -280,12 +280,12 @@ public partial class ModEditWindow
             using var group = ImRaii.Group();
             ImGui.Button(preview, new Vector2(buttonWidth, 0));
             ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
-            ImGui.TextUnformatted("Game Path");
+            ImGui.TextUnformatted(Loc.T("Game Path"));
         }
         else
         {
             ImGui.SetNextItemWidth(buttonWidth);
-            using var combo = ImRaii.Combo("Game Path", preview);
+            using var combo = ImRaii.Combo(Loc.T("Game Path"), preview);
             if (combo.Success)
                 foreach (var (path, index) in tab.GamePaths.WithIndex())
                 {
@@ -298,12 +298,12 @@ public partial class ModEditWindow
 
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
             ImGui.SetClipboardText(preview);
-        ImGuiUtil.HoverTooltip("Right-Click to copy to clipboard.", ImGuiHoveredFlags.AllowWhenDisabled);
+        ImGuiUtil.HoverTooltip(Loc.T("Right-Click to copy to clipboard."), ImGuiHoveredFlags.AllowWhenDisabled);
     }
 
     private void DrawDocumentationLink(string address)
     {
-        const string text = "Documentation →";
+        var text = Loc.T("Documentation →");
 
         var framePadding = ImGui.GetStyle().FramePadding;
         var width        = ImGui.CalcTextSize(text).X + framePadding.X * 2;
@@ -324,11 +324,11 @@ public partial class ModEditWindow
         var invalidMaterialCount = tab.Mdl.Materials.Count(material => !tab.ValidateMaterial(material));
 
         var oldPos = ImGui.GetCursorPosY();
-        var header = ImGui.CollapsingHeader("Materials");
+        var header = ImGui.CollapsingHeader(Loc.T("Materials"));
         var newPos = ImGui.GetCursorPos();
         if (invalidMaterialCount > 0)
         {
-            var text = $"{invalidMaterialCount} invalid material{(invalidMaterialCount > 1 ? "s" : "")}";
+            var text = invalidMaterialCount > 1 ? Loc.F("{0} invalid materials", invalidMaterialCount) : Loc.F("{0} invalid material", invalidMaterialCount);
             var size = ImGui.CalcTextSize(text).X;
             ImGui.SetCursorPos(new Vector2(ImGui.GetContentRegionAvail().X - size, oldPos + ImGui.GetStyle().FramePadding.Y));
             ImGuiUtil.TextColored(0xFF0000FF, text);
@@ -364,7 +364,7 @@ public partial class ModEditWindow
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(-1);
-        ImGui.InputTextWithHint("##newMaterial", "Add new material...", ref _modelNewMaterial, Utf8GamePath.MaxGamePathLength, inputFlags);
+        ImGui.InputTextWithHint("##newMaterial", Loc.T("Add new material..."), ref _modelNewMaterial, Utf8GamePath.MaxGamePathLength, inputFlags);
         var validName = tab.ValidateMaterial(_modelNewMaterial);
         ImGui.TableNextColumn();
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), UiHelpers.IconButtonSize, string.Empty, !validName, true))
@@ -387,7 +387,7 @@ public partial class ModEditWindow
         var       ret = false;
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted($"Material #{materialIndex + 1}");
+        ImGui.TextUnformatted(Loc.F("Material #{0}", materialIndex + 1));
 
         var temp = materials[materialIndex];
         ImGui.TableNextColumn();
@@ -408,10 +408,10 @@ public partial class ModEditWindow
         // Need to have at least one material.
         if (materials.Length > 1)
         {
-            var tt             = "Delete this material.\nAny meshes targeting this material will be updated to use material #1.";
+            var tt             = Loc.T("Delete this material.\nAny meshes targeting this material will be updated to use material #1.");
             var modifierActive = _config.DeleteModModifier.IsActive();
             if (!modifierActive)
-                tt += $"\nHold {_config.DeleteModModifier} to delete.";
+                tt += Loc.F("\nHold {0} to delete.", _config.DeleteModModifier);
 
             if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), UiHelpers.IconButtonSize, tt, !modifierActive, true))
             {
@@ -436,14 +436,14 @@ public partial class ModEditWindow
         }
 
         ImGuiUtil.HoverTooltip(
-            "Materials must be either relative (e.g. \"/filename.mtrl\")\n"
-          + "or absolute (e.g. \"bg/full/path/to/filename.mtrl\"),\n"
-          + "and must end in \".mtrl\".");
+            Loc.T("Materials must be either relative (e.g. \"/filename.mtrl\")\n")
+          + Loc.T("or absolute (e.g. \"bg/full/path/to/filename.mtrl\"),\n")
+          + Loc.T("and must end in \".mtrl\"."));
     }
 
     private bool DrawModelLodDetails(MdlTab tab, int lodIndex, bool disabled)
     {
-        using var lodNode = ImRaii.TreeNode($"Level of Detail #{lodIndex + 1}", ImGuiTreeNodeFlags.DefaultOpen);
+        using var lodNode = ImRaii.TreeNode(Loc.F("Level of Detail #{0}", lodIndex + 1), ImGuiTreeNodeFlags.DefaultOpen);
         if (!lodNode)
             return false;
 
@@ -458,7 +458,7 @@ public partial class ModEditWindow
 
     private bool DrawModelMeshDetails(MdlTab tab, int meshIndex, bool disabled)
     {
-        using var meshNode = ImRaii.TreeNode($"Mesh #{meshIndex + 1}", ImGuiTreeNodeFlags.DefaultOpen);
+        using var meshNode = ImRaii.TreeNode(Loc.F("Mesh #{0}", meshIndex + 1), ImGuiTreeNodeFlags.DefaultOpen);
         if (!meshNode)
             return false;
 
@@ -476,7 +476,7 @@ public partial class ModEditWindow
         // Vertex elements
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Vertex Elements");
+        ImGui.TextUnformatted(Loc.T("Vertex Elements"));
 
         ImGui.TableNextColumn();
         DrawVertexElementDetails(file.VertexDeclarations[meshIndex].VertexElements);
@@ -484,7 +484,7 @@ public partial class ModEditWindow
         // Mesh material
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Material");
+        ImGui.TextUnformatted(Loc.T("Material"));
 
         ImGui.TableNextColumn();
         var ret = DrawMaterialCombo(tab, meshIndex, disabled);
@@ -498,7 +498,7 @@ public partial class ModEditWindow
 
     private static void DrawVertexElementDetails(MdlStructs.VertexElement[] vertexElements)
     {
-        using var node = ImRaii.TreeNode($"Click to expand");
+        using var node = ImRaii.TreeNode(Loc.F("Click to expand"));
         if (!node)
             return;
 
@@ -510,10 +510,10 @@ public partial class ModEditWindow
         if (!table)
             return;
 
-        ImGui.TableSetupColumn("Usage");
-        ImGui.TableSetupColumn("Type");
-        ImGui.TableSetupColumn("Stream");
-        ImGui.TableSetupColumn("Offset");
+        ImGui.TableSetupColumn(Loc.T("Usage"));
+        ImGui.TableSetupColumn(Loc.T("Type"));
+        ImGui.TableSetupColumn(Loc.T("Stream"));
+        ImGui.TableSetupColumn(Loc.T("Offset"));
 
         ImGui.TableHeadersRow();
 
@@ -562,7 +562,7 @@ public partial class ModEditWindow
 
         ImGui.TableNextColumn();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted($"Attributes #{subMeshOffset + 1}");
+        ImGui.TextUnformatted(Loc.F("Attributes #{0}", subMeshOffset + 1));
 
         ImGui.TableNextColumn();
         var data       = disabled ? _preview : _main;
@@ -571,7 +571,7 @@ public partial class ModEditWindow
 
         if (attributes == null)
         {
-            attributes = ["invalid attribute data"];
+            attributes = [Loc.T("invalid attribute data")];
             disabled   = true;
         }
 
@@ -589,7 +589,7 @@ public partial class ModEditWindow
 
     private bool DrawOtherModelDetails(LoadedData data)
     {
-        using var header = ImRaii.CollapsingHeader("Further Content");
+        using var header = ImRaii.CollapsingHeader(Loc.T("Further Content"));
         if (!header)
             return false;
 
@@ -598,60 +598,60 @@ public partial class ModEditWindow
         {
             if (table)
             {
-                ImGuiUtil.DrawTableColumn("Version");
+                ImGuiUtil.DrawTableColumn(Loc.T("Version"));
                 ImGuiUtil.DrawTableColumn($"0x{data.LastFile.Version:X}");
-                ImGuiUtil.DrawTableColumn("Radius");
+                ImGuiUtil.DrawTableColumn(Loc.T("Radius"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.Radius.ToString(CultureInfo.InvariantCulture));
-                ImGuiUtil.DrawTableColumn("Model Clip Out Distance");
+                ImGuiUtil.DrawTableColumn(Loc.T("Model Clip Out Distance"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.ModelClipOutDistance.ToString(CultureInfo.InvariantCulture));
-                ImGuiUtil.DrawTableColumn("Shadow Clip Out Distance");
+                ImGuiUtil.DrawTableColumn(Loc.T("Shadow Clip Out Distance"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.ShadowClipOutDistance.ToString(CultureInfo.InvariantCulture));
-                ImGuiUtil.DrawTableColumn("LOD Count");
+                ImGuiUtil.DrawTableColumn(Loc.T("LOD Count"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.LodCount.ToString());
-                ImGuiUtil.DrawTableColumn("Enable Index Buffer Streaming");
+                ImGuiUtil.DrawTableColumn(Loc.T("Enable Index Buffer Streaming"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.EnableIndexBufferStreaming.ToString());
-                ImGuiUtil.DrawTableColumn("Enable Edge Geometry");
+                ImGuiUtil.DrawTableColumn(Loc.T("Enable Edge Geometry"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.EnableEdgeGeometry.ToString());
-                ImGuiUtil.DrawTableColumn("Flags 1");
+                ImGuiUtil.DrawTableColumn(Loc.T("Flags 1"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.Flags1.ToString());
-                ImGuiUtil.DrawTableColumn("Flags 2");
+                ImGuiUtil.DrawTableColumn(Loc.T("Flags 2"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.Flags2.ToString());
-                ImGuiUtil.DrawTableColumn("Vertex Declarations");
+                ImGuiUtil.DrawTableColumn(Loc.T("Vertex Declarations"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.VertexDeclarations.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Bone Bounding Boxes");
+                ImGuiUtil.DrawTableColumn(Loc.T("Bone Bounding Boxes"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.BoneBoundingBoxes.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Bone Tables");
+                ImGuiUtil.DrawTableColumn(Loc.T("Bone Tables"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.BoneTables.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Element IDs");
+                ImGuiUtil.DrawTableColumn(Loc.T("Element IDs"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.ElementIds.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Extra LoDs");
+                ImGuiUtil.DrawTableColumn(Loc.T("Extra LoDs"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.ExtraLods.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Meshes");
+                ImGuiUtil.DrawTableColumn(Loc.T("Meshes"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.Meshes.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Shape Meshes");
+                ImGuiUtil.DrawTableColumn(Loc.T("Shape Meshes"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.ShapeMeshes.Length.ToString());
                 ImGuiUtil.DrawTableColumn("LoDs");
                 ImGuiUtil.DrawTableColumn(data.LastFile.Lods.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Vertex Declarations");
+                ImGuiUtil.DrawTableColumn(Loc.T("Vertex Declarations"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.VertexDeclarations.Length.ToString());
-                ImGuiUtil.DrawTableColumn("Stack Size");
+                ImGuiUtil.DrawTableColumn(Loc.T("Stack Size"));
                 ImGuiUtil.DrawTableColumn(data.LastFile.StackSize.ToString());
                 foreach (var (triCount, lod) in data.LodTriCount.WithIndex())
                 {
-                    ImGuiUtil.DrawTableColumn($"LOD #{lod + 1} Triangle Count");
+                    ImGuiUtil.DrawTableColumn(Loc.F("LOD #{0} Triangle Count", lod + 1));
                     ImGuiUtil.DrawTableColumn(triCount.ToString());
                 }
             }
         }
 
-        using (var materials = ImRaii.TreeNode("Materials", ImGuiTreeNodeFlags.DefaultOpen))
+        using (var materials = ImRaii.TreeNode(Loc.T("Materials"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (materials)
                 foreach (var material in data.LastFile.Materials)
                     ImRaii.TreeNode(material, ImGuiTreeNodeFlags.Leaf).Dispose();
         }
 
-        using (var attributes = ImRaii.TreeNode("Attributes", ImGuiTreeNodeFlags.DefaultOpen))
+        using (var attributes = ImRaii.TreeNode(Loc.T("Attributes"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (attributes)
                 for (var i = 0; i < data.LastFile.Attributes.Length; ++i)
@@ -659,7 +659,7 @@ public partial class ModEditWindow
                     using var id        = ImUtf8.PushId(i);
                     ref var   attribute = ref data.LastFile.Attributes[i];
                     var       name      = attribute;
-                    if (ImUtf8.InputText("##attribute"u8, ref name, "Attribute Name..."u8) && name.Length > 0 && name != attribute)
+                    if (ImUtf8.InputText("##attribute"u8, ref name, Loc.T("Attribute Name...")) && name.Length > 0 && name != attribute)
                     {
                         attribute = name;
                         ret       = true;
@@ -667,7 +667,7 @@ public partial class ModEditWindow
                 }
         }
 
-        using (var bones = ImRaii.TreeNode("Bones", ImGuiTreeNodeFlags.DefaultOpen))
+        using (var bones = ImRaii.TreeNode(Loc.T("Bones"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (bones)
                 for (var i = 0; i < data.LastFile.Bones.Length; ++i)
@@ -675,7 +675,7 @@ public partial class ModEditWindow
                     using var id   = ImUtf8.PushId(i);
                     ref var   bone = ref data.LastFile.Bones[i];
                     var       name = bone;
-                    if (ImUtf8.InputText("##bone"u8, ref name, "Bone Name..."u8) && name.Length > 0 && name != bone)
+                    if (ImUtf8.InputText("##bone"u8, ref name, Loc.T("Bone Name...")) && name.Length > 0 && name != bone)
                     {
                         bone = name;
                         ret  = true;
@@ -683,7 +683,7 @@ public partial class ModEditWindow
                 }
         }
 
-        using (var shapes = ImRaii.TreeNode("Shapes", ImGuiTreeNodeFlags.DefaultOpen))
+        using (var shapes = ImRaii.TreeNode(Loc.T("Shapes"), ImGuiTreeNodeFlags.DefaultOpen))
         {
             if (shapes)
                 for (var i = 0; i < data.LastFile.Shapes.Length; ++i)
@@ -691,7 +691,7 @@ public partial class ModEditWindow
                     using var id    = ImUtf8.PushId(i);
                     ref var   shape = ref data.LastFile.Shapes[i];
                     var       name  = shape.ShapeName;
-                    if (ImUtf8.InputText("##shape"u8, ref name, "Shape Name..."u8) && name.Length > 0 && name != shape.ShapeName)
+                    if (ImUtf8.InputText("##shape"u8, ref name, Loc.T("Shape Name...")) && name.Length > 0 && name != shape.ShapeName)
                     {
                         shape.ShapeName = name;
                         ret             = true;
@@ -701,7 +701,7 @@ public partial class ModEditWindow
 
         if (data.LastFile.RemainingData.Length > 0)
         {
-            using var t = ImRaii.TreeNode($"Additional Data (Size: {data.LastFile.RemainingData.Length})###AdditionalData");
+            using var t = ImRaii.TreeNode(Loc.F("Additional Data (Size: {0})###AdditionalData", data.LastFile.RemainingData.Length));
             if (t)
                 Widget.DrawHexViewer(data.LastFile.RemainingData);
         }

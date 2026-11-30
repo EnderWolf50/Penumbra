@@ -22,7 +22,7 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
         if (modMerger.MergeFromMod == null)
             return;
 
-        using var tab = ImRaii.TabItem("Merge Mods");
+        using var tab = ImRaii.TabItem(Loc.T("Merge Mods"));
         if (!tab)
             return;
 
@@ -49,17 +49,17 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
     {
         using var bigGroup     = ImRaii.Group();
         var       minComboSize = 300 * ImGuiHelpers.GlobalScale;
-        var       textSize     = ImUtf8.CalcTextSize($"Merge {modMerger.MergeFromMod!.Name} into ").X;
+        var       textSize     = ImUtf8.CalcTextSize(Loc.F("Merge {0} into ", modMerger.MergeFromMod!.Name)).X;
 
         ImGui.AlignTextToFramePadding();
 
         using (ImRaii.Group())
         {
-            ImUtf8.Text("Merge "u8);
+            ImUtf8.Text(Loc.T("Merge "));
             ImGui.SameLine(0, 0);
             if (size - textSize < minComboSize)
             {
-                ImUtf8.Text("selected mod"u8, ColorId.FolderLine.Value());
+                ImUtf8.Text(Loc.T("selected mod"), ColorId.FolderLine.Value());
                 ImUtf8.HoverTooltip(modMerger.MergeFromMod!.Name.Text);
             }
             else
@@ -68,7 +68,7 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
             }
 
             ImGui.SameLine(0, 0);
-            ImUtf8.Text(" into"u8);
+            ImUtf8.Text(Loc.T(" into"));
         }
 
         ImGui.SameLine();
@@ -85,10 +85,10 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
                 : Colors.DiscordColor;
             using var c = ImRaii.PushColor(ImGuiCol.Border, color);
             ImGui.SetNextItemWidth(buttonWidth);
-            ImGui.InputTextWithHint("##optionGroupInput", "Target Option Group", ref modMerger.OptionGroupName, 64);
+            ImGui.InputTextWithHint("##optionGroupInput", Loc.T("Target Option Group"), ref modMerger.OptionGroupName, 64);
             ImGuiUtil.HoverTooltip(
-                "The name of the new or existing option group to find or create the option in. Leave both group and option name blank for the default option.\n"
-              + "A red border indicates an existing option group, a blue border indicates a new one.");
+                Loc.T("The name of the new or existing option group to find or create the option in. Leave both group and option name blank for the default option.\n")
+              + Loc.T("A red border indicates an existing option group, a blue border indicates a new one."));
             ImGui.SameLine();
 
 
@@ -99,31 +99,31 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
                     : Colors.DiscordColor;
             c.Push(ImGuiCol.Border, color);
             ImGui.SetNextItemWidth(buttonWidth);
-            ImGui.InputTextWithHint("##optionInput", "Target Option Name", ref modMerger.OptionName, 64);
+            ImGui.InputTextWithHint("##optionInput", Loc.T("Target Option Name"), ref modMerger.OptionName, 64);
             ImGuiUtil.HoverTooltip(
-                "The name of the new or existing option to merge this mod into. Leave both group and option name blank for the default option.\n"
-              + "A red border indicates an existing option, a blue border indicates a new one.");
+                Loc.T("The name of the new or existing option to merge this mod into. Leave both group and option name blank for the default option.\n")
+              + Loc.T("A red border indicates an existing option, a blue border indicates a new one."));
         }
 
         if (modMerger.MergeFromMod.HasOptions)
-            ImGuiUtil.HoverTooltip("You can only specify a target option if the source mod has no true options itself.",
+            ImGuiUtil.HoverTooltip(Loc.T("You can only specify a target option if the source mod has no true options itself."),
                 ImGuiHoveredFlags.AllowWhenDisabled);
 
-        if (ImGuiUtil.DrawDisabledButton("Merge", new Vector2(size, 0),
-                modMerger.CanMerge ? string.Empty : "Please select a target mod different from the current mod.", !modMerger.CanMerge))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Merge"), new Vector2(size, 0),
+                modMerger.CanMerge ? string.Empty : Loc.T("Please select a target mod different from the current mod."), !modMerger.CanMerge))
             modMerger.Merge();
     }
 
     private void DrawMergeIntoDesc()
     {
         ImGuiUtil.TextWrapped(modMerger.MergeFromMod!.HasOptions
-            ? "The currently selected mod has options.\n\nThis means, that all of those options will be merged into the target. If merging an option is not possible due to the redirections already existing in an existing option, it will revert all changes and break."
-            : "The currently selected mod has no true options.\n\nThis means that you can select an existing or new option to merge all its changes into in the target mod. On failure to merge into an existing option, all changes will be reverted.");
+            ? Loc.T("The currently selected mod has options.\n\nThis means, that all of those options will be merged into the target. If merging an option is not possible due to the redirections already existing in an existing option, it will revert all changes and break.")
+            : Loc.T("The currently selected mod has no true options.\n\nThis means that you can select an existing or new option to merge all its changes into in the target mod. On failure to merge into an existing option, all changes will be reverted."));
     }
 
     private void DrawCombo(float width)
     {
-        _modCombo.Draw("##ModSelection", _modCombo.CurrentSelection?.Name.Text ?? "Select the target Mod...", string.Empty, width,
+        _modCombo.Draw("##ModSelection", _modCombo.CurrentSelection?.Name.Text ?? Loc.T("Select the target Mod..."), string.Empty, width,
             ImGui.GetTextLineHeight());
         modMerger.MergeToMod = _modCombo.CurrentSelection;
     }
@@ -132,37 +132,39 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
     {
         using var group = ImRaii.Group();
         ImGui.SetNextItemWidth(size);
-        ImGui.InputTextWithHint("##newModInput", "New Mod Name...", ref _newModName, 64);
-        ImGuiUtil.HoverTooltip("Choose a name for the newly created mod. This does not need to be unique.");
+        ImGui.InputTextWithHint("##newModInput", Loc.T("New Mod Name..."), ref _newModName, 64);
+        ImGuiUtil.HoverTooltip(Loc.T("Choose a name for the newly created mod. This does not need to be unique."));
         var tt = _newModName.Length == 0
-            ? "Please enter a name for the newly created mod first."
+            ? Loc.T("Please enter a name for the newly created mod first.")
             : modMerger.SelectedOptions.Count == 0
-                ? "Please select at least one option to split off."
+                ? Loc.T("Please select at least one option to split off.")
                 : string.Empty;
         var buttonText =
-            $"Split Off {modMerger.SelectedOptions.Count} Option{(modMerger.SelectedOptions.Count > 1 ? "s" : string.Empty)}###SplitOff";
+            modMerger.SelectedOptions.Count > 1
+                ? Loc.F("Split Off {0} Options###SplitOff", modMerger.SelectedOptions.Count)
+                : Loc.F("Split Off {0} Option###SplitOff", modMerger.SelectedOptions.Count);
         if (ImGuiUtil.DrawDisabledButton(buttonText, new Vector2(size, 0), tt, tt.Length > 0))
             modMerger.SplitIntoMod(_newModName);
 
         ImGui.Dummy(Vector2.One);
         var buttonSize = new Vector2((size - 2 * ImGui.GetStyle().ItemSpacing.X) / 3, 0);
-        if (ImGui.Button("Select All", buttonSize))
+        if (ImGui.Button(Loc.T("Select All"), buttonSize))
             modMerger.SelectedOptions.UnionWith(modMerger.MergeFromMod!.AllDataContainers);
         ImGui.SameLine();
-        if (ImGui.Button("Unselect All", buttonSize))
+        if (ImGui.Button(Loc.T("Unselect All"), buttonSize))
             modMerger.SelectedOptions.Clear();
         ImGui.SameLine();
-        if (ImGui.Button("Invert Selection", buttonSize))
+        if (ImGui.Button(Loc.T("Invert Selection"), buttonSize))
             modMerger.SelectedOptions.SymmetricExceptWith(modMerger.MergeFromMod!.AllDataContainers);
         DrawOptionTable(size);
     }
 
     private void DrawSplitOffDesc()
     {
-        ImGuiUtil.TextWrapped("Here you can create a copy or a partial copy of the currently selected mod.\n\n"
-          + "Select as many of the options you want to copy over, enter a new mod name and click Split Off.\n\n"
-          + "You can right-click option groups to select or unselect all options from that specific group, and use the three buttons above the table for quick manipulation of your selection.\n\n"
-          + "Only required files will be copied over to the new mod. The names of options and groups will be retained. If the Default option is not selected, the new mods default option will be empty.");
+        ImGuiUtil.TextWrapped(Loc.T("Here you can create a copy or a partial copy of the currently selected mod.\n\n")
+          + Loc.T("Select as many of the options you want to copy over, enter a new mod name and click Split Off.\n\n")
+          + Loc.T("You can right-click option groups to select or unselect all options from that specific group, and use the three buttons above the table for quick manipulation of your selection.\n\n")
+          + Loc.T("Only required files will be copied over to the new mod. The names of options and groups will be retained. If the Default option is not selected, the new mods default option will be empty."));
     }
 
     private void DrawOptionTable(float size)
@@ -184,11 +186,11 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
             return;
 
         ImGui.TableSetupColumn("##Selected",   ImGuiTableColumnFlags.WidthFixed, ImGui.GetFrameHeight());
-        ImGui.TableSetupColumn("Option",       ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("Option Group", ImGuiTableColumnFlags.WidthFixed, 120 * ImGuiHelpers.GlobalScale);
-        ImGui.TableSetupColumn("#Files",       ImGuiTableColumnFlags.WidthFixed, 50 * ImGuiHelpers.GlobalScale);
-        ImGui.TableSetupColumn("#Swaps",       ImGuiTableColumnFlags.WidthFixed, 50 * ImGuiHelpers.GlobalScale);
-        ImGui.TableSetupColumn("#Manips",      ImGuiTableColumnFlags.WidthFixed, 50 * ImGuiHelpers.GlobalScale);
+        ImGui.TableSetupColumn(Loc.T("Option"),       ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("Option Group"), ImGuiTableColumnFlags.WidthFixed, 120 * ImGuiHelpers.GlobalScale);
+        ImGui.TableSetupColumn(Loc.T("#Files"),       ImGuiTableColumnFlags.WidthFixed, 50 * ImGuiHelpers.GlobalScale);
+        ImGui.TableSetupColumn(Loc.T("#Swaps"),       ImGuiTableColumnFlags.WidthFixed, 50 * ImGuiHelpers.GlobalScale);
+        ImGui.TableSetupColumn(Loc.T("#Manips"),      ImGuiTableColumnFlags.WidthFixed, 50 * ImGuiHelpers.GlobalScale);
         ImGui.TableHeadersRow();
         foreach (var (option, idx) in options.WithIndex())
         {
@@ -212,12 +214,12 @@ public class ModMergeTab(ModMerger modMerger) : IUiService
                 ImGui.Selectable(group.Name, false);
                 if (ImGui.BeginPopupContextItem("##groupContext"))
                 {
-                    if (ImGui.MenuItem("Select All"))
+                    if (ImGui.MenuItem(Loc.T("Select All")))
                         // ReSharper disable once PossibleMultipleEnumeration
                         foreach (var opt in group.DataContainers)
                             Handle(opt, true);
 
-                    if (ImGui.MenuItem("Unselect All"))
+                    if (ImGui.MenuItem(Loc.T("Unselect All")))
                         // ReSharper disable once PossibleMultipleEnumeration
                         foreach (var opt in group.DataContainers)
                             Handle(opt, false);

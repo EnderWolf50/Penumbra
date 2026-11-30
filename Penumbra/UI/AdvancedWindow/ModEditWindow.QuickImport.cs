@@ -41,7 +41,7 @@ public partial class ModEditWindow
 
     private void DrawQuickImportTab()
     {
-        using var tab = ImUtf8.TabItem("Import from Screen"u8);
+        using var tab = ImUtf8.TabItem(Loc.T("Import from Screen"));
         if (!tab)
         {
             _quickImportActions.Clear();
@@ -70,7 +70,7 @@ public partial class ModEditWindow
         var canQuickImport     = quickImport.CanExecute;
         var quickImportEnabled = canQuickImport && (!resourceNode.Protected || _config.DeleteModModifier.IsActive());
         if (ImUtf8.IconButton(FontAwesomeIcon.FileImport,
-                $"Add a copy of this file to {quickImport.OptionName}.{(canQuickImport && !quickImportEnabled ? $"\nHold {_config.DeleteModModifier} while clicking to add." : string.Empty)}",
+                Loc.F("Add a copy of this file to {0}.{1}", quickImport.OptionName, (canQuickImport && !quickImportEnabled ? Loc.F("\nHold {0} while clicking to add.", _config.DeleteModModifier) : string.Empty)),
                 buttonSize,
                 !quickImportEnabled))
         {
@@ -81,7 +81,7 @@ public partial class ModEditWindow
 
     public class QuickImportAction
     {
-        public const string FallbackOptionName = "the current option";
+        public static string FallbackOptionName => Loc.T("the current option");
 
         private readonly string       _optionName;
         private readonly Utf8GamePath _gamePath;

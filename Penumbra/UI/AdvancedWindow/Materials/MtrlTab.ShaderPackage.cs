@@ -88,7 +88,7 @@ public partial class MtrlTab
 
     private string[]? _shpkNames;
 
-    private string    _shaderHeader             = "Shader###Shader";
+    private string    _shaderHeader             = Loc.T("Shader###Shader");
     private FullPath  _loadedShpkPath           = FullPath.Empty;
     private string    _loadedShpkPathName       = string.Empty;
     private string    _loadedShpkDevkitPathName = string.Empty;
@@ -143,7 +143,7 @@ public partial class MtrlTab
     private async Task DoLoadShpk(FullPath path)
     {
         _shadersKnown = false;
-        _shaderHeader = $"Shader ({Mtrl.ShaderPackage.Name})###Shader";
+        _shaderHeader = Loc.F("Shader ({0})###Shader", Mtrl.ShaderPackage.Name);
         _shpkLoading  = true;
 
         try
@@ -292,11 +292,11 @@ public partial class MtrlTab
 
                 var passName = Names.KnownNames.TryResolve(passId);
                 var shaders  = passVertexShader.OrderBy(i => i).Select(i => $"#{i}");
-                builder.Append($"Vertex Shaders ({passName}): {string.Join(", ", shaders)}");
+                builder.Append(Loc.F("Vertex Shaders ({0}): {1}", passName, string.Join(", ", shaders)));
                 if (pixelShadersByPass.TryGetValue(passId, out var passPixelShader))
                 {
                     shaders = passPixelShader.OrderBy(i => i).Select(i => $"#{i}");
-                    builder.Append($"\nPixel Shaders ({passName}): {string.Join(", ", shaders)}");
+                    builder.Append(Loc.F("\nPixel Shaders ({0}): {1}", passName, string.Join(", ", shaders)));
                 }
             }
 
@@ -310,7 +310,7 @@ public partial class MtrlTab
 
                 var passName = Names.KnownNames.TryResolve(passId);
                 var shaders  = passPixelShader.OrderBy(i => i).Select(i => $"#{i}");
-                builder.Append($"Pixel Shaders ({passName}): {string.Join(", ", shaders)}");
+                builder.Append(Loc.F("Pixel Shaders ({0}): {1}", passName, string.Join(", ", shaders)));
             }
 
             _shadersString = Encoding.UTF8.GetBytes(builder.ToString());
@@ -340,11 +340,11 @@ public partial class MtrlTab
             ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
 
             if (_associatedShpk == null)
-                ImUtf8.Text("Unable to find a suitable shader (.shpk) file for cross-references. Some functionality will be missing."u8,
+                ImUtf8.Text(Loc.T("Unable to find a suitable shader (.shpk) file for cross-references. Some functionality will be missing."),
                     ImGuiUtil.HalfBlendText(0x80u)); // Half red
             else
                 ImUtf8.Text(
-                    "No dev-kit file found for this material's shaders. Please install one for optimal editing experience, such as actual constant names instead of hexadecimal identifiers."u8,
+                    Loc.T("No dev-kit file found for this material's shaders. Please install one for optimal editing experience, such as actual constant names instead of hexadecimal identifiers."),
                     ImGuiUtil.HalfBlendText(0x8080u)); // Half yellow
         }
 
@@ -355,13 +355,13 @@ public partial class MtrlTab
     {
         if (disabled)
         {
-            ImGui.TextUnformatted("Shader Package: " + Mtrl.ShaderPackage.Name);
+            ImGui.TextUnformatted(Loc.T("Shader Package: ") + Mtrl.ShaderPackage.Name);
             return false;
         }
 
         var ret = false;
         ImGui.SetNextItemWidth(UiHelpers.Scale * 250.0f);
-        using var c = ImRaii.Combo("Shader Package", Mtrl.ShaderPackage.Name);
+        using var c = ImRaii.Combo(Loc.T("Shader Package"), Mtrl.ShaderPackage.Name);
         if (c)
             foreach (var value in GetShpkNames())
             {
@@ -383,7 +383,7 @@ public partial class MtrlTab
     {
         var shpkFlags = (int)Mtrl.ShaderPackage.Flags;
         ImGui.SetNextItemWidth(UiHelpers.Scale * 250.0f);
-        if (!ImGui.InputInt("Shader Flags", ref shpkFlags, 0, 0,
+        if (!ImGui.InputInt(Loc.T("Shader Flags"), ref shpkFlags, 0, 0,
                 flags: ImGuiInputTextFlags.CharsHexadecimal | (disabled ? ImGuiInputTextFlags.ReadOnly : ImGuiInputTextFlags.None)))
             return false;
 
@@ -398,16 +398,16 @@ public partial class MtrlTab
     /// </summary>
     private void DrawCustomAssociations()
     {
-        const string tooltip = "Click to copy file path to clipboard.";
+        var tooltip = Loc.T("Click to copy file path to clipboard.");
         var text = _associatedShpk == null
-            ? "Associated .shpk file: None"
-            : $"Associated .shpk file: {_loadedShpkPathName}";
+            ? Loc.T("Associated .shpk file: None")
+            : Loc.F("Associated .shpk file: {0}", _loadedShpkPathName);
         var devkitText = _associatedShpkDevkit == null
-            ? "Associated dev-kit file: None"
-            : $"Associated dev-kit file: {_loadedShpkDevkitPathName}";
+            ? Loc.T("Associated dev-kit file: None")
+            : Loc.F("Associated dev-kit file: {0}", _loadedShpkDevkitPathName);
         var baseDevkitText = _associatedBaseDevkit == null
-            ? "Base dev-kit file: None"
-            : $"Base dev-kit file: {_loadedBaseDevkitPathName}";
+            ? Loc.T("Base dev-kit file: None")
+            : Loc.F("Base dev-kit file: {0}", _loadedBaseDevkitPathName);
 
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
 
@@ -415,7 +415,7 @@ public partial class MtrlTab
         ImUtf8.CopyOnClickSelectable(devkitText,     _loadedShpkDevkitPathName, tooltip);
         ImUtf8.CopyOnClickSelectable(baseDevkitText, _loadedBaseDevkitPathName, tooltip);
 
-        if (ImUtf8.Button("Associate Custom .shpk File"u8))
+        if (ImUtf8.Button(Loc.T("Associate Custom .shpk File")))
             _fileDialog.OpenFilePicker("Associate Custom .shpk File...", ".shpk", (success, name) =>
             {
                 if (success)
@@ -424,14 +424,14 @@ public partial class MtrlTab
 
         var moddedPath = FindAssociatedShpk(out var defaultPath, out var gamePath);
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Associate Default .shpk File"u8, moddedPath.ToPath(), Vector2.Zero,
+        if (ImUtf8.ButtonEx(Loc.T("Associate Default .shpk File"), moddedPath.ToPath(), Vector2.Zero,
                 moddedPath.Equals(_loadedShpkPath)))
             LoadShpk(moddedPath);
 
         if (!gamePath.Path.Equals(moddedPath.InternalName))
         {
             ImGui.SameLine();
-            if (ImUtf8.ButtonEx("Associate Unmodded .shpk File", defaultPath, Vector2.Zero,
+            if (ImUtf8.ButtonEx(Loc.T("Associate Unmodded .shpk File"), defaultPath, Vector2.Zero,
                     gamePath.Path.Equals(_loadedShpkPath.InternalName)))
                 LoadShpk(new FullPath(gamePath));
         }
@@ -500,7 +500,7 @@ public partial class MtrlTab
         if (_associatedShpk == null)
             return;
 
-        using (var node = ImUtf8.TreeNode("Candidate Shaders"u8))
+        using (var node = ImUtf8.TreeNode(Loc.T("Candidate Shaders")))
         {
             if (node)
                 ImUtf8.Text(_shadersString.Span);

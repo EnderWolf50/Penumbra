@@ -245,7 +245,7 @@ public partial class MtrlTab
         ColorTableRowHighlightButton(rowIdx, disabled);
 
         ImGui.SameLine();
-        CenteredTextInRest($"Row {(rowIdx >> 1) + 1}{"AB"[rowIdx & 1]}");
+        CenteredTextInRest(Loc.F("Row {0}{1}", (rowIdx >> 1) + 1, "AB"[rowIdx & 1]));
 
         return ret;
     }
@@ -351,7 +351,7 @@ public partial class MtrlTab
         ret |= CtSphereMapIndexPicker("###SphereMapIndex"u8, default, row.SphereMapIndex, false,
             v => table[rowIdx].SphereMapIndex = v);
         ImUtf8.SameLineInner();
-        ImUtf8.Text("Sphere Map"u8);
+        ImUtf8.Text(Loc.T("Sphere Map"));
         if (dyeTable != null)
         {
             var textRectMin = ImGui.GetItemRectMin();
@@ -396,7 +396,7 @@ public partial class MtrlTab
         ret |= CtTileIndexPicker("###TileIndex"u8, default, row.TileIndex, false,
             v => table[rowIdx].TileIndex = v);
         ImUtf8.SameLineInner();
-        ImUtf8.Text("Tile"u8);
+        ImUtf8.Text(Loc.T("Tile"));
 
         ImGui.SameLine(subColWidth);
         ImGui.SetCursorScreenPos(ImGui.GetCursorScreenPos() with { Y = cursorPos.Y + (lineHeight - rightLineHeight) * 0.5f });
@@ -414,7 +414,7 @@ public partial class MtrlTab
             ImUtf8.SameLineInner();
             ImGui.SetCursorScreenPos(ImGui.GetCursorScreenPos()
               - new Vector2(0.0f, (ImGui.GetFrameHeight() + ImGui.GetStyle().ItemSpacing.Y) * 0.5f));
-            ImUtf8.Text("Tile Transform"u8);
+            ImUtf8.Text(Loc.T("Tile Transform"));
         }
 
         return ret;
@@ -592,7 +592,7 @@ public partial class MtrlTab
     private bool DrawDye(ColorDyeTable dyeTable, DyePack? dyePack, int rowIdx)
     {
         var scalarSize       = ColorTableScalarSize * UiHelpers.Scale;
-        var applyButtonWidth = ImUtf8.CalcTextSize("Apply Preview Dye"u8).X + ImGui.GetStyle().FramePadding.X * 2.0f;
+        var applyButtonWidth = ImUtf8.CalcTextSize(Loc.T("Apply Preview Dye")).X + ImGui.GetStyle().FramePadding.X * 2.0f;
         var subColWidth      = CalculateSubColumnWidth(2, applyButtonWidth);
 
         var     ret = false;
@@ -612,10 +612,10 @@ public partial class MtrlTab
         }
 
         ImUtf8.SameLineInner();
-        ImUtf8.Text("Dye Template"u8);
+        ImUtf8.Text(Loc.T("Dye Template"));
         ImGui.SameLine(ImGui.GetContentRegionAvail().X - applyButtonWidth + ImGui.GetStyle().ItemSpacing.X);
         using var dis = ImRaii.Disabled(!dyePack.HasValue);
-        if (ImUtf8.Button("Apply Preview Dye"u8))
+        if (ImUtf8.Button(Loc.T("Apply Preview Dye")))
             ret |= Mtrl.ApplyDyeToRow(_stainService.GudStmFile, [
                 _stainService.StainCombo1.CurrentSelection.Key,
                 _stainService.StainCombo2.CurrentSelection.Key,

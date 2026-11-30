@@ -39,7 +39,7 @@ public partial class MtrlTab
         if (_associatedShpk == null)
         {
             mpPrefix = MaterialParamsConstantName.Value!;
-            var fcGroup = FindOrAddGroup(Constants, "Further Constants");
+            var fcGroup = FindOrAddGroup(Constants, Loc.T("Further Constants"));
             foreach (var (constant, index) in Mtrl.ShaderPackage.Constants.WithIndex())
             {
                 var values = Mtrl.GetConstantValue<float>(constant);
@@ -75,7 +75,7 @@ public partial class MtrlTab
 
                         var editor = dkConstant.CreateEditor(_materialTemplatePickers);
                         if (editor != null)
-                            FindOrAddGroup(Constants, dkConstant.Group.Length > 0 ? dkConstant.Group : "Further Constants")
+                            FindOrAddGroup(Constants, dkConstant.Group.Length > 0 ? dkConstant.Group : Loc.T("Further Constants"))
                                 .Add((dkConstant.Label, constantIndex, offset..(offset + length), dkConstant.Description, false, editor));
                         handledElements.AddRange(offset, length);
                     }
@@ -83,7 +83,7 @@ public partial class MtrlTab
                 if (handledElements.IsFull)
                     continue;
 
-                var fcGroup = FindOrAddGroup(Constants, "Further Constants");
+                var fcGroup = FindOrAddGroup(Constants, Loc.T("Further Constants"));
                 foreach (var (start, end) in handledElements.Ranges(complement: true))
                 {
                     if (start == 0 && end == values.Length && end - start <= 16)
@@ -154,7 +154,7 @@ public partial class MtrlTab
             return false;
 
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
-        if (!ImGui.CollapsingHeader("Material Constants"))
+        if (!ImGui.CollapsingHeader(Loc.T("Material Constants")))
             return false;
 
         using var _ = ImRaii.PushId("MaterialConstants");
@@ -188,7 +188,7 @@ public partial class MtrlTab
                         : buffer[slice].ContainsAnyExcept((byte)0);
                     ImUtf8.SameLineInner();
                     if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Backspace.ToIconString(), ImGui.GetFrameHeight() * Vector2.One,
-                            "Reset this constant to its default value.\n\nHold Ctrl to unlock.", !ImGui.GetIO().KeyCtrl || !canReset, true))
+                            Loc.T("Reset this constant to its default value.\n\nHold Ctrl to unlock."), !ImGui.GetIO().KeyCtrl || !canReset, true))
                     {
                         ret = true;
                         if (defaultValue.Length > 0)

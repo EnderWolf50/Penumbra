@@ -396,7 +396,7 @@ public class MaterialExporter
     /// <remarks> Will make a loose effort to fetch common / simple textures. </remarks>
     private static MaterialBuilder BuildFallback(Material material, string name, IoNotifier notifier)
     {
-        notifier.Warning($"Unhandled shader package: {material.Mtrl.ShaderPackage.Name}");
+        notifier.Warning(Loc.F("Unhandled shader package: {0}", material.Mtrl.ShaderPackage.Name));
 
         var materialBuilder = BuildSharedBase(material, name)
             .WithMetallicRoughnessShader()

@@ -34,7 +34,7 @@ public sealed class GlobalEqpMetaDrawer(ModMetaEditor editor, MetaFileManager me
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
-        var tt     = canAdd ? "Stage this edit."u8 : "This entry is already edited."u8;
+        var tt     = canAdd ? Loc.T("Stage this edit.") : Loc.T("This entry is already edited.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier);
 
@@ -72,13 +72,13 @@ public sealed class GlobalEqpMetaDrawer(ModMetaEditor editor, MetaFileManager me
     {
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Type.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Global EQP Type"u8);
+        ImUtf8.HoverTooltip(Loc.T("Global EQP Type"));
 
         ImGui.TableNextColumn();
         if (identifier.Type.HasCondition())
         {
             ImUtf8.TextFramed($"{identifier.Condition.Id}", FrameColor);
-            ImUtf8.HoverTooltip("Conditional Model ID"u8);
+            ImUtf8.HoverTooltip(Loc.T("Conditional Model ID"));
         }
     }
 
@@ -113,6 +113,6 @@ public sealed class GlobalEqpMetaDrawer(ModMetaEditor editor, MetaFileManager me
         if (IdInput("##geqpCond"u8, unscaledWidth, identifier.Condition.Id, out var newId, 1, ushort.MaxValue,
                 identifier.Condition.Id <= 1))
             identifier = identifier with { Condition = newId };
-        ImUtf8.HoverTooltip("The Model ID for the item that should not be hidden."u8);
+        ImUtf8.HoverTooltip(Loc.T("The Model ID for the item that should not be hidden."));
     }
 }

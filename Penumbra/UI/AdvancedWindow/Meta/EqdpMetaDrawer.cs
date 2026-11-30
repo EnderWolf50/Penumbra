@@ -40,8 +40,8 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
         ImGui.TableNextColumn();
         var validRaceCode = CharacterUtilityData.EqdpIdx(Identifier.GenderRace, false) >= 0;
         var canAdd        = validRaceCode && !Editor.Contains(Identifier);
-        var tt = canAdd   ? "Stage this edit."u8 :
-            validRaceCode ? "This entry is already edited."u8 : "This combination of race and gender can not be used."u8;
+        var tt = canAdd   ? Loc.T("Stage this edit.") :
+            validRaceCode ? Loc.T("This entry is already edited.") : Loc.T("This combination of race and gender can not be used.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, disabled: !canAdd))
             Editor.Changes |= Editor.TryAdd(Identifier, Entry);
 
@@ -90,19 +90,19 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
     {
         ImGui.TableNextColumn();
         ImUtf8.TextFramed($"{identifier.SetId.Id}", FrameColor);
-        ImUtf8.HoverTooltip("Model Set ID"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Set ID"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Race.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Model Race"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Race"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Gender.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Gender"u8);
+        ImUtf8.HoverTooltip(Loc.T("Gender"));
 
         ImGui.TableNextColumn();
         ImUtf8.TextFramed(identifier.Slot.ToName(), FrameColor);
-        ImUtf8.HoverTooltip("Equip Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
     }
 
     private static bool DrawEntry(EqdpEntryInternal defaultEntry, ref EqdpEntryInternal entry, bool disabled)
@@ -140,7 +140,7 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
     public static bool DrawRace(ref EqdpIdentifier identifier, float unscaledWidth = 100)
     {
         var ret = Combos.Race("##eqdpRace", identifier.Race, out var race, unscaledWidth);
-        ImUtf8.HoverTooltip("Model Race"u8);
+        ImUtf8.HoverTooltip(Loc.T("Model Race"));
         if (ret)
             identifier = identifier with { GenderRace = Names.CombinedRace(identifier.Gender, race) };
         return ret;
@@ -149,7 +149,7 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
     public static bool DrawGender(ref EqdpIdentifier identifier, float unscaledWidth = 120)
     {
         var ret = Combos.Gender("##eqdpGender", identifier.Gender, out var gender, unscaledWidth);
-        ImUtf8.HoverTooltip("Gender"u8);
+        ImUtf8.HoverTooltip(Loc.T("Gender"));
         if (ret)
             identifier = identifier with { GenderRace = Names.CombinedRace(gender, identifier.Race) };
         return ret;
@@ -158,7 +158,7 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
     public static bool DrawEquipSlot(ref EqdpIdentifier identifier, float unscaledWidth = 100)
     {
         var ret = Combos.EqdpEquipSlot("##eqdpSlot", identifier.Slot, out var slot, unscaledWidth);
-        ImUtf8.HoverTooltip("Equip Slot"u8);
+        ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
         if (ret)
             identifier = identifier with { Slot = slot };
         return ret;

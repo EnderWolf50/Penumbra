@@ -103,7 +103,7 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
 
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ImGui.GetTextLineHeightWithSpacing() / 2);
         var isEnabled = _ephemeral.EnableResourceWatcher;
-        if (ImGui.Checkbox("Enable", ref isEnabled))
+        if (ImGui.Checkbox(Loc.T("Enable"), ref isEnabled))
         {
             _ephemeral.EnableResourceWatcher = isEnabled;
             _ephemeral.Save();
@@ -112,12 +112,12 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
         ImGui.SameLine();
         DrawMaxEntries();
         ImGui.SameLine();
-        if (ImGui.Button("Clear"))
+        if (ImGui.Button(Loc.T("Clear")))
             Clear();
 
         ImGui.SameLine();
         var onlyMatching = _ephemeral.OnlyAddMatchingResources;
-        if (ImGui.Checkbox("Store Only Matching", ref onlyMatching))
+        if (ImGui.Checkbox(Loc.T("Store Only Matching"), ref onlyMatching))
         {
             _ephemeral.OnlyAddMatchingResources = onlyMatching;
             _ephemeral.Save();
@@ -125,7 +125,7 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
 
         ImGui.SameLine();
         var writeToLog = _ephemeral.EnableResourceLogging;
-        if (ImGui.Checkbox("Write to Log", ref writeToLog))
+        if (ImGui.Checkbox(Loc.T("Write to Log"), ref writeToLog))
         {
             _ephemeral.EnableResourceLogging = writeToLog;
             _ephemeral.Save();
@@ -146,7 +146,7 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
         var       invalidRegex = _logRegex == null && _logFilter.Length > 0;
         using var color        = ImRaii.PushColor(ImGuiCol.Border, Colors.RegexWarningBorder, invalidRegex);
         using var style        = ImRaii.PushStyle(ImGuiStyleVar.FrameBorderSize, UiHelpers.Scale, invalidRegex);
-        if (ImGui.InputTextWithHint("##logFilter", "If path matches this Regex...", ref tmp, 256))
+        if (ImGui.InputTextWithHint("##logFilter", Loc.T("If path matches this Regex..."), ref tmp, 256))
             UpdateFilter(tmp, true);
     }
 
@@ -182,7 +182,7 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
     private void DrawMaxEntries()
     {
         ImGui.SetNextItemWidth(80 * UiHelpers.Scale);
-        ImGui.InputInt("Max. Entries", ref _newMaxEntries, 0, 0);
+        ImGui.InputInt(Loc.T("Max. Entries"), ref _newMaxEntries, 0, 0);
         var change = ImGui.IsItemDeactivatedAfterEdit();
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right) && ImGui.GetIO().KeyCtrl)
         {
@@ -192,7 +192,7 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
 
         var maxEntries = _config.MaxResourceWatcherRecords;
         if (maxEntries != DefaultMaxEntries && ImGui.IsItemHovered())
-            ImGui.SetTooltip($"CTRL + Right-Click to reset to default {DefaultMaxEntries}.");
+            ImGui.SetTooltip(Loc.F("CTRL + Right-Click to reset to default {0}.", DefaultMaxEntries));
 
         if (!change)
             return;
@@ -248,7 +248,7 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
 
             if (log)
             {
-                var pathString = manipulatedPath != null ? $"custom file {name2} instead of {name}" : name;
+                var pathString = manipulatedPath != null ? Loc.F("custom file {0} instead of {1}", name2, name) : name;
                 Penumbra.Log.Information(
                     $"[ResourceLoader] [LOAD] [{handle->FileType}] Loaded {pathString} to 0x{(ulong)handle:X} using collection {data.ModCollection.Identity.AnonymizedName} for {Name(data, "no associated object.")} (Refcount {handle->RefCount}) ");
             }

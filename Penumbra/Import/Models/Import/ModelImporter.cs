@@ -140,7 +140,7 @@ public partial class ModelImporter(ModelRoot model, IoNotifier notifier)
         var vertexOffset  = _vertexBuffer.Count;
         var indexOffset   = _indices.Count;
 
-        var mesh           = MeshImporter.Import(subMeshNodes, notifier.WithContext($"Mesh {index}"));
+        var mesh           = MeshImporter.Import(subMeshNodes, notifier.WithContext(Loc.F("Mesh {0}", index)));
         var meshStartIndex = (uint)(mesh.MeshStruct.StartIndex + indexOffset);
 
         var materialIndex = mesh.Material != null
@@ -201,7 +201,7 @@ public partial class ModelImporter(ModelRoot model, IoNotifier notifier)
         // group, so a failure on any of them will be a failure on it.
         if (_shapeValues.Count > ushort.MaxValue)
             throw notifier.Exception(
-                $"Importing this file would require more than the maximum of {ushort.MaxValue} shape values.\nTry removing or applying shape keys that do not need to be changed at runtime in-game.");
+                Loc.F("Importing this file would require more than the maximum of {0} shape values.\nTry removing or applying shape keys that do not need to be changed at runtime in-game.", ushort.MaxValue));
     }
 
     private ushort GetMaterialIndex(string materialName)
@@ -237,7 +237,7 @@ public partial class ModelImporter(ModelRoot model, IoNotifier notifier)
         }
 
         if (boneIndices.Count > BoneLimit)
-            throw notifier.Exception($"XIV does not support meshes weighted to a total of more than {BoneLimit} bones.");
+            throw notifier.Exception(Loc.F("XIV does not support meshes weighted to a total of more than {0} bones.", BoneLimit));
 
         var boneIndicesArray = new ushort[BoneLimit];
         boneIndices.CopyTo(boneIndicesArray);

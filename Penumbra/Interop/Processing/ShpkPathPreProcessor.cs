@@ -73,9 +73,9 @@ public sealed class ShpkPathPreProcessor(ResourceManagerService resourceManager,
     private static string WarningMessageComplement(SanityCheckResult result)
         => result switch
         {
-            SanityCheckResult.IoError  => "Cannot read the modded file.",
-            SanityCheckResult.NotFound => "The modded file does not exist.",
-            SanityCheckResult.Obsolete => "This mod is not compatible with Dawntrail post patch 7.2. Get an updated version, if possible, or disable it.",
+            SanityCheckResult.IoError  => Loc.T("Cannot read the modded file."),
+            SanityCheckResult.NotFound => Loc.T("The modded file does not exist."),
+            SanityCheckResult.Obsolete => Loc.T("This mod is not compatible with Dawntrail post patch 7.2. Get an updated version, if possible, or disable it."),
             _                          => string.Empty,
         };
 

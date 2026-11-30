@@ -65,13 +65,13 @@ public class ResourceTreeViewer(
         if (!_task.IsCompleted)
         {
             ImGui.NewLine();
-            ImGui.TextUnformatted("Calculating character list...");
+            ImGui.TextUnformatted(Loc.T("Calculating character list..."));
         }
         else if (_task.Exception != null)
         {
             ImGui.NewLine();
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.RegexWarningBorder);
-            ImGui.TextUnformatted($"Error during calculation of character list:\n\n{_task.Exception}");
+            ImGui.TextUnformatted(Loc.F("Error during calculation of character list:\n\n{0}", _task.Exception));
         }
         else if (_task.IsCompletedSuccessfully)
         {
@@ -90,7 +90,7 @@ public class ResourceTreeViewer(
                     {
                         using var _ = ImRaii.PushFont(UiBuilder.MonoFont);
                         ImGuiUtil.HoverTooltip(
-                            $"Object Index:        {tree.GameObjectIndex}\nObject Address:      0x{tree.GameObjectAddress:X16}\nDraw Object Address: 0x{tree.DrawObjectAddress:X16}");
+                            Loc.F("Object Index:        {0}\nObject Address:      0x{1:X16}\nDraw Object Address: 0x{2:X16}", tree.GameObjectIndex, tree.GameObjectAddress, tree.DrawObjectAddress));
                     }
 
                     if (!isOpen)
@@ -99,10 +99,10 @@ public class ResourceTreeViewer(
 
                 using var id = ImRaii.PushId(index);
 
-                ImUtf8.TextFrameAligned($"Collection: {(incognito.IncognitoMode ? tree.AnonymizedCollectionName : tree.CollectionName)}");
+                ImUtf8.TextFrameAligned(Loc.F("Collection: {0}", (incognito.IncognitoMode ? tree.AnonymizedCollectionName : tree.CollectionName)));
                 ImGui.SameLine();
-                if (ImUtf8.ButtonEx("Export Character Pack"u8,
-                        "Note that this recomputes the current data of the actor if it still exists, and does not use the cached data."u8))
+                if (ImUtf8.ButtonEx(Loc.T("Export Character Pack"),
+                        Loc.T("Note that this recomputes the current data of the actor if it still exists, and does not use the cached data.")))
                 {
                     pcpService.CreatePcp((ObjectIndex)tree.GameObjectIndex, _note).ContinueWith(t =>
                     {
@@ -119,7 +119,7 @@ public class ResourceTreeViewer(
 
                 ImUtf8.SameLineInner();
                 ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                ImUtf8.InputText("##note"u8, ref _note, "Export note..."u8);
+                ImUtf8.InputText("##note"u8, ref _note, Loc.T("Export note..."));
 
 
                 using var table = ImRaii.Table("##ResourceTree", 4,
@@ -128,8 +128,8 @@ public class ResourceTreeViewer(
                     continue;
 
                 ImGui.TableSetupColumn(string.Empty,  ImGuiTableColumnFlags.WidthStretch, 0.2f);
-                ImGui.TableSetupColumn("Game Path",   ImGuiTableColumnFlags.WidthStretch, 0.3f);
-                ImGui.TableSetupColumn("Actual Path", ImGuiTableColumnFlags.WidthStretch, 0.5f);
+                ImGui.TableSetupColumn(Loc.T("Game Path"),   ImGuiTableColumnFlags.WidthStretch, 0.3f);
+                ImGui.TableSetupColumn(Loc.T("Actual Path"), ImGuiTableColumnFlags.WidthStretch, 0.5f);
                 ImGui.TableSetupColumn(string.Empty, ImGuiTableColumnFlags.WidthFixed,
                     actionCapacity * 3 * ImGuiHelpers.GlobalScale + (actionCapacity + 1) * ImGui.GetFrameHeight());
                 ImGui.TableHeadersRow();
@@ -147,12 +147,12 @@ public class ResourceTreeViewer(
         using var style = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudOrange);
 
         ImUtf8.TextWrapped(
-            "Dalamud is reporting your FFXIV installation has modified game files. Any mods installed through TexTools will produce this message."u8);
-        ImUtf8.TextWrapped("Penumbra and some other plugins assume your FFXIV installation is unmodified in order to work."u8);
+            Loc.T("Dalamud is reporting your FFXIV installation has modified game files. Any mods installed through TexTools will produce this message."));
+        ImUtf8.TextWrapped(Loc.T("Penumbra and some other plugins assume your FFXIV installation is unmodified in order to work."));
         ImUtf8.TextWrapped(
-            "Data displayed here may be inaccurate because of this, which, in turn, can break functionality relying on it, such as Character Pack exports/imports, or mod synchronization functions provided by other plugins."u8);
+            Loc.T("Data displayed here may be inaccurate because of this, which, in turn, can break functionality relying on it, such as Character Pack exports/imports, or mod synchronization functions provided by other plugins."));
         ImUtf8.TextWrapped(
-            "Exit the game, open XIVLauncher, click the arrow next to Log In and select \"repair game files\" to resolve this issue. Afterwards, do not install any mods with TexTools. Your plugin configurations will remain, as will mods enabled in Penumbra."u8);
+            Loc.T("Exit the game, open XIVLauncher, click the arrow next to Log In and select \"repair game files\" to resolve this issue. Afterwards, do not install any mods with TexTools. Your plugin configurations will remain, as will mods enabled in Penumbra."));
 
         ImGui.Separator();
     }
@@ -162,7 +162,7 @@ public class ResourceTreeViewer(
         var yOffset = (ChangedItemDrawer.TypeFilterIconSize.Y - ImGui.GetFrameHeight()) / 2f;
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + yOffset);
 
-        if (ImGui.Button("Refresh Character List"))
+        if (ImGui.Button(Loc.T("Refresh Character List")))
             _task = RefreshCharacterList();
 
         var checkSpacing = ImGui.GetStyle().ItemInnerSpacing.X;
@@ -194,10 +194,10 @@ public class ResourceTreeViewer(
 
         var fieldWidth = (ImGui.GetContentRegionAvail().X - checkSpacing * 2.0f - ImGui.GetFrameHeightWithSpacing()) / 2.0f;
         ImGui.SetNextItemWidth(fieldWidth);
-        filterChanged |= ImGui.InputTextWithHint("##TreeNameFilter", "Filter by Character/Entity Name...", ref _nameFilter, 128);
+        filterChanged |= ImGui.InputTextWithHint("##TreeNameFilter", Loc.T("Filter by Character/Entity Name..."), ref _nameFilter, 128);
         ImGui.SameLine(0, checkSpacing);
         ImGui.SetNextItemWidth(fieldWidth);
-        filterChanged |= ImGui.InputTextWithHint("##NodeFilter", "Filter by Item/Part Name or Path...", ref _nodeFilter, 128);
+        filterChanged |= ImGui.InputTextWithHint("##NodeFilter", Loc.T("Filter by Item/Part Name or Path..."), ref _nodeFilter, 128);
         ImGui.SameLine(0, checkSpacing);
         incognito.DrawToggle(ImGui.GetFrameHeightWithSpacing());
 
@@ -286,7 +286,7 @@ public class ResourceTreeViewer(
                 {
                     using var _ = ImRaii.PushFont(UiBuilder.MonoFont);
                     ImGuiUtil.HoverTooltip(
-                        $"Resource Type:   {resourceNode.Type}\nObject Address:  0x{resourceNode.ObjectAddress:X16}\nResource Handle: 0x{resourceNode.ResourceHandle:X16}\nLength:          0x{resourceNode.Length:X16}");
+                        Loc.F("Resource Type:   {0}\nObject Address:  0x{1:X16}\nResource Handle: 0x{2:X16}\nLength:          0x{3:X16}", resourceNode.Type, resourceNode.ObjectAddress, resourceNode.ResourceHandle, resourceNode.Length));
                 }
             }
 
@@ -294,16 +294,16 @@ public class ResourceTreeViewer(
             var hasGamePaths = resourceNode.PossibleGamePaths.Length > 0;
             ImGui.Selectable(resourceNode.PossibleGamePaths.Length switch
             {
-                0 => "(none)",
+                0 => Loc.T("(none)"),
                 1 => resourceNode.GamePath.ToString(),
-                _ => "(multiple)",
+                _ => Loc.T("(multiple)"),
             }, false, hasGamePaths ? 0 : ImGuiSelectableFlags.Disabled, new Vector2(ImGui.GetContentRegionAvail().X, frameHeight));
             if (hasGamePaths)
             {
                 var allPaths = string.Join('\n', resourceNode.PossibleGamePaths);
                 if (ImGui.IsItemClicked())
                     ImGui.SetClipboardText(allPaths);
-                ImGuiUtil.HoverTooltip($"{allPaths}\n\nClick to copy to clipboard.");
+                ImGuiUtil.HoverTooltip(Loc.F("{0}\n\nClick to copy to clipboard.", allPaths));
             }
 
             ImGui.TableNextColumn();
@@ -349,7 +349,7 @@ public class ResourceTreeViewer(
                     communicator.SelectTab.Invoke(TabType.Mods, mod);
 
                 ImGuiUtil.HoverTooltip(
-                    $"{resourceNode.FullPath.ToPath()}\n\nClick to copy to clipboard.{(hasMod ? "\nControl + Right-Click to jump to mod." : string.Empty)}{GetAdditionalDataSuffix(resourceNode.AdditionalData)}");
+                    Loc.F("{0}\n\nClick to copy to clipboard.{1}{2}", resourceNode.FullPath.ToPath(), (hasMod ? Loc.T("\nControl + Right-Click to jump to mod.") : string.Empty), GetAdditionalDataSuffix(resourceNode.AdditionalData)));
             }
             else
             {
@@ -373,7 +373,7 @@ public class ResourceTreeViewer(
         return;
 
         string GetAdditionalDataSuffix(CiByteString data)
-            => !debugMode || data.IsEmpty ? string.Empty : $"\n\nAdditional Data: {data}";
+            => !debugMode || data.IsEmpty ? string.Empty : Loc.F("\n\nAdditional Data: {0}", data);
 
         NodeVisibility GetNodeVisibility(nint nodePathHash, ResourceNode node, ChangedItemIconFlag parentFilterIcon)
         {
@@ -436,7 +436,7 @@ public class ResourceTreeViewer(
                 _writableCache.Add(resourceNode.FullPath, writable);
             }
             
-            if (ImUtf8.IconButton(FontAwesomeIcon.Save, "Export this file."u8, buttonSize,
+            if (ImUtf8.IconButton(FontAwesomeIcon.Save, Loc.T("Export this file."), buttonSize,
                     resourceNode.FullPath.FullName.Length is 0 || writable is null))
             {
                 var fullPathStr = resourceNode.FullPath.FullName;
@@ -475,10 +475,10 @@ public class ResourceTreeViewer(
     private static string GetPathStatusDescription(ResourceNode.PathStatus status)
         => status switch
         {
-            ResourceNode.PathStatus.External => "The actual path to this file is unavailable, because it is managed by external tools.",
+            ResourceNode.PathStatus.External => Loc.T("The actual path to this file is unavailable, because it is managed by external tools."),
             ResourceNode.PathStatus.NonExistent =>
-                "The actual path to this file is unavailable, because it seems to have been moved or deleted since it was loaded.",
-            _ => "The actual path to this file is unavailable.",
+                Loc.T("The actual path to this file is unavailable, because it seems to have been moved or deleted since it was loaded."),
+            _ => Loc.T("The actual path to this file is unavailable."),
         };
 
     [Flags]
@@ -511,10 +511,10 @@ public class ResourceTreeViewer(
     private static string CategoryFilterDescription(TreeCategory category)
         => category switch
         {
-            TreeCategory.LocalPlayer  => "Show you and what you own (mount, minion, accessory, pets and so on).",
-            TreeCategory.Player       => "Show other players and what they own.",
-            TreeCategory.Networked    => "Show non-player entities handled by the game server.",
-            TreeCategory.NonNetworked => "Show non-player entities handled locally.",
+            TreeCategory.LocalPlayer  => Loc.T("Show you and what you own (mount, minion, accessory, pets and so on)."),
+            TreeCategory.Player       => Loc.T("Show other players and what they own."),
+            TreeCategory.Networked    => Loc.T("Show non-player entities handled by the game server."),
+            TreeCategory.NonNetworked => Loc.T("Show non-player entities handled locally."),
             _                         => throw new ArgumentException(),
         };
 

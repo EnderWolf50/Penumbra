@@ -80,7 +80,7 @@ public class VertexAttribute
     public static VertexAttribute Position(Accessors accessors, IEnumerable<Accessors> morphAccessors, IoNotifier notifier)
     {
         if (!accessors.TryGetValue("POSITION", out var accessor))
-            throw notifier.Exception("Meshes must contain a POSITION attribute.");
+            throw notifier.Exception(Loc.T("Meshes must contain a POSITION attribute."));
 
         var element = new MdlStructs.VertexElement()
         {
@@ -126,12 +126,12 @@ public class VertexAttribute
             return null;
 
         if (!accessors.ContainsKey("JOINTS_0"))
-            throw notifier.Exception("Mesh contained WEIGHTS_0 attribute but no corresponding JOINTS_0 attribute.");
+            throw notifier.Exception(Loc.T("Mesh contained WEIGHTS_0 attribute but no corresponding JOINTS_0 attribute."));
 
         if (accessors.TryGetValue("WEIGHTS_1", out var weights1Accessor))
         {
             if (!accessors.ContainsKey("JOINTS_1"))
-                throw notifier.Exception("Mesh contained WEIGHTS_1 attribute but no corresponding JOINTS_1 attribute.");
+                throw notifier.Exception(Loc.T("Mesh contained WEIGHTS_1 attribute but no corresponding JOINTS_1 attribute."));
         }
 
         var element = new MdlStructs.VertexElement()
@@ -188,10 +188,10 @@ public class VertexAttribute
             return null;
 
         if (!accessors.TryGetValue("WEIGHTS_0", out var weights0Accessor))
-            throw notifier.Exception("Mesh contained JOINTS_0 attribute but no corresponding WEIGHTS_0 attribute.");
+            throw notifier.Exception(Loc.T("Mesh contained JOINTS_0 attribute but no corresponding WEIGHTS_0 attribute."));
 
         if (boneMap == null)
-            throw notifier.Exception("Mesh contained JOINTS_0 attribute but no bone mapping was created.");
+            throw notifier.Exception(Loc.T("Mesh contained JOINTS_0 attribute but no bone mapping was created."));
 
         var joints0       = joints0Accessor.AsVector4Array();
         var weights0      = weights0Accessor.AsVector4Array();
@@ -313,7 +313,7 @@ public class VertexAttribute
     {
         if (!accessors.TryGetValue("NORMAL", out var normalAccessor))
         {
-            notifier.Warning("Normals are required to facilitate import or calculation of tangents.");
+            notifier.Warning(Loc.T("Normals are required to facilitate import or calculation of tangents."));
             return null;
         }
 
@@ -324,7 +324,7 @@ public class VertexAttribute
 
         if (tangents == null)
         {
-            notifier.Warning("No tangents available for sub-mesh. This could lead to incorrect lighting, or mismatched vertex attributes.");
+            notifier.Warning(Loc.T("No tangents available for sub-mesh. This could lead to incorrect lighting, or mismatched vertex attributes."));
             return null;
         }
 
@@ -386,7 +386,7 @@ public class VertexAttribute
         var uvs       = uvAccessor.AsVector2Array();
 
         notifier.Warning(
-            "Calculating tangents, this may result in degraded light interaction. For best results, ensure tangents are caculated or retained during export from 3D modelling tools.");
+            Loc.T("Calculating tangents, this may result in degraded light interaction. For best results, ensure tangents are caculated or retained during export from 3D modelling tools."));
 
         var vertexCount = positions.Count;
 

@@ -26,7 +26,7 @@ public partial class MtrlTab
             return false;
 
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
-        if (!ImUtf8.CollapsingHeader("Color Table"u8, ImGuiTreeNodeFlags.DefaultOpen))
+        if (!ImUtf8.CollapsingHeader(Loc.T("Color Table"), ImGuiTreeNodeFlags.DefaultOpen))
             return false;
 
         ColorTableCopyAllClipboardButton();
@@ -65,7 +65,7 @@ public partial class MtrlTab
         if (Mtrl.Table == null)
             return;
 
-        if (!ImUtf8.Button("Export All Rows to Clipboard"u8, ImGuiHelpers.ScaledVector2(200, 0)))
+        if (!ImUtf8.Button(Loc.T("Export All Rows to Clipboard"), ImGuiHelpers.ScaledVector2(200, 0)))
             return;
 
         try
@@ -91,9 +91,9 @@ public partial class MtrlTab
         var (dyeId1, (name1, dyeColor1, gloss1)) = _stainService.StainCombo1.CurrentSelection;
         var (dyeId2, (name2, dyeColor2, gloss2)) = _stainService.StainCombo2.CurrentSelection;
         var tt = dyeId1 == 0 && dyeId2 == 0
-            ? "Select a preview dye first."u8
-            : "Apply all preview values corresponding to the dye template and chosen dye where dyeing is enabled."u8;
-        if (ImUtf8.ButtonEx("Apply Preview Dye"u8, tt, disabled: disabled || dyeId1 == 0 && dyeId2 == 0))
+            ? Loc.T("Select a preview dye first.")
+            : Loc.T("Apply all preview values corresponding to the dye template and chosen dye where dyeing is enabled.");
+        if (ImUtf8.ButtonEx(Loc.T("Apply Preview Dye"), tt, disabled: disabled || dyeId1 == 0 && dyeId2 == 0))
         {
             var ret = false;
             if (Mtrl.DyeTable != null)
@@ -108,11 +108,11 @@ public partial class MtrlTab
         }
 
         ImGui.SameLine();
-        var label = dyeId1 == 0 ? "Preview Dye 1###previewDye1" : $"{name1} (Preview 1)###previewDye1";
+        var label = dyeId1 == 0 ? Loc.T("Preview Dye 1###previewDye1") : Loc.F("{0} (Preview 1)###previewDye1", name1);
         if (_stainService.StainCombo1.Draw(label, dyeColor1, string.Empty, true, gloss1))
             UpdateColorTablePreview();
         ImGui.SameLine();
-        label = dyeId2 == 0 ? "Preview Dye 2###previewDye2" : $"{name2} (Preview 2)###previewDye2";
+        label = dyeId2 == 0 ? Loc.T("Preview Dye 2###previewDye2") : Loc.F("{0} (Preview 2)###previewDye2", name2);
         if (_stainService.StainCombo2.Draw(label, dyeColor2, string.Empty, true, gloss2))
             UpdateColorTablePreview();
         return false;
@@ -123,7 +123,7 @@ public partial class MtrlTab
         if (Mtrl.Table == null)
             return false;
 
-        if (!ImUtf8.ButtonEx("Import All Rows from Clipboard"u8, ImGuiHelpers.ScaledVector2(200, 0), disabled))
+        if (!ImUtf8.ButtonEx(Loc.T("Import All Rows from Clipboard"), ImGuiHelpers.ScaledVector2(200, 0), disabled))
             return false;
 
         try
@@ -154,7 +154,7 @@ public partial class MtrlTab
         if (Mtrl.Table == null)
             return;
 
-        if (!ImUtf8.IconButton(FontAwesomeIcon.Clipboard, "Export this row to your clipboard."u8,
+        if (!ImUtf8.IconButton(FontAwesomeIcon.Clipboard, Loc.T("Export this row to your clipboard."),
                 ImGui.GetFrameHeight() * Vector2.One))
             return;
 
@@ -179,7 +179,7 @@ public partial class MtrlTab
     private bool ColorTableDyeableCheckbox()
     {
         var dyeable = Mtrl.DyeTable != null;
-        var ret     = ImUtf8.Checkbox("Dyeable"u8, ref dyeable);
+        var ret     = ImUtf8.Checkbox(Loc.T("Dyeable"), ref dyeable);
 
         if (ret)
         {
@@ -203,7 +203,7 @@ public partial class MtrlTab
             return false;
 
         if (ImUtf8.IconButton(FontAwesomeIcon.Paste,
-                "Import an exported row from your clipboard onto this row.\n\nRight-Click for more options."u8,
+                Loc.T("Import an exported row from your clipboard onto this row.\n\nRight-Click for more options."),
                 ImGui.GetFrameHeight() * Vector2.One, disabled))
             try
             {
@@ -242,13 +242,13 @@ public partial class MtrlTab
 
         IColorTable.ValueTypes    copy    = 0;
         IColorDyeTable.ValueTypes dyeCopy = 0;
-        if (ImUtf8.Selectable("Import Colors Only"u8))
+        if (ImUtf8.Selectable(Loc.T("Import Colors Only")))
         {
             copy    = IColorTable.ValueTypes.Colors;
             dyeCopy = IColorDyeTable.ValueTypes.Colors;
         }
 
-        if (ImUtf8.Selectable("Import Other Values Only"u8))
+        if (ImUtf8.Selectable(Loc.T("Import Other Values Only")))
         {
             copy    = ~IColorTable.ValueTypes.Colors;
             dyeCopy = ~IColorDyeTable.ValueTypes.Colors;
@@ -281,7 +281,7 @@ public partial class MtrlTab
     private void ColorTablePairHighlightButton(int pairIdx, bool disabled)
     {
         ImUtf8.IconButton(FontAwesomeIcon.Crosshairs,
-            "Highlight this pair of rows on your character, if possible.\n\nHighlight colors can be configured in Penumbra's settings."u8,
+            Loc.T("Highlight this pair of rows on your character, if possible.\n\nHighlight colors can be configured in Penumbra's settings."),
             ImGui.GetFrameHeight() * Vector2.One, disabled || _colorTablePreviewers.Count == 0);
 
         if (ImGui.IsItemHovered())
@@ -293,7 +293,7 @@ public partial class MtrlTab
     private void ColorTableRowHighlightButton(int rowIdx, bool disabled)
     {
         ImUtf8.IconButton(FontAwesomeIcon.Crosshairs,
-            "Highlight this row on your character, if possible.\n\nHighlight colors can be configured in Penumbra's settings."u8,
+            Loc.T("Highlight this row on your character, if possible.\n\nHighlight colors can be configured in Penumbra's settings."),
             ImGui.GetFrameHeight() * Vector2.One, disabled || _colorTablePreviewers.Count == 0);
 
         if (ImGui.IsItemHovered())

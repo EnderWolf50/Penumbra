@@ -59,13 +59,13 @@ public class FileEditor<T>(
     private void RedrawOnSaveBox()
     {
         var redraw = config.Ephemeral.ForceRedrawOnFileChange;
-        if (ImGui.Checkbox("Redraw on Save", ref redraw))
+        if (ImGui.Checkbox(Loc.T("Redraw on Save"), ref redraw))
         {
             config.Ephemeral.ForceRedrawOnFileChange = redraw;
             config.Ephemeral.Save();
         }
 
-        ImGuiUtil.HoverTooltip("Force a redraw of your player character whenever you save a file here.");
+        ImGuiUtil.HoverTooltip(Loc.T("Force a redraw of your player character whenever you save a file here."));
     }
 
     public void Dispose()
@@ -96,7 +96,7 @@ public class FileEditor<T>(
     {
         using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing with { X = UiHelpers.ScaleX3 });
         ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X - 2 * (UiHelpers.ScaleX3 + ImGui.GetFrameHeight()));
-        ImGui.InputTextWithHint("##defaultInput", "Input game path to compare...", ref _defaultPath, Utf8GamePath.MaxGamePathLength);
+        ImGui.InputTextWithHint("##defaultInput", Loc.T("Input game path to compare..."), ref _defaultPath, Utf8GamePath.MaxGamePathLength);
         _inInput = ImGui.IsItemActive();
         if (ImGui.IsItemDeactivatedAfterEdit() && _defaultPath.Length > 0)
         {
@@ -127,7 +127,7 @@ public class FileEditor<T>(
         }
 
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Save.ToIconString(), new Vector2(ImGui.GetFrameHeight()), "Export this file.",
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Save.ToIconString(), new Vector2(ImGui.GetFrameHeight()), Loc.T("Export this file."),
                 _defaultFile == null, true))
             fileDialog.OpenSavePicker($"Export {_defaultPath} to...", fileType, Path.GetFileNameWithoutExtension(_defaultPath), fileType,
                 (success, name) =>
@@ -149,7 +149,7 @@ public class FileEditor<T>(
             ModEditWindow.QuickImportAction.Prepare(owner, _isDefaultPathUtf8Valid ? _defaultPathUtf8 : Utf8GamePath.Empty, _defaultFile);
         ImGui.SameLine();
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.FileImport.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-                $"Add a copy of this file to {_quickImport.OptionName}.", !_quickImport.CanExecute, true))
+                Loc.F("Add a copy of this file to {0}.", _quickImport.OptionName), !_quickImport.CanExecute, true))
         {
             try
             {
@@ -175,7 +175,7 @@ public class FileEditor<T>(
 
     private void DrawFileSelectCombo()
     {
-        if (_combo.Draw("##fileSelect", _currentPath?.RelPath.ToString() ?? $"Select {fileType} File...", string.Empty,
+        if (_combo.Draw("##fileSelect", _currentPath?.RelPath.ToString() ?? Loc.F("Select {0} File...", fileType), string.Empty,
                 ImGui.GetContentRegionAvail().X, ImGui.GetTextLineHeight())
          && _combo.CurrentSelection != null)
             UpdateCurrentFile(_combo.CurrentSelection);
@@ -207,8 +207,8 @@ public class FileEditor<T>(
     private void SaveButton()
     {
         var canSave = _changed && _currentFile is { Valid: true };
-        if (ImGuiUtil.DrawDisabledButton("Save to File", Vector2.Zero,
-                $"Save the selected {fileType} file with all changes applied. This is not revertible.", !canSave))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Save to File"), Vector2.Zero,
+                Loc.F("Save the selected {0} file with all changes applied. This is not revertible.", fileType), !canSave))
             SaveFile();
     }
 
@@ -222,8 +222,8 @@ public class FileEditor<T>(
 
     private void ResetButton()
     {
-        if (ImGuiUtil.DrawDisabledButton("Reset Changes", Vector2.Zero,
-                $"Reset all changes made to the {fileType} file.", !_changed))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Reset Changes"), Vector2.Zero,
+                Loc.F("Reset all changes made to the {0} file.", fileType), !_changed))
         {
             var tmp = _currentPath;
             _currentPath = null;
@@ -241,7 +241,7 @@ public class FileEditor<T>(
         {
             if (_currentFile == null)
             {
-                ImGui.TextUnformatted($"Could not parse selected {fileType} file.");
+                ImGui.TextUnformatted(Loc.F("Could not parse selected {0} file.", fileType));
                 if (_currentException != null)
                 {
                     using var tab = ImRaii.PushIndent();
@@ -261,13 +261,13 @@ public class FileEditor<T>(
             {
                 ImGui.NewLine();
                 ImGui.NewLine();
-                ImGui.TextUnformatted($"Preview of {_defaultPath}:");
+                ImGui.TextUnformatted(Loc.F("Preview of {0}:", _defaultPath));
                 ImGui.Separator();
             }
 
             if (_defaultFile == null)
             {
-                ImGui.TextUnformatted($"Could not parse provided {fileType} game file:\n");
+                ImGui.TextUnformatted(Loc.F("Could not parse provided {0} game file:\n", fileType));
                 if (_defaultException != null)
                 {
                     using var tab = ImRaii.PushIndent();
@@ -302,7 +302,7 @@ public class FileEditor<T>(
             if (ImGui.IsItemHovered())
             {
                 using var tt = ImRaii.Tooltip();
-                ImGui.TextUnformatted("All Game Paths");
+                ImGui.TextUnformatted(Loc.T("All Game Paths"));
                 ImGui.Separator();
                 using var t = ImRaii.Table("##Tooltip", 2, ImGuiTableFlags.SizingFixedFit);
                 foreach (var (option, gamePath) in file.SubModUsage)

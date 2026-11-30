@@ -18,21 +18,21 @@ public partial class ModEditWindow
 
     private void DrawMetaTab()
     {
-        using var tab = ImUtf8.TabItem("Meta Manipulations"u8);
+        using var tab = ImUtf8.TabItem(Loc.T("Meta Manipulations"));
         if (!tab)
             return;
 
         DrawOptionSelectHeader();
 
         var setsEqual = !_editor.MetaEditor.Changes;
-        var tt        = setsEqual ? "No changes staged."u8 : "Apply the currently staged changes to the option."u8;
+        var tt        = setsEqual ? Loc.T("No changes staged.") : Loc.T("Apply the currently staged changes to the option.");
         ImGui.NewLine();
-        if (ImUtf8.ButtonEx("Apply Changes"u8, tt, Vector2.Zero, setsEqual))
+        if (ImUtf8.ButtonEx(Loc.T("Apply Changes"), tt, Vector2.Zero, setsEqual))
             _editor.MetaEditor.Apply(_editor.Option!);
 
         ImGui.SameLine();
-        tt = setsEqual ? "No changes staged."u8 : "Revert all currently staged changes."u8;
-        if (ImUtf8.ButtonEx("Revert Changes"u8, tt, Vector2.Zero, setsEqual))
+        tt = setsEqual ? Loc.T("No changes staged.") : Loc.T("Revert all currently staged changes.");
+        if (ImUtf8.ButtonEx(Loc.T("Revert Changes"), tt, Vector2.Zero, setsEqual))
             _editor.MetaEditor.Load(_editor.Mod!, _editor.Option!);
 
         ImGui.SameLine();
@@ -40,12 +40,12 @@ public partial class ModEditWindow
         ImGui.SameLine();
         SetFromClipboardButton();
         ImGui.SameLine();
-        CopyToClipboardButton("Copy all current manipulations to clipboard.", _iconSize, _editor.MetaEditor);
+        CopyToClipboardButton(Loc.T("Copy all current manipulations to clipboard."), _iconSize, _editor.MetaEditor);
         ImGui.SameLine();
-        if (ImUtf8.Button("Write as TexTools Files"u8))
+        if (ImUtf8.Button(Loc.T("Write as TexTools Files")))
             _metaFileManager.WriteAllTexToolsMeta(Mod!);
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Remove All Default-Values"u8, "Delete any entries from all lists that set the value to its default value."u8))
+        if (ImUtf8.ButtonEx(Loc.T("Remove All Default-Values"), Loc.T("Delete any entries from all lists that set the value to its default value.")))
             _editor.MetaEditor.DeleteDefaultValues();
         ImGui.SameLine();
         DrawAtchDragDrop();
@@ -74,16 +74,16 @@ public partial class ModEditWindow
             if (gr is GenderRace.Unknown)
                 return false;
 
-            ImUtf8.Text($"Dragging .atch for {gr.ToName()}...");
+            ImUtf8.Text(Loc.F("Dragging .atch for {0}...", gr.ToName()));
             return true;
         });
         var hasAtch = _editor.Files.Atch.Count > 0;
-        if (ImUtf8.ButtonEx("Import .atch"u8,
+        if (ImUtf8.ButtonEx(Loc.T("Import .atch"),
                 _dragDropManager.IsDragging
-                    ? ""u8
+                    ? string.Empty
                     : hasAtch
-                        ? "Drag a .atch file containing its race code in the path here to import its values.\n\nClick to select an .atch file from the mod."u8
-                        : "Drag a .atch file containing its race code in the path here to import its values."u8, default,
+                        ? Loc.T("Drag a .atch file containing its race code in the path here to import its values.\n\nClick to select an .atch file from the mod.")
+                        : Loc.T("Drag a .atch file containing its race code in the path here to import its values."), default,
                 !_dragDropManager.IsDragging && !hasAtch)
          && hasAtch)
             ImUtf8.OpenPopup("##atchPopup"u8);
@@ -139,7 +139,7 @@ public partial class ModEditWindow
         if (otherOptionData.TotalCount <= 0)
             return;
 
-        var text = $"{otherOptionData.TotalCount} Edits in other Options";
+        var text = Loc.F("{0} Edits in other Options", otherOptionData.TotalCount);
         var size = ImGui.CalcTextSize(text).X;
         ImGui.SetCursorPos(new Vector2(ImGui.GetContentRegionAvail().X - size, oldPos + ImGui.GetStyle().FramePadding.Y));
         ImGuiUtil.TextColored(ColorId.RedundantAssignment.Value() | 0xFF000000, text);
@@ -165,7 +165,7 @@ public partial class ModEditWindow
 
     private void AddFromClipboardButton()
     {
-        if (ImUtf8.Button("Add from Clipboard"u8))
+        if (ImUtf8.Button(Loc.T("Add from Clipboard")))
         {
             var clipboard = ImGuiUtil.GetClipboardText();
 
@@ -177,12 +177,12 @@ public partial class ModEditWindow
         }
 
         ImUtf8.HoverTooltip(
-            "Try to add meta manipulations currently stored in the clipboard to the current manipulations.\nOverwrites already existing manipulations."u8);
+            Loc.T("Try to add meta manipulations currently stored in the clipboard to the current manipulations.\nOverwrites already existing manipulations."));
     }
 
     private void SetFromClipboardButton()
     {
-        if (ImUtf8.Button("Set from Clipboard"u8))
+        if (ImUtf8.Button(Loc.T("Set from Clipboard")))
         {
             var clipboard = ImGuiUtil.GetClipboardText();
             if (MetaApi.ConvertManips(clipboard, out var manips, out _))
@@ -193,6 +193,6 @@ public partial class ModEditWindow
         }
 
         ImUtf8.HoverTooltip(
-            "Try to set the current meta manipulations to the set currently stored in the clipboard.\nRemoves all other manipulations."u8);
+            Loc.T("Try to set the current meta manipulations to the set currently stored in the clipboard.\nRemoves all other manipulations."));
     }
 }

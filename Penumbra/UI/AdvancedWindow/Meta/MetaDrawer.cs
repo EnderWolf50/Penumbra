@@ -149,7 +149,7 @@ public abstract class MetaDrawer<TIdentifier, TEntry>(ModMetaEditor editor, Meta
         CopyToClipboardButton("Copy this manipulation to clipboard."u8, new Lazy<JToken?>(() => new JArray { MetaDictionary.Serialize(identifier, entry)! }));
 
         ImGui.TableNextColumn();
-        if (ImUtf8.IconButton(FontAwesomeIcon.Trash, "Delete this meta manipulation."u8))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Trash, Loc.T("Delete this meta manipulation."), default))
             Editor.Changes |= Editor.Remove(identifier);
     }
 

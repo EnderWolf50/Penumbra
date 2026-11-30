@@ -17,19 +17,19 @@ internal sealed class ResourceWatcherTable : Table<Record>
     public ResourceWatcherTable(EphemeralConfig config, IReadOnlyCollection<Record> records)
         : base("##records",
             records,
-            new PathColumn { Label                     = "Path" },
-            new RecordTypeColumn(config) { Label       = "Record" },
-            new CollectionColumn { Label               = "Collection" },
-            new ObjectColumn { Label                   = "Game Object" },
-            new CustomLoadColumn { Label               = "Custom" },
-            new SynchronousLoadColumn { Label          = "Sync" },
-            new OriginalPathColumn { Label             = "Original Path" },
-            new ResourceCategoryColumn(config) { Label = "Category" },
-            new ResourceTypeColumn(config) { Label     = "Type" },
-            new HandleColumn { Label                   = "Resource" },
-            new LoadStateColumn { Label                = "State" },
+            new PathColumn { Label                     = Loc.T("Path") },
+            new RecordTypeColumn(config) { Label       = Loc.T("Record") },
+            new CollectionColumn { Label               = Loc.T("Collection") },
+            new ObjectColumn { Label                   = Loc.T("Game Object") },
+            new CustomLoadColumn { Label               = Loc.T("Custom") },
+            new SynchronousLoadColumn { Label          = Loc.T("Sync") },
+            new OriginalPathColumn { Label             = Loc.T("Original Path") },
+            new ResourceCategoryColumn(config) { Label = Loc.T("Category") },
+            new ResourceTypeColumn(config) { Label     = Loc.T("Type") },
+            new HandleColumn { Label                   = Loc.T("Resource") },
+            new LoadStateColumn { Label                = Loc.T("State") },
             new RefCountColumn { Label                 = "#Ref" },
-            new DateColumn { Label                     = "Time" },
+            new DateColumn { Label                     = Loc.T("Time") },
             new Crc64Column { Label                    = "Crc64" },
             new OsThreadColumn { Label                 = "TID" }
         )
@@ -287,12 +287,12 @@ internal sealed class ResourceWatcherTable : Table<Record>
         protected override string[] Names
             => new[]
             {
-                "Loaded",
-                "Loading",
-                "Failed",
-                "Dependency Failed",
-                "Unknown",
-                "None",
+                Loc.T("Loaded"),
+                Loc.T("Loading"),
+                Loc.T("Failed"),
+                Loc.T("Dependency Failed"),
+                Loc.T("Unknown"),
+                Loc.T("None"),
             };
 
         public LoadStateColumn()
@@ -333,13 +333,13 @@ internal sealed class ResourceWatcherTable : Table<Record>
             var (icon, color, tt) = item.LoadState switch
             {
                 LoadState.Success => (FontAwesomeIcon.CheckCircle, ColorId.IncreasedMetaValue.Value(),
-                    $"Successfully loaded ({(byte)item.LoadState})."),
+                    Loc.F("Successfully loaded ({0}).", (byte)item.LoadState)),
                 LoadState.FailedSubResource => (FontAwesomeIcon.ExclamationCircle, ColorId.DecreasedMetaValue.Value(),
-                    $"Dependencies failed to load ({(byte)item.LoadState})."),
-                <= LoadState.Constructed => (FontAwesomeIcon.QuestionCircle, ColorId.UndefinedMod.Value(), $"Not yet loaded ({(byte)item.LoadState})."),
-                < LoadState.Success => (FontAwesomeIcon.Clock, ColorId.FolderLine.Value(), $"Loading asynchronously ({(byte)item.LoadState})."),
+                    Loc.F("Dependencies failed to load ({0}).", (byte)item.LoadState)),
+                <= LoadState.Constructed => (FontAwesomeIcon.QuestionCircle, ColorId.UndefinedMod.Value(), Loc.F("Not yet loaded ({0}).", (byte)item.LoadState)),
+                < LoadState.Success => (FontAwesomeIcon.Clock, ColorId.FolderLine.Value(), Loc.F("Loading asynchronously ({0}).", (byte)item.LoadState)),
                 > LoadState.Success => (FontAwesomeIcon.Times, ColorId.DecreasedMetaValue.Value(),
-                    $"Failed to load ({(byte)item.LoadState})."),
+                    Loc.F("Failed to load ({0}).", (byte)item.LoadState)),
             };
             using (var font = ImRaii.PushFont(UiBuilder.IconFont))
             {
