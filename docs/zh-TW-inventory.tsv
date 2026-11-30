@@ -5089,9 +5089,9 @@ ded3e812a9	Penumbra/UI/Classes/Colors.cs	101	translate	P1	A collection assignmen
 a48ae60354	Penumbra/UI/Classes/Colors.cs	102	translate	P1	Mod Selector Priority	mod=模組#glossary	模組選擇器優先順序	
 a6f27869ef	Penumbra/UI/Classes/Colors.cs	102	translate	P1	The priority displayed for non-zero priority mods in the mod selector.	mod=模組#glossary	模組選擇器中非零優先順序模組所顯示的優先順序。	
 ec3d069be0	Penumbra/UI/Classes/Colors.cs	103	translate	P1	In-Game Highlight (Primary)	highlight=標示#glossary	遊戲內標示（主要）	
-9c29fdf56f	Penumbra/UI/Classes/Colors.cs	103	translate	P1	An in-game element that has been highlighted for ease of editing.		為方便編輯而醒目提示的遊戲內元素。	
+9c29fdf56f	Penumbra/UI/Classes/Colors.cs	103	translate	P1	An in-game element that has been highlighted for ease of editing.		為方便編輯而標示的遊戲內元素。	
 8f77f6ab06	Penumbra/UI/Classes/Colors.cs	104	translate	P1	In-Game Highlight (Secondary)	highlight=標示#glossary	遊戲內標示（次要）	
-b81486e20f	Penumbra/UI/Classes/Colors.cs	104	translate	P1	Another in-game element that has been highlighted for ease of editing.		為方便編輯而醒目提示的另一個遊戲內元素。	
+b81486e20f	Penumbra/UI/Classes/Colors.cs	104	translate	P1	Another in-game element that has been highlighted for ease of editing.		為方便編輯而標示的另一個遊戲內元素。	
 0bb04f8d2d	Penumbra/UI/Classes/Colors.cs	105	translate	P1	On-Screen: You		On-Screen：你	
 924a479d8f	Penumbra/UI/Classes/Colors.cs	105	translate	P1	You and what you own (mount, minion, accessory, pets and so on), in the On-Screen tab.		你以及你擁有的物件（坐騎、寵物、時尚配件、召喚獸等），顯示於 On-Screen 分頁。	
 8ef4d64fde	Penumbra/UI/Classes/Colors.cs	106	translate	P1	On-Screen: Other Players	Other Players=其他玩家#Addon:7979:0	On-Screen：其他玩家	
@@ -5278,7 +5278,7 @@ a71258bee9	Penumbra/UI/CollectionTab/InheritanceUi.cs	67	translate	P1	Every mod 
 568f7a2077	Penumbra/UI/CollectionTab/InheritanceUi.cs	70	translate	P1	If the mod is unconfigured, those inherited-from collections are checked in the order displayed here, including sub-inheritances.	mod=模組#glossary	若模組未設定，則會依此處顯示的順序檢查被繼承的合集，包含子繼承。	
 dde93eca93	Penumbra/UI/CollectionTab/InheritanceUi.cs	72	translate	P1	If a collection is found in which the mod is either 'Enabled' or 'Disabled', the settings from this collection will be used.	collection=合集#glossary;mod=模組#glossary	若找到模組為「已啟用」或「已停用」的合集，就會使用該合集中的設定。	
 f9311c45d1	Penumbra/UI/CollectionTab/InheritanceUi.cs	73	translate	P1	If no such collection is found, the mod will be treated as disabled.	collection=合集#glossary;mod=模組#glossary	若找不到這樣的合集，模組會被視為停用。	
-67db931197	Penumbra/UI/CollectionTab/InheritanceUi.cs	75	translate	P1	Highlighted collections in the left box are never reached because they are already checked in a sub-inheritance before.		左側框中醒目提示的合集永遠不會被檢查到，因為它們已在先前的子繼承中檢查過。	
+67db931197	Penumbra/UI/CollectionTab/InheritanceUi.cs	75	translate	P1	Highlighted collections in the left box are never reached because they are already checked in a sub-inheritance before.		左側框中標示的合集永遠不會被檢查到，因為它們已在先前的子繼承中檢查過。	
 31d2a8053f	Penumbra/UI/CollectionTab/InheritanceUi.cs	77	translate	P1	Example		範例	
 ab8f969691	Penumbra/UI/CollectionTab/InheritanceUi.cs	78	translate	P1	Collection A has the Bibo+ body and a Hempen Camise mod enabled.	!Collection=重要物品#Addon:12790:0;hempen camise=緊身小背心#Item:2997:0;mod=模組#glossary	合集 A 啟用了 Bibo+ 身體與一個緊身小背心模組。	
 e84e93a07b	Penumbra/UI/CollectionTab/InheritanceUi.cs	80	translate	P1	Collection B inherits from A, leaves Bibo+ unconfigured, but has the Hempen Camise enabled with different settings than A.	!Collection=重要物品#Addon:12790:0;hempen camise=緊身小背心#Item:2997:0	合集 B 繼承 A，未設定 Bibo+，但以不同於 A 的設定啟用了緊身小背心。	
