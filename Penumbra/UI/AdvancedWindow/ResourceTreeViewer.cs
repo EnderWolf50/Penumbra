@@ -110,7 +110,7 @@ public class ResourceTreeViewer(
                         var (success, text) = t.Result;
 
                         if (success)
-                            Penumbra.Messager.NotificationMessage($"Created {text}.", NotificationType.Success, false);
+                            Penumbra.Messager.NotificationMessage(Loc.F("Created {0}.", text), NotificationType.Success, false);
                         else
                             Penumbra.Messager.NotificationMessage(text, NotificationType.Error, false);
                     });

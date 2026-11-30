@@ -23,26 +23,26 @@ public readonly struct ImcModGroupEditDrawer(ModGroupEditDrawer editor, ImcModGr
         var entry        = group.DefaultEntry;
         var changes      = false;
 
-        var width = editor.AvailableWidth.X - 3 * ImUtf8.ItemInnerSpacing.X - ImUtf8.ItemSpacing.X - ImUtf8.CalcTextSize("All Variants"u8).X - ImUtf8.CalcTextSize("Only Attributes"u8).X - 2 * ImUtf8.FrameHeight;
+        var width = editor.AvailableWidth.X - 3 * ImUtf8.ItemInnerSpacing.X - ImUtf8.ItemSpacing.X - ImUtf8.CalcTextSize(Loc.T("All Variants")).X - ImUtf8.CalcTextSize(Loc.T("Only Attributes")).X - 2 * ImUtf8.FrameHeight;
         ImUtf8.TextFramed(identifier.ToString(), 0, new Vector2(width, 0), borderColor: ImGui.GetColorU32(ImGuiCol.Border));
 
         ImUtf8.SameLineInner();
         var allVariants = group.AllVariants;
-        if (ImUtf8.Checkbox("All Variants"u8, ref allVariants))
+        if (ImUtf8.Checkbox(Loc.T("All Variants"), ref allVariants))
             editor.ModManager.OptionEditor.ImcEditor.ChangeAllVariants(group, allVariants);
-        ImUtf8.HoverTooltip("Make this group overwrite all corresponding variants for this identifier, not just the one specified."u8);
+        ImUtf8.HoverTooltip(Loc.T("Make this group overwrite all corresponding variants for this identifier, not just the one specified."));
 
         ImGui.SameLine();
         var onlyAttributes = group.OnlyAttributes;
-        if (ImUtf8.Checkbox("Only Attributes"u8, ref onlyAttributes))
+        if (ImUtf8.Checkbox(Loc.T("Only Attributes"), ref onlyAttributes))
             editor.ModManager.OptionEditor.ImcEditor.ChangeOnlyAttributes(group, onlyAttributes);
-        ImUtf8.HoverTooltip("Only overwrite the attribute flags and take all the other values from the game's default entry instead of the one configured here.\n\nMainly useful if used with All Variants to keep the material IDs for each variant."u8);
+        ImUtf8.HoverTooltip(Loc.T("Only overwrite the attribute flags and take all the other values from the game's default entry instead of the one configured here.\n\nMainly useful if used with All Variants to keep the material IDs for each variant."));
 
         using (ImUtf8.Group())
         {
-            ImUtf8.TextFrameAligned("Material ID"u8);
-            ImUtf8.TextFrameAligned("VFX ID"u8);
-            ImUtf8.TextFrameAligned("Decal ID"u8);
+            ImUtf8.TextFrameAligned(Loc.T("Material ID"));
+            ImUtf8.TextFrameAligned(Loc.T("VFX ID"));
+            ImUtf8.TextFrameAligned(Loc.T("Decal ID"));
         }
 
         ImGui.SameLine();
@@ -56,9 +56,9 @@ public readonly struct ImcModGroupEditDrawer(ModGroupEditDrawer editor, ImcModGr
         ImGui.SameLine(0, editor.PriorityWidth);
         using (ImUtf8.Group())
         {
-            ImUtf8.TextFrameAligned("Material Animation ID"u8);
-            ImUtf8.TextFrameAligned("Sound ID"u8);
-            ImUtf8.TextFrameAligned("Can Be Disabled"u8);
+            ImUtf8.TextFrameAligned(Loc.T("Material Animation ID"));
+            ImUtf8.TextFrameAligned(Loc.T("Sound ID"));
+            ImUtf8.TextFrameAligned(Loc.T("Can Be Disabled"));
         }
 
         ImGui.SameLine();
@@ -84,7 +84,7 @@ public readonly struct ImcModGroupEditDrawer(ModGroupEditDrawer editor, ImcModGr
 
         using (ImUtf8.Group())
         {
-            ImUtf8.TextFrameAligned("Default Attributes"u8);
+            ImUtf8.TextFrameAligned(Loc.T("Default Attributes"));
             foreach (var option in group.OptionData.Where(o => !o.IsDisableSubMod))
                 ImUtf8.TextFrameAligned(option.Name);
         }
@@ -132,10 +132,10 @@ public readonly struct ImcModGroupEditDrawer(ModGroupEditDrawer editor, ImcModGr
         var name      = editor.DrawNewOptionBase(group, group.Options.Count);
         var validName = name.Length > 0;
         var tt = dis
-            ? "No Free Attribute Slots for New Options..."u8
+            ? Loc.T("No Free Attribute Slots for New Options...")
             : validName
-                ? "Add a new option to this group."u8
-                : "Please enter a name for the new option."u8;
+                ? Loc.T("Add a new option to this group.")
+                : Loc.T("Please enter a name for the new option.");
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, tt, default, !validName || dis))
         {
             editor.ModManager.OptionEditor.ImcEditor.AddOption(group, cache, name);

@@ -37,7 +37,7 @@ public static class FeatureChecker
         if (missingFeatures.Count > 0)
         {
             Penumbra.Messager.AddMessage(new Notification(
-                $"Please update Penumbra to use the mod {modName}{(modDirectory != modName ? $" at {modDirectory}" : string.Empty)}!\n\nLoading failed because it requires the unsupported feature{(missingFeatures.Count > 1 ? $"s\n\n\t[{string.Join("], [", missingFeatures)}]." : $" [{missingFeatures.First()}].")}",
+                Loc.F("Please update Penumbra to use the mod {0}{1}!\n\nLoading failed because it requires the unsupported feature{2}", modName, (modDirectory != modName ? Loc.F(" at {0}", modDirectory) : string.Empty), (missingFeatures.Count > 1 ? Loc.F("s\n\n\t[{0}].", string.Join("], [", missingFeatures)) : Loc.F(" [{0}].", missingFeatures.First()))),
                 NotificationType.Warning));
             return FeatureFlags.Invalid;
         }
@@ -82,14 +82,14 @@ public static class FeatureChecker
             }
         }
 
-        if (ImUtf8.ButtonEx("Compute"u8, "Compute the required features automatically from the used features."u8, size))
+        if (ImUtf8.ButtonEx(Loc.T("Compute"), Loc.T("Compute the required features automatically from the used features."), size))
             editor.ChangeRequiredFeatures(mod, mod.ComputeRequiredFeatures());
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Clear"u8, "Clear all required features."u8, size))
+        if (ImUtf8.ButtonEx(Loc.T("Clear"), Loc.T("Clear all required features."), size))
             editor.ChangeRequiredFeatures(mod, FeatureFlags.None);
 
         ImGui.SameLine();
-        ImUtf8.Text("Required Features"u8);
+        ImUtf8.Text(Loc.T("Required Features"));
     }
 }

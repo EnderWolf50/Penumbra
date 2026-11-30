@@ -81,7 +81,7 @@ public class DescriptionEditPopup(ModManager modManager) : IUiService
 
     private void DrawSaveButton(Vector2 buttonSize)
     {
-        if (!ImUtf8.ButtonEx("Save"u8, _hasBeenEdited ? [] : "No changes made yet."u8, buttonSize, !_hasBeenEdited))
+        if (!ImUtf8.ButtonEx(Loc.T("Save"), _hasBeenEdited ? [] : Loc.T("No changes made yet."), buttonSize, !_hasBeenEdited))
             return;
 
         switch (_current)
@@ -104,7 +104,7 @@ public class DescriptionEditPopup(ModManager modManager) : IUiService
 
     private void DrawCancelButton(Vector2 buttonSize)
     {
-        if (!ImUtf8.Button("Cancel"u8, buttonSize) && !ImGui.IsKeyPressed(ImGuiKey.Escape))
+        if (!ImUtf8.Button(Loc.T("Cancel"), buttonSize) && !ImGui.IsKeyPressed(ImGuiKey.Escape))
             return;
 
         _description   = string.Empty;

@@ -88,7 +88,7 @@ public sealed class CombiningModGroup : IModGroup
                 if (ret.OptionData.Count == IModGroup.MaxCombiningOptions)
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Combining Group {ret.Name} in {mod.Name} has more than {IModGroup.MaxCombiningOptions} options, ignoring excessive options.",
+                        Loc.F("Combining Group {0} in {1} has more than {2} options, ignoring excessive options.", ret.Name, mod.Name, IModGroup.MaxCombiningOptions),
                         NotificationType.Warning);
                     break;
                 }
@@ -105,7 +105,7 @@ public sealed class CombiningModGroup : IModGroup
                 if (requiredContainers <= ret.Data.Count)
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Combining Group {ret.Name} in {mod.Name} has more data containers than it can support with {ret.OptionData.Count} options, ignoring excessive containers.",
+                        Loc.F("Combining Group {0} in {1} has more data containers than it can support with {2} options, ignoring excessive containers.", ret.Name, mod.Name, ret.OptionData.Count),
                         NotificationType.Warning);
                     break;
                 }
@@ -117,7 +117,7 @@ public sealed class CombiningModGroup : IModGroup
         if (requiredContainers > ret.Data.Count)
         {
             Penumbra.Messager.NotificationMessage(
-                $"Combining Group {ret.Name} in {mod.Name} has not enough data containers for its {ret.OptionData.Count} options, filling with empty containers.",
+                Loc.F("Combining Group {0} in {1} has not enough data containers for its {2} options, filling with empty containers.", ret.Name, mod.Name, ret.OptionData.Count),
                 NotificationType.Warning);
             ret.Data.EnsureCapacity(requiredContainers);
             ret.Data.AddRange(Enumerable.Repeat(0, requiredContainers - ret.Data.Count).Select(_ => new CombinedDataContainer(ret)));

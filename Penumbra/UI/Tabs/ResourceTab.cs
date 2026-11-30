@@ -42,8 +42,8 @@ public class ResourceTab(Configuration config, ResourceManagerService resourceMa
         unsafe
         {
             ImGui.TextUnformatted(
-                $"Static Address: 0x{(ulong)resourceManager.ResourceManagerAddress:X} (+0x{(ulong)resourceManager.ResourceManagerAddress - (ulong)sigScanner.Module.BaseAddress:X})");
-            ImGui.TextUnformatted($"Actual Address: 0x{(ulong)resourceManager.ResourceManager:X}");
+                Loc.F("Static Address: 0x{0:X} (+0x{1:X})", (ulong)resourceManager.ResourceManagerAddress, (ulong)resourceManager.ResourceManagerAddress - (ulong)sigScanner.Module.BaseAddress));
+            ImGui.TextUnformatted(Loc.F("Actual Address: 0x{0:X}", (ulong)resourceManager.ResourceManager));
         }
     }
 
@@ -67,10 +67,10 @@ public class ResourceTab(Configuration config, ResourceManagerService resourceMa
         if (!table)
             return;
 
-        ImGui.TableSetupColumn("Hash", ImGuiTableColumnFlags.WidthFixed, _hashColumnWidth);
-        ImGui.TableSetupColumn("Ptr",  ImGuiTableColumnFlags.WidthFixed, _hashColumnWidth);
-        ImGui.TableSetupColumn("Path", ImGuiTableColumnFlags.WidthFixed, _pathColumnWidth);
-        ImGui.TableSetupColumn("Refs", ImGuiTableColumnFlags.WidthFixed, _refsColumnWidth);
+        ImGui.TableSetupColumn(Loc.T("Hash"), ImGuiTableColumnFlags.WidthFixed, _hashColumnWidth);
+        ImGui.TableSetupColumn(Loc.T("Ptr"),  ImGuiTableColumnFlags.WidthFixed, _hashColumnWidth);
+        ImGui.TableSetupColumn(Loc.T("Path"), ImGuiTableColumnFlags.WidthFixed, _pathColumnWidth);
+        ImGui.TableSetupColumn(Loc.T("Refs"), ImGuiTableColumnFlags.WidthFixed, _refsColumnWidth);
         ImGui.TableHeadersRow();
 
         resourceManager.IterateResourceMap(map, (hash, r) =>
@@ -99,7 +99,7 @@ public class ResourceTab(Configuration config, ResourceManagerService resourceMa
                 }
             }
 
-            ImGuiUtil.HoverTooltip("Click to copy byte-wise file data to clipboard, if any.");
+            ImGuiUtil.HoverTooltip(Loc.T("Click to copy byte-wise file data to clipboard, if any."));
 
             ImGuiUtil.DrawTableColumn(r->RefCount.ToString());
         });
@@ -112,7 +112,7 @@ public class ResourceTab(Configuration config, ResourceManagerService resourceMa
         if (map == null)
             return;
 
-        using var tree = ImRaii.TreeNode($"({(uint)category:D2}) {category} (Ex {idx}) - {map->Count}###{(uint)category}_{idx}");
+        using var tree = ImRaii.TreeNode(Loc.F("({0:D2}) {1} (Ex {2}) - {3}###{4}_{5}", (uint)category, category, idx, map->Count, (uint)category, idx));
         if (tree)
         {
             SetTableWidths();

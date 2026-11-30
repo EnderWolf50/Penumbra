@@ -160,7 +160,7 @@ public partial class MtrlTab
             _loadedShpkPath     = FullPath.Empty;
             _loadedShpkPathName = string.Empty;
             _associatedShpk     = null;
-            Penumbra.Messager.NotificationMessage(e, $"Could not load {_loadedShpkPath.ToPath()}.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(e, Loc.F("Could not load {0}.", _loadedShpkPath.ToPath()), NotificationType.Error, false);
         }
         finally
         {

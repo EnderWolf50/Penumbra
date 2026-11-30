@@ -158,7 +158,7 @@ public class CollectionStorage : IReadOnlyList<ModCollection>, IDisposable, ISer
         var newCollection = Create(name, _collections.Count, duplicate);
         _collections.Add(newCollection);
         _saveService.ImmediateSave(new ModCollectionSave(_modStorage, newCollection));
-        Penumbra.Messager.NotificationMessage($"Created new collection {newCollection.Identity.AnonymizedName}.", NotificationType.Success, false);
+        Penumbra.Messager.NotificationMessage(Loc.F("Created new collection {0}.", newCollection.Identity.AnonymizedName), NotificationType.Success, false);
         _communicator.CollectionChange.Invoke(CollectionType.Inactive, null, newCollection, string.Empty);
         return true;
     }
@@ -170,13 +170,13 @@ public class CollectionStorage : IReadOnlyList<ModCollection>, IDisposable, ISer
     {
         if (collection.Identity.Index <= ModCollection.Empty.Identity.Index || collection.Identity.Index >= _collections.Count)
         {
-            Penumbra.Messager.NotificationMessage("Can not remove the empty collection.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(Loc.T("Can not remove the empty collection."), NotificationType.Error, false);
             return false;
         }
 
         if (collection.Identity.Index == DefaultNamed.Identity.Index)
         {
-            Penumbra.Messager.NotificationMessage("Can not remove the default collection.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(Loc.T("Can not remove the default collection."), NotificationType.Error, false);
             return false;
         }
 
@@ -188,7 +188,7 @@ public class CollectionStorage : IReadOnlyList<ModCollection>, IDisposable, ISer
             _collections[i].Identity.Index = i;
         _collectionsByLocal.Remove(collection.Identity.LocalId);
 
-        Penumbra.Messager.NotificationMessage($"Deleted collection {collection.Identity.AnonymizedName}.", NotificationType.Success, false);
+        Penumbra.Messager.NotificationMessage(Loc.F("Deleted collection {0}.", collection.Identity.AnonymizedName), NotificationType.Success, false);
         _communicator.CollectionChange.Invoke(CollectionType.Inactive, collection, null, string.Empty);
         return true;
     }
@@ -228,13 +228,13 @@ public class CollectionStorage : IReadOnlyList<ModCollection>, IDisposable, ISer
 
             if (id == Guid.Empty)
             {
-                Penumbra.Messager.NotificationMessage("Collection without ID found.", NotificationType.Warning);
+                Penumbra.Messager.NotificationMessage(Loc.T("Collection without ID found."), NotificationType.Warning);
                 continue;
             }
 
             if (ById(id, out _))
             {
-                Penumbra.Messager.NotificationMessage($"Duplicate collection found: {id} already exists. Import skipped.",
+                Penumbra.Messager.NotificationMessage(Loc.F("Duplicate collection found: {0} already exists. Import skipped.", id),
                     NotificationType.Warning);
                 continue;
             }
@@ -250,13 +250,13 @@ public class CollectionStorage : IReadOnlyList<ModCollection>, IDisposable, ISer
                         {
                             File.Move(file.FullName, correctName, false);
                             Penumbra.Messager.NotificationMessage(
-                                $"Collection {file.Name} does not correspond to {collection.Identity.Identifier}, renamed.",
+                                Loc.F("Collection {0} does not correspond to {1}, renamed.", file.Name, collection.Identity.Identifier),
                                 NotificationType.Warning);
                         }
                         catch (Exception ex)
                         {
                             Penumbra.Messager.NotificationMessage(
-                                $"Collection {file.Name} does not correspond to {collection.Identity.Identifier}, rename failed:\n{ex}",
+                                Loc.F("Collection {0} does not correspond to {1}, rename failed:\n{2}", file.Name, collection.Identity.Identifier, ex),
                                 NotificationType.Warning);
                         }
                     }
@@ -277,7 +277,7 @@ public class CollectionStorage : IReadOnlyList<ModCollection>, IDisposable, ISer
                 catch (Exception e)
                 {
                     Penumbra.Messager.NotificationMessage(e,
-                        $"Collection {file.Name} does not correspond to {collection.Identity.Identifier}, but could not rename.",
+                        Loc.F("Collection {0} does not correspond to {1}, but could not rename.", file.Name, collection.Identity.Identifier),
                         NotificationType.Error);
                 }
 
@@ -302,7 +302,7 @@ public class CollectionStorage : IReadOnlyList<ModCollection>, IDisposable, ISer
             return _collections[^1];
 
         Penumbra.Messager.NotificationMessage(
-            $"Unknown problem creating a collection with the name {ModCollectionIdentity.DefaultCollectionName}, which is required to exist.",
+            Loc.F("Unknown problem creating a collection with the name {0}, which is required to exist.", ModCollectionIdentity.DefaultCollectionName),
             NotificationType.Error);
         return Count > 1 ? _collections[1] : _collections[0];
     }

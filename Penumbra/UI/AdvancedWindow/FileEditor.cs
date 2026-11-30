@@ -141,7 +141,7 @@ public class FileEditor<T>(
                     }
                     catch (Exception e)
                     {
-                        Penumbra.Messager.NotificationMessage(e, $"Could not export {_defaultPath}.", NotificationType.Error);
+                        Penumbra.Messager.NotificationMessage(e, Loc.F("Could not export {0}.", _defaultPath), NotificationType.Error);
                     }
                 }, getInitialPath(), false);
 

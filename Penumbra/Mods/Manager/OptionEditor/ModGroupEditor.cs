@@ -208,7 +208,7 @@ public class ModGroupEditor(
 
         if (message)
             Penumbra.Messager.NotificationMessage(
-                $"Could not name option {newName} because option with same filename {path} already exists.",
+                Loc.F("Could not name option {0} because option with same filename {1} already exists.", newName, path),
                 NotificationType.Warning, false);
 
         return false;

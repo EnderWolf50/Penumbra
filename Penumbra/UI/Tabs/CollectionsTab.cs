@@ -88,28 +88,28 @@ public sealed class CollectionsTab : IDisposable, ITab, IUiService
 
         using var _     = ImRaii.Group();
         using var color = ImRaii.PushColor(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.TabActive), Mode is PanelMode.SimpleAssignment);
-        if (ImGui.Button("Simple Assignments", buttonSize))
+        if (ImGui.Button(Loc.T("Simple Assignments"), buttonSize))
             Mode = PanelMode.SimpleAssignment;
         color.Pop();
         _tutorial.OpenTutorial(BasicTutorialSteps.SimpleAssignments);
         ImGui.SameLine();
 
         color.Push(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.TabActive), Mode is PanelMode.IndividualAssignment);
-        if (ImGui.Button("Individual Assignments", buttonSize))
+        if (ImGui.Button(Loc.T("Individual Assignments"), buttonSize))
             Mode = PanelMode.IndividualAssignment;
         color.Pop();
         _tutorial.OpenTutorial(BasicTutorialSteps.IndividualAssignments);
         ImGui.SameLine();
 
         color.Push(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.TabActive), Mode is PanelMode.GroupAssignment);
-        if (ImGui.Button("Group Assignments", buttonSize))
+        if (ImGui.Button(Loc.T("Group Assignments"), buttonSize))
             Mode = PanelMode.GroupAssignment;
         color.Pop();
         _tutorial.OpenTutorial(BasicTutorialSteps.GroupAssignments);
         ImGui.SameLine();
 
         color.Push(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.TabActive), Mode is PanelMode.Details);
-        if (ImGui.Button("Collection Details", buttonSize))
+        if (ImGui.Button(Loc.T("Collection Details"), buttonSize))
             Mode = PanelMode.Details;
         color.Pop();
         _tutorial.OpenTutorial(BasicTutorialSteps.CollectionDetails);

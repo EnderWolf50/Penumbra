@@ -115,7 +115,7 @@ public class SettingsTab : ITab, IUiService
             return;
 
         DrawEnabledBox();
-        EphemeralCheckbox("Lock Main Window", "Prevent the main window from being resized or moved.", _config.Ephemeral.FixMainWindow,
+        EphemeralCheckbox(Loc.T("Lock Main Window"), Loc.T("Prevent the main window from being resized or moved."), _config.Ephemeral.FixMainWindow,
             v => _config.Ephemeral.FixMainWindow = v);
 
         ImGui.NewLine();
@@ -190,30 +190,30 @@ public class SettingsTab : ITab, IUiService
         }
 
         if (newName.Length > RootDirectoryMaxLength)
-            return ($"Path is too long. The maximum length is {RootDirectoryMaxLength}.", false);
+            return (Loc.F("Path is too long. The maximum length is {0}.", RootDirectoryMaxLength), false);
 
         if (Path.GetDirectoryName(newName).IsNullOrEmpty())
-            return ("Path is not allowed to be a drive root. Please add a directory.", false);
+            return (Loc.T("Path is not allowed to be a drive root. Please add a directory."), false);
 
         var desktop = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
         if (IsSubPathOf(desktop, newName))
-            return ("Path is not allowed to be on your Desktop.", false);
+            return (Loc.T("Path is not allowed to be on your Desktop."), false);
 
         var programFiles    = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
         var programFilesX86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
         if (IsSubPathOf(programFiles, newName) || IsSubPathOf(programFilesX86, newName))
-            return ("Path is not allowed to be in ProgramFiles.", false);
+            return (Loc.T("Path is not allowed to be in ProgramFiles."), false);
 
         var dalamud = _pluginInterface.ConfigDirectory.Parent!.Parent!;
         if (IsSubPathOf(dalamud.FullName, newName))
-            return ("Path is not allowed to be inside your Dalamud directories.", false);
+            return (Loc.T("Path is not allowed to be inside your Dalamud directories."), false);
 
         if (Functions.GetDownloadsFolder(out var downloads) && IsSubPathOf(downloads, newName))
-            return ("Path is not allowed to be inside your Downloads folder.", false);
+            return (Loc.T("Path is not allowed to be inside your Downloads folder."), false);
 
         var gameDir = _gameData.GameData.DataPath.Parent!.Parent!.FullName;
         if (IsSubPathOf(gameDir, newName))
-            return ("Path is not allowed to be inside your game folder.", false);
+            return (Loc.T("Path is not allowed to be inside your game folder."), false);
 
         if (_lastCloudSyncTestedPath != newName)
         {
@@ -222,11 +222,11 @@ public class SettingsTab : ITab, IUiService
         }
 
         if (_lastCloudSyncTestResult)
-            return ("Path is not allowed to be cloud-synced.", false);
+            return (Loc.T("Path is not allowed to be cloud-synced."), false);
 
         return selected
-            ? ($"Press Enter or Click Here to Save (Current Directory: {old})", true)
-            : ($"Click Here to Save (Current Directory: {old})", true);
+            ? (Loc.F("Press Enter or Click Here to Save (Current Directory: {0})", old), true)
+            : (Loc.F("Click Here to Save (Current Directory: {0})", old), true);
     }
 
     /// <summary> Changing the base mod directory. </summary>
@@ -239,7 +239,7 @@ public class SettingsTab : ITab, IUiService
     private void DrawDirectoryPickerButton()
     {
         if (!ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Folder.ToIconString(), UiHelpers.IconButtonSize,
-                "Select a directory via dialog.", false, true))
+                Loc.T("Select a directory via dialog."), false, true))
             return;
 
         _newModDirectory ??= _config.ModDirectory;
@@ -271,7 +271,7 @@ public class SettingsTab : ITab, IUiService
             {
                 using var color = ImRaii.PushColor(ImGuiCol.Border, Colors.RegexWarningBorder)
                     .Push(ImGuiCol.TextDisabled, Colors.RegexWarningBorder, !_modManager.Valid);
-                save = ImGui.InputTextWithHint("##rootDirectory", "Enter Root Directory here (MANDATORY)...", ref _newModDirectory,
+                save = ImGui.InputTextWithHint("##rootDirectory", Loc.T("Enter Root Directory here (MANDATORY)..."), ref _newModDirectory,
                     RootDirectoryMaxLength, ImGuiInputTextFlags.EnterReturnsTrue);
             }
 
@@ -282,16 +282,16 @@ public class SettingsTab : ITab, IUiService
             style.Pop();
             ImGui.SameLine();
 
-            const string tt = "This is where Penumbra will store your extracted mod files.\n"
-              + "TTMP files are not copied, just extracted.\n"
-              + "This directory needs to be accessible and you need write access here.\n"
-              + "It is recommended that this directory is placed on a fast hard drive, preferably an SSD.\n"
-              + "It should also be placed near the root of a logical drive - the shorter the total path to this folder, the better.\n"
-              + "Definitely do not place it in your Dalamud directory or any sub-directory thereof.";
+            var          tt = Loc.T("This is where Penumbra will store your extracted mod files.\n")
+              + Loc.T("TTMP files are not copied, just extracted.\n")
+              + Loc.T("This directory needs to be accessible and you need write access here.\n")
+              + Loc.T("It is recommended that this directory is placed on a fast hard drive, preferably an SSD.\n")
+              + Loc.T("It should also be placed near the root of a logical drive - the shorter the total path to this folder, the better.\n")
+              + Loc.T("Definitely do not place it in your Dalamud directory or any sub-directory thereof.");
             ImGuiComponents.HelpMarker(tt);
             _tutorial.OpenTutorial(BasicTutorialSteps.GeneralTooltips);
             ImGui.SameLine();
-            ImGui.TextUnformatted("Root Directory");
+            ImGui.TextUnformatted(Loc.T("Root Directory"));
             ImGuiUtil.HoverTooltip(tt);
         }
 
@@ -312,9 +312,9 @@ public class SettingsTab : ITab, IUiService
         UiHelpers.DrawOpenDirectoryButton(0, _modManager.BasePath, _modManager.Valid);
         ImGui.SameLine();
         var tt = _modManager.Valid
-            ? "Force Penumbra to completely re-scan your root directory as if it was restarted."
-            : "The currently selected folder is not valid. Please select a different folder.";
-        if (ImGuiUtil.DrawDisabledButton("Rediscover Mods", Vector2.Zero, tt, !_modManager.Valid))
+            ? Loc.T("Force Penumbra to completely re-scan your root directory as if it was restarted.")
+            : Loc.T("The currently selected folder is not valid. Please select a different folder.");
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Rediscover Mods"), Vector2.Zero, tt, !_modManager.Valid))
             _modManager.DiscoverMods();
     }
 
@@ -322,7 +322,7 @@ public class SettingsTab : ITab, IUiService
     private void DrawEnabledBox()
     {
         var enabled = _config.EnableMods;
-        if (ImGui.Checkbox("Enable Mods", ref enabled))
+        if (ImGui.Checkbox(Loc.T("Enable Mods"), ref enabled))
             _penumbra.SetEnabled(enabled);
 
         _tutorial.OpenTutorial(BasicTutorialSteps.EnableMods);
@@ -335,7 +335,7 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw all settings pertaining to the Mod Selector. </summary>
     private void DrawGeneralSettings()
     {
-        if (!ImGui.CollapsingHeader("General"))
+        if (!ImGui.CollapsingHeader(Loc.T("General")))
         {
             _tutorial.OpenTutorial(BasicTutorialSteps.GeneralSettings);
             return;
@@ -385,9 +385,9 @@ public class SettingsTab : ITab, IUiService
             _singleGroupRadioMax = int.MaxValue;
         }
 
-        ImGuiUtil.LabeledHelpMarker("Upper Limit for Single-Selection Group Radio Buttons",
-            "All Single-Selection Groups with more options than specified here will be displayed as Combo-Boxes at the top.\n"
-          + "All other Single-Selection Groups will be displayed as a set of Radio-Buttons.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Upper Limit for Single-Selection Group Radio Buttons"),
+            Loc.T("All Single-Selection Groups with more options than specified here will be displayed as Combo-Boxes at the top.\n")
+          + Loc.T("All other Single-Selection Groups will be displayed as a set of Radio-Buttons."));
     }
 
     private int _collapsibleGroupMin = int.MaxValue;
@@ -413,33 +413,33 @@ public class SettingsTab : ITab, IUiService
             _collapsibleGroupMin = int.MaxValue;
         }
 
-        ImGuiUtil.LabeledHelpMarker("Collapsible Option Group Limit",
-            "Lower Limit for option groups displaying the Collapse/Expand button at the top.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Collapsible Option Group Limit"),
+            Loc.T("Lower Limit for option groups displaying the Collapse/Expand button at the top."));
     }
 
 
     /// <summary> Draw the window hiding state checkboxes.  </summary>
     private void DrawHidingSettings()
     {
-        Checkbox("Open Config Window at Game Start", "Whether the Penumbra main window should be open or closed after launching the game.",
+        Checkbox(Loc.T("Open Config Window at Game Start"), Loc.T("Whether the Penumbra main window should be open or closed after launching the game."),
             _config.OpenWindowAtStart,               v => _config.OpenWindowAtStart = v);
 
-        Checkbox("Hide Config Window when UI is Hidden",
-            "Hide the Penumbra main window when you manually hide the in-game user interface.", _config.HideUiWhenUiHidden,
+        Checkbox(Loc.T("Hide Config Window when UI is Hidden"),
+            Loc.T("Hide the Penumbra main window when you manually hide the in-game user interface."), _config.HideUiWhenUiHidden,
             v =>
             {
                 _config.HideUiWhenUiHidden                   = v;
                 _pluginInterface.UiBuilder.DisableUserUiHide = !v;
             });
-        Checkbox("Hide Config Window when in Cutscenes",
-            "Hide the Penumbra main window when you are currently watching a cutscene.", _config.HideUiInCutscenes,
+        Checkbox(Loc.T("Hide Config Window when in Cutscenes"),
+            Loc.T("Hide the Penumbra main window when you are currently watching a cutscene."), _config.HideUiInCutscenes,
             v =>
             {
                 _config.HideUiInCutscenes                        = v;
                 _pluginInterface.UiBuilder.DisableCutsceneUiHide = !v;
             });
-        Checkbox("Hide Config Window when in GPose",
-            "Hide the Penumbra main window when you are currently in GPose mode.", _config.HideUiInGPose,
+        Checkbox(Loc.T("Hide Config Window when in GPose"),
+            Loc.T("Hide the Penumbra main window when you are currently in GPose mode."), _config.HideUiInGPose,
             v =>
             {
                 _config.HideUiInGPose                         = v;
@@ -450,15 +450,15 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw all settings that do not fit into other categories. </summary>
     private void DrawMiscSettings()
     {
-        Checkbox("Automatically Select Character-Associated Collection",
-            "On every login, automatically select the collection associated with the current character as the current collection for editing.",
+        Checkbox(Loc.T("Automatically Select Character-Associated Collection"),
+            Loc.T("On every login, automatically select the collection associated with the current character as the current collection for editing."),
             _config.AutoSelectCollection, _autoSelector.SetAutomaticSelection);
-        Checkbox("Print Chat Command Success Messages to Chat",
-            "Chat Commands usually print messages on failure but also on success to confirm your action. You can disable this here.",
+        Checkbox(Loc.T("Print Chat Command Success Messages to Chat"),
+            Loc.T("Chat Commands usually print messages on failure but also on success to confirm your action. You can disable this here."),
             _config.PrintSuccessfulCommandsToChat, v => _config.PrintSuccessfulCommandsToChat = v);
-        Checkbox("Hide Redraw Bar in Mod Panel", "Hides the lower redraw buttons in the mod panel in your Mods tab.",
+        Checkbox(Loc.T("Hide Redraw Bar in Mod Panel"), Loc.T("Hides the lower redraw buttons in the mod panel in your Mods tab."),
             _config.HideRedrawBar,               v => _config.HideRedrawBar = v);
-        Checkbox("Hide Changed Item Filters", "Hides the category filter line in the Changed Items tab and the Changed Items mod panel.",
+        Checkbox(Loc.T("Hide Changed Item Filters"), Loc.T("Hides the category filter line in the Changed Items tab and the Changed Items mod panel."),
             _config.HideChangedItemFilters,   v =>
             {
                 _config.HideChangedItemFilters = v;
@@ -474,19 +474,19 @@ public class SettingsTab : ITab, IUiService
             _config.ChangedItemDisplay = v;
             _config.Save();
         });
-        ImUtf8.LabeledHelpMarker("Mod Changed Item Display"u8,
-            "Configure how to display the changed items of a single mod in the mods info panel."u8);
+        ImUtf8.LabeledHelpMarker(Loc.T("Mod Changed Item Display"),
+            Loc.T("Configure how to display the changed items of a single mod in the mods info panel."));
 
-        Checkbox("Omit Machinist Offhands in Changed Items",
-            "Omits all Aetherotransformers (machinist offhands) in the changed items tabs because any change on them changes all of them at the moment.\n\n"
-          + "Changing this triggers a rediscovery of your mods so all changed items can be updated.",
+        Checkbox(Loc.T("Omit Machinist Offhands in Changed Items"),
+            Loc.T("Omits all Aetherotransformers (machinist offhands) in the changed items tabs because any change on them changes all of them at the moment.\n\n")
+          + Loc.T("Changing this triggers a rediscovery of your mods so all changed items can be updated."),
             _config.HideMachinistOffhandFromChangedItems, v =>
             {
                 _config.HideMachinistOffhandFromChangedItems = v;
                 _modManager.DiscoverMods();
             });
-        Checkbox("Hide Priority Numbers in Mod Selector",
-            "Hides the bracketed non-zero priority numbers displayed in the mod selector when there is enough space for them.",
+        Checkbox(Loc.T("Hide Priority Numbers in Mod Selector"),
+            Loc.T("Hides the bracketed non-zero priority numbers displayed in the mod selector when there is enough space for them."),
             _config.HidePrioritiesInSelector, v => _config.HidePrioritiesInSelector = v);
         DrawSingleSelectRadioMax();
         DrawCollapsibleGroupMin();
@@ -495,28 +495,28 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw all settings pertaining to actor identification for collections. </summary>
     private void DrawIdentificationSettings()
     {
-        Checkbox("Use Interface Collection for other Plugin UIs",
-            "Use the collection assigned to your interface for other plugins requesting UI-textures and icons through Dalamud.",
+        Checkbox(Loc.T("Use Interface Collection for other Plugin UIs"),
+            Loc.T("Use the collection assigned to your interface for other plugins requesting UI-textures and icons through Dalamud."),
             _dalamudSubstitutionProvider.Enabled, _dalamudSubstitutionProvider.Set);
-        Checkbox($"Use {TutorialService.AssignedCollections} in Lobby",
-            "If this is disabled, no mods are applied to characters in the lobby or at the aesthetician.",
+        Checkbox(Loc.F("Use {0} in Lobby", TutorialService.AssignedCollections),
+            Loc.T("If this is disabled, no mods are applied to characters in the lobby or at the aesthetician."),
             _config.ShowModsInLobby, v => _config.ShowModsInLobby = v);
-        Checkbox($"Use {TutorialService.AssignedCollections} in Character Window",
-            "Use the individual collection for your characters name or the Your Character collection in your main character window, if it is set.",
+        Checkbox(Loc.F("Use {0} in Character Window", TutorialService.AssignedCollections),
+            Loc.T("Use the individual collection for your characters name or the Your Character collection in your main character window, if it is set."),
             _config.UseCharacterCollectionInMainWindow, v => _config.UseCharacterCollectionInMainWindow = v);
-        Checkbox($"Use {TutorialService.AssignedCollections} in Adventurer Cards",
-            "Use the appropriate individual collection for the adventurer card you are currently looking at, based on the adventurer's name.",
+        Checkbox(Loc.F("Use {0} in Adventurer Cards", TutorialService.AssignedCollections),
+            Loc.T("Use the appropriate individual collection for the adventurer card you are currently looking at, based on the adventurer's name."),
             _config.UseCharacterCollectionsInCards, v => _config.UseCharacterCollectionsInCards = v);
-        Checkbox($"Use {TutorialService.AssignedCollections} in Try-On Window",
-            "Use the individual collection for your character's name in your try-on, dye preview or glamour plate window, if it is set.",
+        Checkbox(Loc.F("Use {0} in Try-On Window", TutorialService.AssignedCollections),
+            Loc.T("Use the individual collection for your character's name in your try-on, dye preview or glamour plate window, if it is set."),
             _config.UseCharacterCollectionInTryOn, v => _config.UseCharacterCollectionInTryOn = v);
-        Checkbox("Use No Mods in Inspect Windows", "Use the empty collection for characters you are inspecting, regardless of the character.\n"
-          + "Takes precedence before the next option.", _config.UseNoModsInInspect, v => _config.UseNoModsInInspect = v);
-        Checkbox($"Use {TutorialService.AssignedCollections} in Inspect Windows",
-            "Use the appropriate individual collection for the character you are currently inspecting, based on their name.",
+        Checkbox(Loc.T("Use No Mods in Inspect Windows"), Loc.T("Use the empty collection for characters you are inspecting, regardless of the character.\n")
+          + Loc.T("Takes precedence before the next option."), _config.UseNoModsInInspect, v => _config.UseNoModsInInspect = v);
+        Checkbox(Loc.F("Use {0} in Inspect Windows", TutorialService.AssignedCollections),
+            Loc.T("Use the appropriate individual collection for the character you are currently inspecting, based on their name."),
             _config.UseCharacterCollectionInInspect, v => _config.UseCharacterCollectionInInspect = v);
-        Checkbox($"Use {TutorialService.AssignedCollections} based on Ownership",
-            "Use the owner's name to determine the appropriate individual collection for mounts, companions, accessories and combat pets.",
+        Checkbox(Loc.F("Use {0} based on Ownership", TutorialService.AssignedCollections),
+            Loc.T("Use the owner's name to determine the appropriate individual collection for mounts, companions, accessories and combat pets."),
             _config.UseOwnerNameForCharacterCollection, v => _config.UseOwnerNameForCharacterCollection = v);
     }
 
@@ -541,7 +541,7 @@ public class SettingsTab : ITab, IUiService
                 }
         }
 
-        ImGuiUtil.LabeledHelpMarker("Sort Mode", "Choose the sort mode for the mod selector in the mods tab.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Sort Mode"), Loc.T("Choose the sort mode for the mod selector in the mods tab."));
     }
 
     private void DrawRenameSettings()
@@ -565,11 +565,11 @@ public class SettingsTab : ITab, IUiService
         }
 
         ImGui.SameLine();
-        const string tt =
-            "Select which of the two renaming input fields are visible when opening the right-click context menu of a mod in the mod selector.";
+        var tt =
+            Loc.T("Select which of the two renaming input fields are visible when opening the right-click context menu of a mod in the mod selector.");
         ImGuiComponents.HelpMarker(tt);
         ImGui.SameLine();
-        ImGui.TextUnformatted("Rename Fields in Mod Context Menu");
+        ImGui.TextUnformatted(Loc.T("Rename Fields in Mod Context Menu"));
         ImGuiUtil.HoverTooltip(tt);
     }
 
@@ -578,23 +578,23 @@ public class SettingsTab : ITab, IUiService
     {
         DrawFolderSortType();
         DrawRenameSettings();
-        Checkbox("Open Folders by Default", "Whether to start with all folders collapsed or expanded in the mod selector.",
+        Checkbox(Loc.T("Open Folders by Default"), Loc.T("Whether to start with all folders collapsed or expanded in the mod selector."),
             _config.OpenFoldersByDefault,   v =>
             {
                 _config.OpenFoldersByDefault = v;
                 _selector.SetFilterDirty();
             });
 
-        Widget.DoubleModifierSelector("Mod Deletion Modifier",
-            "A modifier you need to hold while clicking the Delete Mod button for it to take effect.", UiHelpers.InputTextWidth.X,
+        Widget.DoubleModifierSelector(Loc.T("Mod Deletion Modifier"),
+            Loc.T("A modifier you need to hold while clicking the Delete Mod button for it to take effect."), UiHelpers.InputTextWidth.X,
             _config.DeleteModModifier,
             v =>
             {
                 _config.DeleteModModifier = v;
                 _config.Save();
             });
-        Widget.DoubleModifierSelector("Incognito Modifier",
-            "A modifier you need to hold while clicking the Incognito or Temporary Settings Mode button for it to take effect.",
+        Widget.DoubleModifierSelector(Loc.T("Incognito Modifier"),
+            Loc.T("A modifier you need to hold while clicking the Incognito or Temporary Settings Mode button for it to take effect."),
             UiHelpers.InputTextWidth.X,
             _config.IncognitoModifier,
             v =>
@@ -607,54 +607,54 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw all settings pertaining to import and export of mods. </summary>
     private void DrawModHandlingSettings()
     {
-        Checkbox("Use Temporary Settings Per Default",
-            "When you make any changes to your collection, apply them as temporary changes first and require a click to 'turn permanent' if you want to keep them.",
+        Checkbox(Loc.T("Use Temporary Settings Per Default"),
+            Loc.T("When you make any changes to your collection, apply them as temporary changes first and require a click to 'turn permanent' if you want to keep them."),
             _config.DefaultTemporaryMode, v => _config.DefaultTemporaryMode = v);
-        Checkbox("Replace Non-Standard Symbols On Import",
-            "Replace all non-ASCII symbols in mod and option names with underscores when importing mods.", _config.ReplaceNonAsciiOnImport,
+        Checkbox(Loc.T("Replace Non-Standard Symbols On Import"),
+            Loc.T("Replace all non-ASCII symbols in mod and option names with underscores when importing mods."), _config.ReplaceNonAsciiOnImport,
             v => _config.ReplaceNonAsciiOnImport = v);
-        Checkbox("Always Open Import at Default Directory",
-            "Open the import window at the location specified here every time, forgetting your previous path.",
+        Checkbox(Loc.T("Always Open Import at Default Directory"),
+            Loc.T("Open the import window at the location specified here every time, forgetting your previous path."),
             _config.AlwaysOpenDefaultImport, v => _config.AlwaysOpenDefaultImport = v);
-        Checkbox("Handle PCP Files",
-            "When encountering specific mods, usually but not necessarily denoted by a .pcp file ending, Penumbra will automatically try to create an associated collection and assign it to a specific character for this mod package. This can turn this behaviour off if unwanted.",
+        Checkbox(Loc.T("Handle PCP Files"),
+            Loc.T("When encountering specific mods, usually but not necessarily denoted by a .pcp file ending, Penumbra will automatically try to create an associated collection and assign it to a specific character for this mod package. This can turn this behaviour off if unwanted."),
             !_config.PcpSettings.DisableHandling, v => _config.PcpSettings.DisableHandling = !v);
 
         var active = _config.DeleteModModifier.IsActive();
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Delete all PCP Mods"u8, "Deletes all mods tagged with 'PCP' from the mod list."u8, disabled: !active))
+        if (ImUtf8.ButtonEx(Loc.T("Delete all PCP Mods"), Loc.T("Deletes all mods tagged with 'PCP' from the mod list."), disabled: !active))
             _pcpService.CleanPcpMods();
         if (!active)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteModModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteModModifier));
 
         ImGui.SameLine();
-        if (ImUtf8.ButtonEx("Delete all PCP Collections"u8, "Deletes all collections whose name starts with 'PCP/' from the collection list."u8,
+        if (ImUtf8.ButtonEx(Loc.T("Delete all PCP Collections"), Loc.T("Deletes all collections whose name starts with 'PCP/' from the collection list."),
                 disabled: !active))
             _pcpService.CleanPcpCollections();
         if (!active)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteModModifier} while clicking.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking.", _config.DeleteModModifier));
 
-        Checkbox("Allow Other Plugins Access to PCP Handling",
-            "When creating or importing PCP files, other plugins can add and interpret their own data to the character.json file.",
+        Checkbox(Loc.T("Allow Other Plugins Access to PCP Handling"),
+            Loc.T("When creating or importing PCP files, other plugins can add and interpret their own data to the character.json file."),
             _config.PcpSettings.AllowIpc, v => _config.PcpSettings.AllowIpc = v);
 
-        Checkbox("Create PCP Collections",
-            "When importing PCP files, create the associated collection.",
+        Checkbox(Loc.T("Create PCP Collections"),
+            Loc.T("When importing PCP files, create the associated collection."),
             _config.PcpSettings.CreateCollection, v => _config.PcpSettings.CreateCollection = v);
 
-        Checkbox("Assign PCP Collections",
-            "When importing PCP files and creating the associated collection, assign it to the associated character.",
+        Checkbox(Loc.T("Assign PCP Collections"),
+            Loc.T("When importing PCP files and creating the associated collection, assign it to the associated character."),
             _config.PcpSettings.AssignCollection, v => _config.PcpSettings.AssignCollection = v);
         DrawDefaultModImportPath();
         DrawDefaultModAuthor();
         DrawDefaultModImportFolder();
         DrawPcpFolder();
         DrawDefaultModExportPath();
-        Checkbox("Enable Directory Watcher",
-            "Enables a File Watcher that automatically listens for Mod files that enter a specified directory, causing Penumbra to open a popup to import these mods.",
+        Checkbox(Loc.T("Enable Directory Watcher"),
+            Loc.T("Enables a File Watcher that automatically listens for Mod files that enter a specified directory, causing Penumbra to open a popup to import these mods."),
             _config.EnableDirectoryWatch, _fileWatcher.Toggle);
-        Checkbox("Enable Fully Automatic Import",
-            "Uses the File Watcher in order to skip the query popup and automatically import any new mods.",
+        Checkbox(Loc.T("Enable Fully Automatic Import"),
+            Loc.T("Uses the File Watcher in order to skip the query popup and automatically import any new mods."),
             _config.EnableAutomaticModImport, v => _config.EnableAutomaticModImport = v);
         DrawFileWatcherPath();
     }
@@ -676,7 +676,7 @@ public class SettingsTab : ITab, IUiService
 
         ImGui.SameLine();
         if (ImGuiUtil.DrawDisabledButton($"{FontAwesomeIcon.Folder.ToIconString()}##import", UiHelpers.IconButtonSize,
-                "Select a directory via dialog.", false, true))
+                Loc.T("Select a directory via dialog."), false, true))
         {
             var startDir = _config.DefaultModImportPath.Length > 0 && Directory.Exists(_config.DefaultModImportPath)
                 ? _config.DefaultModImportPath
@@ -695,8 +695,8 @@ public class SettingsTab : ITab, IUiService
         }
 
         style.Pop();
-        ImGuiUtil.LabeledHelpMarker("Default Mod Import Directory",
-            "Set the directory that gets opened when using the file picker to import mods for the first time.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Default Mod Import Directory"),
+            Loc.T("Set the directory that gets opened when using the file picker to import mods for the first time."));
     }
 
     private string _tempExportDirectory = string.Empty;
@@ -716,7 +716,7 @@ public class SettingsTab : ITab, IUiService
 
         ImGui.SameLine();
         if (ImGuiUtil.DrawDisabledButton($"{FontAwesomeIcon.Folder.ToIconString()}##export", UiHelpers.IconButtonSize,
-                "Select a directory via dialog.", false, true))
+                Loc.T("Select a directory via dialog."), false, true))
         {
             var startDir = _config.ExportDirectory.Length > 0 && Directory.Exists(_config.ExportDirectory)
                 ? _config.ExportDirectory
@@ -731,9 +731,9 @@ public class SettingsTab : ITab, IUiService
         }
 
         style.Pop();
-        ImGuiUtil.LabeledHelpMarker("Default Mod Export Directory",
-            "Set the directory mods get saved to when using the export function or loaded from when reimporting backups.\n"
-          + "Keep this empty to use the root directory.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Default Mod Export Directory"),
+            Loc.T("Set the directory mods get saved to when using the export function or loaded from when reimporting backups.\n")
+          + Loc.T("Keep this empty to use the root directory."));
     }
 
     private string? _tempWatchDirectory;
@@ -757,7 +757,7 @@ public class SettingsTab : ITab, IUiService
 
         ImGui.SameLine();
         if (ImGuiUtil.DrawDisabledButton($"{FontAwesomeIcon.Folder.ToIconString()}##fileWatch", UiHelpers.IconButtonSize,
-                "Select a directory via dialog.", false, true))
+                Loc.T("Select a directory via dialog."), false, true))
         {
             var startDir = _config.WatchDirectory.Length > 0 && Directory.Exists(_config.WatchDirectory)
                 ? _config.WatchDirectory
@@ -772,8 +772,8 @@ public class SettingsTab : ITab, IUiService
         }
 
         style.Pop();
-        ImGuiUtil.LabeledHelpMarker("Automatic Import Director",
-            "Choose the Directory the File Watcher listens to.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Automatic Import Director"),
+            Loc.T("Choose the Directory the File Watcher listens to."));
     }
 
     /// <summary> Draw input for the default name to input as author into newly generated mods. </summary>
@@ -787,7 +787,7 @@ public class SettingsTab : ITab, IUiService
         if (ImGui.IsItemDeactivatedAfterEdit())
             _config.Save();
 
-        ImGuiUtil.LabeledHelpMarker("Default Mod Author", "Set the default author stored for newly created mods.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Default Mod Author"), Loc.T("Set the default author stored for newly created mods."));
     }
 
     /// <summary> Draw input for the default folder to sort put newly imported mods into. </summary>
@@ -801,8 +801,8 @@ public class SettingsTab : ITab, IUiService
         if (ImGui.IsItemDeactivatedAfterEdit())
             _config.Save();
 
-        ImGuiUtil.LabeledHelpMarker("Default Mod Import Organizational Folder",
-            "Set the default Penumbra mod folder to place newly imported mods into.\nLeave blank to import into Root.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Default Mod Import Organizational Folder"),
+            Loc.T("Set the default Penumbra mod folder to place newly imported mods into.\nLeave blank to import into Root."));
     }
 
     /// <summary> Draw input for the default folder to sort put newly imported mods into. </summary>
@@ -816,16 +816,16 @@ public class SettingsTab : ITab, IUiService
         if (ImGui.IsItemDeactivatedAfterEdit())
             _config.Save();
 
-        ImGuiUtil.LabeledHelpMarker("Default PCP Organizational Folder",
-            "The folder any penumbra character packs are moved to on import.\nLeave blank to import into Root.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Default PCP Organizational Folder"),
+            Loc.T("The folder any penumbra character packs are moved to on import.\nLeave blank to import into Root."));
     }
 
 
     /// <summary> Draw all settings pertaining to advanced editing of mods. </summary>
     private void DrawModEditorSettings()
     {
-        Checkbox("Advanced Editing: Edit Raw Tile UV Transforms",
-            "Edit the raw matrix components of tile UV transforms, instead of having them decomposed into scale, rotation and shear.",
+        Checkbox(Loc.T("Advanced Editing: Edit Raw Tile UV Transforms"),
+            Loc.T("Edit the raw matrix components of tile UV transforms, instead of having them decomposed into scale, rotation and shear."),
             _config.EditRawTileTransforms, v => _config.EditRawTileTransforms = v);
     }
 
@@ -834,7 +834,7 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw the entire Color subsection. </summary>
     private void DrawColorSettings()
     {
-        if (!ImGui.CollapsingHeader("Colors"))
+        if (!ImGui.CollapsingHeader(Loc.T("Colors")))
             return;
 
         foreach (var color in Enum.GetValues<ColorId>())
@@ -853,7 +853,7 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw all advanced settings. </summary>
     private void DrawAdvancedSettings()
     {
-        var header = ImGui.CollapsingHeader("Advanced");
+        var header = ImGui.CollapsingHeader(Loc.T("Advanced"));
 
         if (!header)
             return;
@@ -861,19 +861,19 @@ public class SettingsTab : ITab, IUiService
         DrawCrashHandler();
         DrawMinimumDimensionConfig();
         DrawHdrRenderTargets();
-        Checkbox("Auto Deduplicate on Import",
-            "Automatically deduplicate mod files on import. This will make mod file sizes smaller, but deletes (binary identical) files.",
+        Checkbox(Loc.T("Auto Deduplicate on Import"),
+            Loc.T("Automatically deduplicate mod files on import. This will make mod file sizes smaller, but deletes (binary identical) files."),
             _config.AutoDeduplicateOnImport, v => _config.AutoDeduplicateOnImport = v);
-        Checkbox("Auto Reduplicate UI Files on PMP Import",
-            "Automatically reduplicate and normalize UI-specific files on import from PMP files. This is STRONGLY recommended because deduplicated UI files crash the game.",
+        Checkbox(Loc.T("Auto Reduplicate UI Files on PMP Import"),
+            Loc.T("Automatically reduplicate and normalize UI-specific files on import from PMP files. This is STRONGLY recommended because deduplicated UI files crash the game."),
             _config.AutoReduplicateUiOnImport, v => _config.AutoReduplicateUiOnImport = v);
         DrawCompressionBox();
-        Checkbox("Keep Default Metadata Changes on Import",
-            "Normally, metadata changes that equal their default values, which are sometimes exported by TexTools, are discarded. "
-          + "Toggle this to keep them, for example if an option in a mod is supposed to disable a metadata change from a prior option.",
+        Checkbox(Loc.T("Keep Default Metadata Changes on Import"),
+            Loc.T("Normally, metadata changes that equal their default values, which are sometimes exported by TexTools, are discarded. ")
+          + Loc.T("Toggle this to keep them, for example if an option in a mod is supposed to disable a metadata change from a prior option."),
             _config.KeepDefaultMetaChanges, v => _config.KeepDefaultMetaChanges = v);
-        Checkbox("Enable Custom Shape and Attribute Support",
-            "Penumbra will allow for custom shape keys and attributes for modded models to be considered and combined.",
+        Checkbox(Loc.T("Enable Custom Shape and Attribute Support"),
+            Loc.T("Penumbra will allow for custom shape keys and attributes for modded models to be considered and combined."),
             _config.EnableCustomShapes, _attributeHook.SetState);
         DrawWaitForPluginsReflection();
         DrawEnableHttpApiBox();
@@ -888,8 +888,8 @@ public class SettingsTab : ITab, IUiService
 
     private void DrawCrashHandler()
     {
-        Checkbox("Enable Penumbra Crash Logging (Experimental)",
-            "Enables Penumbra to launch a secondary process that records some game activity which may or may not help diagnosing Penumbra-related game crashes.",
+        Checkbox(Loc.T("Enable Penumbra Crash Logging (Experimental)"),
+            Loc.T("Enables Penumbra to launch a secondary process that records some game activity which may or may not help diagnosing Penumbra-related game crashes."),
             _config.UseCrashHandler ?? false,
             v =>
             {
@@ -905,8 +905,8 @@ public class SettingsTab : ITab, IUiService
         if (!_compactor.CanCompact)
             return;
 
-        Checkbox("Use Filesystem Compression",
-            "Use Windows functionality to transparently reduce storage size of mod files on your computer. This might cost performance, but seems to generally be beneficial to performance by shifting more responsibility to the underused CPU and away from the overused hard drives.",
+        Checkbox(Loc.T("Use Filesystem Compression"),
+            Loc.T("Use Windows functionality to transparently reduce storage size of mod files on your computer. This might cost performance, but seems to generally be beneficial to performance by shifting more responsibility to the underused CPU and away from the overused hard drives."),
             _config.UseFileSystemCompression,
             v =>
             {
@@ -914,15 +914,15 @@ public class SettingsTab : ITab, IUiService
                 _compactor.Enabled               = v;
             });
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("Compress Existing Files", Vector2.Zero,
-                "Try to compress all files in your root directory. This will take a while.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Compress Existing Files"), Vector2.Zero,
+                Loc.T("Try to compress all files in your root directory. This will take a while."),
                 _compactor.MassCompactRunning || !_modManager.Valid))
             _compactor.StartMassCompact(_modManager.BasePath.EnumerateFiles("*.*", SearchOption.AllDirectories), CompressionAlgorithm.Xpress8K,
                 true);
 
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("Decompress Existing Files", Vector2.Zero,
-                "Try to decompress all files in your root directory. This will take a while.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Decompress Existing Files"), Vector2.Zero,
+                Loc.T("Try to decompress all files in your root directory. This will take a while."),
                 _compactor.MassCompactRunning || !_modManager.Valid))
             _compactor.StartMassCompact(_modManager.BasePath.EnumerateFiles("*.*", SearchOption.AllDirectories), CompressionAlgorithm.None,
                 true);
@@ -932,9 +932,9 @@ public class SettingsTab : ITab, IUiService
             ImGui.ProgressBar((float)_compactor.CurrentIndex / _compactor.TotalFiles,
                 new Vector2(ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ItemSpacing.X - UiHelpers.IconButtonSize.X,
                     ImGui.GetFrameHeight()),
-                _compactor.CurrentFile?.FullName[(_modManager.BasePath.FullName.Length + 1)..] ?? "Gathering Files...");
+                _compactor.CurrentFile?.FullName[(_modManager.BasePath.FullName.Length + 1)..] ?? Loc.T("Gathering Files..."));
             ImGui.SameLine();
-            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Ban.ToIconString(), UiHelpers.IconButtonSize, "Cancel the mass action.",
+            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Ban.ToIconString(), UiHelpers.IconButtonSize, Loc.T("Cancel the mass action."),
                     !_compactor.MassCompactRunning, true))
                 _compactor.CancelMassCompact();
         }
@@ -952,10 +952,10 @@ public class SettingsTab : ITab, IUiService
 
         var warning = x < Configuration.Constants.MinimumSizeX
             ? y < Configuration.Constants.MinimumSizeY
-                ? "Size is smaller than default: This may look undesirable."
-                : "Width is smaller than default: This may look undesirable."
+                ? Loc.T("Size is smaller than default: This may look undesirable.")
+                : Loc.T("Width is smaller than default: This may look undesirable.")
             : y < Configuration.Constants.MinimumSizeY
-                ? "Height is smaller than default: This may look undesirable."
+                ? Loc.T("Height is smaller than default: This may look undesirable.")
                 : string.Empty;
         var buttonWidth = UiHelpers.InputTextWidth.X / 2.5f;
         ImGui.SetNextItemWidth(buttonWidth);
@@ -970,8 +970,8 @@ public class SettingsTab : ITab, IUiService
         edited |= ImGui.IsItemDeactivatedAfterEdit();
 
         ImGui.SameLine();
-        if (ImGuiUtil.DrawDisabledButton("Reset##resetMinSize", new Vector2(buttonWidth / 2 - ImGui.GetStyle().ItemSpacing.X * 2, 0),
-                $"Reset minimum dimensions to ({Configuration.Constants.MinimumSizeX}, {Configuration.Constants.MinimumSizeY}).",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Reset##resetMinSize"), new Vector2(buttonWidth / 2 - ImGui.GetStyle().ItemSpacing.X * 2, 0),
+                Loc.F("Reset minimum dimensions to ({0}, {1}).", Configuration.Constants.MinimumSizeX, Configuration.Constants.MinimumSizeY),
                 x == Configuration.Constants.MinimumSizeX && y == Configuration.Constants.MinimumSizeY))
         {
             x      = Configuration.Constants.MinimumSizeX;
@@ -979,8 +979,8 @@ public class SettingsTab : ITab, IUiService
             edited = true;
         }
 
-        ImGuiUtil.LabeledHelpMarker("Minimum Window Dimensions",
-            "Set the minimum dimensions for resizing this window. Reducing these dimensions may cause the window to look bad or more confusing and is not recommended.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Minimum Window Dimensions"),
+            Loc.T("Set the minimum dimensions for resizing this window. Reducing these dimensions may cause the window to look bad or more confusing and is not recommended."));
 
         if (warning.Length > 0)
             ImGuiUtil.DrawTextButton(warning, UiHelpers.InputTextWidth, Colors.PressEnterWarningBg);
@@ -1018,9 +1018,9 @@ public class SettingsTab : ITab, IUiService
         }
 
         ImGui.SameLine();
-        ImUtf8.LabeledHelpMarker("Diffuse Dynamic Range"u8,
-            "Set the dynamic range that can be used for diffuse colors in materials without causing visual artifacts.\n"u8
-          + "Changing this setting requires a game restart. It also only works if Wait for Plugins on Startup is enabled."u8);
+        ImUtf8.LabeledHelpMarker(Loc.T("Diffuse Dynamic Range"),
+            Loc.T("Set the dynamic range that can be used for diffuse colors in materials without causing visual artifacts.\n")
+          + Loc.T("Changing this setting requires a game restart. It also only works if Wait for Plugins on Startup is enabled."));
     }
 
     /// <summary> Draw a checkbox for the HTTP API that creates and destroys the web server when toggled. </summary>
@@ -1039,8 +1039,8 @@ public class SettingsTab : ITab, IUiService
         }
 
         ImGui.SameLine();
-        ImGuiUtil.LabeledHelpMarker("Enable HTTP API",
-            "Enables other applications, e.g. Anamnesis, to use some Penumbra functions, like requesting redraws.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Enable HTTP API"),
+            Loc.T("Enables other applications, e.g. Anamnesis, to use some Penumbra functions, like requesting redraws."));
     }
 
     /// <summary> Draw a checkbox to toggle Debug mode. </summary>
@@ -1061,8 +1061,8 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw a button that reloads resident resources. </summary>
     private void DrawReloadResourceButton()
     {
-        if (ImGuiUtil.DrawDisabledButton("Reload Resident Resources", Vector2.Zero,
-                "Reload some specific files that the game keeps in memory at all times.\nYou usually should not need to do this.",
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Reload Resident Resources"), Vector2.Zero,
+                Loc.T("Reload some specific files that the game keeps in memory at all times.\nYou usually should not need to do this."),
                 !_characterUtility.Ready))
             _residentResources.Reload();
     }
@@ -1070,7 +1070,7 @@ public class SettingsTab : ITab, IUiService
     /// <summary> Draw a button that reloads fonts. </summary>
     private void DrawReloadFontsButton()
     {
-        if (ImGuiUtil.DrawDisabledButton("Reload Fonts", Vector2.Zero, "Force the game to reload its font files.", !_fontReloader.Valid))
+        if (ImGuiUtil.DrawDisabledButton(Loc.T("Reload Fonts"), Vector2.Zero, Loc.T("Force the game to reload its font files."), !_fontReloader.Valid))
             _fontReloader.Reload();
     }
 
@@ -1082,7 +1082,7 @@ public class SettingsTab : ITab, IUiService
             ImUtf8.ProgressBar((float)_cleanupService.Progress, new Vector2(200 * ImUtf8.GlobalScale, ImGui.GetFrameHeight()),
                 $"{_cleanupService.Progress * 100}%");
             ImGui.SameLine();
-            if (ImUtf8.Button("Cancel##FileCleanup"u8))
+            if (ImUtf8.Button(Loc.T("Cancel##FileCleanup")))
                 _cleanupService.Cancel();
         }
         else
@@ -1090,26 +1090,26 @@ public class SettingsTab : ITab, IUiService
             ImGui.NewLine();
         }
 
-        if (ImUtf8.ButtonEx("Clear Unused Local Mod Data Files"u8,
-                "Delete all local mod data files that do not correspond to currently installed mods."u8, default,
+        if (ImUtf8.ButtonEx(Loc.T("Clear Unused Local Mod Data Files"),
+                Loc.T("Delete all local mod data files that do not correspond to currently installed mods."), default,
                 !enabled || _cleanupService.IsRunning))
             _cleanupService.CleanUnusedLocalData();
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteModModifier} while clicking to delete files.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking to delete files.", _config.DeleteModModifier));
 
-        if (ImUtf8.ButtonEx("Clear Backup Files"u8,
-                "Delete all backups of .json configuration files in your configuration folder and all backups of mod group files in your mod directory."u8,
+        if (ImUtf8.ButtonEx(Loc.T("Clear Backup Files"),
+                Loc.T("Delete all backups of .json configuration files in your configuration folder and all backups of mod group files in your mod directory."),
                 default, !enabled || _cleanupService.IsRunning))
             _cleanupService.CleanBackupFiles();
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteModModifier} while clicking to delete files.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking to delete files.", _config.DeleteModModifier));
 
-        if (ImUtf8.ButtonEx("Clear All Unused Settings"u8,
-                "Remove all mod settings in all of your collections that do not correspond to currently installed mods."u8, default,
+        if (ImUtf8.ButtonEx(Loc.T("Clear All Unused Settings"),
+                Loc.T("Remove all mod settings in all of your collections that do not correspond to currently installed mods."), default,
                 !enabled || _cleanupService.IsRunning))
             _cleanupService.CleanupAllUnusedSettings();
         if (!enabled)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"Hold {_config.DeleteModModifier} while clicking to remove settings.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("Hold {0} while clicking to remove settings.", _config.DeleteModModifier));
     }
 
     /// <summary> Draw a checkbox that toggles the dalamud setting to wait for plugins on open. </summary>
@@ -1118,15 +1118,15 @@ public class SettingsTab : ITab, IUiService
         if (!_dalamudConfig.GetDalamudConfig(DalamudConfigService.WaitingForPluginsOption, out bool value))
         {
             using var disabled = ImRaii.Disabled();
-            Checkbox("Wait for Plugins on Startup (Disabled, can not access Dalamud Configuration)", string.Empty, false, _ => { });
+            Checkbox(Loc.T("Wait for Plugins on Startup (Disabled, can not access Dalamud Configuration)"), string.Empty, false, _ => { });
         }
         else
         {
-            Checkbox("Wait for Plugins on Startup",
-                "Some mods need to change files that are loaded once when the game starts and never afterwards.\n"
-              + "This can cause issues with Penumbra loading after the files are already loaded.\n"
-              + "This setting causes the game to wait until certain plugins have finished loading, making those mods work (in the base collection).\n\n"
-              + "This changes a setting in the Dalamud Configuration found at /xlsettings -> General.",
+            Checkbox(Loc.T("Wait for Plugins on Startup"),
+                Loc.T("Some mods need to change files that are loaded once when the game starts and never afterwards.\n")
+              + Loc.T("This can cause issues with Penumbra loading after the files are already loaded.\n")
+              + Loc.T("This setting causes the game to wait until certain plugins have finished loading, making those mods work (in the base collection).\n\n")
+              + Loc.T("This changes a setting in the Dalamud Configuration found at /xlsettings -> General."),
                 value,
                 v => _dalamudConfig.SetDalamudConfig(DalamudConfigService.WaitingForPluginsOption, v, "doWaitForPluginsOnStartup"));
         }
@@ -1153,14 +1153,14 @@ public class SettingsTab : ITab, IUiService
         CustomGui.DrawGuideButton(Penumbra.Messager, width);
 
         ImGui.SetCursorPos(new Vector2(xPos, 3 * ImGui.GetFrameHeightWithSpacing()));
-        if (ImGui.Button("Restart Tutorial", new Vector2(width, 0)))
+        if (ImGui.Button(Loc.T("Restart Tutorial"), new Vector2(width, 0)))
         {
             _config.Ephemeral.TutorialStep = 0;
             _config.Ephemeral.Save();
         }
 
         ImGui.SetCursorPos(new Vector2(xPos, 4 * ImGui.GetFrameHeightWithSpacing()));
-        if (ImGui.Button("Show Changelogs", new Vector2(width, 0)))
+        if (ImGui.Button(Loc.T("Show Changelogs"), new Vector2(width, 0)))
             _penumbra.ForceChangelogOpen();
 
         ImGui.SetCursorPos(new Vector2(xPos,                                  5 * ImGui.GetFrameHeightWithSpacing()));
@@ -1169,11 +1169,11 @@ public class SettingsTab : ITab, IUiService
 
     private void DrawPredefinedTagsSection()
     {
-        if (!ImGui.CollapsingHeader("Tags"))
+        if (!ImGui.CollapsingHeader(Loc.T("Tags")))
             return;
 
-        var tagIdx = _sharedTags.Draw("Predefined Tags: ",
-            "Predefined tags that can be added or removed from mods with a single click.", _predefinedTagManager,
+        var tagIdx = _sharedTags.Draw(Loc.T("Predefined Tags: "),
+            Loc.T("Predefined tags that can be added or removed from mods with a single click."), _predefinedTagManager,
             out var editedTag);
 
         if (tagIdx >= 0)

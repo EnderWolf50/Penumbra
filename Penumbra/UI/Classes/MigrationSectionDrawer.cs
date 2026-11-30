@@ -12,7 +12,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
 
     public void Draw()
     {
-        using var header = ImUtf8.CollapsingHeaderId("Migration"u8);
+        using var header = ImUtf8.CollapsingHeaderId(Loc.T("Migration"));
         if (!header)
             return;
 
@@ -32,13 +32,13 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
     private void DrawSettings()
     {
         var value = config.MigrateImportedModelsToV6;
-        if (ImUtf8.Checkbox("Automatically Migrate V5 Models to V6 on Import"u8, ref value))
+        if (ImUtf8.Checkbox(Loc.T("Automatically Migrate V5 Models to V6 on Import"), ref value))
         {
             config.MigrateImportedModelsToV6 = value;
             config.Save();
         }
 
-        ImUtf8.HoverTooltip("This increments the version marker and restructures the bone table to the new version."u8);
+        ImUtf8.HoverTooltip(Loc.T("This increments the version marker and restructures the bone table to the new version."));
 
         // TODO enable when this works
         //value = config.MigrateImportedMaterialsToLegacy;
@@ -51,7 +51,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         //ImUtf8.HoverTooltip(
         //    "This currently only increases the color-table size and switches the shader from 'character.shpk' to 'characterlegacy.shpk', if the former is used."u8);
 
-        ImUtf8.Checkbox("Create Backups During Manual Migration", ref _createBackups);
+        ImUtf8.Checkbox(Loc.T("Create Backups During Manual Migration"), ref _createBackups);
     }
 
     private static ReadOnlySpan<byte> MigrationTooltip
@@ -59,7 +59,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
 
     private void DrawMdlMigration()
     {
-        if (ImUtf8.ButtonEx("Migrate Model Files From V5 to V6"u8, "\0"u8, _buttonSize, migrationManager.IsRunning))
+        if (ImUtf8.ButtonEx(Loc.T("Migrate Model Files From V5 to V6"), "\0"u8, _buttonSize, migrationManager.IsRunning))
             migrationManager.MigrateMdlDirectory(config.ModDirectory, _createBackups);
 
         ImUtf8.SameLineInner();
@@ -70,7 +70,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
 
     private void DrawMtrlMigration()
     {
-        if (ImUtf8.ButtonEx("Migrate Material Files to Dawntrail"u8, "\0"u8, _buttonSize, migrationManager.IsRunning))
+        if (ImUtf8.ButtonEx(Loc.T("Migrate Material Files to Dawntrail"), "\0"u8, _buttonSize, migrationManager.IsRunning))
             migrationManager.MigrateMtrlDirectory(config.ModDirectory, _createBackups);
 
         ImUtf8.SameLineInner();
@@ -85,7 +85,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
 
     private void DrawMdlCleanup()
     {
-        if (ImUtf8.ButtonEx("Delete Existing Model Backup Files"u8, "\0"u8, _buttonSize, migrationManager.IsRunning))
+        if (ImUtf8.ButtonEx(Loc.T("Delete Existing Model Backup Files"), "\0"u8, _buttonSize, migrationManager.IsRunning))
             migrationManager.CleanMdlBackups(config.ModDirectory);
 
         ImUtf8.SameLineInner();
@@ -96,7 +96,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
 
     private void DrawMtrlCleanup()
     {
-        if (ImUtf8.ButtonEx("Delete Existing Material Backup Files"u8, "\0"u8, _buttonSize, migrationManager.IsRunning))
+        if (ImUtf8.ButtonEx(Loc.T("Delete Existing Material Backup Files"), "\0"u8, _buttonSize, migrationManager.IsRunning))
             migrationManager.CleanMtrlBackups(config.ModDirectory);
 
         ImUtf8.SameLineInner();
@@ -110,7 +110,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
 
     private void DrawMdlRestore()
     {
-        if (ImUtf8.ButtonEx("Restore Model Backups"u8, "\0"u8, _buttonSize, migrationManager.IsRunning))
+        if (ImUtf8.ButtonEx(Loc.T("Restore Model Backups"), "\0"u8, _buttonSize, migrationManager.IsRunning))
             migrationManager.RestoreMdlBackups(config.ModDirectory);
 
         ImUtf8.SameLineInner();
@@ -121,7 +121,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
 
     private void DrawMtrlRestore()
     {
-        if (ImUtf8.ButtonEx("Restore Material Backups"u8, "\0"u8, _buttonSize, migrationManager.IsRunning))
+        if (ImUtf8.ButtonEx(Loc.T("Restore Material Backups"), "\0"u8, _buttonSize, migrationManager.IsRunning))
             migrationManager.RestoreMtrlBackups(config.ModDirectory);
 
         ImUtf8.SameLineInner();
@@ -142,7 +142,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
     private void DrawCancelButton(MigrationManager.TaskType task, ReadOnlySpan<byte> tooltip)
     {
         using var _ = ImUtf8.PushId((int)task);
-        if (ImUtf8.ButtonEx("Cancel"u8, tooltip, disabled: !migrationManager.IsRunning || task != migrationManager.CurrentTask))
+        if (ImUtf8.ButtonEx(Loc.T("Cancel"), tooltip, disabled: !migrationManager.IsRunning || task != migrationManager.CurrentTask))
             migrationManager.Cancel();
     }
 

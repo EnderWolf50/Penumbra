@@ -111,7 +111,7 @@ public class ModPanelTabBar : IUiService
 
     private void DrawAdvancedEditingButton(Mod mod)
     {
-        if (ImGui.TabItemButton("Advanced Editing", ImGuiTabItemFlags.Trailing | ImGuiTabItemFlags.NoTooltip))
+        if (ImGui.TabItemButton(Loc.T("Advanced Editing"), ImGuiTabItemFlags.Trailing | ImGuiTabItemFlags.NoTooltip))
         {
             _modEditWindow.ChangeMod(mod);
             _modEditWindow.ChangeOption(mod.Default);
@@ -119,13 +119,13 @@ public class ModPanelTabBar : IUiService
         }
 
         ImGuiUtil.HoverTooltip(
-            "Clicking this will open a new window in which you can\nedit the following things per option for this mod:\n\n"
-          + "\t\t- file redirections\n"
-          + "\t\t- file swaps\n"
-          + "\t\t- metadata manipulations\n"
-          + "\t\t- model materials\n"
-          + "\t\t- duplicates\n"
-          + "\t\t- textures");
+            Loc.T("Clicking this will open a new window in which you can\nedit the following things per option for this mod:\n\n")
+          + Loc.T("\t\t- file redirections\n")
+          + Loc.T("\t\t- file swaps\n")
+          + Loc.T("\t\t- metadata manipulations\n")
+          + Loc.T("\t\t- model materials\n")
+          + Loc.T("\t\t- duplicates\n")
+          + Loc.T("\t\t- textures"));
     }
 
     private void DrawFavoriteButton(Mod mod, float height)
@@ -154,6 +154,6 @@ public class ModPanelTabBar : IUiService
         _tutorial.OpenTutorial(BasicTutorialSteps.Favorites);
 
         if (hovered)
-            ImGui.SetTooltip("Favorite");
+            ImGui.SetTooltip(Loc.T("Favorite"));
     }
 }

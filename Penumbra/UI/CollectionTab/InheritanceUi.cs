@@ -23,8 +23,8 @@ public class InheritanceUi(CollectionManager collectionManager, IncognitoService
     public void Draw()
     {
         using var id = ImRaii.PushId("##Inheritance");
-        ImGuiUtil.DrawColoredText(($"The {TutorialService.SelectedCollection} ", 0),
-            (Name(_active.Current), ColorId.SelectedCollection.Value() | 0xFF000000), (" inherits from:", 0));
+        ImGuiUtil.DrawColoredText((Loc.F("The {0} ", TutorialService.SelectedCollection), 0),
+            (Name(_active.Current), ColorId.SelectedCollection.Value() | 0xFF000000), (Loc.T(" inherits from:"), 0));
         ImGui.Dummy(Vector2.One);
 
         DrawCurrentCollectionInheritance();
@@ -35,7 +35,7 @@ public class InheritanceUi(CollectionManager collectionManager, IncognitoService
 
         DrawNewInheritanceSelection();
         ImGui.SameLine();
-        if (ImGui.Button("More Information about Inheritance", new Vector2(ImGui.GetContentRegionAvail().X, 0)))
+        if (ImGui.Button(Loc.T("More Information about Inheritance"), new Vector2(ImGui.GetContentRegionAvail().X, 0)))
             ImGui.OpenPopup("InheritanceHelp");
 
         DrawHelpPopup();
@@ -55,36 +55,36 @@ public class InheritanceUi(CollectionManager collectionManager, IncognitoService
     {
         using var group = ImRaii.Group();
         ImGuiUtil.TextWrapped(
-            "Inheritance is a way to use a baseline of mods across multiple collections, without needing to change all those collections if you want to add a single mod.");
+            Loc.T("Inheritance is a way to use a baseline of mods across multiple collections, without needing to change all those collections if you want to add a single mod."));
         ImGuiUtil.TextWrapped(
-            "You can select inheritances from the combo below to add them.\nSince the order of inheritances is important, you can reorder them here via drag and drop.\nYou can also delete inheritances by dragging them onto the trash can.");
+            Loc.T("You can select inheritances from the combo below to add them.\nSince the order of inheritances is important, you can reorder them here via drag and drop.\nYou can also delete inheritances by dragging them onto the trash can."));
     }
 
     private static void DrawHelpPopup()
         => ImGuiUtil.HelpPopup("InheritanceHelp", new Vector2(1000 * UiHelpers.Scale, 20 * ImGui.GetTextLineHeightWithSpacing()), () =>
         {
             ImGui.NewLine();
-            ImGui.TextUnformatted("Every mod in a collection can have three basic states: 'Enabled', 'Disabled' and 'Unconfigured'.");
-            ImGui.BulletText("If the mod is 'Enabled' or 'Disabled', it does not matter if the collection inherits from other collections.");
+            ImGui.TextUnformatted(Loc.T("Every mod in a collection can have three basic states: 'Enabled', 'Disabled' and 'Unconfigured'."));
+            ImGui.BulletText(Loc.T("If the mod is 'Enabled' or 'Disabled', it does not matter if the collection inherits from other collections."));
             ImGui.BulletText(
-                "If the mod is unconfigured, those inherited-from collections are checked in the order displayed here, including sub-inheritances.");
+                Loc.T("If the mod is unconfigured, those inherited-from collections are checked in the order displayed here, including sub-inheritances."));
             ImGui.BulletText(
-                "If a collection is found in which the mod is either 'Enabled' or 'Disabled', the settings from this collection will be used.");
-            ImGui.BulletText("If no such collection is found, the mod will be treated as disabled.");
+                Loc.T("If a collection is found in which the mod is either 'Enabled' or 'Disabled', the settings from this collection will be used."));
+            ImGui.BulletText(Loc.T("If no such collection is found, the mod will be treated as disabled."));
             ImGui.BulletText(
-                "Highlighted collections in the left box are never reached because they are already checked in a sub-inheritance before.");
+                Loc.T("Highlighted collections in the left box are never reached because they are already checked in a sub-inheritance before."));
             ImGui.NewLine();
-            ImGui.TextUnformatted("Example");
-            ImGui.BulletText("Collection A has the Bibo+ body and a Hempen Camise mod enabled.");
+            ImGui.TextUnformatted(Loc.T("Example"));
+            ImGui.BulletText(Loc.T("Collection A has the Bibo+ body and a Hempen Camise mod enabled."));
             ImGui.BulletText(
-                "Collection B inherits from A, leaves Bibo+ unconfigured, but has the Hempen Camise enabled with different settings than A.");
-            ImGui.BulletText("Collection C also inherits from A, has Bibo+ explicitly disabled and the Hempen Camise unconfigured.");
-            ImGui.BulletText("Collection D inherits from C and then B and leaves everything unconfigured.");
+                Loc.T("Collection B inherits from A, leaves Bibo+ unconfigured, but has the Hempen Camise enabled with different settings than A."));
+            ImGui.BulletText(Loc.T("Collection C also inherits from A, has Bibo+ explicitly disabled and the Hempen Camise unconfigured."));
+            ImGui.BulletText(Loc.T("Collection D inherits from C and then B and leaves everything unconfigured."));
             using var indent = ImRaii.PushIndent();
-            ImGui.BulletText("B uses Bibo+ settings from A and its own Hempen Camise settings.");
-            ImGui.BulletText("C has Bibo+ disabled and uses A's Hempen Camise settings.");
+            ImGui.BulletText(Loc.T("B uses Bibo+ settings from A and its own Hempen Camise settings."));
+            ImGui.BulletText(Loc.T("C has Bibo+ disabled and uses A's Hempen Camise settings."));
             ImGui.BulletText(
-                "D has Bibo+ disabled and uses A's Hempen Camise settings, not B's. It traversed the collections in Order D -> (C -> A) -> (B -> A).");
+                Loc.T("D has Bibo+ disabled and uses A's Hempen Camise settings, not B's. It traversed the collections in Order D -> (C -> A) -> (B -> A)."));
         });
 
 
@@ -177,7 +177,7 @@ public class InheritanceUi(CollectionManager collectionManager, IncognitoService
         using var color = ImRaii.PushColor(ImGuiCol.ButtonActive, buttonColor)
             .Push(ImGuiCol.ButtonHovered, buttonColor);
         ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), size,
-            "Drag primary inheritance here to remove it from the list.", false, true);
+            Loc.T("Drag primary inheritance here to remove it from the list."), false, true);
 
         using var target = ImRaii.DragDropTarget();
         if (target.Success && ImGuiUtil.IsDropping(InheritanceDragDropLabel))
@@ -221,11 +221,11 @@ public class InheritanceUi(CollectionManager collectionManager, IncognitoService
         var inheritance = InheritanceManager.CheckValidInheritance(_active.Current, _newInheritance);
         var tt = inheritance switch
         {
-            InheritanceManager.ValidInheritance.Empty     => "No valid collection to inherit from selected.",
-            InheritanceManager.ValidInheritance.Valid     => $"Let the {TutorialService.SelectedCollection} inherit from this collection.",
-            InheritanceManager.ValidInheritance.Self      => "The collection can not inherit from itself.",
-            InheritanceManager.ValidInheritance.Contained => "Already inheriting from this collection.",
-            InheritanceManager.ValidInheritance.Circle    => "Inheriting from this collection would lead to cyclic inheritance.",
+            InheritanceManager.ValidInheritance.Empty     => Loc.T("No valid collection to inherit from selected."),
+            InheritanceManager.ValidInheritance.Valid     => Loc.F("Let the {0} inherit from this collection.", TutorialService.SelectedCollection),
+            InheritanceManager.ValidInheritance.Self      => Loc.T("The collection can not inherit from itself."),
+            InheritanceManager.ValidInheritance.Contained => Loc.T("Already inheriting from this collection."),
+            InheritanceManager.ValidInheritance.Circle    => Loc.T("Inheriting from this collection would lead to cyclic inheritance."),
             _                                             => string.Empty,
         };
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), UiHelpers.IconButtonSize, tt,
@@ -290,7 +290,7 @@ public class InheritanceUi(CollectionManager collectionManager, IncognitoService
 
         ImGui.SetDragDropPayload(InheritanceDragDropLabel, null, 0);
         _movedInheritance = collection;
-        ImGui.TextUnformatted($"Moving {(_movedInheritance != null ? Name(_movedInheritance) : "Unknown")}...");
+        ImGui.TextUnformatted(Loc.F("Moving {0}...", (_movedInheritance != null ? Name(_movedInheritance) : Loc.T("Unknown"))));
     }
 
     /// <summary>
@@ -308,8 +308,8 @@ public class InheritanceUi(CollectionManager collectionManager, IncognitoService
                 _newCurrentCollection = collection;
         }
 
-        ImGuiUtil.HoverTooltip($"Control + Right-Click to switch the {TutorialService.SelectedCollection} to this one."
-          + (withDelete ? "\nControl + Shift + Right-Click to remove this inheritance." : string.Empty));
+        ImGuiUtil.HoverTooltip(Loc.F("Control + Right-Click to switch the {0} to this one.", TutorialService.SelectedCollection)
+          + (withDelete ? Loc.T("\nControl + Shift + Right-Click to remove this inheritance.") : string.Empty));
     }
 
     private string Name(ModCollection collection)

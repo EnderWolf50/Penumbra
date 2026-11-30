@@ -157,8 +157,8 @@ public class Configuration : IPluginConfiguration, ISavable, IService
             catch (Exception ex)
             {
                 Penumbra.Messager.NotificationMessage(ex,
-                    "Error reading Configuration, reverting to default.\nYou may be able to restore your configuration using the rolling backups in the XIVLauncher/backups/Penumbra directory.",
-                    "Error reading Configuration", NotificationType.Error);
+                    Loc.T("Error reading Configuration, reverting to default.\nYou may be able to restore your configuration using the rolling backups in the XIVLauncher/backups/Penumbra directory."),
+                    Loc.T("Error reading Configuration"), NotificationType.Error);
             }
 
         migrator.Migrate(utility, this);

@@ -52,13 +52,13 @@ public sealed class RaceCodeTab() : IKnowledgeTab
         static void DrawHeaders()
         {
             ImGui.TableNextColumn();
-            ImUtf8.TableHeader("Race"u8);
+            ImUtf8.TableHeader(Loc.T("Race"));
             ImGui.TableNextColumn();
-            ImUtf8.TableHeader("Gender"u8);
+            ImUtf8.TableHeader(Loc.T("Gender"));
             ImGui.TableNextColumn();
-            ImUtf8.TableHeader("Age"u8);
+            ImUtf8.TableHeader(Loc.T("Age"));
             ImGui.TableNextColumn();
-            ImUtf8.TableHeader("Race Code"u8);
+            ImUtf8.TableHeader(Loc.T("Race Code"));
         }
 
         static void DrawRow(Gender gender, ModelRace race, bool child)
@@ -73,7 +73,7 @@ public sealed class RaceCodeTab() : IKnowledgeTab
             ImUtf8.Text(gender.ToName());
 
             ImGui.TableNextColumn();
-            ImUtf8.Text(child ? "Child"u8 : "Adult"u8);
+            ImUtf8.Text(child ? Loc.T("Child") : Loc.T("Adult"));
 
             ImGui.TableNextColumn();
             ImUtf8.CopyOnClickSelectable(gr.ToRaceCode());

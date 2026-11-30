@@ -46,12 +46,12 @@ public class ModPanelConflictsTab(CollectionManager collectionManager, ModFileSy
 
         var       buttonSize       = new Vector2(ImGui.GetFrameHeight());
         var       spacing          = ImGui.GetStyle().ItemInnerSpacing with { Y = ImGui.GetStyle().ItemSpacing.Y };
-        var       priorityRowWidth = ImGui.CalcTextSize("Priority").X + 20 * ImGuiHelpers.GlobalScale + 2 * buttonSize.X;
+        var       priorityRowWidth = ImGui.CalcTextSize(Loc.T("Priority")).X + 20 * ImGuiHelpers.GlobalScale + 2 * buttonSize.X;
         var       priorityWidth    = priorityRowWidth - 2 * (buttonSize.X + spacing.X);
         using var style            = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, spacing);
-        ImGui.TableSetupColumn("Conflicting Mod", ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("Priority",        ImGuiTableColumnFlags.WidthFixed, priorityRowWidth);
-        ImGui.TableSetupColumn("Files",           ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize("Files").X + spacing.X);
+        ImGui.TableSetupColumn(Loc.T("Conflicting Mod"), ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("Priority"),        ImGuiTableColumnFlags.WidthFixed, priorityRowWidth);
+        ImGui.TableSetupColumn(Loc.T("Files"),           ImGuiTableColumnFlags.WidthFixed, ImGui.CalcTextSize(Loc.T("Files")).X + spacing.X);
 
         ImGui.TableSetupScrollFreeze(2, 2);
         ImGui.TableHeadersRow();
@@ -111,7 +111,7 @@ public class ModPanelConflictsTab(CollectionManager collectionManager, ModFileSy
         if (conflict.Mod2 is Mod otherMod2)
         {
             if (hovered)
-                ImGui.SetTooltip("Click to jump to mod, Control + Right-Click to disable mod.");
+                ImGui.SetTooltip(Loc.T("Click to jump to mod, Control + Right-Click to disable mod."));
             if (rightClicked && ImGui.GetIO().KeyCtrl)
                 collectionManager.Editor.SetModState(collectionManager.Active.Current, otherMod2, false);
         }
@@ -153,8 +153,8 @@ public class ModPanelConflictsTab(CollectionManager collectionManager, ModFileSy
     private void DrawExpandButton(IMod mod, bool expanded, Vector2 buttonSize)
     {
         var (icon, tt) = expanded
-            ? (FontAwesomeIcon.CaretUp.ToIconString(), "Hide the conflicting files for this mod.")
-            : (FontAwesomeIcon.CaretDown.ToIconString(), "Show the conflicting files for this mod.");
+            ? (FontAwesomeIcon.CaretUp.ToIconString(), Loc.T("Hide the conflicting files for this mod."))
+            : (FontAwesomeIcon.CaretDown.ToIconString(), Loc.T("Show the conflicting files for this mod."));
         if (ImGuiUtil.DrawDisabledButton(icon, buttonSize, tt, false, true))
         {
             if (expanded)
@@ -194,13 +194,13 @@ public class ModPanelConflictsTab(CollectionManager collectionManager, ModFileSy
     private void DrawPriorityButtons(Mod? conflict, int conflictPriority, int selectedPriority, Vector2 buttonSize)
     {
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.SortNumericUpAlt.ToIconString(), buttonSize,
-                $"Set the priority of the currently selected mod to this mods priority plus one. ({selectedPriority} -> {conflictPriority + 1})",
+                Loc.F("Set the priority of the currently selected mod to this mods priority plus one. ({0} -> {1})", selectedPriority, conflictPriority + 1),
                 selectedPriority > conflictPriority, true))
             collectionManager.Editor.SetModPriority(collectionManager.Active.Current, selector.Selected!,
                 new ModPriority(conflictPriority + 1));
         ImGui.SameLine();
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.SortNumericDownAlt.ToIconString(), buttonSize,
-                $"Set the priority of this mod to the currently selected mods priority minus one. ({conflictPriority} -> {selectedPriority - 1})",
+                Loc.F("Set the priority of this mod to the currently selected mods priority minus one. ({0} -> {1})", conflictPriority, selectedPriority - 1),
                 selectedPriority > conflictPriority || conflict == null, true))
             collectionManager.Editor.SetModPriority(collectionManager.Active.Current, conflict!, new ModPriority(selectedPriority - 1));
     }

@@ -54,7 +54,7 @@ public class CollectionSelectHeader : IUiService
         _tutorial.OpenTutorial(BasicTutorialSteps.CollectionSelectors);
 
         if (!_activeCollections.CurrentCollectionInUse)
-            ImGuiUtil.DrawTextButton("The currently selected collection is not used in any way.", -Vector2.UnitX, Colors.PressEnterWarningBg);
+            ImGuiUtil.DrawTextButton(Loc.T("The currently selected collection is not used in any way."), -Vector2.UnitX, Colors.PressEnterWarningBg);
     }
 
     private void DrawTemporaryCheckbox()
@@ -76,9 +76,9 @@ public class CollectionSelectHeader : IUiService
         }
 
         ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled,
-            "Toggle the temporary settings mode, where all changes you do create temporary settings first and need to be made permanent if desired."u8);
+            Loc.T("Toggle the temporary settings mode, where all changes you do create temporary settings first and need to be made permanent if desired."));
         if (!hold)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"\nHold {_config.IncognitoModifier} while clicking to toggle.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("\nHold {0} while clicking to toggle.", _config.IncognitoModifier));
     }
 
     private enum CollectionState
@@ -106,11 +106,11 @@ public class CollectionSelectHeader : IUiService
         var collection = _activeCollections.Default;
         return CheckCollection(collection) switch
         {
-            CollectionState.Empty => (collection, "None", "The base collection is configured to use no mods.", true),
+            CollectionState.Empty => (collection, "None", Loc.T("The base collection is configured to use no mods."), true),
             CollectionState.Selected => (collection, collection.Identity.Name,
-                "The configured base collection is already selected as the current collection.", true),
+                Loc.T("The configured base collection is already selected as the current collection."), true),
             CollectionState.Available => (collection, collection.Identity.Name,
-                $"Select the configured base collection {collection.Identity.Name} as the current collection.", false),
+                Loc.F("Select the configured base collection {0} as the current collection.", collection.Identity.Name), false),
             _ => throw new Exception("Can not happen."),
         };
     }
@@ -120,11 +120,11 @@ public class CollectionSelectHeader : IUiService
         var collection = _resolver.PlayerCollection();
         return CheckCollection(collection) switch
         {
-            CollectionState.Empty => (collection, "None", "The loaded player character is configured to use no mods.", true),
+            CollectionState.Empty => (collection, "None", Loc.T("The loaded player character is configured to use no mods."), true),
             CollectionState.Selected => (collection, collection.Identity.Name,
-                "The collection configured to apply to the loaded player character is already selected as the current collection.", true),
+                Loc.T("The collection configured to apply to the loaded player character is already selected as the current collection."), true),
             CollectionState.Available => (collection, collection.Identity.Name,
-                $"Select the collection {collection.Identity.Name} that applies to the loaded player character as the current collection.",
+                Loc.F("Select the collection {0} that applies to the loaded player character as the current collection.", collection.Identity.Name),
                 false),
             _ => throw new Exception("Can not happen."),
         };
@@ -135,11 +135,11 @@ public class CollectionSelectHeader : IUiService
         var collection = _activeCollections.Interface;
         return CheckCollection(collection) switch
         {
-            CollectionState.Empty => (collection, "None", "The interface collection is configured to use no mods.", true),
+            CollectionState.Empty => (collection, "None", Loc.T("The interface collection is configured to use no mods."), true),
             CollectionState.Selected => (collection, collection.Identity.Name,
-                "The configured interface collection is already selected as the current collection.", true),
+                Loc.T("The configured interface collection is already selected as the current collection."), true),
             CollectionState.Available => (collection, collection.Identity.Name,
-                $"Select the configured interface collection {collection.Identity.Name} as the current collection.", false),
+                Loc.F("Select the configured interface collection {0} as the current collection.", collection.Identity.Name), false),
             _ => throw new Exception("Can not happen."),
         };
     }
@@ -149,10 +149,10 @@ public class CollectionSelectHeader : IUiService
         var collection = _selection.Mod == null ? null : _selection.Collection;
         return CheckCollection(collection, true) switch
         {
-            CollectionState.Unavailable => (null, "Not Inherited",
-                "The settings of the selected mod are not inherited from another collection.", true),
+            CollectionState.Unavailable => (null, Loc.T("Not Inherited"),
+                Loc.T("The settings of the selected mod are not inherited from another collection."), true),
             CollectionState.Available => (collection, collection!.Identity.Name,
-                $"Select the collection {collection!.Identity.Name} from which the selected mod inherits its settings as the current collection.",
+                Loc.F("Select the collection {0} from which the selected mod inherits its settings as the current collection.", collection!.Identity.Name),
                 false),
             _ => throw new Exception("Can not happen."),
         };

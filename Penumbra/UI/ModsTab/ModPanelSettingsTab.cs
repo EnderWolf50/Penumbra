@@ -77,13 +77,13 @@ public class ModPanelSettingsTab(
 
         using var color = ImRaii.PushColor(ImGuiCol.Button, ImGuiCol.Button.Tinted(ColorId.TemporaryModSettingsTint));
         var       width = new Vector2(ImGui.GetContentRegionAvail().X, 0);
-        if (ImUtf8.ButtonEx($"These settings are temporarily set by {selection.TemporarySettings!.Source}{(_locked ? " and locked." : ".")}",
+        if (ImUtf8.ButtonEx(Loc.F("These settings are temporarily set by {0}{1}", selection.TemporarySettings!.Source, (_locked ? Loc.T(" and locked.") : ".")),
                 width,
                 _locked))
             collectionManager.Editor.SetTemporarySettings(collectionManager.Active.Current, selection.Mod!, null);
 
-        ImUtf8.HoverTooltip("Changing settings in temporary settings will not save them across sessions.\n"u8
-          + "You can click this button to remove the temporary settings and return to your normal settings."u8);
+        ImUtf8.HoverTooltip(Loc.T("Changing settings in temporary settings will not save them across sessions.\n")
+          + Loc.T("You can click this button to remove the temporary settings and return to your normal settings."));
     }
 
     /// <summary> Draw a big red bar if the current setting is inherited. </summary>
@@ -94,7 +94,7 @@ public class ModPanelSettingsTab(
 
         using var color = ImRaii.PushColor(ImGuiCol.Button, Colors.PressEnterWarningBg);
         var       width = new Vector2(ImGui.GetContentRegionAvail().X, 0);
-        if (ImUtf8.ButtonEx($"These settings are inherited from {selection.Collection.Identity.Name}.", width, _locked))
+        if (ImUtf8.ButtonEx(Loc.F("These settings are inherited from {0}.", selection.Collection.Identity.Name), width, _locked))
         {
             if (_temporary)
             {
@@ -107,8 +107,8 @@ public class ModPanelSettingsTab(
             }
         }
 
-        ImUtf8.HoverTooltip("You can click this button to copy the current settings to the current selection.\n"u8
-          + "You can also just change any setting, which will copy the settings with the single setting changed to the current selection."u8);
+        ImUtf8.HoverTooltip(Loc.T("You can click this button to copy the current settings to the current selection.\n")
+          + Loc.T("You can also just change any setting, which will copy the settings with the single setting changed to the current selection."));
     }
 
     /// <summary> Draw a checkbox for the enabled status of the mod. </summary>
@@ -116,7 +116,7 @@ public class ModPanelSettingsTab(
     {
         var       enabled  = selection.Settings.Enabled;
         using var disabled = ImRaii.Disabled(_locked);
-        if (!ImUtf8.Checkbox("Enabled"u8, ref enabled))
+        if (!ImUtf8.Checkbox(Loc.T("Enabled"), ref enabled))
             return;
 
         modManager.SetKnown(selection.Mod!);
@@ -148,7 +148,7 @@ public class ModPanelSettingsTab(
             _currentPriority = priority;
         if (new ModPriority(priority).IsHidden)
             ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled,
-                $"This priority is special-cased to hide this mod in conflict tabs ({ModPriority.HiddenMin}, {ModPriority.HiddenMax}).");
+                Loc.F("This priority is special-cased to hide this mod in conflict tabs ({0}, {1}).", ModPriority.HiddenMin, ModPriority.HiddenMax));
 
 
         if (ImGui.IsItemDeactivatedAfterEdit() && _currentPriority.HasValue)
@@ -173,8 +173,8 @@ public class ModPanelSettingsTab(
             _currentPriority = null;
         }
 
-        ImUtf8.LabeledHelpMarker("Priority"u8, "Mods with a higher number here take precedence before Mods with a lower number.\n"u8
-          + "That means, if Mod A should overwrite changes from Mod B, Mod A should have a higher priority number than Mod B."u8);
+        ImUtf8.LabeledHelpMarker(Loc.T("Priority"), Loc.T("Mods with a higher number here take precedence before Mods with a lower number.\n")
+          + Loc.T("That means, if Mod A should overwrite changes from Mod B, Mod A should have a higher priority number than Mod B."));
     }
 
     /// <summary>
@@ -185,9 +185,9 @@ public class ModPanelSettingsTab(
     {
         var drawInherited = !_inherited && !selection.Settings.IsEmpty;
         var scroll        = ImGui.GetScrollMaxY() > 0 ? ImGui.GetStyle().ScrollbarSize + ImGui.GetStyle().ItemInnerSpacing.X : 0;
-        var buttonSize    = ImUtf8.CalcTextSize("Turn Permanent_"u8).X;
+        var buttonSize    = ImUtf8.CalcTextSize(Loc.T("Turn Permanent_")).X;
         var offset = drawInherited
-            ? buttonSize + ImUtf8.CalcTextSize("Inherit Settings"u8).X + ImGui.GetStyle().FramePadding.X * 4 + ImGui.GetStyle().ItemSpacing.X
+            ? buttonSize + ImUtf8.CalcTextSize(Loc.T("Inherit Settings")).X + ImGui.GetStyle().FramePadding.X * 4 + ImGui.GetStyle().ItemSpacing.X
             : buttonSize + ImGui.GetStyle().FramePadding.X * 2;
         ImGui.SameLine(ImGui.GetWindowWidth() - offset - scroll);
         var enabled = config.DeleteModModifier.IsActive();
@@ -195,14 +195,14 @@ public class ModPanelSettingsTab(
         {
             var inherit = (enabled, _locked) switch
             {
-                (true, false) => ImUtf8.ButtonEx("Inherit Settings"u8,
-                    "Remove current settings from this collection so that it can inherit them.\n"u8
-                  + "If no inherited collection has settings for this mod, it will be disabled."u8, default, false),
-                (false, false) => ImUtf8.ButtonEx("Inherit Settings"u8,
-                    $"Remove current settings from this collection so that it can inherit them.\nHold {config.DeleteModModifier} to inherit.",
+                (true, false) => ImUtf8.ButtonEx(Loc.T("Inherit Settings"),
+                    Loc.T("Remove current settings from this collection so that it can inherit them.\n")
+                  + Loc.T("If no inherited collection has settings for this mod, it will be disabled."), default, false),
+                (false, false) => ImUtf8.ButtonEx(Loc.T("Inherit Settings"),
+                    Loc.F("Remove current settings from this collection so that it can inherit them.\nHold {0} to inherit.", config.DeleteModModifier),
                     default, true),
-                (_, true) => ImUtf8.ButtonEx("Inherit Settings"u8,
-                    "Remove current settings from this collection so that it can inherit them.\nThe settings are currently locked and can not be changed."u8,
+                (_, true) => ImUtf8.ButtonEx(Loc.T("Inherit Settings"),
+                    Loc.T("Remove current settings from this collection so that it can inherit them.\nThe settings are currently locked and can not be changed."),
                     default, true),
             };
             if (inherit)
@@ -226,11 +226,11 @@ public class ModPanelSettingsTab(
         if (_temporary)
         {
             var overwrite = enabled
-                ? ImUtf8.ButtonEx("Turn Permanent"u8,
-                    "Overwrite the actual settings for this mod in this collection with the current temporary settings."u8,
+                ? ImUtf8.ButtonEx(Loc.T("Turn Permanent"),
+                    Loc.T("Overwrite the actual settings for this mod in this collection with the current temporary settings."),
                     new Vector2(buttonSize, 0))
-                : ImUtf8.ButtonEx("Turn Permanent"u8,
-                    $"Overwrite the actual settings for this mod in this collection with the current temporary settings.\nHold {config.DeleteModModifier} to overwrite.",
+                : ImUtf8.ButtonEx(Loc.T("Turn Permanent"),
+                    Loc.F("Overwrite the actual settings for this mod in this collection with the current temporary settings.\nHold {0} to overwrite.", config.DeleteModModifier),
                     new Vector2(buttonSize, 0), true);
             if (overwrite)
             {
@@ -253,7 +253,7 @@ public class ModPanelSettingsTab(
         else
         {
             var actual = collectionManager.Active.Current.GetActualSettings(selection.Mod!.Index).Settings;
-            if (ImUtf8.ButtonEx("Turn Temporary"u8, "Copy the current settings over to temporary settings to experiment with them."u8))
+            if (ImUtf8.ButtonEx(Loc.T("Turn Temporary"), Loc.T("Copy the current settings over to temporary settings to experiment with them.")))
                 collectionManager.Editor.SetTemporarySettings(collectionManager.Active.Current, selection.Mod!,
                     new TemporaryModSettings(selection.Mod!, actual));
         }

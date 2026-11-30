@@ -54,8 +54,8 @@ public sealed class CollectionSelector : ItemSelector<ModCollection>, IDisposabl
 
     protected override string DeleteButtonTooltip()
         => _storage.DefaultNamed == Current
-            ? $"The selected collection {Name(Current)} can not be deleted."
-            : $"Delete the currently selected collection {(Current != null ? Name(Current) : string.Empty)}. Hold {_config.DeleteModModifier} to delete.";
+            ? Loc.F("The selected collection {0} can not be deleted.", Name(Current))
+            : Loc.F("Delete the currently selected collection {0}. Hold {1} to delete.", (Current != null ? Name(Current) : string.Empty), _config.DeleteModModifier);
 
     protected override bool OnAdd(string name)
         => _storage.AddCollection(name, null);
@@ -86,7 +86,7 @@ public sealed class CollectionSelector : ItemSelector<ModCollection>, IDisposabl
         {
             _dragging = Items[idx];
             ImGui.SetDragDropPayload(PayloadString, null, 0);
-            ImGui.TextUnformatted($"Assigning {Name(_dragging)} to...");
+            ImGui.TextUnformatted(Loc.F("Assigning {0} to...", Name(_dragging)));
         }
 
         if (ret)

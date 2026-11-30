@@ -87,7 +87,7 @@ public class ModMerger : IDisposable, IService
         catch (Exception ex)
         {
             Error = ex;
-            Penumbra.Messager.NotificationMessage(ex, $"Could not merge {MergeFromMod!.Name} into {MergeToMod!.Name}, cleaning up changes.",
+            Penumbra.Messager.NotificationMessage(ex, Loc.F("Could not merge {0} into {1}, cleaning up changes.", MergeFromMod!.Name, MergeToMod!.Name),
                 NotificationType.Error, false);
             FailureCleanup();
             DataCleanup();

@@ -41,6 +41,6 @@ public sealed class CollectionCombo(CollectionManager manager, Func<IReadOnlyLis
         ImGuiComboFlags flags)
     {
         base.DrawCombo(label, preview, tooltip, currentSelected, previewWidth, itemHeight, flags);
-        ImUtf8.HoverTooltip("Control and mouse wheel to scroll."u8);
+        ImUtf8.HoverTooltip(Loc.T("Control and mouse wheel to scroll."));
     }
 }

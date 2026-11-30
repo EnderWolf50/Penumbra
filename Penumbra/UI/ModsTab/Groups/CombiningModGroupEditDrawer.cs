@@ -45,8 +45,8 @@ public readonly struct CombiningModGroupEditDrawer(ModGroupEditDrawer editor, Co
 
         var validName = name.Length > 0;
         if (ImUtf8.IconButton(FontAwesomeIcon.Plus, validName
-                ? "Add a new option to this group."u8
-                : "Please enter a name for the new option."u8, default, !validName))
+                ? Loc.T("Add a new option to this group.")
+                : Loc.T("Please enter a name for the new option."), default, !validName))
         {
             editor.ModManager.OptionEditor.CombiningEditor.AddOption(group, name);
             editor.NewOptionName = null;
@@ -55,8 +55,8 @@ public readonly struct CombiningModGroupEditDrawer(ModGroupEditDrawer editor, Co
 
     private unsafe void DrawContainerNames()
     {
-        if (ImUtf8.ButtonEx("Edit Container Names"u8,
-                "Add optional names to separate data containers of the combining group.\nThose are just for easier identification while editing the mod, and are not generally displayed to the user."u8,
+        if (ImUtf8.ButtonEx(Loc.T("Edit Container Names"),
+                Loc.T("Add optional names to separate data containers of the combining group.\nThose are just for easier identification while editing the mod, and are not generally displayed to the user."),
                 new Vector2(400 * ImUtf8.GlobalScale, 0)))
             ImUtf8.OpenPopup("DataContainerNames"u8);
 
@@ -94,7 +94,7 @@ public readonly struct CombiningModGroupEditDrawer(ModGroupEditDrawer editor, Co
         }
 
         var name = editor.CombiningDisplayIndex == index ? editor.CombiningDisplayName ?? container.Name : container.Name;
-        if (ImUtf8.InputText("##Nothing"u8, ref name, "Optional Display Name..."u8))
+        if (ImUtf8.InputText("##Nothing"u8, ref name, Loc.T("Optional Display Name...")))
         {
             editor.CombiningDisplayIndex = index;
             editor.CombiningDisplayName  = name;

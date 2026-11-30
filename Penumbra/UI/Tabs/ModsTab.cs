@@ -104,42 +104,42 @@ public class ModsTab(
                 ImGui.SameLine();
             }
 
-            ImGuiUtil.DrawTextButton("Redraw:        ", frameHeight, frameColor);
+            ImGuiUtil.DrawTextButton(Loc.T("Redraw:        "), frameHeight, frameColor);
         }
 
         var hovered = ImGui.IsItemHovered();
         tutorial.OpenTutorial(BasicTutorialSteps.Redrawing);
         if (hovered)
-            ImGui.SetTooltip($"The supported modifiers for '/penumbra redraw' are:\n{TutorialService.SupportedRedrawModifiers}");
+            ImGui.SetTooltip(Loc.F("The supported modifiers for '/penumbra redraw' are:\n{0}", TutorialService.SupportedRedrawModifiers));
 
         using var id       = ImRaii.PushId("Redraw");
         using var disabled = ImRaii.Disabled(clientState.LocalPlayer == null);
         ImGui.SameLine();
         var buttonWidth = frameHeight with { X = ImGui.GetContentRegionAvail().X / 5 };
         var tt = !objects[0].Valid
-            ? "\nCan only be used when you are logged in and your character is available."
+            ? Loc.T("\nCan only be used when you are logged in and your character is available.")
             : string.Empty;
-        DrawButton(buttonWidth, "All", string.Empty, tt);
+        DrawButton(buttonWidth, Loc.T("All"), string.Empty, tt);
         ImGui.SameLine();
-        DrawButton(buttonWidth, "Self", "self", tt);
+        DrawButton(buttonWidth, Loc.T("Self"), "self", tt);
         ImGui.SameLine();
 
         tt = targets.Target == null && targets.GPoseTarget == null
-            ? "\nCan only be used when you have a target."
+            ? Loc.T("\nCan only be used when you have a target.")
             : string.Empty;
-        DrawButton(buttonWidth, "Target", "target", tt);
+        DrawButton(buttonWidth, Loc.T("Target"), "target", tt);
         ImGui.SameLine();
 
         tt = targets.FocusTarget == null
-            ? "\nCan only be used when you have a focus target."
+            ? Loc.T("\nCan only be used when you have a focus target.")
             : string.Empty;
-        DrawButton(buttonWidth, "Focus", "focus", tt);
+        DrawButton(buttonWidth, Loc.T("Focus"), "focus", tt);
         ImGui.SameLine();
 
         tt = !IsIndoors()
-            ? "\nCan currently only be used for indoor furniture."
+            ? Loc.T("\nCan currently only be used for indoor furniture.")
             : string.Empty;
-        DrawButton(frameHeight with { X = ImGui.GetContentRegionAvail().X - 1 }, "Furniture", "furniture", tt);
+        DrawButton(frameHeight with { X = ImGui.GetContentRegionAvail().X - 1 }, Loc.T("Furniture"), "furniture", tt);
         return;
 
         void DrawButton(Vector2 size, string label, string lower, string additionalTooltip)
@@ -156,8 +156,8 @@ public class ModsTab(
             }
 
             ImGuiUtil.HoverTooltip(lower.Length > 0
-                ? $"Execute '/penumbra redraw {lower}'.{additionalTooltip}"
-                : $"Execute '/penumbra redraw'.{additionalTooltip}", ImGuiHoveredFlags.AllowWhenDisabled);
+                ? Loc.F("Execute '/penumbra redraw {0}'.{1}", lower, additionalTooltip)
+                : Loc.F("Execute '/penumbra redraw'.{0}", additionalTooltip), ImGuiHoveredFlags.AllowWhenDisabled);
         }
     }
 

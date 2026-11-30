@@ -148,7 +148,7 @@ public sealed class ComplexModGroup(Mod mod) : IModGroup
                 if (ret.Options.Count == IModGroup.MaxComplexOptions)
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Complex Group {ret.Name} in {mod.Name} has more than {IModGroup.MaxComplexOptions} options, ignoring excessive options.",
+                        Loc.F("Complex Group {0} in {1} has more than {2} options, ignoring excessive options.", ret.Name, mod.Name, IModGroup.MaxComplexOptions),
                         NotificationType.Warning);
                     break;
                 }

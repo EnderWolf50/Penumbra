@@ -386,7 +386,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
         }
         catch (Exception e)
         {
-            Penumbra.Messager.NotificationMessage(e, "Could not create new Swap Option.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(e, Loc.T("Could not create new Swap Option."), NotificationType.Error, false);
             try
             {
                 if (createdOption != null)

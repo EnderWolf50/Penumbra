@@ -86,8 +86,8 @@ public class EphemeralConfig : ISavable, IDisposable, IService
         catch (Exception ex)
         {
             Penumbra.Messager.NotificationMessage(ex,
-                "Error reading ephemeral Configuration, reverting to default.",
-                "Error reading ephemeral Configuration", NotificationType.Error);
+                Loc.T("Error reading ephemeral Configuration, reverting to default."),
+                Loc.T("Error reading ephemeral Configuration"), NotificationType.Error);
         }
     }
 

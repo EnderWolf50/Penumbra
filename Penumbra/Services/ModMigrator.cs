@@ -119,11 +119,11 @@ public class ModMigrator(IDataManager gameData, TextureManager textures) : IServ
     {
         if (MigrationManager.TryMigrateSingleModel(filePath, true))
         {
-            _messages.Add($"Migrated model {filePath} in {mod.Name}.");
+            _messages.Add(Loc.F("Migrated model {0} in {1}.", filePath, mod.Name));
         }
         else
         {
-            _messages.Add($"Failed to migrate model {filePath} in {mod.Name}");
+            _messages.Add(Loc.F("Failed to migrate model {0} in {1}", filePath, mod.Name));
             _failedMods.Add(mod);
         }
     }
@@ -317,28 +317,28 @@ public class ModMigrator(IDataManager gameData, TextureManager textures) : IServ
          || ResourceTypeExtensions.FromExtension(Path.GetExtension(swapTo.AsSpan())) is not ResourceType.Tex)
         {
             _messages.Add(
-                $"Could not migrate file swap {swapFrom} -> {swapTo} in {container.Mod.Name}: {container.GetFullName()}. Only textures may be migrated.{(fromExists ? "\n\tSource File does not exist." : "")}{(toExists ? "\n\tTarget File does not exist." : "")}");
+                Loc.F("Could not migrate file swap {0} -> {1} in {2}: {3}. Only textures may be migrated.{4}{5}", swapFrom, swapTo, container.Mod.Name, container.GetFullName(), (fromExists ? Loc.T("\n\tSource File does not exist.") : ""), (toExists ? Loc.T("\n\tTarget File does not exist.") : "")));
             return;
         }
 
         var newSwapFrom = swapFrom;
         if (!fromExists && !MaterialPack.AdaptPath(gameData, swapFrom, MaterialPack.TextureUsage.Unknown, out newSwapFrom))
         {
-            _messages.Add($"Could not migrate file swap {swapFrom} -> {swapTo} in {container.Mod.Name}: {container.GetFullName()}.");
+            _messages.Add(Loc.F("Could not migrate file swap {0} -> {1} in {2}: {3}.", swapFrom, swapTo, container.Mod.Name, container.GetFullName()));
             return;
         }
 
         var newSwapTo = swapTo;
         if (!toExists && !MaterialPack.AdaptPath(gameData, swapTo, MaterialPack.TextureUsage.Unknown, out newSwapTo))
         {
-            _messages.Add($"Could not migrate file swap {swapFrom} -> {swapTo} in {container.Mod.Name}: {container.GetFullName()}.");
+            _messages.Add(Loc.F("Could not migrate file swap {0} -> {1} in {2}: {3}.", swapFrom, swapTo, container.Mod.Name, container.GetFullName()));
             return;
         }
 
         if (!Utf8GamePath.FromString(swapFrom, out var path) || !Utf8GamePath.FromString(newSwapFrom, out var newPath))
         {
             _messages.Add(
-                $"Could not migrate file swap {swapFrom} -> {swapTo} in {container.Mod.Name}: {container.GetFullName()}. Unknown Error.");
+                Loc.F("Could not migrate file swap {0} -> {1} in {2}: {3}. Unknown Error.", swapFrom, swapTo, container.Mod.Name, container.GetFullName()));
             return;
         }
 

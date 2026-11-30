@@ -90,7 +90,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         if (mod == Mod)
             return;
 
-        WindowName = $"{mod.Name} (LOADING){WindowBaseLabel}";
+        WindowName = Loc.F("{0} (LOADING){1}", mod.Name, WindowBaseLabel);
         AppendTask(() =>
         {
             _editor.LoadMod(mod, -1, 0).Wait();

@@ -76,34 +76,34 @@ public sealed class ConfigWindow : Window, IUiService
             if (_validityChecker.ImcExceptions.Count > 0)
             {
                 DrawProblemWindow(
-                    $"There were {_validityChecker.ImcExceptions.Count} errors while trying to load IMC files from the game data.\n"
-                  + "This usually means that your game installation was corrupted by updating the game while having TexTools mods still active.\n"
-                  + "It is recommended to not use TexTools and Penumbra (or other Lumina-based tools) at the same time.\n\n"
-                  + "Please use the Launcher's Repair Game Files function to repair your client installation.");
+                    Loc.F("There were {0} errors while trying to load IMC files from the game data.\n", _validityChecker.ImcExceptions.Count)
+                  + Loc.T("This usually means that your game installation was corrupted by updating the game while having TexTools mods still active.\n")
+                  + Loc.T("It is recommended to not use TexTools and Penumbra (or other Lumina-based tools) at the same time.\n\n")
+                  + Loc.T("Please use the Launcher's Repair Game Files function to repair your client installation."));
                 DrawImcExceptions();
             }
             else if (!_validityChecker.IsValidSourceRepo)
             {
                 DrawProblemWindow(
-                    $"You are loading a release version of Penumbra from the repository \"{_pluginInterface.SourceRepository}\" instead of the official repository.\n"
-                  + $"Please use the official repository at {ValidityChecker.Repository} or the suite repository at {ValidityChecker.SeaOfStars}.\n\n"
-                  + "If you are developing for Penumbra and see this, you should compile your version in debug mode to avoid it.");
+                    Loc.F("You are loading a release version of Penumbra from the repository \"{0}\" instead of the official repository.\n", _pluginInterface.SourceRepository)
+                  + Loc.F("Please use the official repository at {0} or the suite repository at {1}.\n\n", ValidityChecker.Repository, ValidityChecker.SeaOfStars)
+                  + Loc.T("If you are developing for Penumbra and see this, you should compile your version in debug mode to avoid it."));
             }
             else if (_validityChecker.IsNotInstalledPenumbra)
             {
                 DrawProblemWindow(
-                    $"You are loading a release version of Penumbra from \"{_pluginInterface.AssemblyLocation.Directory?.FullName ?? "Unknown"}\" instead of the installedPlugins directory.\n\n"
-                  + "You should not install Penumbra manually, but rather add the plugin repository under settings and then install it via the plugin installer.\n\n"
-                  + "If you do not know how to do this, please take a look at the readme in Penumbras github repository or join us in discord.\n"
-                  + "If you are developing for Penumbra and see this, you should compile your version in debug mode to avoid it.");
+                    Loc.F("You are loading a release version of Penumbra from \"{0}\" instead of the installedPlugins directory.\n\n", _pluginInterface.AssemblyLocation.Directory?.FullName ?? Loc.T("Unknown"))
+                  + Loc.T("You should not install Penumbra manually, but rather add the plugin repository under settings and then install it via the plugin installer.\n\n")
+                  + Loc.T("If you do not know how to do this, please take a look at the readme in Penumbras github repository or join us in discord.\n")
+                  + Loc.T("If you are developing for Penumbra and see this, you should compile your version in debug mode to avoid it."));
             }
             else if (_validityChecker.DevPenumbraExists)
             {
                 DrawProblemWindow(
-                    $"You are loading a installed version of Penumbra from \"{_pluginInterface.AssemblyLocation.Directory?.FullName ?? "Unknown"}\", "
-                  + "but also still have some remnants of a custom install of Penumbra in your devPlugins folder.\n\n"
-                  + "This can cause some issues, so please go to your \"%%appdata%%\\XIVLauncher\\devPlugins\" folder and delete the Penumbra folder from there.\n\n"
-                  + "If you are developing for Penumbra, try to avoid mixing versions. This warning will not appear if compiled in Debug mode.");
+                    Loc.F("You are loading a installed version of Penumbra from \"{0}\", ", _pluginInterface.AssemblyLocation.Directory?.FullName ?? Loc.T("Unknown"))
+                  + Loc.T("but also still have some remnants of a custom install of Penumbra in your devPlugins folder.\n\n")
+                  + Loc.T("This can cause some issues, so please go to your \"%%appdata%%\\XIVLauncher\\devPlugins\" folder and delete the Penumbra folder from there.\n\n")
+                  + Loc.T("If you are developing for Penumbra, try to avoid mixing versions. This warning will not appear if compiled in Debug mode."));
             }
             else
             {
@@ -160,7 +160,7 @@ public sealed class ConfigWindow : Window, IUiService
 
     private void DrawImcExceptions()
     {
-        ImGui.TextUnformatted("Exceptions");
+        ImGui.TextUnformatted(Loc.T("Exceptions"));
         ImGui.Separator();
         using var box = ImRaii.ListBox("##Exceptions", new Vector2(-1, -1));
         foreach (var exception in _validityChecker.ImcExceptions)

@@ -52,7 +52,7 @@ public class MessageService(Logger log, IUiBuilder builder, IChatGui chat, INoti
 
         AddTaggedMessage($"{fullPath}.{messageComplement}",
             new Notification(
-                $"Cowardly refusing to load replacement for {originalGamePath.Filename().ToString().ToLowerInvariant()} by {mod.Name}{(messageComplement.Length > 0 ? ":\n" : ".")}{messageComplement}",
+                Loc.F("Cowardly refusing to load replacement for {0} by {1}{2}{3}", originalGamePath.Filename().ToString().ToLowerInvariant(), mod.Name, (messageComplement.Length > 0 ? ":\n" : "."), messageComplement),
                 NotificationType.Warning, 10000));
     }
 }

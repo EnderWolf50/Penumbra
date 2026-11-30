@@ -57,11 +57,11 @@ public sealed class CollectionPanel(
     /// <summary> Draw the panel containing beginners information and simple assignments. </summary>
     public void DrawSimple()
     {
-        ImGuiUtil.TextWrapped("A collection is a set of mod configurations. You can have as many collections as you desire.\n"
-          + "The collection you are currently editing in the mod tab can be selected here and is highlighted.\n");
+        ImGuiUtil.TextWrapped(Loc.T("A collection is a set of mod configurations. You can have as many collections as you desire.\n")
+          + Loc.T("The collection you are currently editing in the mod tab can be selected here and is highlighted.\n"));
         ImGuiUtil.TextWrapped(
-            "There are functions you can assign these collections to, so different mod configurations apply for different things.\n"
-          + "You can assign an existing collection to such a function by clicking the function or dragging the collection over.");
+            Loc.T("There are functions you can assign these collections to, so different mod configurations apply for different things.\n")
+          + Loc.T("You can assign an existing collection to such a function by clicking the function or dragging the collection over."));
         ImGui.Separator();
 
         var buttonWidth = new Vector2(200 * ImGuiHelpers.GlobalScale, 2 * ImGui.GetTextLineHeightWithSpacing());
@@ -75,8 +75,8 @@ public sealed class CollectionPanel(
         DrawSimpleCollectionButton(CollectionType.MaleNonPlayerCharacter,   buttonWidth);
         DrawSimpleCollectionButton(CollectionType.FemaleNonPlayerCharacter, buttonWidth);
 
-        ImGuiUtil.DrawColoredText(("Individual ", ColorId.NewMod.Value()),
-            ("Assignments take precedence before anything else and only apply to one specific character or monster.", 0));
+        ImGuiUtil.DrawColoredText((Loc.T("Individual "), ColorId.NewMod.Value()),
+            (Loc.T("Assignments take precedence before anything else and only apply to one specific character or monster."), 0));
         ImGui.Dummy(Vector2.UnitX);
 
         var specialWidth = buttonWidth with { X = 275 * ImGuiHelpers.GlobalScale };
@@ -109,7 +109,7 @@ public sealed class CollectionPanel(
             if (first)
             {
                 ImGui.Separator();
-                ImGui.TextUnformatted("Currently Active Advanced Assignments");
+                ImGui.TextUnformatted(Loc.T("Currently Active Advanced Assignments"));
                 first = false;
             }
 
@@ -143,29 +143,29 @@ public sealed class CollectionPanel(
         _individualAssignmentUi.DrawNewNpcCollection(width.X);
         ImGui.SameLine();
         ImGuiComponents.HelpMarker(
-            "Battle- and Event NPCs may apply to more than one ID if they share the same name. This is language dependent. If you change your clients language, verify that your collections are still correctly assigned.");
+            Loc.T("Battle- and Event NPCs may apply to more than one ID if they share the same name. This is language dependent. If you change your clients language, verify that your collections are still correctly assigned."));
         ImGui.Dummy(Vector2.One);
         ImGui.Separator();
         style.Push(ImGuiStyleVar.FrameBorderSize, 1 * ImGuiHelpers.GlobalScale);
 
         DrawNewPlayer(width);
         ImGui.SameLine();
-        ImGuiUtil.TextWrapped("Also check General Settings for UI characters and inheritance through ownership.");
+        ImGuiUtil.TextWrapped(Loc.T("Also check General Settings for UI characters and inheritance through ownership."));
         ImGui.Separator();
 
         DrawNewRetainer(width);
         ImGui.SameLine();
-        ImGuiUtil.TextWrapped("Bell Retainers apply to Mannequins, but not to outdoor retainers, since those only carry their owners name.");
+        ImGuiUtil.TextWrapped(Loc.T("Bell Retainers apply to Mannequins, but not to outdoor retainers, since those only carry their owners name."));
         ImGui.Separator();
 
         DrawNewNpc(width);
         ImGui.SameLine();
-        ImGuiUtil.TextWrapped("Some NPCs are available as Battle - and Event NPCs and need to be setup for both if desired.");
+        ImGuiUtil.TextWrapped(Loc.T("Some NPCs are available as Battle - and Event NPCs and need to be setup for both if desired."));
         ImGui.Separator();
 
         DrawNewOwned(width);
         ImGui.SameLine();
-        ImGuiUtil.TextWrapped("Owned NPCs take precedence before unowned NPCs of the same type.");
+        ImGuiUtil.TextWrapped(Loc.T("Owned NPCs take precedence before unowned NPCs of the same type."));
         ImGui.Separator();
 
         DrawIndividualCollections(width with { X = 200 * ImGuiHelpers.GlobalScale });
@@ -217,9 +217,9 @@ public sealed class CollectionPanel(
         ImGui.Dummy(Vector2.Zero);
         ImGui.BeginGroup();
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Name");
+        ImGui.TextUnformatted(Loc.T("Name"));
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("Identifier");
+        ImGui.TextUnformatted(Loc.T("Identifier"));
         ImGui.EndGroup();
         ImGui.SameLine();
         ImGui.BeginGroup();
@@ -244,7 +244,7 @@ public sealed class CollectionPanel(
             }
         }
         if (_collections.DefaultNamed == collection)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "The Default collection can not be renamed."u8);
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("The Default collection can not be renamed."));
 
         var identifier = collection.Identity.Identifier;
         var fileName   = saveService.FileNames.CollectionFile(collection);
@@ -257,7 +257,7 @@ public sealed class CollectionPanel(
                 }
                 catch (Exception ex)
                 {
-                    Penumbra.Messager.NotificationMessage(ex, $"Could not open file {fileName}.", $"Could not open file {fileName}",
+                    Penumbra.Messager.NotificationMessage(ex, Loc.F("Could not open file {0}.", fileName), Loc.F("Could not open file {0}", fileName),
                         NotificationType.Warning);
                 }
         }
@@ -266,7 +266,7 @@ public sealed class CollectionPanel(
             ImGui.SetClipboardText(identifier);
 
         ImGuiUtil.HoverTooltip(
-            $"Open the file\n\t{fileName}\ncontaining this design in the .json-editor of your choice.\n\nRight-Click to copy identifier to clipboard.");
+            Loc.F("Open the file\n\t{0}\ncontaining this design in the .json-editor of your choice.\n\nRight-Click to copy identifier to clipboard.", fileName));
 
         ImGui.EndGroup();
         ImGui.Dummy(Vector2.Zero);
@@ -286,20 +286,20 @@ public sealed class CollectionPanel(
 
         using (var color = ImRaii.PushColor(ImGuiCol.Text, Colors.DiscordColor))
         {
-            if (ImGui.MenuItem("Use no mods."))
+            if (ImGui.MenuItem(Loc.T("Use no mods.")))
                 _active.SetCollection(ModCollection.Empty, type, _active.Individuals.GetGroup(identifier));
         }
 
         if (collection != null && type.CanBeRemoved())
         {
             using var color = ImRaii.PushColor(ImGuiCol.Text, Colors.RegexWarningBorder);
-            if (ImGui.MenuItem("Remove this assignment."))
+            if (ImGui.MenuItem(Loc.T("Remove this assignment.")))
                 _active.SetCollection(null, type, _active.Individuals.GetGroup(identifier));
         }
 
         foreach (var coll in _collections.OrderBy(c => c.Identity.Name))
         {
-            if (coll != collection && ImGui.MenuItem($"Use {coll.Identity.Name}."))
+            if (coll != collection && ImGui.MenuItem(Loc.F("Use {0}.", coll.Identity.Name)))
                 _active.SetCollection(coll, type, _active.Individuals.GetGroup(identifier));
         }
     }
@@ -353,7 +353,7 @@ public sealed class CollectionPanel(
             return;
 
         ImGui.SetDragDropPayload("DragIndividual", null, 0);
-        ImGui.TextUnformatted($"Re-ordering {text}...");
+        ImGui.TextUnformatted(Loc.F("Re-ordering {0}...", text));
         _draggedIndividualAssignment = _active.Individuals.Index(id);
     }
 
@@ -381,29 +381,29 @@ public sealed class CollectionPanel(
             ImGuiUtil.TextWrapped(type.ToDescription());
             switch (type)
             {
-                case CollectionType.Default: ImGui.TextUnformatted("Overruled by any other Assignment."); break;
+                case CollectionType.Default: ImGui.TextUnformatted(Loc.T("Overruled by any other Assignment.")); break;
                 case CollectionType.Yourself:
-                    ImGuiUtil.DrawColoredText(("Overruled by ", 0), ("Individual ", ColorId.NewMod.Value()), ("Assignments.", 0));
+                    ImGuiUtil.DrawColoredText((Loc.T("Overruled by "), 0), (Loc.T("Individual "), ColorId.NewMod.Value()), ("Assignments.", 0));
                     break;
                 case CollectionType.MalePlayerCharacter:
-                    ImGuiUtil.DrawColoredText(("Overruled by ", 0), ("Male Racial Player", Colors.DiscordColor), (", ", 0),
-                        ("Your Character", ColorId.HandledConflictMod.Value()), (", or ", 0),
-                        ("Individual ", ColorId.NewMod.Value()), ("Assignments.", 0));
+                    ImGuiUtil.DrawColoredText((Loc.T("Overruled by "), 0), (Loc.T("Male Racial Player"), Colors.DiscordColor), (", ", 0),
+                        (Loc.T("Your Character"), ColorId.HandledConflictMod.Value()), (Loc.T(", or "), 0),
+                        (Loc.T("Individual "), ColorId.NewMod.Value()), ("Assignments.", 0));
                     break;
                 case CollectionType.FemalePlayerCharacter:
-                    ImGuiUtil.DrawColoredText(("Overruled by ", 0), ("Female Racial Player", Colors.ReniColorActive), (", ", 0),
-                        ("Your Character", ColorId.HandledConflictMod.Value()), (", or ", 0),
-                        ("Individual ", ColorId.NewMod.Value()), ("Assignments.", 0));
+                    ImGuiUtil.DrawColoredText((Loc.T("Overruled by "), 0), (Loc.T("Female Racial Player"), Colors.ReniColorActive), (", ", 0),
+                        (Loc.T("Your Character"), ColorId.HandledConflictMod.Value()), (Loc.T(", or "), 0),
+                        (Loc.T("Individual "), ColorId.NewMod.Value()), ("Assignments.", 0));
                     break;
                 case CollectionType.MaleNonPlayerCharacter:
-                    ImGuiUtil.DrawColoredText(("Overruled by ", 0), ("Male Racial NPC", Colors.DiscordColor), (", ", 0),
-                        ("Children", ColorId.FolderLine.Value()), (", ", 0), ("Elderly", Colors.MetaInfoText), (", or ", 0),
-                        ("Individual ", ColorId.NewMod.Value()), ("Assignments.", 0));
+                    ImGuiUtil.DrawColoredText((Loc.T("Overruled by "), 0), (Loc.T("Male Racial NPC"), Colors.DiscordColor), (", ", 0),
+                        (Loc.T("Children"), ColorId.FolderLine.Value()), (", ", 0), (Loc.T("Elderly"), Colors.MetaInfoText), (Loc.T(", or "), 0),
+                        (Loc.T("Individual "), ColorId.NewMod.Value()), ("Assignments.", 0));
                     break;
                 case CollectionType.FemaleNonPlayerCharacter:
-                    ImGuiUtil.DrawColoredText(("Overruled by ", 0), ("Female Racial NPC", Colors.ReniColorActive), (", ", 0),
-                        ("Children", ColorId.FolderLine.Value()), (", ", 0), ("Elderly", Colors.MetaInfoText), (", or ", 0),
-                        ("Individual ", ColorId.NewMod.Value()), ("Assignments.", 0));
+                    ImGuiUtil.DrawColoredText((Loc.T("Overruled by "), 0), (Loc.T("Female Racial NPC"), Colors.ReniColorActive), (", ", 0),
+                        (Loc.T("Children"), ColorId.FolderLine.Value()), (", ", 0), (Loc.T("Elderly"), Colors.MetaInfoText), (Loc.T(", or "), 0),
+                        (Loc.T("Individual "), ColorId.NewMod.Value()), ("Assignments.", 0));
                     break;
             }
         }
@@ -422,8 +422,8 @@ public sealed class CollectionPanel(
 
     /// <summary> Respect incognito mode for names of collections. </summary>
     private string Name(ModCollection? collection)
-        => collection == null                 ? "Unassigned" :
-            collection == ModCollection.Empty ? "Use No Mods" :
+        => collection == null                 ? Loc.T("Unassigned") :
+            collection == ModCollection.Empty ? Loc.T("Use No Mods") :
             incognito.IncognitoMode           ? collection.Identity.AnonymizedName : collection.Identity.Name;
 
     private void DrawIndividualButton(string intro, Vector2 width, string tooltip, char suffix, params ActorIdentifier[] identifiers)
@@ -435,34 +435,34 @@ public sealed class CollectionPanel(
         else
         {
             if (tooltip.Length == 0 && identifiers.Length > 0)
-                tooltip = $"The current target {identifiers[0].PlayerName} is not valid for an assignment.";
-            DrawButton($"{intro} (Unavailable)", CollectionType.Individual, width, 0, ActorIdentifier.Invalid, suffix);
+                tooltip = Loc.F("The current target {0} is not valid for an assignment.", identifiers[0].PlayerName);
+            DrawButton(Loc.F("{0} (Unavailable)", intro), CollectionType.Individual, width, 0, ActorIdentifier.Invalid, suffix);
         }
 
         ImGuiUtil.HoverTooltip(tooltip);
     }
 
     private void DrawCurrentCharacter(Vector2 width)
-        => DrawIndividualButton("Current Character", width, string.Empty, 'c', actors.GetCurrentPlayer());
+        => DrawIndividualButton(Loc.T("Current Character"), width, string.Empty, 'c', actors.GetCurrentPlayer());
 
     private void DrawCurrentTarget(Vector2 width)
-        => DrawIndividualButton("Current Target", width, string.Empty, 't',
+        => DrawIndividualButton(Loc.T("Current Target"), width, string.Empty, 't',
             actors.FromObject(targets.Target, false, true, true));
 
     private void DrawNewPlayer(Vector2 width)
-        => DrawIndividualButton("New Player", width, _individualAssignmentUi.PlayerTooltip, 'p',
+        => DrawIndividualButton(Loc.T("New Player"), width, _individualAssignmentUi.PlayerTooltip, 'p',
             _individualAssignmentUi.PlayerIdentifiers.FirstOrDefault());
 
     private void DrawNewRetainer(Vector2 width)
-        => DrawIndividualButton("New Bell Retainer", width, _individualAssignmentUi.RetainerTooltip, 'r',
+        => DrawIndividualButton(Loc.T("New Bell Retainer"), width, _individualAssignmentUi.RetainerTooltip, 'r',
             _individualAssignmentUi.RetainerIdentifiers.FirstOrDefault());
 
     private void DrawNewNpc(Vector2 width)
-        => DrawIndividualButton("New NPC", width, _individualAssignmentUi.NpcTooltip, 'n',
+        => DrawIndividualButton(Loc.T("New NPC"), width, _individualAssignmentUi.NpcTooltip, 'n',
             _individualAssignmentUi.NpcIdentifiers.FirstOrDefault());
 
     private void DrawNewOwned(Vector2 width)
-        => DrawIndividualButton("New Owned NPC", width, _individualAssignmentUi.OwnedTooltip, 'o',
+        => DrawIndividualButton(Loc.T("New Owned NPC"), width, _individualAssignmentUi.OwnedTooltip, 'o',
             _individualAssignmentUi.OwnedIdentifiers.FirstOrDefault());
 
     private void DrawIndividualCollections(Vector2 width)
@@ -507,7 +507,7 @@ public sealed class CollectionPanel(
         {
             ImGui.Dummy(Vector2.One);
             using var f = _nameFont.Push();
-            ImGuiUtil.DrawTextButton("Collection is not used.", new Vector2(ImGui.GetContentRegionAvail().X, buttonHeight),
+            ImGuiUtil.DrawTextButton(Loc.T("Collection is not used."), new Vector2(ImGui.GetContentRegionAvail().X, buttonHeight),
                 Colors.PressEnterWarningBg);
             ImGui.Dummy(Vector2.One);
             ImGui.Separator();
@@ -541,7 +541,7 @@ public sealed class CollectionPanel(
 
         using (var _ = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, Vector2.Zero))
         {
-            ImGuiUtil.DrawTextButton("In Use By", ImGui.GetContentRegionAvail() with { Y = 0 }, 0);
+            ImGuiUtil.DrawTextButton(Loc.T("In Use By"), ImGui.GetContentRegionAvail() with { Y = 0 }, 0);
         }
 
         using var style = ImRaii.PushStyle(ImGuiStyleVar.FrameBorderSize, 1 * ImGuiHelpers.GlobalScale)
@@ -570,7 +570,7 @@ public sealed class CollectionPanel(
 
         using (var _ = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, Vector2.Zero))
         {
-            ImGuiUtil.DrawTextButton("Inherited by", ImGui.GetContentRegionAvail() with { Y = 0 }, 0);
+            ImGuiUtil.DrawTextButton(Loc.T("Inherited by"), ImGui.GetContentRegionAvail() with { Y = 0 }, 0);
         }
 
         using var f     = _nameFont.Push();
@@ -603,10 +603,10 @@ public sealed class CollectionPanel(
             return;
 
         ImGui.TableSetupScrollFreeze(0, 1);
-        ImGui.TableSetupColumn("Mod Name",       ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("Inherited From", ImGuiTableColumnFlags.WidthFixed, 5f * ImGui.GetFrameHeight());
-        ImGui.TableSetupColumn("State",          ImGuiTableColumnFlags.WidthFixed, 1.75f * ImGui.GetFrameHeight());
-        ImGui.TableSetupColumn("Priority",       ImGuiTableColumnFlags.WidthFixed, 2.5f * ImGui.GetFrameHeight());
+        ImGui.TableSetupColumn(Loc.T("Mod Name"),       ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("Inherited From"), ImGuiTableColumnFlags.WidthFixed, 5f * ImGui.GetFrameHeight());
+        ImGui.TableSetupColumn(Loc.T("State"),          ImGuiTableColumnFlags.WidthFixed, 1.75f * ImGui.GetFrameHeight());
+        ImGui.TableSetupColumn(Loc.T("Priority"),       ImGuiTableColumnFlags.WidthFixed, 2.5f * ImGui.GetFrameHeight());
         ImGui.TableHeadersRow();
         foreach (var (mod, (settings, parent)) in mods.Select(m => (m, collection.GetInheritedSettings(m.Index)))
                      .Where(t => t.Item2.Settings != null)
@@ -636,8 +636,8 @@ public sealed class CollectionPanel(
 
         ImGui.Dummy(Vector2.One);
         var text = collection.Settings.Unused.Count > 1
-            ? $"Clear all {collection.Settings.Unused.Count} unused settings from deleted mods."
-            : "Clear the currently unused setting from a deleted mods.";
+            ? Loc.F("Clear all {0} unused settings from deleted mods.", collection.Settings.Unused.Count)
+            : Loc.T("Clear the currently unused setting from a deleted mods.");
         if (ImGui.Button(text, new Vector2(ImGui.GetContentRegionAvail().X, 0)))
             _collections.CleanUnavailableSettings(collection);
 
@@ -651,9 +651,9 @@ public sealed class CollectionPanel(
 
         ImGui.TableSetupScrollFreeze(0, 1);
         ImGui.TableSetupColumn(string.Empty,            ImGuiTableColumnFlags.WidthFixed, UiHelpers.IconButtonSize.X);
-        ImGui.TableSetupColumn("Unused Mod Identifier", ImGuiTableColumnFlags.WidthStretch);
-        ImGui.TableSetupColumn("State",                 ImGuiTableColumnFlags.WidthFixed, 1.75f * ImGui.GetFrameHeight());
-        ImGui.TableSetupColumn("Priority",              ImGuiTableColumnFlags.WidthFixed, 2.5f * ImGui.GetFrameHeight());
+        ImGui.TableSetupColumn(Loc.T("Unused Mod Identifier"), ImGuiTableColumnFlags.WidthStretch);
+        ImGui.TableSetupColumn(Loc.T("State"),                 ImGuiTableColumnFlags.WidthFixed, 1.75f * ImGui.GetFrameHeight());
+        ImGui.TableSetupColumn(Loc.T("Priority"),              ImGuiTableColumnFlags.WidthFixed, 2.5f * ImGui.GetFrameHeight());
         ImGui.TableHeadersRow();
         string? delete = null;
         foreach (var (name, settings) in collection.Settings.Unused.OrderBy(n => n.Key))
@@ -661,7 +661,7 @@ public sealed class CollectionPanel(
             using var id = ImRaii.PushId(name);
             ImGui.TableNextColumn();
             if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), UiHelpers.IconButtonSize,
-                    "Delete this unused setting.", false, true))
+                    Loc.T("Delete this unused setting."), false, true))
                 delete = name;
             ImGui.TableNextColumn();
             ImGuiUtil.CopyOnClickSelectable(name);
@@ -710,14 +710,14 @@ public sealed class CollectionPanel(
 
             ret[CollectionTypeExtensions.FromParts(race, Gender.Male,   false)] = ($"♂ {race.ToShortName()}", color);
             ret[CollectionTypeExtensions.FromParts(race, Gender.Female, false)] = ($"♀ {race.ToShortName()}", color);
-            ret[CollectionTypeExtensions.FromParts(race, Gender.Male,   true)]  = ($"♂ {race.ToShortName()} (NPC)", color);
-            ret[CollectionTypeExtensions.FromParts(race, Gender.Female, true)]  = ($"♀ {race.ToShortName()} (NPC)", color);
+            ret[CollectionTypeExtensions.FromParts(race, Gender.Male,   true)]  = (Loc.F("♂ {0} (NPC)", race.ToShortName()), color);
+            ret[CollectionTypeExtensions.FromParts(race, Gender.Female, true)]  = (Loc.F("♀ {0} (NPC)", race.ToShortName()), color);
         }
 
-        ret[CollectionType.MalePlayerCharacter]      = ("♂ Player", 0);
-        ret[CollectionType.FemalePlayerCharacter]    = ("♀ Player", 0);
-        ret[CollectionType.MaleNonPlayerCharacter]   = ("♂ NPC", 0);
-        ret[CollectionType.FemaleNonPlayerCharacter] = ("♀ NPC", 0);
+        ret[CollectionType.MalePlayerCharacter]      = (Loc.T("♂ Player"), 0);
+        ret[CollectionType.FemalePlayerCharacter]    = (Loc.T("♀ Player"), 0);
+        ret[CollectionType.MaleNonPlayerCharacter]   = (Loc.T("♂ NPC"), 0);
+        ret[CollectionType.FemaleNonPlayerCharacter] = (Loc.T("♀ NPC"), 0);
         return ret;
     }
 

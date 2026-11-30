@@ -18,7 +18,7 @@ public class IncognitoService(TutorialService tutorial, Configuration config) : 
         var color = ColorId.FolderExpanded.Value();
         using (ImRaii.PushFrameBorder(ImUtf8.GlobalScale, color))
         {
-            var tt   = IncognitoMode ? "Toggle incognito mode off."u8 : "Toggle incognito mode on."u8;
+            var tt   = IncognitoMode ? Loc.T("Toggle incognito mode off.") : Loc.T("Toggle incognito mode on.");
             var icon = IncognitoMode ? FontAwesomeIcon.EyeSlash : FontAwesomeIcon.Eye;
             if (ImUtf8.IconButton(icon, tt, new Vector2(width, ImUtf8.FrameHeight), false, color) && hold)
             {
@@ -27,7 +27,7 @@ public class IncognitoService(TutorialService tutorial, Configuration config) : 
             }
 
             if (!hold)
-                ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"\nHold {config.IncognitoModifier} while clicking to toggle.");
+                ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("\nHold {0} while clicking to toggle.", config.IncognitoModifier));
         }
 
         tutorial.OpenTutorial(BasicTutorialSteps.Incognito);

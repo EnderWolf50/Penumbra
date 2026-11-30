@@ -141,7 +141,7 @@ public class InheritanceManager : IDisposable, IService
 
                     changes = true;
                     Penumbra.Messager.NotificationMessage(
-                        $"{collection.Identity.Name} can not inherit from {subCollection.Identity.Name}, removed.",
+                        Loc.F("{0} can not inherit from {1}, removed.", collection.Identity.Name, subCollection.Identity.Name),
                         NotificationType.Warning);
                 }
                 else if (_storage.ByName(subCollectionName, out subCollection))
@@ -152,13 +152,13 @@ public class InheritanceManager : IDisposable, IService
                         continue;
 
                     Penumbra.Messager.NotificationMessage(
-                        $"{collection.Identity.Name} can not inherit from {subCollection.Identity.Name}, removed.",
+                        Loc.F("{0} can not inherit from {1}, removed.", collection.Identity.Name, subCollection.Identity.Name),
                         NotificationType.Warning);
                 }
                 else
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Inherited collection {subCollectionName} for {collection.Identity.AnonymizedName} does not exist, it was removed.",
+                        Loc.F("Inherited collection {0} for {1} does not exist, it was removed.", subCollectionName, collection.Identity.AnonymizedName),
                         NotificationType.Warning);
                     changes = true;
                 }

@@ -72,7 +72,7 @@ public partial class IndividualCollections
                 var group      = GetGroup(identifier);
                 if (group.Length == 0 || group.Any(i => !i.IsValid))
                 {
-                    Penumbra.Messager.NotificationMessage("Could not load an unknown individual collection, removed.",
+                    Penumbra.Messager.NotificationMessage(Loc.T("Could not load an unknown individual collection, removed."),
                         NotificationType.Error);
                     continue;
                 }
@@ -81,20 +81,20 @@ public partial class IndividualCollections
                 if (collectionName.Length == 0 || !storage.ByName(collectionName, out var collection))
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Could not load the collection \"{collectionName}\" as individual collection for {identifier}, set to None.",
+                        Loc.F("Could not load the collection \"{0}\" as individual collection for {1}, set to None.", collectionName, identifier),
                         NotificationType.Warning);
                     continue;
                 }
 
                 if (!Add(group, collection))
                 {
-                    Penumbra.Messager.NotificationMessage($"Could not add an individual collection for {identifier}, removed.",
+                    Penumbra.Messager.NotificationMessage(Loc.F("Could not add an individual collection for {0}, removed.", identifier),
                         NotificationType.Warning);
                 }
             }
             catch (Exception e)
             {
-                Penumbra.Messager.NotificationMessage(e, $"Could not load an unknown individual collection, removed.", NotificationType.Error);
+                Penumbra.Messager.NotificationMessage(e, Loc.F("Could not load an unknown individual collection, removed."), NotificationType.Error);
             }
         }
 
@@ -122,7 +122,7 @@ public partial class IndividualCollections
                 if (group.Length == 0 || group.Any(i => !i.IsValid))
                 {
                     changes = true;
-                    Penumbra.Messager.NotificationMessage("Could not load an unknown individual collection, removed assignment.",
+                    Penumbra.Messager.NotificationMessage(Loc.T("Could not load an unknown individual collection, removed assignment."),
                         NotificationType.Error);
                     continue;
                 }
@@ -132,7 +132,7 @@ public partial class IndividualCollections
                 {
                     changes = true;
                     Penumbra.Messager.NotificationMessage(
-                        $"Could not load the collection {collectionId} as individual collection for {identifier}, removed assignment.",
+                        Loc.F("Could not load the collection {0} as individual collection for {1}, removed assignment.", collectionId, identifier),
                         NotificationType.Warning);
                     continue;
                 }
@@ -140,14 +140,14 @@ public partial class IndividualCollections
                 if (!Add(group, collection))
                 {
                     changes = true;
-                    Penumbra.Messager.NotificationMessage($"Could not add an individual collection for {identifier}, removed assignment.",
+                    Penumbra.Messager.NotificationMessage(Loc.F("Could not add an individual collection for {0}, removed assignment.", identifier),
                         NotificationType.Warning);
                 }
             }
             catch (Exception e)
             {
                 changes = true;
-                Penumbra.Messager.NotificationMessage(e, $"Could not load an unknown individual collection, removed assignment.", NotificationType.Error);
+                Penumbra.Messager.NotificationMessage(e, Loc.F("Could not load an unknown individual collection, removed assignment."), NotificationType.Error);
             }
         }
 
@@ -182,7 +182,7 @@ public partial class IndividualCollections
                     Penumbra.Log.Information($"Migrated {name} ({kind.ToName()}) to NPC Identifiers [{ids}].");
                 else
                     Penumbra.Messager.NotificationMessage(
-                        $"Could not migrate {name} ({collection.Identity.AnonymizedName}) which was assumed to be a {kind.ToName()} with IDs [{ids}], please look through your individual collections.",
+                        Loc.F("Could not migrate {0} ({1}) which was assumed to be a {2} with IDs [{3}], please look through your individual collections.", name, collection.Identity.AnonymizedName, kind.ToName(), ids),
                         NotificationType.Error);
             }
             // If it is not a valid NPC name, check if it can be a player name.
@@ -195,13 +195,13 @@ public partial class IndividualCollections
                     Penumbra.Log.Information($"Migrated {shortName} ({collection.Identity.AnonymizedName}) to Player Identifier.");
                 else
                     Penumbra.Messager.NotificationMessage(
-                        $"Could not migrate {shortName} ({collection.Identity.AnonymizedName}), please look through your individual collections.",
+                        Loc.F("Could not migrate {0} ({1}), please look through your individual collections.", shortName, collection.Identity.AnonymizedName),
                         NotificationType.Error);
             }
             else
             {
                 Penumbra.Messager.NotificationMessage(
-                    $"Could not migrate {name} ({collection.Identity.AnonymizedName}), which can not be a player name nor is it a known NPC name, please look through your individual collections.",
+                    Loc.F("Could not migrate {0} ({1}), which can not be a player name nor is it a known NPC name, please look through your individual collections.", name, collection.Identity.AnonymizedName),
                     NotificationType.Error);
             }
         }

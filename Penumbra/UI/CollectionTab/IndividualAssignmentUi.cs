@@ -71,7 +71,7 @@ public class IndividualAssignmentUi : IDisposable
             return;
 
         ImGui.SetNextItemWidth(width);
-        if (ImGui.InputTextWithHint("##NewCharacter", "Character Name...", ref _newCharacterName, 32))
+        if (ImGui.InputTextWithHint("##NewCharacter", Loc.T("Character Name..."), ref _newCharacterName, 32))
             UpdateIdentifiersInternal();
     }
 
@@ -96,12 +96,12 @@ public class IndividualAssignmentUi : IDisposable
     private ActorIdentifier[] _npcIdentifiers      = [];
     private ActorIdentifier[] _ownedIdentifiers    = [];
 
-    private const string NewPlayerTooltipEmpty     = "Please enter a valid player name and choose an available world or 'Any World'.";
-    private const string NewRetainerTooltipEmpty   = "Please enter a valid retainer name.";
-    private const string NewPlayerTooltipInvalid   = "The entered name is not a valid name for a player character.";
-    private const string NewRetainerTooltipInvalid = "The entered name is not a valid name for a retainer.";
-    private const string AlreadyAssigned           = "The Individual you specified has already been assigned a collection.";
-    private const string NewNpcTooltipEmpty        = "Please select a valid NPC from the drop down menu first.";
+    private static readonly string NewPlayerTooltipEmpty     = Loc.T("Please enter a valid player name and choose an available world or 'Any World'.");
+    private static readonly string NewRetainerTooltipEmpty   = Loc.T("Please enter a valid retainer name.");
+    private static readonly string NewPlayerTooltipInvalid   = Loc.T("The entered name is not a valid name for a player character.");
+    private static readonly string NewRetainerTooltipInvalid = Loc.T("The entered name is not a valid name for a retainer.");
+    private static readonly string AlreadyAssigned           = Loc.T("The Individual you specified has already been assigned a collection.");
+    private static readonly string NewNpcTooltipEmpty        = Loc.T("Please select a valid NPC from the drop down menu first.");
 
     private static readonly IReadOnlyList<ObjectKind> ObjectKinds = new[]
     {

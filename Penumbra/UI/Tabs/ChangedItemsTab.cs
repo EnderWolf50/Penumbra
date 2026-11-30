@@ -66,10 +66,10 @@ public class ChangedItemsTab(
           - 450 * UiHelpers.Scale
           - ImGui.GetStyle().ItemSpacing.X;
         ImGui.SetNextItemWidth(450 * UiHelpers.Scale);
-        LowerString.InputWithHint("##changedItemsFilter", "Filter Item...", ref _changedItemFilter, 128);
+        LowerString.InputWithHint("##changedItemsFilter", Loc.T("Filter Item..."), ref _changedItemFilter, 128);
         ImGui.SameLine();
         ImGui.SetNextItemWidth(varWidth);
-        LowerString.InputWithHint("##changedItemsModFilter", "Filter Mods...", ref _changedItemModFilter, 128);
+        LowerString.InputWithHint("##changedItemsModFilter", Loc.T("Filter Mods..."), ref _changedItemModFilter, 128);
         return varWidth;
     }
 
@@ -110,8 +110,8 @@ public class ChangedItemsTab(
             return;
 
         using var _ = ImRaii.Tooltip();
-        ImUtf8.Text("Hold Control and click to jump to mod.\n"u8);
+        ImUtf8.Text(Loc.T("Hold Control and click to jump to mod.\n"));
         if (mods.Count > 1)
-            ImUtf8.Text("Other mods affecting this item:\n" + string.Join("\n", mods.Skip(1).Select(m => m.Name)));
+            ImUtf8.Text(Loc.T("Other mods affecting this item:\n") + string.Join("\n", mods.Skip(1).Select(m => m.Name)));
     }
 }

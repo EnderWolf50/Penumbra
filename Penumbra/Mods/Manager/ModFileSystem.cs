@@ -104,7 +104,7 @@ public sealed class ModFileSystem : FileSystem<Mod>, IDisposable, ISavable, ISer
                     catch (Exception e)
                     {
                         Penumbra.Messager.NotificationMessage(e,
-                            $"Could not move newly imported mod {mod.Name} to default import folder {_config.DefaultImportFolder}.",
+                            Loc.F("Could not move newly imported mod {0} to default import folder {1}.", mod.Name, _config.DefaultImportFolder),
                             NotificationType.Warning);
                     }
 

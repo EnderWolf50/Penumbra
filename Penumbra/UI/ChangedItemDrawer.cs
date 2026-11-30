@@ -129,9 +129,9 @@ public class ChangedItemDrawer : IDisposable, IUiService
 
         using var tt = ImUtf8.Tooltip();
         if (data.Count == 1)
-            ImUtf8.Text("This item is changed through a single effective change.\n");
+            ImUtf8.Text(Loc.T("This item is changed through a single effective change.\n"));
         else
-            ImUtf8.Text($"This item is changed through {data.Count} distinct effective changes.\n");
+            ImUtf8.Text(Loc.F("This item is changed through {0} distinct effective changes.\n", data.Count));
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 3 * ImUtf8.GlobalScale);
         ImGui.Separator();
         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + 3 * ImUtf8.GlobalScale);
@@ -222,7 +222,7 @@ public class ChangedItemDrawer : IDisposable, IUiService
 
             using var popup = ImRaii.ContextPopupItem(type.ToString());
             if (popup)
-                if (ImGui.MenuItem("Enable Only This"))
+                if (ImGui.MenuItem(Loc.T("Enable Only This")))
                 {
                     typeFilter = type;
                     localRet   = true;

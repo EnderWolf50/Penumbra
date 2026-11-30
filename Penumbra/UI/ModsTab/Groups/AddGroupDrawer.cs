@@ -42,7 +42,7 @@ public class AddGroupDrawer : IUiService
     private void DrawBasicGroups(Mod mod, float width, Vector2 buttonWidth)
     {
         ImGui.SetNextItemWidth(width);
-        if (ImUtf8.InputText("##name"u8, ref _groupName, "Enter New Name..."u8))
+        if (ImUtf8.InputText("##name"u8, ref _groupName, Loc.T("Enter New Name...")))
             _groupNameValid = ModGroupEditor.VerifyFileName(mod, null, _groupName, false);
 
         DrawSingleGroupButton(mod, buttonWidth);
@@ -53,9 +53,9 @@ public class AddGroupDrawer : IUiService
 
     private void DrawSingleGroupButton(Mod mod, Vector2 width)
     {
-        if (!ImUtf8.ButtonEx("Add Single Group"u8, _groupNameValid
-                    ? "Add a new single selection option group to this mod."u8
-                    : "Can not add a new group of this name."u8,
+        if (!ImUtf8.ButtonEx(Loc.T("Add Single Group"), _groupNameValid
+                    ? Loc.T("Add a new single selection option group to this mod.")
+                    : Loc.T("Can not add a new group of this name."),
                 width, !_groupNameValid))
             return;
 
@@ -66,9 +66,9 @@ public class AddGroupDrawer : IUiService
 
     private void DrawMultiGroupButton(Mod mod, Vector2 width)
     {
-        if (!ImUtf8.ButtonEx("Add Multi Group"u8, _groupNameValid
-                    ? "Add a new multi selection option group to this mod."u8
-                    : "Can not add a new group of this name."u8,
+        if (!ImUtf8.ButtonEx(Loc.T("Add Multi Group"), _groupNameValid
+                    ? Loc.T("Add a new multi selection option group to this mod.")
+                    : Loc.T("Can not add a new group of this name."),
                 width, !_groupNameValid))
             return;
 
@@ -79,9 +79,9 @@ public class AddGroupDrawer : IUiService
 
     private void DrawCombiningGroupButton(Mod mod, Vector2 width)
     {
-        if (!ImUtf8.ButtonEx("Add Combining Group"u8, _groupNameValid
-                    ? "Add a new combining option group to this mod."u8
-                    : "Can not add a new group of this name."u8,
+        if (!ImUtf8.ButtonEx(Loc.T("Add Combining Group"), _groupNameValid
+                    ? Loc.T("Add a new combining option group to this mod.")
+                    : Loc.T("Can not add a new group of this name."),
                 width, !_groupNameValid))
             return;
 
@@ -129,11 +129,11 @@ public class AddGroupDrawer : IUiService
 
     private void DrawImcButton(Mod mod, Vector2 width)
     {
-        if (ImUtf8.ButtonEx("Add IMC Group"u8, !_groupNameValid
-                    ? "Can not add a new group of this name."u8
+        if (ImUtf8.ButtonEx(Loc.T("Add IMC Group"), !_groupNameValid
+                    ? Loc.T("Can not add a new group of this name.")
                     : _entryInvalid
-                        ? "The associated IMC entry is invalid."u8
-                        : "Add a new multi selection option group to this mod."u8,
+                        ? Loc.T("The associated IMC entry is invalid.")
+                        : Loc.T("Add a new multi selection option group to this mod."),
                 width, !_groupNameValid || _entryInvalid))
         {
             _modManager.OptionEditor.ImcEditor.AddModGroup(mod, _groupName, _imcIdentifier, _defaultEntry);
@@ -145,8 +145,8 @@ public class AddGroupDrawer : IUiService
         {
             ImUtf8.SameLineInner();
             var text = _imcFileExists
-                ? "IMC Entry Does Not Exist"u8
-                : "IMC File Does Not Exist"u8;
+                ? Loc.T("IMC Entry Does Not Exist")
+                : Loc.T("IMC File Does Not Exist");
             ImUtf8.TextFramed(text, Colors.PressEnterWarningBg, width);
         }
     }

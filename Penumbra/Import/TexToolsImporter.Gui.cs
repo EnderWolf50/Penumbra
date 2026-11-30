@@ -24,7 +24,7 @@ public partial class TexToolsImporter
     {
         if (_modPackCount == 0)
         {
-            ImGuiUtil.Center("Nothing to extract.");
+            ImGuiUtil.Center(Loc.T("Nothing to extract."));
             return true;
         }
 
@@ -36,38 +36,38 @@ public partial class TexToolsImporter
 
         ImGui.NewLine();
         var percentage = (float)_currentModPackIdx / _modPackCount;
-        ImGui.ProgressBar(percentage, size, $"Mod {_currentModPackIdx + 1} / {_modPackCount}");
+        ImGui.ProgressBar(percentage, size, Loc.F("Mod {0} / {1}", _currentModPackIdx + 1, _modPackCount));
         ImGui.NewLine();
         ImGui.TextUnformatted(State == ImporterState.DeduplicatingFiles
-            ? $"Deduplicating {_currentModName}..."
-            : $"Extracting {_currentModName}...");
+            ? Loc.F("Deduplicating {0}...", _currentModName)
+            : Loc.F("Extracting {0}...", _currentModName));
 
         if (_currentNumOptions > 1)
         {
             ImGui.NewLine();
             ImGui.NewLine();
             if (_currentOptionIdx >= _currentNumOptions)
-                ImGui.ProgressBar(1f, size, $"Extracted {_currentNumOptions} Options");
+                ImGui.ProgressBar(1f, size, Loc.F("Extracted {0} Options", _currentNumOptions));
             else
                 ImGui.ProgressBar(_currentOptionIdx / (float)_currentNumOptions, size,
-                    $"Extracting Option {_currentOptionIdx + 1} / {_currentNumOptions}...");
+                    Loc.F("Extracting Option {0} / {1}...", _currentOptionIdx + 1, _currentNumOptions));
 
             ImGui.NewLine();
             if (State != ImporterState.DeduplicatingFiles)
                 ImGui.TextUnformatted(
-                    $"Extracting Option {(_currentGroupName.Length == 0 ? string.Empty : $"{_currentGroupName} - ")}{_currentOptionName}...");
+                    Loc.F("Extracting Option {0}{1}...", (_currentGroupName.Length == 0 ? string.Empty : $"{_currentGroupName} - "), _currentOptionName));
         }
 
         ImGui.NewLine();
         ImGui.NewLine();
         if (_currentFileIdx >= _currentNumFiles)
-            ImGui.ProgressBar(1f, size, $"Extracted {_currentNumFiles} Files");
+            ImGui.ProgressBar(1f, size, Loc.F("Extracted {0} Files", _currentNumFiles));
         else
-            ImGui.ProgressBar(_currentFileIdx / (float)_currentNumFiles, size, $"Extracting File {_currentFileIdx + 1} / {_currentNumFiles}...");
+            ImGui.ProgressBar(_currentFileIdx / (float)_currentNumFiles, size, Loc.F("Extracting File {0} / {1}...", _currentFileIdx + 1, _currentNumFiles));
 
         ImGui.NewLine();
         if (State != ImporterState.DeduplicatingFiles)
-            ImGui.TextUnformatted($"Extracting File {_currentFileName}...");
+            ImGui.TextUnformatted(Loc.F("Extracting File {0}...", _currentFileName));
         return false;
     }
 
@@ -76,7 +76,7 @@ public partial class TexToolsImporter
     {
         var success = ExtractedMods.Count(t => t.Error == null);
 
-        ImGui.TextUnformatted($"Successfully extracted {success} / {ExtractedMods.Count} files.");
+        ImGui.TextUnformatted(Loc.F("Successfully extracted {0} / {1} files.", success, ExtractedMods.Count));
         ImGui.NewLine();
         using var table = ImRaii.Table("##files", 2);
         if (!table)
@@ -90,7 +90,7 @@ public partial class TexToolsImporter
             if (ex == null)
             {
                 using var color = ImRaii.PushColor(ImGuiCol.Text, ColorId.FolderExpanded.Value());
-                ImGui.TextUnformatted(dir?.FullName[(_baseDirectory.FullName.Length + 1)..] ?? "Unknown Directory");
+                ImGui.TextUnformatted(dir?.FullName[(_baseDirectory.FullName.Length + 1)..] ?? Loc.T("Unknown Directory"));
             }
             else
             {
@@ -102,5 +102,5 @@ public partial class TexToolsImporter
     }
 
     public bool DrawCancelButton(Vector2 size)
-        => ImGuiUtil.DrawDisabledButton("Cancel", size, string.Empty, _token.IsCancellationRequested);
+        => ImGuiUtil.DrawDisabledButton(Loc.T("Cancel"), size, string.Empty, _token.IsCancellationRequested);
 }

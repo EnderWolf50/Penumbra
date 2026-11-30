@@ -89,13 +89,13 @@ public partial class ModEditWindow
                 }
                 catch (Exception e)
                 {
-                    Penumbra.Messager.NotificationMessage(e, $"Could not export {defaultName}{tab.Extension} to {name}.",
+                    Penumbra.Messager.NotificationMessage(e, Loc.F("Could not export {0}{1} to {2}.", defaultName, tab.Extension, name),
                         NotificationType.Error, false);
                     return;
                 }
 
                 Penumbra.Messager.NotificationMessage(
-                    $"Shader Program Blob {defaultName}{tab.Extension} exported successfully to {Path.GetFileName(name)}.",
+                    Loc.F("Shader Program Blob {0}{1} exported successfully to {2}.", defaultName, tab.Extension, Path.GetFileName(name)),
                     NotificationType.Success, false);
             }, null, false);
     }
@@ -117,7 +117,7 @@ public partial class ModEditWindow
                 }
                 catch (Exception e)
                 {
-                    Penumbra.Messager.NotificationMessage(e, $"Could not import {name}.", NotificationType.Error, false);
+                    Penumbra.Messager.NotificationMessage(e, Loc.F("Could not import {0}.", name), NotificationType.Error, false);
                     return;
                 }
 
@@ -130,7 +130,7 @@ public partial class ModEditWindow
                 catch (Exception e)
                 {
                     tab.Shpk.SetInvalid();
-                    Penumbra.Messager.NotificationMessage(e, $"Failed to update resources after importing {name}.", NotificationType.Error,
+                    Penumbra.Messager.NotificationMessage(e, Loc.F("Failed to update resources after importing {0}.", name), NotificationType.Error,
                         false);
                     return;
                 }
@@ -467,13 +467,13 @@ public partial class ModEditWindow
             }
             catch (Exception e)
             {
-                Penumbra.Messager.NotificationMessage(e, $"Could not export dev-kit for {Path.GetFileName(tab.FilePath)} to {path}.",
+                Penumbra.Messager.NotificationMessage(e, Loc.F("Could not export dev-kit for {0} to {1}.", Path.GetFileName(tab.FilePath), path),
                     NotificationType.Error, false);
                 return;
             }
 
             Penumbra.Messager.NotificationMessage(
-                $"Material dev-kit file for {Path.GetFileName(tab.FilePath)} exported successfully to {Path.GetFileName(path)}.",
+                Loc.F("Material dev-kit file for {0} exported successfully to {1}.", Path.GetFileName(tab.FilePath), Path.GetFileName(path)),
                 NotificationType.Success, false);
         }
     }

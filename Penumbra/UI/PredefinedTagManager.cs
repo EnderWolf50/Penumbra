@@ -83,8 +83,8 @@ public sealed class PredefinedTagManager : ISavable, IReadOnlyList<string>, ISer
         catch (Exception ex)
         {
             Penumbra.Messager.NotificationMessage(ex,
-                "Error reading predefined tags Configuration, reverting to default.",
-                "Error reading predefined tags Configuration", NotificationType.Error);
+                Loc.T("Error reading predefined tags Configuration, reverting to default."),
+                Loc.T("Error reading predefined tags Configuration"), NotificationType.Error);
         }
     }
 
@@ -119,7 +119,7 @@ public sealed class PredefinedTagManager : ISavable, IReadOnlyList<string>, ISer
     {
         using var color = ImRaii.PushColor(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.ButtonActive), _isListOpen);
         if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Tags.ToIconString(), new Vector2(ImGui.GetFrameHeight()),
-                "Add Predefined Tags...", false, true))
+                Loc.T("Add Predefined Tags..."), false, true))
             _isListOpen = !_isListOpen;
     }
 
@@ -140,7 +140,7 @@ public sealed class PredefinedTagManager : ISavable, IReadOnlyList<string>, ISer
         if (!_isListOpen)
             return false;
 
-        ImUtf8.Text("Predefined Tags"u8);
+        ImUtf8.Text(Loc.T("Predefined Tags"));
         ImGui.Separator();
 
         var ret = false;
@@ -182,7 +182,7 @@ public sealed class PredefinedTagManager : ISavable, IReadOnlyList<string>, ISer
         if (!_isListOpen)
             return;
 
-        ImUtf8.Text("Predefined Tags"u8);
+        ImUtf8.Text(Loc.T("Predefined Tags"));
         PrepareLists(selection);
 
         _enabledColor  = ColorId.PredefinedTagAdd.Value();
@@ -227,10 +227,10 @@ public sealed class PredefinedTagManager : ISavable, IReadOnlyList<string>, ISer
             var (usedColor, disabled, tt) = (missing, alreadyContained) switch
             {
                 (> 0, _) => (_enabledColor, false,
-                    $"Add this tag to {missing} mods.{(inModData > 0 ? $" {inModData} mods contain it in their mod tags and are untouched." : string.Empty)}"),
+                    Loc.F("Add this tag to {0} mods.{1}", missing, (inModData > 0 ? Loc.F(" {0} mods contain it in their mod tags and are untouched.", inModData) : string.Empty))),
                 (_, > 0) => (_disabledColor, false,
-                    $"Remove this tag from {alreadyContained} mods.{(inModData > 0 ? $" {inModData} mods contain it in their mod tags and are untouched." : string.Empty)}"),
-                _ => (_disabledColor, true, "This tag is already present in the mod tags of all selected mods."),
+                    Loc.F("Remove this tag from {0} mods.{1}", alreadyContained, (inModData > 0 ? Loc.F(" {0} mods contain it in their mod tags and are untouched.", inModData) : string.Empty))),
+                _ => (_disabledColor, true, Loc.T("This tag is already present in the mod tags of all selected mods.")),
             };
             color.Push(ImGuiCol.Button, usedColor);
             if (ImUtf8.ButtonEx(tag, tt, new Vector2(buttonWidth, 0), disabled))
@@ -276,7 +276,7 @@ public sealed class PredefinedTagManager : ISavable, IReadOnlyList<string>, ISer
         }
 
         if (inOther && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip("This tag is already present in the other set of tags.");
+            ImGui.SetTooltip(Loc.T("This tag is already present in the other set of tags."));
 
 
         return ret;

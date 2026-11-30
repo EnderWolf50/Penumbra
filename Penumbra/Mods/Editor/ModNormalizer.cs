@@ -171,7 +171,7 @@ public class ModNormalizer(ModManager modManager, Configuration config, SaveServ
         }
         catch (Exception e)
         {
-            Penumbra.Messager.NotificationMessage(e, $"Could not normalize mod {Mod.Name}.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(e, Loc.F("Could not normalize mod {0}.", Mod.Name), NotificationType.Error, false);
         }
         finally
         {
@@ -184,15 +184,15 @@ public class ModNormalizer(ModManager modManager, Configuration config, SaveServ
     {
         if (Directory.Exists(_normalizationDirName))
         {
-            Penumbra.Messager.NotificationMessage($"Could not normalize mod {Mod.Name}:\n"
-              + "The directory TmpNormalization may not already exist when normalizing a mod.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(Loc.F("Could not normalize mod {0}:\n", Mod.Name)
+              + Loc.T("The directory TmpNormalization may not already exist when normalizing a mod."), NotificationType.Error, false);
             return false;
         }
 
         if (Directory.Exists(_oldDirName))
         {
-            Penumbra.Messager.NotificationMessage($"Could not normalize mod {Mod.Name}:\n"
-              + "The directory TmpNormalizationOld may not already exist when normalizing a mod.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(Loc.F("Could not normalize mod {0}:\n", Mod.Name)
+              + Loc.T("The directory TmpNormalizationOld may not already exist when normalizing a mod."), NotificationType.Error, false);
             return false;
         }
 
@@ -279,7 +279,7 @@ public class ModNormalizer(ModManager modManager, Configuration config, SaveServ
         }
         catch (Exception e)
         {
-            Penumbra.Messager.NotificationMessage(e, $"Could not normalize mod {Mod.Name}.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(e, Loc.F("Could not normalize mod {0}.", Mod.Name), NotificationType.Error, false);
         }
 
         return false;
@@ -326,7 +326,7 @@ public class ModNormalizer(ModManager modManager, Configuration config, SaveServ
         }
         catch (Exception e)
         {
-            Penumbra.Messager.NotificationMessage(e, $"Could not move old files out of the way while normalizing mod {Mod.Name}.",
+            Penumbra.Messager.NotificationMessage(e, Loc.F("Could not move old files out of the way while normalizing mod {0}.", Mod.Name),
                 NotificationType.Error, false);
         }
 
@@ -350,7 +350,7 @@ public class ModNormalizer(ModManager modManager, Configuration config, SaveServ
         }
         catch (Exception e)
         {
-            Penumbra.Messager.NotificationMessage(e, $"Could not move new files into the mod while normalizing mod {Mod.Name}.",
+            Penumbra.Messager.NotificationMessage(e, Loc.F("Could not move new files into the mod while normalizing mod {0}.", Mod.Name),
                 NotificationType.Error, false);
             foreach (var dir in Mod.ModPath.EnumerateDirectories())
             {

@@ -258,9 +258,9 @@ public class ModPanelChangedItemsTab(
         if (obj.Expandable)
         {
             if (ImUtf8.IconButton(obj.Expanded ? FontAwesomeIcon.CaretDown : FontAwesomeIcon.CaretRight,
-                    obj.Expanded     ? "Hide the other items using the same model." :
-                    obj.Children > 1 ? $"Show {obj.Children} other items using the same model." :
-                                       "Show one other item using the same model.",
+                    obj.Expanded     ? Loc.T("Hide the other items using the same model.") :
+                    obj.Children > 1 ? Loc.F("Show {0} other items using the same model.", obj.Children) :
+                                       Loc.T("Show one other item using the same model."),
                     _buttonSize))
             {
                 _stateStorage.SetBool(obj.Id, !obj.Expanded);
@@ -288,7 +288,7 @@ public class ModPanelChangedItemsTab(
 
     private void DrawPreferredButton(IdentifiedItem item, int idx)
     {
-        if (ImUtf8.IconButton(FontAwesomeIcon.Star, "Prefer displaying this item instead of the current primary item.\n\nRight-click for more options."u8, _buttonSize,
+        if (ImUtf8.IconButton(FontAwesomeIcon.Star, Loc.T("Prefer displaying this item instead of the current primary item.\n\nRight-click for more options."), _buttonSize,
                 false, _starColor))
             dataEditor.AddPreferredItem(selector.Selected!, item.Item.Id, false, true);
         using var context = ImUtf8.PopupContextItem("StarContext"u8, ImGuiPopupFlags.MouseButtonRight);
@@ -304,10 +304,10 @@ public class ModPanelChangedItemsTab(
                 if (cache.Data[idx].Data is IdentifiedItem it)
                 {
                     if (selector.Selected!.PreferredChangedItems.Contains(it.Item.Id)
-                     && ImUtf8.MenuItem("Remove Parent from Local Preferred Items"u8))
+                     && ImUtf8.MenuItem(Loc.T("Remove Parent from Local Preferred Items")))
                         dataEditor.RemovePreferredItem(selector.Selected!, it.Item.Id, false);
                     if (selector.Selected!.DefaultPreferredItems.Contains(it.Item.Id)
-                     && ImUtf8.MenuItem("Remove Parent from Default Preferred Items"u8))
+                     && ImUtf8.MenuItem(Loc.T("Remove Parent from Default Preferred Items")))
                         dataEditor.RemovePreferredItem(selector.Selected!, it.Item.Id, true);
                 }
 
@@ -317,19 +317,19 @@ public class ModPanelChangedItemsTab(
         var enabled = !selector.Selected!.DefaultPreferredItems.Contains(item.Item.Id);
         if (enabled)
         {
-            if (ImUtf8.MenuItem("Add to Local and Default Preferred Changed Items"u8))
+            if (ImUtf8.MenuItem(Loc.T("Add to Local and Default Preferred Changed Items")))
                 dataEditor.AddPreferredItem(selector.Selected!, item.Item.Id, true, true);
         }
         else
         {
-            if (ImUtf8.MenuItem("Remove from Default Preferred Changed Items"u8))
+            if (ImUtf8.MenuItem(Loc.T("Remove from Default Preferred Changed Items")))
                 dataEditor.RemovePreferredItem(selector.Selected!, item.Item.Id, true);
         }
 
-        if (ImUtf8.MenuItem("Reset Local Preferred Items to Default"u8))
+        if (ImUtf8.MenuItem(Loc.T("Reset Local Preferred Items to Default")))
             dataEditor.ResetPreferredItems(selector.Selected!);
 
-        if (ImUtf8.MenuItem("Clear Local and Default Preferred Items not Changed by the Mod"u8))
+        if (ImUtf8.MenuItem(Loc.T("Clear Local and Default Preferred Items not Changed by the Mod")))
             dataEditor.ClearInvalidPreferredItems(selector.Selected!);
     }
 

@@ -58,6 +58,7 @@ public class Penumbra : IDalamudPlugin
     {
         try
         {
+            Loc.Init(pluginInterface);
             HookOverrides.Instance = HookOverrides.LoadFile(pluginInterface);
             _services              = StaticServiceManager.CreateProvider(this, pluginInterface, Log);
             // Invoke the IPC Penumbra.Launching method before any hooks or other services are created.
@@ -122,7 +123,7 @@ public class Penumbra : IDalamudPlugin
         _communicatorService.ChangedItemHover.Subscribe(it =>
         {
             if (it is IdentifiedItem { Item.Id.IsItem: true })
-                ImGui.TextUnformatted("Left Click to create an item link in chat.");
+                ImGui.TextUnformatted(Loc.T("Left Click to create an item link in chat."));
         }, ChangedItemHover.Priority.Link);
 
         _communicatorService.ChangedItemClick.Subscribe((button, it) =>
@@ -185,6 +186,7 @@ public class Penumbra : IDalamudPlugin
             return;
 
         _services?.Dispose();
+        Loc.Dispose();
         _disposed = true;
     }
 

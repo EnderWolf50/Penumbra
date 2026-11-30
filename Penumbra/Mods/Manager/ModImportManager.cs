@@ -34,7 +34,7 @@ public class ModImportManager(ModManager modManager, Configuration config, ModEd
             if (File.Exists(s))
                 return true;
 
-            Penumbra.Messager.NotificationMessage($"Failed to import queued mod at {s}, the file does not exist.", NotificationType.Warning,
+            Penumbra.Messager.NotificationMessage(Loc.F("Failed to import queued mod at {0}, the file does not exist.", s), NotificationType.Warning,
                 false);
             return false;
         }).Select(s => new FileInfo(s)).ToArray();

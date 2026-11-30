@@ -1,8 +1,8 @@
 {
     "Author": "Ottermandias, Nylfae, Adam, Wintermute",
     "Name": "Penumbra",
-    "Punchline": "Runtime mod loader and manager.",
-    "Description": "Runtime mod loader and manager.",
+    "Punchline": "執行期模組載入器與管理器。",
+    "Description": "執行期模組載入器與管理器。",
     "InternalName": "Penumbra",
     "AssemblyVersion": "9.0.0.1",
     "RepoUrl": "https://github.com/xivdev/Penumbra",

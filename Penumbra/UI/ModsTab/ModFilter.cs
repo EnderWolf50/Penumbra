@@ -33,27 +33,27 @@ public static class ModFilterExtensions
 
     public static IReadOnlyList<(ModFilter On, ModFilter Off, string Name)> TriStatePairs =
     [
-        (ModFilter.Enabled, ModFilter.Disabled, "Enabled"),
-        (ModFilter.IsNew, ModFilter.NotNew, "Newly Imported"),
-        (ModFilter.Favorite, ModFilter.NotFavorite, "Favorite"),
-        (ModFilter.HasConfig, ModFilter.HasNoConfig, "Has Options"),
-        (ModFilter.HasFiles, ModFilter.HasNoFiles, "Has Redirections"),
-        (ModFilter.HasMetaManipulations, ModFilter.HasNoMetaManipulations, "Has Meta Manipulations"),
-        (ModFilter.HasFileSwaps, ModFilter.HasNoFileSwaps, "Has File Swaps"),
-        (ModFilter.Temporary, ModFilter.NotTemporary, "Temporary"),
+        (ModFilter.Enabled, ModFilter.Disabled, Loc.T("Enabled")),
+        (ModFilter.IsNew, ModFilter.NotNew, Loc.T("Newly Imported")),
+        (ModFilter.Favorite, ModFilter.NotFavorite, Loc.T("Favorite")),
+        (ModFilter.HasConfig, ModFilter.HasNoConfig, Loc.T("Has Options")),
+        (ModFilter.HasFiles, ModFilter.HasNoFiles, Loc.T("Has Redirections")),
+        (ModFilter.HasMetaManipulations, ModFilter.HasNoMetaManipulations, Loc.T("Has Meta Manipulations")),
+        (ModFilter.HasFileSwaps, ModFilter.HasNoFileSwaps, Loc.T("Has File Swaps")),
+        (ModFilter.Temporary, ModFilter.NotTemporary, Loc.T("Temporary")),
     ];
 
     public static IReadOnlyList<IReadOnlyList<(ModFilter Filter, string Name)>> Groups =
     [
         [
-            (ModFilter.NoConflict, "Has No Conflicts"),
-            (ModFilter.SolvedConflict, "Has Solved Conflicts"),
-            (ModFilter.UnsolvedConflict, "Has Unsolved Conflicts"),
+            (ModFilter.NoConflict, Loc.T("Has No Conflicts")),
+            (ModFilter.SolvedConflict, Loc.T("Has Solved Conflicts")),
+            (ModFilter.UnsolvedConflict, Loc.T("Has Unsolved Conflicts")),
         ],
         [
-            (ModFilter.Undefined, "Not Configured"),
-            (ModFilter.Inherited, "Inherited Configuration"),
-            (ModFilter.Uninherited, "Own Configuration"),
+            (ModFilter.Undefined, Loc.T("Not Configured")),
+            (ModFilter.Inherited, Loc.T("Inherited Configuration")),
+            (ModFilter.Uninherited, Loc.T("Own Configuration")),
         ],
     ];
 }

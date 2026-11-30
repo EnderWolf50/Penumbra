@@ -329,7 +329,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
         if (!_storage.ByName(defaultName, out var defaultCollection))
         {
             Penumbra.Messager.NotificationMessage(
-                $"Last choice of {TutorialService.DefaultCollection} {defaultName} is not available, reset to {ModCollection.Empty.Identity.Name}.",
+                Loc.F("Last choice of {0} {1} is not available, reset to {2}.", TutorialService.DefaultCollection, defaultName, ModCollection.Empty.Identity.Name),
                 NotificationType.Warning);
             Default       = ModCollection.Empty;
             configChanged = true;
@@ -344,7 +344,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
         if (!_storage.ByName(interfaceName, out var interfaceCollection))
         {
             Penumbra.Messager.NotificationMessage(
-                $"Last choice of {TutorialService.InterfaceCollection} {interfaceName} is not available, reset to {ModCollection.Empty.Identity.Name}.",
+                Loc.F("Last choice of {0} {1} is not available, reset to {2}.", TutorialService.InterfaceCollection, interfaceName, ModCollection.Empty.Identity.Name),
                 NotificationType.Warning);
             Interface     = ModCollection.Empty;
             configChanged = true;
@@ -359,7 +359,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
         if (!_storage.ByName(currentName, out var currentCollection))
         {
             Penumbra.Messager.NotificationMessage(
-                $"Last choice of {TutorialService.SelectedCollection} {currentName} is not available, reset to {ModCollectionIdentity.DefaultCollectionName}.",
+                Loc.F("Last choice of {0} {1} is not available, reset to {2}.", TutorialService.SelectedCollection, currentName, ModCollectionIdentity.DefaultCollectionName),
                 NotificationType.Warning);
             Current       = _storage.DefaultNamed;
             configChanged = true;
@@ -377,7 +377,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
             {
                 if (!_storage.ByName(typeName, out var typeCollection))
                 {
-                    Penumbra.Messager.NotificationMessage($"Last choice of {name} Collection {typeName} is not available, removed.",
+                    Penumbra.Messager.NotificationMessage(Loc.F("Last choice of {0} Collection {1} is not available, removed.", name, typeName),
                         NotificationType.Warning);
                     configChanged = true;
                 }
@@ -404,7 +404,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
         if (!_storage.ById(defaultId, out var defaultCollection))
         {
             Penumbra.Messager.NotificationMessage(
-                $"Last choice of {TutorialService.DefaultCollection} {defaultId} is not available, reset to {ModCollection.Empty.Identity.Name}.",
+                Loc.F("Last choice of {0} {1} is not available, reset to {2}.", TutorialService.DefaultCollection, defaultId, ModCollection.Empty.Identity.Name),
                 NotificationType.Warning);
             Default       = ModCollection.Empty;
             configChanged = true;
@@ -419,7 +419,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
         if (!_storage.ById(interfaceId, out var interfaceCollection))
         {
             Penumbra.Messager.NotificationMessage(
-                $"Last choice of {TutorialService.InterfaceCollection} {interfaceId} is not available, reset to {ModCollection.Empty.Identity.Name}.",
+                Loc.F("Last choice of {0} {1} is not available, reset to {2}.", TutorialService.InterfaceCollection, interfaceId, ModCollection.Empty.Identity.Name),
                 NotificationType.Warning);
             Interface     = ModCollection.Empty;
             configChanged = true;
@@ -434,7 +434,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
         if (!_storage.ById(currentId, out var currentCollection))
         {
             Penumbra.Messager.NotificationMessage(
-                $"Last choice of {TutorialService.SelectedCollection} {currentId} is not available, reset to {ModCollectionIdentity.DefaultCollectionName}.",
+                Loc.F("Last choice of {0} {1} is not available, reset to {2}.", TutorialService.SelectedCollection, currentId, ModCollectionIdentity.DefaultCollectionName),
                 NotificationType.Warning);
             Current       = _storage.DefaultNamed;
             configChanged = true;
@@ -453,7 +453,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
 
             if (!_storage.ById(typeId.Value, out var typeCollection))
             {
-                Penumbra.Messager.NotificationMessage($"Last choice of {name} Collection {typeId.Value} is not available, removed.",
+                Penumbra.Messager.NotificationMessage(Loc.F("Last choice of {0} Collection {1} is not available, removed.", name, typeId.Value),
                     NotificationType.Warning);
                 configChanged = true;
             }
@@ -501,7 +501,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
                 changed = LoadCollectionsNew();
                 break;
             case 0:
-                Penumbra.Messager.NotificationMessage("Active Collections File has unknown version and will be reset.",
+                Penumbra.Messager.NotificationMessage(Loc.T("Active Collections File has unknown version and will be reset."),
                     NotificationType.Warning);
                 changed = LoadCollectionsNew();
                 break;
@@ -556,27 +556,27 @@ public class ActiveCollections : ISavable, IDisposable, IService
                     racial |= m != null || f != null;
                 }
 
-                var racialString = racial ? " and Racial Assignments" : string.Empty;
+                var racialString = racial ? Loc.T(" and Racial Assignments") : string.Empty;
                 var @base        = ByType(CollectionType.Default);
                 var male         = ByType(CollectionType.MalePlayerCharacter);
                 var female       = ByType(CollectionType.FemalePlayerCharacter);
                 if (male == yourself && female == yourself)
                     return
-                        $"Assignment is redundant due to overwriting Male Players and Female Players{racialString} with an identical collection.\nYou can remove it.";
+                        Loc.F("Assignment is redundant due to overwriting Male Players and Female Players{0} with an identical collection.\nYou can remove it.", racialString);
 
                 if (male == null)
                 {
                     if (female == null && @base == yourself)
                         return
-                            $"Assignment is redundant due to overwriting Base{racialString} with an identical collection.\nYou can remove it.";
+                            Loc.F("Assignment is redundant due to overwriting Base{0} with an identical collection.\nYou can remove it.", racialString);
                     if (female == yourself && @base == yourself)
                         return
-                            $"Assignment is redundant due to overwriting Base and Female Players{racialString} with an identical collection.\nYou can remove it.";
+                            Loc.F("Assignment is redundant due to overwriting Base and Female Players{0} with an identical collection.\nYou can remove it.", racialString);
                 }
                 else if (male == yourself && female == null && @base == yourself)
                 {
                     return
-                        $"Assignment is redundant due to overwriting Base and Male Players{racialString} with an identical collection.\nYou can remove it.";
+                        Loc.F("Assignment is redundant due to overwriting Base and Male Players{0} with an identical collection.\nYou can remove it.", racialString);
                 }
 
                 break;
@@ -588,7 +588,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
                     {
                         var global = ByType(CollectionType.Individual, _actors.CreatePlayer(id.PlayerName, ushort.MaxValue));
                         return (global != null ? global.Identity.Index : null) == checkAssignment.Identity.Index
-                            ? "Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it."
+                            ? Loc.T("Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it.")
                             : string.Empty;
                     }
                     case IdentifierType.Owned:
@@ -597,12 +597,12 @@ public class ActiveCollections : ISavable, IDisposable, IService
                             var global = ByType(CollectionType.Individual,
                                 _actors.CreateOwned(id.PlayerName, ushort.MaxValue, id.Kind, id.DataId));
                             if ((global != null ? global.Identity.Index : null) == checkAssignment.Identity.Index)
-                                return "Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it.";
+                                return Loc.T("Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it.");
                         }
 
                         var unowned = ByType(CollectionType.Individual, _actors.CreateNpc(id.Kind, id.DataId));
                         return (unowned != null ? unowned.Identity.Index : null) == checkAssignment.Identity.Index
-                            ? "Assignment is redundant due to an identical unowned NPC assignment existing.\nYou can remove it."
+                            ? Loc.T("Assignment is redundant due to an identical unowned NPC assignment existing.\nYou can remove it.")
                             : string.Empty;
                 }
 
@@ -633,8 +633,8 @@ public class ActiveCollections : ISavable, IDisposable, IService
                 }
 
                 return collection1 == collection2
-                    ? $"Assignment is currently redundant due to overwriting {collection1.ToName()} with an identical collection.\nYou can remove them."
-                    : $"Assignment is currently redundant due to overwriting {collection1.ToName()} and {collection2.ToName()} with an identical collection.\nYou can remove them.";
+                    ? Loc.F("Assignment is currently redundant due to overwriting {0} with an identical collection.\nYou can remove them.", collection1.ToName())
+                    : Loc.F("Assignment is currently redundant due to overwriting {0} and {1} with an identical collection.\nYou can remove them.", collection1.ToName(), collection2.ToName());
 
             // For other assignments, check the inheritance order, unassigned means fall-through,
             // assigned needs identical assignments to be redundant.
@@ -648,7 +648,7 @@ public class ActiveCollections : ISavable, IDisposable, IService
 
                     if (assignment.Identity.Index == checkAssignment.Identity.Index)
                         return
-                            $"Assignment is currently redundant due to overwriting {parentType.ToName()} with an identical collection.\nYou can remove it.";
+                            Loc.F("Assignment is currently redundant due to overwriting {0} with an identical collection.\nYou can remove it.", parentType.ToName());
                 }
 
                 break;

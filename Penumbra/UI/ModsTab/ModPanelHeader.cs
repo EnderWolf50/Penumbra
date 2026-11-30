@@ -80,7 +80,7 @@ public class ModPanelHeader : IDisposable
         // Author
         if (_mod.Author != _modAuthor)
         {
-            var author = _mod.Author.IsEmpty ? string.Empty : $"by  {_mod.Author}";
+            var author = _mod.Author.IsEmpty ? string.Empty : Loc.F("by  {0}", _mod.Author);
             _modAuthor      = _mod.Author.Text;
             _modAuthorWidth = ImGui.CalcTextSize(author).X;
             _secondRowWidth = _modAuthorWidth + _modWebsiteButtonWidth + ImGui.GetStyle().ItemSpacing.X;
@@ -100,7 +100,7 @@ public class ModPanelHeader : IDisposable
             _modWebsite = _mod.Website;
             _websiteValid = Uri.TryCreate(_modWebsite, UriKind.Absolute, out var uriResult)
              && (uriResult.Scheme == Uri.UriSchemeHttps || uriResult.Scheme == Uri.UriSchemeHttp);
-            _modWebsiteButton = _websiteValid ? "Open Website" : _modWebsite.Length == 0 ? string.Empty : $"from  {_modWebsite}";
+            _modWebsiteButton = _websiteValid ? Loc.T("Open Website") : _modWebsite.Length == 0 ? string.Empty : Loc.F("from  {0}", _modWebsite);
             _modWebsiteButtonWidth = _websiteValid
                 ? ImGui.CalcTextSize(_modWebsiteButton).X + 2 * ImGui.GetStyle().FramePadding.X
                 : ImGui.CalcTextSize(_modWebsiteButton).X;
@@ -217,7 +217,7 @@ public class ModPanelHeader : IDisposable
     private void DrawAuthor()
     {
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero);
-        ImGuiUtil.TextColored(Colors.MetaInfoText, "by ");
+        ImGuiUtil.TextColored(Colors.MetaInfoText, Loc.T("by "));
         ImGui.SameLine();
         style.Pop();
         ImGui.TextUnformatted(_modAuthor);
@@ -252,7 +252,7 @@ public class ModPanelHeader : IDisposable
         else
         {
             using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero);
-            ImGuiUtil.TextColored(Colors.MetaInfoText, "from ");
+            ImGuiUtil.TextColored(Colors.MetaInfoText, Loc.T("from "));
             ImGui.SameLine();
             style.Pop();
             ImGui.TextUnformatted(_modWebsite);

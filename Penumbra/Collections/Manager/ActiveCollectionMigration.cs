@@ -48,7 +48,7 @@ public static class ActiveCollectionMigration
             if (!storage.ByName(collectionName, out var collection))
             {
                 Penumbra.Messager.NotificationMessage(
-                    $"Last choice of <{player}>'s Collection {collectionName} is not available, reset to {ModCollection.Empty.Identity.Name}.", NotificationType.Warning);
+                    Loc.F("Last choice of <{0}>'s Collection {1} is not available, reset to {2}.", player, collectionName, ModCollection.Empty.Identity.Name), NotificationType.Warning);
                 dict.Add(player, ModCollection.Empty);
             }
             else

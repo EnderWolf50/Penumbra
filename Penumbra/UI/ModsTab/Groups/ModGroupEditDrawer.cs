@@ -77,7 +77,7 @@ public sealed class ModGroupEditDrawer(
     private void DrawGroup(IModGroup group, int idx)
     {
         using var id    = ImUtf8.PushId(idx);
-        using var frame = ImRaii.FramedGroup($"Group #{idx + 1}");
+        using var frame = ImRaii.FramedGroup(Loc.F("Group #{0}", idx + 1));
         DrawGroupNameRow(group, idx);
         group.EditDrawer(this).Draw();
     }
@@ -119,8 +119,8 @@ public sealed class ModGroupEditDrawer(
         }
 
         var tt = _isGroupNameValid
-            ? "Change the Group name."u8
-            : "Current name can not be used for this group."u8;
+            ? Loc.T("Change the Group name.")
+            : Loc.T("Current name can not be used for this group.");
         ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, tt);
     }
 
@@ -130,10 +130,10 @@ public sealed class ModGroupEditDrawer(
             ActionQueue.Enqueue(() => ModManager.OptionEditor.DeleteModGroup(group));
 
         if (_deleteEnabled)
-            ImUtf8.HoverTooltip("Delete this option group."u8);
+            ImUtf8.HoverTooltip(Loc.T("Delete this option group."));
         else
             ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled,
-                $"Delete this option group.\nHold {config.DeleteModModifier} while clicking to delete.");
+                Loc.F("Delete this option group.\nHold {0} while clicking to delete.", config.DeleteModModifier));
     }
 
     private void DrawGroupPriority(IModGroup group)
@@ -156,7 +156,7 @@ public sealed class ModGroupEditDrawer(
             _currentGroupPriority = null;
         }
 
-        ImGuiUtil.HoverTooltip("Group Priority");
+        ImGuiUtil.HoverTooltip(Loc.T("Group Priority"));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -173,9 +173,9 @@ public sealed class ModGroupEditDrawer(
             ActionQueue.Enqueue(() => ModManager.OptionEditor.MoveModGroup(group, idx - 1));
 
         if (isFirst)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Can not move this group further upwards."u8);
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Can not move this group further upwards."));
         else
-            ImUtf8.HoverTooltip($"Move this group up to group {idx}.");
+            ImUtf8.HoverTooltip(Loc.F("Move this group up to group {0}.", idx));
 
 
         ImUtf8.SameLineInner();
@@ -184,9 +184,9 @@ public sealed class ModGroupEditDrawer(
             ActionQueue.Enqueue(() => ModManager.OptionEditor.MoveModGroup(group, idx + 1));
 
         if (isLast)
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, "Can not move this group further downwards."u8);
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.T("Can not move this group further downwards."));
         else
-            ImUtf8.HoverTooltip($"Move this group down to group {idx + 2}.");
+            ImUtf8.HoverTooltip(Loc.F("Move this group down to group {0}.", idx + 2));
     }
 
     private void DrawGroupOpenFile(IModGroup group, int idx)
@@ -200,13 +200,13 @@ public sealed class ModGroupEditDrawer(
             }
             catch (Exception e)
             {
-                Penumbra.Messager.NotificationMessage(e, "Could not open editor.", NotificationType.Error);
+                Penumbra.Messager.NotificationMessage(e, Loc.T("Could not open editor."), NotificationType.Error);
             }
 
         if (fileExists)
-            ImUtf8.HoverTooltip($"Open the {group.Name} json file in the text editor of your choice.");
+            ImUtf8.HoverTooltip(Loc.F("Open the {0} json file in the text editor of your choice.", group.Name));
         else
-            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, $"The {group.Name} json file does not exist.");
+            ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, Loc.F("The {0} json file does not exist.", group.Name));
     }
 
 
@@ -214,7 +214,7 @@ public sealed class ModGroupEditDrawer(
     internal void DrawOptionPosition(IModGroup group, IModOption option, int optionIdx)
     {
         ImGui.AlignTextToFramePadding();
-        ImUtf8.Selectable($"Option #{optionIdx + 1}", false, size: OptionIdxSelectable);
+        ImUtf8.Selectable(Loc.F("Option #{0}", optionIdx + 1), false, size: OptionIdxSelectable);
         Target(group, optionIdx);
         Source(option);
     }
@@ -225,7 +225,7 @@ public sealed class ModGroupEditDrawer(
         var isDefaultOption = group.DefaultSettings.AsIndex == optionIdx;
         if (ImUtf8.RadioButton("##default"u8, isDefaultOption))
             ModManager.OptionEditor.ChangeModGroupDefaultOption(group, Setting.Single(optionIdx));
-        ImUtf8.HoverTooltip($"Set {option.Name} as the default choice for this group.");
+        ImUtf8.HoverTooltip(Loc.F("Set {0} as the default choice for this group.", option.Name));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -251,7 +251,7 @@ public sealed class ModGroupEditDrawer(
         ImGui.SetNextItemWidth(PriorityWidth);
         if (ImUtf8.InputScalarOnDeactivated("##Priority"u8, ref priority))
             ModManager.OptionEditor.MultiEditor.ChangeOptionPriority(option, new ModPriority(priority));
-        ImUtf8.HoverTooltip("Option priority inside the mod."u8);
+        ImUtf8.HoverTooltip(Loc.T("Option priority inside the mod."));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -270,17 +270,17 @@ public sealed class ModGroupEditDrawer(
             ActionQueue.Enqueue(() => ModManager.OptionEditor.DeleteOption(option));
 
         if (_deleteEnabled)
-            ImUtf8.HoverTooltip("Delete this option."u8);
+            ImUtf8.HoverTooltip(Loc.T("Delete this option."));
         else
             ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled,
-                $"Delete this option.\nHold {config.DeleteModModifier} while clicking to delete.");
+                Loc.F("Delete this option.\nHold {0} while clicking to delete.", config.DeleteModModifier));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal string DrawNewOptionBase(IModGroup group, int count)
     {
         ImGui.AlignTextToFramePadding();
-        ImUtf8.Selectable($"Option #{count + 1}", false, size: OptionIdxSelectable);
+        ImUtf8.Selectable(Loc.F("Option #{0}", count + 1), false, size: OptionIdxSelectable);
         Target(group, count);
 
         ImUtf8.SameLineInner();
@@ -291,7 +291,7 @@ public sealed class ModGroupEditDrawer(
         var newName = _newOptionGroup == group
             ? NewOptionName ?? string.Empty
             : string.Empty;
-        if (ImUtf8.InputText("##newOption"u8, ref newName, "Add new option..."u8))
+        if (ImUtf8.InputText("##newOption"u8, ref newName, Loc.T("Add new option...")))
         {
             NewOptionName   = newName;
             _newOptionGroup = group;
@@ -317,7 +317,7 @@ public sealed class ModGroupEditDrawer(
             _draggingAcross = across;
         }
 
-        ImUtf8.Text($"Dragging option {option.Name} from group {option.Group.Name}...");
+        ImUtf8.Text(Loc.F("Dragging option {0} from group {1}...", option.Name, option.Group.Name));
     }
 
     private void Target(IModGroup group, int optionIdx)
@@ -364,7 +364,7 @@ public sealed class ModGroupEditDrawer(
         AvailableWidth      = new Vector2(totalWidth + 3 * _spacing + 2 * _buttonSize.X + PriorityWidth, 0);
         _groupNameWidth     = totalWidth - 3 * (_buttonSize.X + _spacing);
         _spacing            = ImGui.GetStyle().ItemInnerSpacing.X;
-        OptionIdxSelectable = ImUtf8.CalcTextSize("Option #88."u8);
+        OptionIdxSelectable = ImUtf8.CalcTextSize(Loc.T("Option #88."));
         _optionNameWidth    = totalWidth - OptionIdxSelectable.X - _buttonSize.X - 2 * _spacing;
         _deleteEnabled      = config.DeleteModModifier.IsActive();
     }

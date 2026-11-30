@@ -32,9 +32,9 @@ public class MultiModPanel(ModFileSystemSelector selector, ModDataEditor editor,
         var text = (numLeaves, numFolders) switch
         {
             (0, 0)   => string.Empty, // should not happen
-            (> 0, 0) => $"{numLeaves} Mods",
-            (0, > 0) => $"{numFolders} Folders",
-            _        => $"{numLeaves} Mods, {numFolders} Folders",
+            (> 0, 0) => Loc.F("{0} Mods", numLeaves),
+            (0, > 0) => Loc.F("{0} Folders", numFolders),
+            _        => Loc.F("{0} Mods, {1} Folders", numLeaves, numFolders),
         };
         ImGui.SetCursorPos(treeNodePos);
         ImUtf8.TextRightAligned(text);
@@ -43,7 +43,7 @@ public class MultiModPanel(ModFileSystemSelector selector, ModDataEditor editor,
 
     private int DrawModList()
     {
-        using var tree = ImUtf8.TreeNode("Currently Selected Objects###Selected"u8,
+        using var tree = ImUtf8.TreeNode(Loc.T("Currently Selected Objects###Selected"),
             ImGuiTreeNodeFlags.DefaultOpen | ImGuiTreeNodeFlags.NoTreePushOnOpen);
         ImGui.Separator();
 
@@ -75,7 +75,7 @@ public class MultiModPanel(ModFileSystemSelector selector, ModDataEditor editor,
                     ? (FontAwesomeIcon.FileCircleMinus, l.Value.Name.Text)
                     : (FontAwesomeIcon.FolderMinus, string.Empty);
                 ImGui.TableNextColumn();
-                if (ImUtf8.IconButton(icon, "Remove from selection."u8, sizeType))
+                if (ImUtf8.IconButton(icon, Loc.T("Remove from selection."), sizeType))
                     selector.RemovePathFromMultiSelection(path);
 
                 ImUtf8.DrawFrameColumn(text);
@@ -96,7 +96,7 @@ public class MultiModPanel(ModFileSystemSelector selector, ModDataEditor editor,
     private void DrawMultiTagger()
     {
         var width = ImGuiHelpers.ScaledVector2(150, 0);
-        ImUtf8.TextFrameAligned("Multi Tagger:"u8);
+        ImUtf8.TextFrameAligned(Loc.T("Multi Tagger:"));
         ImGui.SameLine();
 
         var predefinedTagsEnabled = tagManager.Enabled;
@@ -104,30 +104,30 @@ public class MultiModPanel(ModFileSystemSelector selector, ModDataEditor editor,
             ? ImGui.GetContentRegionAvail().X - 2 * width.X - 3 * ImGui.GetStyle().ItemInnerSpacing.X - ImGui.GetFrameHeight()
             : ImGui.GetContentRegionAvail().X - 2 * (width.X + ImGui.GetStyle().ItemInnerSpacing.X);
         ImGui.SetNextItemWidth(inputWidth);
-        ImUtf8.InputText("##tag"u8, ref _tag, "Local Tag Name..."u8);
+        ImUtf8.InputText("##tag"u8, ref _tag, Loc.T("Local Tag Name..."));
 
         UpdateTagCache();
         var label = _addMods.Count > 0
-            ? $"Add to {_addMods.Count} Mods"
-            : "Add";
+            ? Loc.F("Add to {0} Mods", _addMods.Count)
+            : Loc.T("Add");
         var tooltip = _addMods.Count == 0
             ? _tag.Length == 0
-                ? "No tag specified."
-                : $"All mods selected already contain the tag \"{_tag}\", either locally or as mod data."
-            : $"Add the tag \"{_tag}\" to {_addMods.Count} mods as a local tag:\n\n\t{string.Join("\n\t", _addMods.Select(m => m.Name.Text))}";
+                ? Loc.T("No tag specified.")
+                : Loc.F("All mods selected already contain the tag \"{0}\", either locally or as mod data.", _tag)
+            : Loc.F("Add the tag \"{0}\" to {1} mods as a local tag:\n\n\t{2}", _tag, _addMods.Count, string.Join("\n\t", _addMods.Select(m => m.Name.Text)));
         ImUtf8.SameLineInner();
         if (ImUtf8.ButtonEx(label, tooltip, width, _addMods.Count == 0))
             foreach (var mod in _addMods)
                 editor.ChangeLocalTag(mod, mod.LocalTags.Count, _tag);
 
         label = _removeMods.Count > 0
-            ? $"Remove from {_removeMods.Count} Mods"
-            : "Remove";
+            ? Loc.F("Remove from {0} Mods", _removeMods.Count)
+            : Loc.T("Remove");
         tooltip = _removeMods.Count == 0
             ? _tag.Length == 0
-                ? "No tag specified."
-                : $"No selected mod contains the tag \"{_tag}\" locally."
-            : $"Remove the local tag \"{_tag}\" from {_removeMods.Count} mods:\n\n\t{string.Join("\n\t", _removeMods.Select(m => m.Item1.Name.Text))}";
+                ? Loc.T("No tag specified.")
+                : Loc.F("No selected mod contains the tag \"{0}\" locally.", _tag)
+            : Loc.F("Remove the local tag \"{0}\" from {1} mods:\n\n\t{2}", _tag, _removeMods.Count, string.Join("\n\t", _removeMods.Select(m => m.Item1.Name.Text)));
         ImUtf8.SameLineInner();
         if (ImUtf8.ButtonEx(label, tooltip, width, _removeMods.Count == 0))
             foreach (var (mod, index) in _removeMods)

@@ -43,7 +43,7 @@ public partial class ModCreator(
         }
         catch (Exception e)
         {
-            Penumbra.Messager.NotificationMessage(e, $"Could not create directory for new Mod {newName}.", NotificationType.Error, false);
+            Penumbra.Messager.NotificationMessage(e, Loc.F("Could not create directory for new Mod {0}.", newName), NotificationType.Error, false);
             return null;
         }
     }

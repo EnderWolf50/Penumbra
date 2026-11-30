@@ -210,10 +210,10 @@ public sealed class ModGroupDrawer : IUiService
         ImGui.TextUnformatted(group.Name);
         using var disabled = ImRaii.Disabled(_locked);
         ImGui.Separator();
-        if (ImUtf8.Selectable("Enable All"u8))
+        if (ImUtf8.Selectable(Loc.T("Enable All")))
             SetModSetting(group, groupIdx, Setting.AllBits(group.Options.Count));
 
-        if (ImUtf8.Selectable("Disable All"u8))
+        if (ImUtf8.Selectable(Loc.T("Disable All")))
             SetModSetting(group, groupIdx, Setting.Zero);
     }
 
@@ -225,10 +225,10 @@ public sealed class ModGroupDrawer : IUiService
         }
         else
         {
-            var collapseId     = ImUtf8.GetId("Collapse");
+            var collapseId     = ImUtf8.GetId(Loc.T("Collapse"));
             var shown          = ImGui.GetStateStorage().GetBool(collapseId, true);
-            var buttonTextShow = $"Show {options.Count} Options";
-            var buttonTextHide = $"Hide {options.Count} Options";
+            var buttonTextShow = Loc.F("Show {0} Options", options.Count);
+            var buttonTextHide = Loc.F("Hide {0} Options", options.Count);
             var buttonWidth = Math.Max(ImUtf8.CalcTextSize(buttonTextShow).X, ImUtf8.CalcTextSize(buttonTextHide).X)
               + 2 * ImGui.GetStyle().FramePadding.X;
             minWidth = Math.Max(buttonWidth, minWidth);

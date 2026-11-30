@@ -190,7 +190,7 @@ public class ImcModGroup(Mod mod) : IModGroup
 
         if (!identifier.HasValue || ret.DefaultEntry.MaterialId == 0)
         {
-            Penumbra.Messager.NotificationMessage($"Could not add IMC group {ret.Name} because the associated IMC Entry is invalid.",
+            Penumbra.Messager.NotificationMessage(Loc.F("Could not add IMC group {0} because the associated IMC Entry is invalid.", ret.Name),
                 NotificationType.Warning);
             return null;
         }
@@ -207,13 +207,13 @@ public class ImcModGroup(Mod mod) : IModGroup
                 if (subMod.IsDisableSubMod && ret.OptionData.FirstOrDefault(m => m.IsDisableSubMod) is { } disable)
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Could not add IMC option {subMod.Name} to {ret.Name} because it already contains {disable.Name} as disable option.",
+                        Loc.F("Could not add IMC option {0} to {1} because it already contains {2} as disable option.", subMod.Name, ret.Name, disable.Name),
                         NotificationType.Warning);
                 }
                 else if ((subMod.AttributeMask & rollingMask) != 0)
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Could not add IMC option {subMod.Name} to {ret.Name} because it contains attributes already in use.",
+                        Loc.F("Could not add IMC option {0} to {1} because it contains attributes already in use.", subMod.Name, ret.Name),
                         NotificationType.Warning);
                 }
                 else

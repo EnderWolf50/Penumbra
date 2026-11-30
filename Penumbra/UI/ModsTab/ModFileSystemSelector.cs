@@ -136,7 +136,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
     {
         _dragDrop.CreateImGuiSource("ModDragDrop", m => m.Extensions.Any(e => ValidModExtensions.Contains(e.ToLowerInvariant())), m =>
         {
-            ImUtf8.Text($"Dragging mods for import:\n\t{string.Join("\n\t", m.Files.Select(Path.GetFileName))}");
+            ImUtf8.Text(Loc.F("Dragging mods for import:\n\t{0}", string.Join("\n\t", m.Files.Select(Path.GetFileName))));
             return true;
         });
         base.Draw();
@@ -203,7 +203,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
     {
         DrawHelpPopup();
 
-        if (ImGuiUtil.OpenNameField("Create New Mod", ref _newModName))
+        if (ImGuiUtil.OpenNameField(Loc.T("Create New Mod"), ref _newModName))
         {
             var newDir = _modManager.Creator.CreateEmptyMod(_modManager.BasePath, _newModName);
             if (newDir != null)
@@ -275,37 +275,37 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
     // Add custom context menu items.
     private void EnableDescendants(ModFileSystem.Folder folder)
     {
-        if (ImUtf8.MenuItem("Enable Descendants"u8))
+        if (ImUtf8.MenuItem(Loc.T("Enable Descendants")))
             SetDescendants(folder, true);
     }
 
     private void ClearTemporarySettings()
     {
-        if (ImUtf8.MenuItem("Clear Temporary Settings"u8))
+        if (ImUtf8.MenuItem(Loc.T("Clear Temporary Settings")))
             _collectionManager.Editor.ClearTemporarySettings(_collectionManager.Active.Current);
     }
 
     private void DisableDescendants(ModFileSystem.Folder folder)
     {
-        if (ImUtf8.MenuItem("Disable Descendants"u8))
+        if (ImUtf8.MenuItem(Loc.T("Disable Descendants")))
             SetDescendants(folder, false);
     }
 
     private void InheritDescendants(ModFileSystem.Folder folder)
     {
-        if (ImUtf8.MenuItem("Inherit Descendants"u8))
+        if (ImUtf8.MenuItem(Loc.T("Inherit Descendants")))
             SetDescendants(folder, true, true);
     }
 
     private void OwnDescendants(ModFileSystem.Folder folder)
     {
-        if (ImUtf8.MenuItem("Stop Inheriting Descendants"u8))
+        if (ImUtf8.MenuItem(Loc.T("Stop Inheriting Descendants")))
             SetDescendants(folder, false, true);
     }
 
     private void ToggleLeafFavorite(FileSystem<Mod>.Leaf mod)
     {
-        if (ImUtf8.MenuItem(mod.Value.Favorite ? "Remove Favorite"u8 : "Mark as Favorite"u8))
+        if (ImUtf8.MenuItem(mod.Value.Favorite ? Loc.T("Remove Favorite") : Loc.T("Mark as Favorite")))
             _modManager.DataEditor.ChangeModFavorite(mod.Value, !mod.Value.Favorite);
     }
 
@@ -315,14 +315,14 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
         if (tempSettings is { Lock: > 0 })
             return;
 
-        if (tempSettings is { Lock: <= 0 } && ImUtf8.MenuItem("Remove Temporary Settings"u8))
+        if (tempSettings is { Lock: <= 0 } && ImUtf8.MenuItem(Loc.T("Remove Temporary Settings")))
             _collectionManager.Editor.SetTemporarySettings(_collectionManager.Active.Current, mod.Value, null);
         var actual = _collectionManager.Active.Current.GetActualSettings(mod.Value.Index).Settings;
-        if (actual?.Enabled is true && ImUtf8.MenuItem("Disable Temporarily"u8))
+        if (actual?.Enabled is true && ImUtf8.MenuItem(Loc.T("Disable Temporarily")))
             _collectionManager.Editor.SetTemporarySettings(_collectionManager.Active.Current, mod.Value,
                 new TemporaryModSettings(mod.Value, actual) { Enabled = false });
 
-        if (actual is not { Enabled: true } && ImUtf8.MenuItem("Enable Temporarily"u8))
+        if (actual is not { Enabled: true } && ImUtf8.MenuItem(Loc.T("Enable Temporarily")))
         {
             var newSettings = actual is null
                 ? TemporaryModSettings.DefaultSettings(mod.Value, TemporaryModSettings.OwnSource, true)
@@ -330,14 +330,14 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
             _collectionManager.Editor.SetTemporarySettings(_collectionManager.Active.Current, mod.Value, newSettings);
         }
 
-        if (tempSettings is null && ImUtf8.MenuItem("Turn Temporary"u8))
+        if (tempSettings is null && ImUtf8.MenuItem(Loc.T("Turn Temporary")))
             _collectionManager.Editor.SetTemporarySettings(_collectionManager.Active.Current, mod.Value,
                 new TemporaryModSettings(mod.Value, actual));
     }
 
     private void SetDefaultImportFolder(ModFileSystem.Folder folder)
     {
-        if (!ImUtf8.MenuItem("Set As Default Import Folder"u8))
+        if (!ImUtf8.MenuItem(Loc.T("Set As Default Import Folder")))
             return;
 
         var newName = folder.FullName();
@@ -350,7 +350,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
 
     private void ClearDefaultImportFolder()
     {
-        if (!ImUtf8.MenuItem("Clear Default Import Folder"u8) || _config.DefaultImportFolder.Length <= 0)
+        if (!ImUtf8.MenuItem(Loc.T("Clear Default Import Folder")) || _config.DefaultImportFolder.Length <= 0)
             return;
 
         _config.DefaultImportFolder = string.Empty;
@@ -361,7 +361,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
 
     private void AddNewModButton(Vector2 size)
     {
-        if (ImUtf8.IconButton(FontAwesomeIcon.Plus, "Create a new, empty mod of a given name."u8, size, !_modManager.Valid))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Plus, Loc.T("Create a new, empty mod of a given name."), size, !_modManager.Valid))
             ImUtf8.OpenPopup("Create New Mod"u8);
     }
 
@@ -369,7 +369,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
     private void AddImportModButton(Vector2 size)
     {
         var button = ImUtf8.IconButton(FontAwesomeIcon.FileImport,
-            "Import one or multiple mods from Tex Tools Mod Pack Files or Penumbra Mod Pack Files."u8, size, !_modManager.Valid);
+            Loc.T("Import one or multiple mods from Tex Tools Mod Pack Files or Penumbra Mod Pack Files."), size, !_modManager.Valid);
         _tutorial.OpenTutorial(BasicTutorialSteps.ModImport);
         if (!button)
             return;
@@ -402,14 +402,14 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
         var currentName = leaf.Value.Name.Text;
         if (ImGui.IsWindowAppearing())
             ImGui.SetKeyboardFocusHere(0);
-        ImUtf8.Text("Rename Mod:"u8);
+        ImUtf8.Text(Loc.T("Rename Mod:"));
         if (ImUtf8.InputText("##RenameMod"u8, ref currentName, flags: ImGuiInputTextFlags.EnterReturnsTrue))
         {
             _modManager.DataEditor.ChangeModName(leaf.Value, currentName);
             ImGui.CloseCurrentPopup();
         }
 
-        ImUtf8.HoverTooltip("Enter a new name here to rename the changed mod."u8);
+        ImUtf8.HoverTooltip(Loc.T("Enter a new name here to rename the changed mod."));
     }
 
     private void DeleteModButton(Vector2 size)
@@ -417,7 +417,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
 
     private void AddHelpButton(Vector2 size)
     {
-        if (ImUtf8.IconButton(FontAwesomeIcon.QuestionCircle, "Open extended help."u8, size, false))
+        if (ImUtf8.IconButton(FontAwesomeIcon.QuestionCircle, Loc.T("Open extended help."), size, false))
             ImUtf8.OpenPopup("ExtendedHelp"u8);
 
         _tutorial.OpenTutorial(BasicTutorialSteps.AdvancedHelp);
@@ -443,61 +443,61 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
         ImGuiUtil.HelpPopup("ExtendedHelp", new Vector2(1000 * UiHelpers.Scale, 38.5f * ImGui.GetTextLineHeightWithSpacing()), () =>
         {
             ImGui.Dummy(Vector2.UnitY * ImGui.GetTextLineHeight());
-            ImUtf8.Text("Mod Management"u8);
-            ImUtf8.BulletText("You can create empty mods or import mods with the buttons in this row."u8);
+            ImUtf8.Text(Loc.T("Mod Management"));
+            ImUtf8.BulletText(Loc.T("You can create empty mods or import mods with the buttons in this row."));
             using var indent = ImRaii.PushIndent();
-            ImUtf8.BulletText("Supported formats for import are: .ttmp, .ttmp2, .pmp, .pcp."u8);
+            ImUtf8.BulletText(Loc.T("Supported formats for import are: .ttmp, .ttmp2, .pmp, .pcp."));
             ImUtf8.BulletText(
-                "You can also support .zip, .7z or .rar archives, but only if they already contain Penumbra-styled mods with appropriate metadata."u8);
+                Loc.T("You can also support .zip, .7z or .rar archives, but only if they already contain Penumbra-styled mods with appropriate metadata."));
             indent.Pop(1);
-            ImUtf8.BulletText("You can also create empty mod folders and delete mods."u8);
+            ImUtf8.BulletText(Loc.T("You can also create empty mod folders and delete mods."));
             ImUtf8.BulletText(
-                "For further editing of mods, select them and use the Edit Mod tab in the panel or the Advanced Editing popup."u8);
+                Loc.T("For further editing of mods, select them and use the Edit Mod tab in the panel or the Advanced Editing popup."));
             ImGui.Dummy(Vector2.UnitY * ImGui.GetTextLineHeight());
-            ImUtf8.Text("Mod Selector"u8);
-            ImUtf8.BulletText("Select a mod to obtain more information or change settings."u8);
-            ImUtf8.BulletText("Names are colored according to your config and their current state in the collection:"u8);
+            ImUtf8.Text(Loc.T("Mod Selector"));
+            ImUtf8.BulletText(Loc.T("Select a mod to obtain more information or change settings."));
+            ImUtf8.BulletText(Loc.T("Names are colored according to your config and their current state in the collection:"));
             indent.Push();
-            ImUtf8.BulletTextColored(ColorId.EnabledMod.Value(),           "enabled in the current collection."u8);
-            ImUtf8.BulletTextColored(ColorId.DisabledMod.Value(),          "disabled in the current collection."u8);
-            ImUtf8.BulletTextColored(ColorId.InheritedMod.Value(),         "enabled due to inheritance from another collection."u8);
-            ImUtf8.BulletTextColored(ColorId.InheritedDisabledMod.Value(), "disabled due to inheritance from another collection."u8);
-            ImUtf8.BulletTextColored(ColorId.UndefinedMod.Value(),         "unconfigured in all inherited collections."u8);
+            ImUtf8.BulletTextColored(ColorId.EnabledMod.Value(),           Loc.T("enabled in the current collection."));
+            ImUtf8.BulletTextColored(ColorId.DisabledMod.Value(),          Loc.T("disabled in the current collection."));
+            ImUtf8.BulletTextColored(ColorId.InheritedMod.Value(),         Loc.T("enabled due to inheritance from another collection."));
+            ImUtf8.BulletTextColored(ColorId.InheritedDisabledMod.Value(), Loc.T("disabled due to inheritance from another collection."));
+            ImUtf8.BulletTextColored(ColorId.UndefinedMod.Value(),         Loc.T("unconfigured in all inherited collections."));
             ImUtf8.BulletTextColored(ColorId.HandledConflictMod.Value(),
-                "enabled and conflicting with another enabled Mod, but on different priorities (i.e. the conflict is solved)."u8);
+                Loc.T("enabled and conflicting with another enabled Mod, but on different priorities (i.e. the conflict is solved)."));
             ImUtf8.BulletTextColored(ColorId.ConflictingMod.Value(),
-                "enabled and conflicting with another enabled Mod on the same priority."u8);
-            ImUtf8.BulletTextColored(ColorId.FolderExpanded.Value(),  "expanded mod folder."u8);
-            ImUtf8.BulletTextColored(ColorId.FolderCollapsed.Value(), "collapsed mod folder"u8);
+                Loc.T("enabled and conflicting with another enabled Mod on the same priority."));
+            ImUtf8.BulletTextColored(ColorId.FolderExpanded.Value(),  Loc.T("expanded mod folder."));
+            ImUtf8.BulletTextColored(ColorId.FolderCollapsed.Value(), Loc.T("collapsed mod folder"));
             indent.Pop(1);
-            ImUtf8.BulletText("Middle-click a mod to disable it if it is enabled or enable it if it is disabled."u8);
+            ImUtf8.BulletText(Loc.T("Middle-click a mod to disable it if it is enabled or enable it if it is disabled."));
             indent.Push();
             ImUtf8.BulletText(
-                $"Holding {_config.DeleteModModifier.ForcedModifier(new DoubleModifier(ModifierHotkey.Control, ModifierHotkey.Shift))} while middle-clicking lets it inherit, discarding settings.");
+                Loc.F("Holding {0} while middle-clicking lets it inherit, discarding settings.", _config.DeleteModModifier.ForcedModifier(new DoubleModifier(ModifierHotkey.Control, ModifierHotkey.Shift))));
             indent.Pop(1);
-            ImUtf8.BulletText("Right-click a mod to enter its sort order, which is its name by default, possibly with a duplicate number."u8);
+            ImUtf8.BulletText(Loc.T("Right-click a mod to enter its sort order, which is its name by default, possibly with a duplicate number."));
             indent.Push();
-            ImUtf8.BulletText("A sort order differing from the mods name will not be displayed, it will just be used for ordering."u8);
+            ImUtf8.BulletText(Loc.T("A sort order differing from the mods name will not be displayed, it will just be used for ordering."));
             ImUtf8.BulletText(
-                "If the sort order string contains Forward-Slashes ('/'), the preceding substring will be turned into folders automatically."u8);
+                Loc.T("If the sort order string contains Forward-Slashes ('/'), the preceding substring will be turned into folders automatically."));
             indent.Pop(1);
             ImUtf8.BulletText(
-                "You can drag and drop mods and subfolders into existing folders. Dropping them onto mods is the same as dropping them onto the parent of the mod."u8);
+                Loc.T("You can drag and drop mods and subfolders into existing folders. Dropping them onto mods is the same as dropping them onto the parent of the mod."));
             indent.Push();
             ImUtf8.BulletText(
-                "You can select multiple mods and folders by holding Control while clicking them, and then drag all of them at once."u8);
+                Loc.T("You can select multiple mods and folders by holding Control while clicking them, and then drag all of them at once."));
             ImUtf8.BulletText(
-                "Selected mods inside an also selected folder will be ignored when dragging and move inside their folder instead of directly into the target."u8);
+                Loc.T("Selected mods inside an also selected folder will be ignored when dragging and move inside their folder instead of directly into the target."));
             indent.Pop(1);
-            ImUtf8.BulletText("Right-clicking a folder opens a context menu."u8);
-            ImUtf8.BulletText("Right-clicking empty space allows you to expand or collapse all folders at once."u8);
-            ImUtf8.BulletText("Use the Filter Mods... input at the top to filter the list for mods whose name or path contain the text."u8);
+            ImUtf8.BulletText(Loc.T("Right-clicking a folder opens a context menu."));
+            ImUtf8.BulletText(Loc.T("Right-clicking empty space allows you to expand or collapse all folders at once."));
+            ImUtf8.BulletText(Loc.T("Use the Filter Mods... input at the top to filter the list for mods whose name or path contain the text."));
             indent.Push();
-            ImUtf8.BulletText("You can enter n:[string] to filter only for names, without path."u8);
-            ImUtf8.BulletText("You can enter c:[string] to filter for Changed Items instead."u8);
-            ImUtf8.BulletText("You can enter a:[string] to filter for Mod Authors instead."u8);
+            ImUtf8.BulletText(Loc.T("You can enter n:[string] to filter only for names, without path."));
+            ImUtf8.BulletText(Loc.T("You can enter c:[string] to filter for Changed Items instead."));
+            ImUtf8.BulletText(Loc.T("You can enter a:[string] to filter for Mod Authors instead."));
             indent.Pop(1);
-            ImUtf8.BulletText("Use the expandable menu beside the input to filter for mods fulfilling specific criteria."u8);
+            ImUtf8.BulletText(Loc.T("Use the expandable menu beside the input to filter for mods fulfilling specific criteria."));
         });
     }
 
@@ -578,23 +578,23 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
 
     private void SetFilterTooltip()
     {
-        FilterTooltip = "Filter mods for those where their full paths or names contain the given strings, split by spaces.\n"
-          + "Enter c:[string] to filter for mods changing specific items.\n"
-          + "Enter t:[string] to filter for mods set to specific tags.\n"
-          + "Enter n:[string] to filter only for mod names and no paths.\n"
-          + "Enter a:[string] to filter for mods by specific authors.\n"
-          + $"Enter s:[string] to filter for mods by the categories of the items they change (1-{ChangedItemFlagExtensions.NumCategories + 1} or partial category name).\n\n"
-          + "Use None as a placeholder value that only matches empty lists or names.\n"
-          + "Regularly, a mod has to match all supplied criteria separately.\n"
-          + "Put a - in front of a search token to search only for mods not matching the criterion.\n"
-          + "Put a ? in front of a search token to search for mods matching at least one of the '?'-criteria.\n"
-          + "Wrap spaces in \"[string with space]\" to match this exact combination of words.\n\n"
-          + "Example: 't:Tag1 t:\"Tag 2\" -t:Tag3 -a:None s:Body -c:Hempen ?c:Camise ?n:Top' will match any mod that\n"
-          + "    - contains the tags 'tag1' and 'tag 2'\n"
-          + "    - does not contain the tag 'tag3'\n"
-          + "    - has any author set (negating None means Any)\n"
-          + "    - changes an item of the 'Body' category\n"
-          + "    - and either contains a changed item with 'camise' in it's name, or has 'top' in the mod's name.";
+        FilterTooltip = Loc.T("Filter mods for those where their full paths or names contain the given strings, split by spaces.\n")
+          + Loc.T("Enter c:[string] to filter for mods changing specific items.\n")
+          + Loc.T("Enter t:[string] to filter for mods set to specific tags.\n")
+          + Loc.T("Enter n:[string] to filter only for mod names and no paths.\n")
+          + Loc.T("Enter a:[string] to filter for mods by specific authors.\n")
+          + Loc.F("Enter s:[string] to filter for mods by the categories of the items they change (1-{0} or partial category name).\n\n", ChangedItemFlagExtensions.NumCategories + 1)
+          + Loc.T("Use None as a placeholder value that only matches empty lists or names.\n")
+          + Loc.T("Regularly, a mod has to match all supplied criteria separately.\n")
+          + Loc.T("Put a - in front of a search token to search only for mods not matching the criterion.\n")
+          + Loc.T("Put a ? in front of a search token to search for mods matching at least one of the '?'-criteria.\n")
+          + Loc.T("Wrap spaces in \"[string with space]\" to match this exact combination of words.\n\n")
+          + Loc.T("Example: 't:Tag1 t:\"Tag 2\" -t:Tag3 -a:None s:Body -c:Hempen ?c:Camise ?n:Top' will match any mod that\n")
+          + Loc.T("    - contains the tags 'tag1' and 'tag 2'\n")
+          + Loc.T("    - does not contain the tag 'tag3'\n")
+          + Loc.T("    - has any author set (negating None means Any)\n")
+          + Loc.T("    - changes an item of the 'Body' category\n")
+          + Loc.T("    - and either contains a changed item with 'camise' in it's name, or has 'top' in the mod's name.");
     }
 
     /// <summary> Appropriately identify and set the string filter and its type. </summary>
@@ -800,7 +800,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing,
             ImGui.GetStyle().ItemSpacing with { Y = 3 * UiHelpers.Scale });
 
-        if (ImUtf8.Checkbox("Everything"u8, ref everything))
+        if (ImUtf8.Checkbox(Loc.T("Everything"), ref everything))
         {
             _stateFilter = everything ? ModFilterExtensions.UnfilteredStateMods : 0;
             SetFilterDirty();
@@ -846,7 +846,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
             SetFilterDirty();
         }
 
-        ImUtf8.HoverTooltip("Filter mods for their activation status.\nRight-Click to clear all filters."u8);
+        ImUtf8.HoverTooltip(Loc.T("Filter mods for their activation status.\nRight-Click to clear all filters."));
         ImGui.SetCursorPos(pos);
         return (remainingWidth, rightClick);
     }

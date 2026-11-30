@@ -22,7 +22,7 @@ public sealed class KnowledgeWindow : Window, IUiService
 
     /// <summary> Draw the progress information for import. </summary>
     public KnowledgeWindow()
-        : base("Penumbra Knowledge Window")
+        : base(Loc.T("Penumbra Knowledge Window"))
         => SizeConstraints = new WindowSizeConstraints
         {
             MaximumSize = new Vector2(10000, 10000),

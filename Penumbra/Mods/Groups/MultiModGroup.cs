@@ -78,7 +78,7 @@ public sealed class MultiModGroup(Mod mod) : IModGroup, ITexToolsGroup
                 if (ret.OptionData.Count == IModGroup.MaxMultiOptions)
                 {
                     Penumbra.Messager.NotificationMessage(
-                        $"Multi Group {ret.Name} in {mod.Name} has more than {IModGroup.MaxMultiOptions} options, ignoring excessive options.",
+                        Loc.F("Multi Group {0} in {1} has more than {2} options, ignoring excessive options.", ret.Name, mod.Name, IModGroup.MaxMultiOptions),
                         NotificationType.Warning);
                     break;
                 }

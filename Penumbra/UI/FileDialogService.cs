@@ -124,18 +124,18 @@ public class FileDialogService : IDisposable, IUiService
         };
 
         if (Functions.GetDownloadsFolder(out var downloadsFolder))
-            fileManager.CustomSideBarItems.Add(("Downloads", downloadsFolder, FontAwesomeIcon.Download, -1));
+            fileManager.CustomSideBarItems.Add((Loc.T("Downloads"), downloadsFolder, FontAwesomeIcon.Download, -1));
 
         if (Functions.GetQuickAccessFolders(out var folders))
             foreach (var ((name, path), idx) in folders.WithIndex())
                 fileManager.CustomSideBarItems.Add(($"{name}##{idx}", path, FontAwesomeIcon.Folder, -1));
 
         // Add Penumbra Root. This is not updated if the root changes right now.
-        fileManager.CustomSideBarItems.Add(("Root Directory", modDirectory, FontAwesomeIcon.Gamepad, 0));
+        fileManager.CustomSideBarItems.Add((Loc.T("Root Directory"), modDirectory, FontAwesomeIcon.Gamepad, 0));
 
         // Remove Videos and Music.
-        fileManager.CustomSideBarItems.Add(("Videos", string.Empty, 0, -1));
-        fileManager.CustomSideBarItems.Add(("Music", string.Empty, 0, -1));
+        fileManager.CustomSideBarItems.Add((Loc.T("Videos"), string.Empty, 0, -1));
+        fileManager.CustomSideBarItems.Add((Loc.T("Music"), string.Empty, 0, -1));
 
         return fileManager;
     }
@@ -151,8 +151,8 @@ public class FileDialogService : IDisposable, IUiService
             return;
 
         if (idx >= 0)
-            _manager.CustomSideBarItems.Insert(idx, ("Root Directory", directory, FontAwesomeIcon.Gamepad, 0));
+            _manager.CustomSideBarItems.Insert(idx, (Loc.T("Root Directory"), directory, FontAwesomeIcon.Gamepad, 0));
         else
-            _manager.CustomSideBarItems.Add(("Root Directory", directory, FontAwesomeIcon.Gamepad, 0));
+            _manager.CustomSideBarItems.Add((Loc.T("Root Directory"), directory, FontAwesomeIcon.Gamepad, 0));
     }
 }

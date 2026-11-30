@@ -95,7 +95,7 @@ public class MigrationManager(Configuration config) : IService
                 }
                 catch (Exception ex)
                 {
-                    Penumbra.Messager.NotificationMessage(ex, $"Failed to delete {fileType} backup file {file}", NotificationType.Warning);
+                    Penumbra.Messager.NotificationMessage(ex, Loc.F("Failed to delete {0} backup file {1}", fileType, file), NotificationType.Warning);
                     ++data.Failed;
                 }
             }
@@ -133,7 +133,7 @@ public class MigrationManager(Configuration config) : IService
                 }
                 catch (Exception ex)
                 {
-                    Penumbra.Messager.NotificationMessage(ex, $"Failed to restore {fileType} backup file {file} to {target}",
+                    Penumbra.Messager.NotificationMessage(ex, Loc.F("Failed to restore {0} backup file {1} to {2}", fileType, file, target),
                         NotificationType.Warning);
                     ++data.Failed;
                 }
@@ -194,7 +194,7 @@ public class MigrationManager(Configuration config) : IService
                 {
                     ++data.Failed;
                     Penumbra.Messager.NotificationMessage(ex,
-                        $"Failed to migrate {fileType} file {file} to {state} in {timer.ElapsedMilliseconds} ms",
+                        Loc.F("Failed to migrate {0} file {1} to {2} in {3} ms", fileType, file, state, timer.ElapsedMilliseconds),
                         NotificationType.Warning);
                 }
             }
@@ -218,7 +218,7 @@ public class MigrationManager(Configuration config) : IService
         }
         catch (Exception ex)
         {
-            Penumbra.Messager.NotificationMessage(ex, $"Failed to migrate the model {path} to V6", NotificationType.Warning);
+            Penumbra.Messager.NotificationMessage(ex, Loc.F("Failed to migrate the model {0} to V6", path), NotificationType.Warning);
             return false;
         }
     }
@@ -233,7 +233,7 @@ public class MigrationManager(Configuration config) : IService
         }
         catch (Exception ex)
         {
-            Penumbra.Messager.NotificationMessage(ex, $"Failed to migrate the material {path} to Dawntrail", NotificationType.Warning);
+            Penumbra.Messager.NotificationMessage(ex, Loc.F("Failed to migrate the material {0} to Dawntrail", path), NotificationType.Warning);
             return false;
         }
     }

@@ -31,13 +31,13 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
         var (direct, inherited) = CountUsage(selector.Selected!);
         ImGui.NewLine();
         if (direct == 1)
-            ImUtf8.Text("This Mod is directly configured in 1 collection."u8);
+            ImUtf8.Text(Loc.T("This Mod is directly configured in 1 collection."));
         else if (direct == 0)
-            ImUtf8.Text("This mod is entirely unused."u8, Colors.RegexWarningBorder);
+            ImUtf8.Text(Loc.T("This mod is entirely unused."), Colors.RegexWarningBorder);
         else
-            ImUtf8.Text($"This Mod is directly configured in {direct} collections.");
+            ImUtf8.Text(Loc.F("This Mod is directly configured in {0} collections.", direct));
         if (inherited > 0)
-            ImUtf8.Text($"It is also implicitly used in {inherited} {(inherited == 1 ? "collection" : "collections")} through inheritance.");
+            ImUtf8.Text(Loc.F("It is also implicitly used in {0} {1} through inheritance.", inherited, (inherited == 1 ? Loc.T("collection") : Loc.T("collections"))));
 
         ImGui.NewLine();
         ImGui.Separator();
@@ -48,9 +48,9 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
 
         var size           = ImUtf8.CalcTextSize(ToText(ModState.Unconfigured)).X + 20 * ImGuiHelpers.GlobalScale;
         var collectionSize = 200 * ImGuiHelpers.GlobalScale;
-        ImGui.TableSetupColumn("Collection",     ImGuiTableColumnFlags.WidthFixed, collectionSize);
-        ImGui.TableSetupColumn("State",          ImGuiTableColumnFlags.WidthFixed, size);
-        ImGui.TableSetupColumn("Inherited From", ImGuiTableColumnFlags.WidthFixed, collectionSize);
+        ImGui.TableSetupColumn(Loc.T("Collection"),     ImGuiTableColumnFlags.WidthFixed, collectionSize);
+        ImGui.TableSetupColumn(Loc.T("State"),          ImGuiTableColumnFlags.WidthFixed, size);
+        ImGui.TableSetupColumn(Loc.T("Inherited From"), ImGuiTableColumnFlags.WidthFixed, collectionSize);
 
         ImGui.TableHeadersRow();
         foreach (var ((collection, parent, color, state), idx) in _cache.WithIndex())
@@ -61,7 +61,7 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
             ImGui.TableNextColumn();
             ImUtf8.Text(ToText(state), color);
 
-            using (var context = ImUtf8.PopupContextItem("Context"u8, ImGuiPopupFlags.MouseButtonRight))
+            using (var context = ImUtf8.PopupContextItem(Loc.T("Context"), ImGuiPopupFlags.MouseButtonRight))
             {
                 if (context)
                 {
@@ -69,7 +69,7 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
                     ImGui.Separator();
                     using (ImRaii.Disabled(state is ModState.Enabled && parent == collection))
                     {
-                        if (ImUtf8.MenuItem("Enable"u8))
+                        if (ImUtf8.MenuItem(Loc.T("Enable")))
                         {
                             if (parent != collection)
                                 manager.Editor.SetModInheritance(collection, selector.Selected!, false);
@@ -79,7 +79,7 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
 
                     using (ImRaii.Disabled(state is ModState.Disabled && parent == collection))
                     {
-                        if (ImUtf8.MenuItem("Disable"u8))
+                        if (ImUtf8.MenuItem(Loc.T("Disable")))
                         {
                             if (parent != collection)
                                 manager.Editor.SetModInheritance(collection, selector.Selected!, false);
@@ -89,7 +89,7 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
 
                     using (ImRaii.Disabled(parent != collection))
                     {
-                        if (ImUtf8.MenuItem("Inherit"u8))
+                        if (ImUtf8.MenuItem(Loc.T("Inherit")))
                             manager.Editor.SetModInheritance(collection, selector.Selected!, true);
                     }
                 }
