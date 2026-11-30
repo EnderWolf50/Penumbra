@@ -741,7 +741,7 @@ a18a08ea31	Penumbra/Collections/Manager/CollectionType.cs	420	preserve	-	Female 
 3d7e494473	Penumbra/Collections/Manager/CollectionType.cs	424	preserve	-	Interface			CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 ff5bc7d645	Penumbra/Collections/Manager/CollectionType.cs	425	preserve	-	Individual			CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 cb453c3350	Penumbra/Collections/Manager/CollectionType.cs	426	preserve	-	Current			CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
-e74d7b1f7d	Penumbra/Collections/Manager/CollectionType.cs	433	translate	P1	World, Music, Furniture, baseline for characters and monsters not specialized.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0;Music=音樂#Addon:1507:0	World、音樂、傢俱，以及未個別指定的角色與魔物的基準。	
+e74d7b1f7d	Penumbra/Collections/Manager/CollectionType.cs	433	translate	P1	World, Music, Furniture, baseline for characters and monsters not specialized.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0;Music=音樂#Addon:1507:0	遊戲世界、音樂、家具，以及未另行指定的角色與魔物所用的基準合集。	
 24a1ff7730	Penumbra/Collections/Manager/CollectionType.cs	434	translate	P1	User Interface, Icons, Maps, Styles.	!Icons=巨集圖示#Addon:406:0	使用者介面、圖示、地圖、樣式。	
 590ce0e4bb	Penumbra/Collections/Manager/CollectionType.cs	435	translate	P1	Your characters, regardless of name, race or gender. Applies in the login screen.		你的角色，不論名稱、種族或性別。也會套用於登入畫面。	
 bf39be82ff	Penumbra/Collections/Manager/CollectionType.cs	436	translate	P1	Baseline for male player characters.		男性玩家角色的基準。	
@@ -857,7 +857,7 @@ a5e56e2190	Penumbra/CommandHandler.cs	126	translate	P0	Change a specific mods se
 3be3ae4af7	Penumbra/CommandHandler.cs	128	preserve	-	bulktag			command argument token
 f65c33d6f7	Penumbra/CommandHandler.cs	128	translate	P0	Change multiple mods settings based on their tags. Use without further parameters for more detailed help.		依標籤變更多個模組的設定。不加其他參數使用可查看更詳細的說明。	
 33818986af	Penumbra/CommandHandler.cs	131	preserve	-	clearsettings			command argument token
-7e9e69eedb	Penumbra/CommandHandler.cs	132	translate	P0	Clear all temporary settings applied manually through Penumbra in the current or all collections. Use with 'all' parameter for all.		清除目前合集或所有合集中透過 Penumbra 手動套用的所有暫時設定。加上 'all' 參數可清除所有合集。	glossary: temporary settings=暫時設定
+7e9e69eedb	Penumbra/CommandHandler.cs	132	translate	P0	Clear all temporary settings applied manually through Penumbra in the current or all collections. Use with 'all' parameter for all.		清除目前合集或所有合集中透過 Penumbra 手動套用的所有暫時設定。加上 'all' 參數可清除所有合集中的這類設定。	glossary: temporary settings=暫時設定
 fe792a78e7	Penumbra/CommandHandler.cs	139	parser	-	all			
 d7c6c52d9a	Penumbra/CommandHandler.cs	161	translate	P0	Reloaded Penumbra mods. You have {0} mods.		已重新載入 Penumbra 模組。你共有 {0} 個模組。	
 fe80cd537c	Penumbra/CommandHandler.cs	181	translate	P0	Debug mode enabled.		已啟用偵錯模式。	
@@ -868,7 +868,7 @@ fc4497a124	Penumbra/CommandHandler.cs	195	translate	P0	Your mods are already ena
 111a945cc8	Penumbra/CommandHandler.cs	202	translate	P0	Your mods have been disabled.		已停用你的模組。	
 bfa821b175	Penumbra/CommandHandler.cs	214	translate	P0	Penumbra UI locked in place.		已鎖定 Penumbra 介面位置。	
 7f471c844c	Penumbra/CommandHandler.cs	219	translate	P0	Penumbra UI unlocked.		已解除鎖定 Penumbra 介面。	
-53a4e1f436	Penumbra/CommandHandler.cs	243	translate	P0	Use with /penumbra collection 	!collection=合集#glossary	用法：/penumbra collection	
+53a4e1f436	Penumbra/CommandHandler.cs	243	translate	P0	Use with /penumbra collection 	!collection=合集#glossary	用法：/penumbra collection 	
 aead23a02d	Penumbra/CommandHandler.cs	243	translate	P0	[Collection Type]	!Collection=重要物品#Addon:12790:0	[合集類型]	
 fdb19f91ed	Penumbra/CommandHandler.cs	244	preserve	-	 | 			
 f4b23ac592	Penumbra/CommandHandler.cs	244	translate	P0	[Collection Name]	!Collection=重要物品#Addon:12790:0	[合集名稱]	
@@ -948,13 +948,13 @@ a18f35dcce	Penumbra/CommandHandler.cs	345	preserve	-	.
 886422299b	Penumbra/CommandHandler.cs	377	translate	P0	Can not remove the {0} Collection assignment {1}	!Collection=重要物品#Addon:12790:0	無法移除{0}合集指派{1}	
 da8df7d2a6	Penumbra/CommandHandler.cs	377	translate	P0	 for {0}.		（對象：{0}）。	
 62aee032e8	Penumbra/CommandHandler.cs	377	preserve	-	.			
-f24fc59781	Penumbra/CommandHandler.cs	382	translate	P0	Removed {0} as {1} Collection assignment {2}	!Collection=重要物品#Addon:12790:0	已移除 {0} 的{1}合集指派{2}	
+f24fc59781	Penumbra/CommandHandler.cs	382	translate	P0	Removed {0} as {1} Collection assignment {2}	!Collection=重要物品#Addon:12790:0	已取消將 {0} 指派為{1}合集{2}	
 400ac3e4d9	Penumbra/CommandHandler.cs	382	translate	P0	 for {0}.		（對象：{0}）。	
 b5dbd6052f	Penumbra/CommandHandler.cs	382	preserve	-	.			
 23042b027b	Penumbra/CommandHandler.cs	388	translate	P0	Assigned {0} as {1} Collection{2}	!Collection=重要物品#Addon:12790:0	已將 {0} 指派為{1}合集{2}	
 e731083a51	Penumbra/CommandHandler.cs	388	translate	P0	 for {0}.		（對象：{0}）。	
 96ecf66329	Penumbra/CommandHandler.cs	388	preserve	-	.			
-cddfc2ebac	Penumbra/CommandHandler.cs	399	translate	P0	Use with /penumbra mod 	!mod=模組#glossary	用法：/penumbra mod	
+cddfc2ebac	Penumbra/CommandHandler.cs	399	translate	P0	Use with /penumbra mod 	!mod=模組#glossary	用法：/penumbra mod 	
 e80167cbde	Penumbra/CommandHandler.cs	399	preserve	-	[enable|disable|inherit|toggle|			command argument token
 153163ad93	Penumbra/CommandHandler.cs	399	preserve	-	setting			command argument token
 3599940c2c	Penumbra/CommandHandler.cs	399	preserve	-	]			
@@ -965,7 +965,7 @@ bfff9ad33a	Penumbra/CommandHandler.cs	402	translate	P0	[Mod Name or Mod Director
 f861085fae	Penumbra/CommandHandler.cs	403	translate	P0	 <| [Option Group Name] | [Option1;Option2;...]>	!Group Name=分組名#Addon:1689:0;option group=選項群組#glossary	 <| [選項群組名稱] | [選項1;選項2;...]>	glossary: option group=選項群組
 018122a308	Penumbra/CommandHandler.cs	414	translate	P0	Not enough arguments provided.		提供的參數不足。	
 cb54011444	Penumbra/CommandHandler.cs	421	translate	P0	 is not a valid type of setting.		 不是有效的設定類型。	
-6ef58aeb69	Penumbra/CommandHandler.cs	436	translate	P0	Not enough arguments for changing settings provided. Please add a group name and a list of setting names - which can be empty for multi options.	!Group Name=分組名#Addon:1689:0	變更設定所需的參數不足。請加上群組名稱與設定名稱清單（多選選項可為空白）。	
+6ef58aeb69	Penumbra/CommandHandler.cs	436	translate	P0	Not enough arguments for changing settings provided. Please add a group name and a list of setting names - which can be empty for multi options.	!Group Name=分組名#Addon:1689:0	變更設定所需的參數不足。請加上群組名稱與設定名稱清單（多選群組的清單可留空）。	
 14489f4ede	Penumbra/CommandHandler.cs	448	translate	P0	The mod 	mod=模組#glossary	模組	
 fdf556e941	Penumbra/CommandHandler.cs	448	translate	P0	 does not exist.		 不存在。	
 8c9253e07b	Penumbra/CommandHandler.cs	458	translate	P0	Mod 	mod=模組#glossary	模組	
@@ -981,7 +981,7 @@ a7d7bda3d8	Penumbra/CommandHandler.cs	476	translate	P0	Changed settings of group
 43c7f546c3	Penumbra/CommandHandler.cs	476	translate	P0	 in mod 	mod=模組#glossary	 的設定，模組：	
 ad7a1ba785	Penumbra/CommandHandler.cs	477	translate	P0	 in collection 	collection=合集#glossary	，合集：	
 4618cb0bae	Penumbra/CommandHandler.cs	478	preserve	-	.			
-4645feecbe	Penumbra/CommandHandler.cs	497	translate	P0	Use with /penumbra bulktag 		用法：/penumbra bulktag	
+4645feecbe	Penumbra/CommandHandler.cs	497	translate	P0	Use with /penumbra bulktag 		用法：/penumbra bulktag 	
 e7795c4d1a	Penumbra/CommandHandler.cs	497	preserve	-	[enable|disable|toggle|inherit]			command argument token
 c6fe9fa096	Penumbra/CommandHandler.cs	497	preserve	-	  			
 6ac0d7fd57	Penumbra/CommandHandler.cs	497	translate	P0	[Collection Name]	!Collection=重要物品#Addon:12790:0	[合集名稱]	
@@ -1182,7 +1182,7 @@ a065c37b80	Penumbra/Import/Models/Import/ModelImporter.cs	120	internal-id	-	NOMA
 18b79d6c26	Penumbra/Import/Models/Import/ModelImporter.cs	127	preserve	-	SubMesh			
 83a617662a	Penumbra/Import/Models/Import/ModelImporter.cs	131	internal-id	-	Mesh			
 02755e6d6b	Penumbra/Import/Models/Import/ModelImporter.cs	143	translate	P1	Mesh {0}		網格 {0}	model import/export warning
-08a3eba216	Penumbra/Import/Models/Import/ModelImporter.cs	204	translate	P1	Importing this file would require more than the maximum of {0} shape values.\nTry removing or applying shape keys that do not need to be changed at runtime in-game.		匯入此檔案需要超過上限 {0} 個形狀值。\n請嘗試移除或套用不需要在遊戲中執行時變更的形狀鍵。	model import/export warning
+08a3eba216	Penumbra/Import/Models/Import/ModelImporter.cs	204	translate	P1	Importing this file would require more than the maximum of {0} shape values.\nTry removing or applying shape keys that do not need to be changed at runtime in-game.		匯入此檔案所需的形狀值數量會超過上限 {0}。\n請嘗試移除或套用無須在遊戲執行期間變更的形狀鍵。	model import/export warning
 62408e4904	Penumbra/Import/Models/Import/ModelImporter.cs	240	translate	P1	XIV does not support meshes weighted to a total of more than {0} bones.		XIV 不支援權重總計綁定超過 {0} 根骨骼的網格。	model import/export warning
 59f19c5c8a	Penumbra/Import/Models/Import/PrimitiveImporter.cs	69	parser	-				
 e39a513679	Penumbra/Import/Models/Import/PrimitiveImporter.cs	148	internal-id	-	POSITION			
@@ -1441,7 +1441,7 @@ a9a21c8737	Penumbra/Import/Textures/TexFileParser.cs	118	log	-	-- Mip Map Count 
 6eb923590d	Penumbra/Import/Textures/TexFileParser.cs	141	log	-	Invalid data length {0} < {1}.			
 de5f770b75	Penumbra/Import/Textures/TextureDrawer.cs	28	preserve	-	https://aka.ms/vcredist			
 05bc35334e	Penumbra/Import/Textures/TextureDrawer.cs	29	translate	P1	Could not load file:		無法載入檔案：	
-0ad972bd39	Penumbra/Import/Textures/TextureDrawer.cs	34	translate	P1	A texture handling dependency could not be found. Try installing a current Microsoft VC Redistributable.	texture=貼圖#glossary	找不到貼圖處理所需的相依元件。請嘗試安裝最新的 Microsoft VC Redistributable。	
+0ad972bd39	Penumbra/Import/Textures/TextureDrawer.cs	34	translate	P1	A texture handling dependency could not be found. Try installing a current Microsoft VC Redistributable.	texture=貼圖#glossary	找不到貼圖處理所需的相依元件。請嘗試安裝較新版本的 Microsoft VC Redistributable。	
 f83583ed9b	Penumbra/Import/Textures/TextureDrawer.cs	35	translate	P1	Microsoft VC Redistributables		Microsoft VC Redistributables	
 ef16246be0	Penumbra/Import/Textures/TextureDrawer.cs	37	translate	P1	Open {0} in your browser.		在瀏覽器中開啟 {0}。	
 e64de16c47	Penumbra/Import/Textures/TextureDrawer.cs	69	log	-	Open Image...			
@@ -2109,9 +2109,9 @@ eea581da6c	Penumbra/Mods/Editor/ModNormalizer.cs	163	log	-	[Normalization] Movin
 074cf9d69c	Penumbra/Mods/Editor/ModNormalizer.cs	174	translate	P0	Could not normalize mod {0}.	mod=模組#glossary	無法正規化模組 {0}。	
 64b5c1dfdf	Penumbra/Mods/Editor/ModNormalizer.cs	178	log	-	[Normalization] Cleaning up remaining directories...			
 2d4235daa1	Penumbra/Mods/Editor/ModNormalizer.cs	187	translate	P0	Could not normalize mod {0}:\n	mod=模組#glossary	無法正規化模組 {0}：\n	
-6e2d908692	Penumbra/Mods/Editor/ModNormalizer.cs	188	translate	P0	The directory TmpNormalization may not already exist when normalizing a mod.	mod=模組#glossary	正規化模組時，目錄 TmpNormalization 不得已存在。	
+6e2d908692	Penumbra/Mods/Editor/ModNormalizer.cs	188	translate	P0	The directory TmpNormalization may not already exist when normalizing a mod.	mod=模組#glossary	正規化模組時，TmpNormalization 目錄不得事先存在。	
 a36ad8a959	Penumbra/Mods/Editor/ModNormalizer.cs	194	translate	P0	Could not normalize mod {0}:\n	mod=模組#glossary	無法正規化模組 {0}：\n	
-a3c62b0892	Penumbra/Mods/Editor/ModNormalizer.cs	195	translate	P0	The directory TmpNormalizationOld may not already exist when normalizing a mod.	mod=模組#glossary	正規化模組時，目錄 TmpNormalizationOld 不得已存在。	
+a3c62b0892	Penumbra/Mods/Editor/ModNormalizer.cs	195	translate	P0	The directory TmpNormalizationOld may not already exist when normalizing a mod.	mod=模組#glossary	正規化模組時，TmpNormalizationOld 目錄不得事先存在。	
 747374639a	Penumbra/Mods/Editor/ModNormalizer.cs	282	translate	P0	Could not normalize mod {0}.	mod=模組#glossary	無法正規化模組 {0}。	
 1d75298f30	Penumbra/Mods/Editor/ModNormalizer.cs	329	translate	P0	Could not move old files out of the way while normalizing mod {0}.	mod=模組#glossary	正規化模組 {0} 時，無法將舊檔案移開。	
 112f64bd9f	Penumbra/Mods/Editor/ModNormalizer.cs	353	translate	P0	Could not move new files into the mod while normalizing mod {0}.	mod=模組#glossary	正規化模組 {0} 時，無法將新檔案移入模組。	
@@ -2228,7 +2228,7 @@ c64446b227	Penumbra/Mods/Manager/ModFileSystem.cs	70	log	-	Reloaded mod filesyst
 184a582996	Penumbra/Mods/Manager/ModFileSystem.cs	137	parser	-	^{0}( \\(\\d+\\))?$			
 5b4cb050bb	Penumbra/Mods/Manager/ModFileSystem.cs	154	log	-	Mod File System			save service log name
 8909bb1cd3	Penumbra/Mods/Manager/ModFileSystem.cs	157	log	-	to file			save service log name
-87685533db	Penumbra/Mods/Manager/ModImportManager.cs	37	translate	P0	Failed to import queued mod at {0}, the file does not exist.	mod=模組#glossary	無法匯入位於 {0} 的佇列模組，檔案不存在。	
+87685533db	Penumbra/Mods/Manager/ModImportManager.cs	37	translate	P0	Failed to import queued mod at {0}, the file does not exist.	mod=模組#glossary	無法匯入已排入佇列的模組 {0}，檔案不存在。	
 c6dbb77805	Penumbra/Mods/Manager/ModImportManager.cs	42	log	-	Unpacking mods: {0}.			
 da6837fe3f	Penumbra/Mods/Manager/ModImportManager.cs	42	preserve	-	\n\t			
 46d2d6d7e6	Penumbra/Mods/Manager/ModImportManager.cs	63	log	-	Adding mods to install: {0}			
@@ -2266,7 +2266,7 @@ ad079e1de7	Penumbra/Mods/Manager/ModMigration.cs	98	log	-	Could not delete meta 
 9ec21911dd	Penumbra/Mods/Manager/ModMigration.cs	171	parser	-	.meta			
 0518843bf7	Penumbra/Mods/Manager/ModMigration.cs	171	parser	-	.rgsp			
 4e5f3631ac	Penumbra/Mods/Manager/OptionEditor/ImcModGroupEditor.cs	31	preserve	-				
-147dd2113a	Penumbra/Mods/Manager/OptionEditor/ModGroupEditor.cs	211	translate	P0	Could not name option {0} because option with same filename {1} already exists.		無法命名選項 {0}，因為已存在檔名相同的選項 {1}。	
+147dd2113a	Penumbra/Mods/Manager/OptionEditor/ModGroupEditor.cs	211	translate	P0	Could not name option {0} because option with same filename {1} already exists.		無法命名選項 {0}，因為已有選項使用相同的檔名 {1}。	
 e9466940da	Penumbra/Mods/Manager/OptionEditor/ModOptionEditor.cs	42	log	-	Mod group with name {0} exists, but is of the wrong type.			
 f6192cd0b3	Penumbra/Mods/Manager/OptionEditor/ModOptionEditor.cs	48	log	-	Could not create new mod group with name {0}.			
 b5a66439d7	Penumbra/Mods/Manager/OptionEditor/ModOptionEditor.cs	71	log	-	Mod option with name {0} exists, but is of the wrong type.			
@@ -2553,7 +2553,7 @@ e92230f6a9	Penumbra/Services/InstallNotification.cs	36	translate	P1	Ignore		忽�
 b2d5e5e71f	Penumbra/Services/InstallNotification.cs	36	preserve	-				
 1fd752de6c	Penumbra/Services/MessageService.cs	30	preserve	-	{0}			
 d1a6a6c694	Penumbra/Services/MessageService.cs	53	preserve	-	{0}.{1}			
-2f91574fe4	Penumbra/Services/MessageService.cs	55	translate	P0	Cowardly refusing to load replacement for {0} by {1}{2}{3}		拒絕載入 {1} 對 {0} 的替換{2}{3}	
+2f91574fe4	Penumbra/Services/MessageService.cs	55	translate	P0	Cowardly refusing to load replacement for {0} by {1}{2}{3}		為求保險，拒絕載入 {1} 用來替換 {0} 的檔案{2}{3}	
 0a913ec877	Penumbra/Services/MessageService.cs	55	preserve	-	:\n			
 96bb32d232	Penumbra/Services/MessageService.cs	55	preserve	-	.			
 9eaeafa4f2	Penumbra/Services/MigrationManager.cs	66	internal-id	-	*.mdl.bak			
@@ -2720,25 +2720,25 @@ faa7947ef9	Penumbra/UI/AdvancedWindow/FileEditor.cs	270	translate	P1	Could not p
 2158101bad	Penumbra/UI/AdvancedWindow/FileEditor.cs	305	translate	P1	All Game Paths	!Paths=道路#Addon:15243:0	所有遊戲路徑	
 ebf537ee2f	Penumbra/UI/AdvancedWindow/FileEditor.cs	307	internal-id	-				
 8d751558fc	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	55	translate	P1	Take this Hat		取此帽子	advanced editing window
-1090bc809b	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	55	translate	P1	and put it on this one		並放到這件上	advanced editing window
+1090bc809b	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	55	translate	P1	and put it on this one		並套用至此	advanced editing window
 f63992aac6	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	56	translate	P1	Take this Top		取此上衣	advanced editing window
-848b687c5c	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	56	translate	P1	and put it on this one		並放到這件上	advanced editing window
+848b687c5c	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	56	translate	P1	and put it on this one		並套用至此	advanced editing window
 7695037883	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	57	translate	P1	Take these Gloves		取這副手套	advanced editing window
-ef9e3e3a79	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	57	translate	P1	and put them on these		並放到這些上	advanced editing window
+ef9e3e3a79	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	57	translate	P1	and put them on these		並套用至此	advanced editing window
 9c9173b993	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	58	translate	P1	Take these Pants		取這件褲子	advanced editing window
-d37d5163cb	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	58	translate	P1	and put them on these		並放到這些上	advanced editing window
+d37d5163cb	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	58	translate	P1	and put them on these		並套用至此	advanced editing window
 f033572815	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	59	translate	P1	Take these Shoes		取這雙鞋子	advanced editing window
-2ef9fbf896	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	59	translate	P1	and put them on these		並放到這些上	advanced editing window
+2ef9fbf896	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	59	translate	P1	and put them on these		並套用至此	advanced editing window
 be3393ff12	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	60	translate	P1	Take these Earrings	Earrings=耳飾#Addon:14639:0	取這副耳飾	advanced editing window
-8382008624	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	60	translate	P1	and put them on these		並放到這些上	advanced editing window
+8382008624	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	60	translate	P1	and put them on these		並套用至此	advanced editing window
 4932de7a2b	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	61	translate	P1	Take this Necklace	Necklace=項鍊#Addon:14638:0	取此項鍊	advanced editing window
-399fb4bf2c	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	61	translate	P1	and put it on this one		並放到這件上	advanced editing window
+399fb4bf2c	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	61	translate	P1	and put it on this one		並套用至此	advanced editing window
 0d5cc0d076	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	62	translate	P1	Take these Bracelets		取這副手鐲	advanced editing window
-6faeb9f8b3	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	62	translate	P1	and put them on these		並放到這些上	advanced editing window
+6faeb9f8b3	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	62	translate	P1	and put them on these		並套用至此	advanced editing window
 1f3782a345	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	63	translate	P1	Take this Ring	Ring=戒指#Addon:14640:0	取此戒指	advanced editing window
-2b7430f3c0	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	63	translate	P1	and put it on this one		並放到這件上	advanced editing window
+2b7430f3c0	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	63	translate	P1	and put it on this one		並套用至此	advanced editing window
 d0c6643b59	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	64	translate	P1	Take these Glasses		取這副眼鏡	advanced editing window
-329acd9dcd	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	64	translate	P1	and put them on these		並放到這些上	advanced editing window
+329acd9dcd	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	64	translate	P1	and put them on these		並套用至此	advanced editing window
 11825e293b	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	80	preserve	-	{0} (Swapped)			advanced editing window; default name written to mod data
 3d4495c7d4	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	80	preserve	-	Unknown			advanced editing window; default name written to mod data
 394b99c234	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	82	preserve	-	{0} (Swapped)			advanced editing window; default name written to mod data
@@ -2771,7 +2771,7 @@ e79035bc0f	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	426	translate	P1	Create a n
 30f58186a0	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	427	translate	P1	Create New Mod	mod=模組#glossary	建立新模組	
 ca993e4d39	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	432	translate	P1	Use File Swaps		使用檔案替換	
 0bd24555b1	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	433	translate	P1	Instead of writing every single non-default file to the newly created mod or option,\n	mod=模組#glossary	不將每個非預設檔案都寫入新建立的模組或選項，\n	
-26b71da34e	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	434	translate	P1	even those available from game files, use File Swaps to default game files where possible.		即使是遊戲檔案中已有的檔案，也盡可能改用指向預設遊戲檔案的檔案替換。	
+26b71da34e	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	434	translate	P1	even those available from game files, use File Swaps to default game files where possible.		包括遊戲本身已提供的檔案，而是盡可能使用指向預設遊戲檔案的檔案替換。	
 4d0359eb80	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	437	internal-id	-				
 fd568455f7	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	437	translate	P1	Group Name...	!Group Name=分組名#Addon:1689:0	群組名稱...	
 6feb23817b	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	442	internal-id	-				
@@ -2787,7 +2787,7 @@ d78c903685	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	459	translate	P1	instead of
 9ef43bc99e	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	486	translate	P1	Between Slots		部位之間	
 1c9186e9be	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	504	internal-id	-				
 225ece3f60	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	505	internal-id	-				
-1c76fb38fb	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	505	translate	P1	and put them on these		並放到這些上	
+1c76fb38fb	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	505	translate	P1	and put them on these		並套用至此	
 d5bcd87720	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	510	translate	P1	Take {0}		取{0}	
 8485a68b83	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	514	internal-id	-				
 6640d3b8b0	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	530	internal-id	-	##itemSource			
@@ -2829,7 +2829,7 @@ d8c1583299	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	674	internal-id	-
 d3fcc36aa1	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	677	translate	P1	for all Viera	Viera=維艾拉族#Race:8:0	套用於所有維艾拉族	advanced editing window; wrapped at use in ItemSwapTab.DrawTargetIdInput/DrawSourceIdInput/DrawGenderInput
 c749b29758	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	682	translate	P1	Take this ID	!ID=編號#Addon:1897:0	取此 ID	advanced editing window; wrapped at use in ItemSwapTab.DrawTargetIdInput/DrawSourceIdInput/DrawGenderInput
 945b51551a	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	690	internal-id	-				
-a918e72831	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	696	translate	P1	and put it on this one		並放到這件上	advanced editing window; wrapped at use in ItemSwapTab.DrawTargetIdInput/DrawSourceIdInput/DrawGenderInput
+a918e72831	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	696	translate	P1	and put it on this one		並套用至此	advanced editing window; wrapped at use in ItemSwapTab.DrawTargetIdInput/DrawSourceIdInput/DrawGenderInput
 fd9ac3309d	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	704	internal-id	-				
 b4586ede57	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	710	translate	P1	for all		套用於所有	advanced editing window; wrapped at use in ItemSwapTab.DrawTargetIdInput/DrawSourceIdInput/DrawGenderInput
 3f5d247b83	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	717	internal-id	-	##Gender			
@@ -3026,7 +3026,7 @@ e501b26030	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	157	
 581468219e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	237	internal-id	-	context			ImGui popup ID
 197937b25e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	245	translate	P1	Import Colors Only		僅匯入顏色	
 0a7e3ec5fb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	251	translate	P1	Import Other Values Only		僅匯入其他數值	
-be434a6852	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	284	translate	P1	Highlight this pair of rows on your character, if possible.\n\nHighlight colors can be configured in Penumbra's settings.	highlight=標示#glossary	若可能，在你的角色身上標示這一對列。\n\n標示顏色可在 Penumbra 的設定中調整。	
+be434a6852	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	284	translate	P1	Highlight this pair of rows on your character, if possible.\n\nHighlight colors can be configured in Penumbra's settings.	highlight=標示#glossary	如果可以，請在你的角色身上標示這兩列。\n\n標示顏色可在 Penumbra 的設定中調整。	
 31c302adf5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	296	translate	P1	Highlight this row on your character, if possible.\n\nHighlight colors can be configured in Penumbra's settings.	highlight=標示#glossary	若可能，在你的角色身上標示此列。\n\n標示顏色可在 Penumbra 的設定中調整。	
 3059efd0b9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	444	preserve	-	-			
 bd6faf7f51	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	478	preserve	-	-			
@@ -3317,7 +3317,7 @@ c98b57c93c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	62	preserve	-	_base
 917f935dca	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	77	translate	P1	Update MTRL Version to Dawntrail	Dawntrail=黃金之章#Addon:8175:0	將 MTRL 版本更新為黃金之章	
 e6007ff3c5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	78	translate	P1	Try using this if the material can not be loaded or should use legacy shaders.\n\nThis is not revertible.		若材質無法載入或應使用舊版著色器，請嘗試此功能。\n\n此操作無法復原。	
 9deac9db43	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	125	parser	-	characterstockings.shpk			
-a5d03e9b09	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	128	translate	P1	Enable Transparency	Transparency=透明度#Addon:8403:0;Transparency=貼紙透明度#Addon:14065:0	啟用透明度	
+a5d03e9b09	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	128	translate	P1	Enable Transparency	!Transparency=透明度#Addon:8403:0;!Transparency=貼紙透明度#Addon:14065:0	啟用透明效果	
 a0fd0e9173	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	138	translate	P1	Enabling transparency for shader package characterstockings.shpk will crash the game.	shader=著色器#glossary	為著色器封裝 characterstockings.shpk 啟用透明度會導致遊戲當機。	
 e752b3368d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	143	translate	P1	Hide Backfaces		隱藏背面	
 a19a3f7166	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	154	translate	P1	Loading shader (.shpk) file. Some functionality will only be available after this is done.	shader=著色器#glossary	正在載入著色器（.shpk）檔案。部分功能要在完成後才能使用。	
@@ -3376,7 +3376,7 @@ ecba3875a1	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	114	preserve	-	{0}
 f17735eeb5	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	116	translate	P1	All IDs		所有 ID	
 2142848646	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	117	translate	P1	Primary ID	!ID=編號#Addon:1897:0	主要 ID	
 250803623c	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	128	internal-id	-				
-1666ab3d4f	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	131	translate	P1	Whether to enable or disable this attribute for the selected items.		要為所選物品啟用或停用此屬性。	
+1666ab3d4f	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	131	translate	P1	Whether to enable or disable this attribute for the selected items.		選擇為所選物品啟用或停用此屬性。	
 d451f756a6	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	142	internal-id	-				
 bc128f56ae	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	150	translate	P1	When using all slots, you also need to use all IDs.		使用所有部位時，也必須使用所有 ID。	
 c882898575	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	151	translate	P1	Enable this attribute for all model IDs.	model=模型#glossary	為所有模型 ID 啟用此屬性。	
@@ -3527,7 +3527,7 @@ a771877c74	Penumbra/UI/AdvancedWindow/Meta/MetaDrawer.cs	152	translate	P1	Delete
 489fdecf01	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	88	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
 9dd0bb8631	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	95	internal-id	-	##rspValue			
 4a93ae126b	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	104	internal-id	-	##rspSubRace			
-12282f14c9	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	105	translate	P1	Racial Clan		種族部族	
+12282f14c9	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	105	translate	P1	Racial Clan		部族	
 d652ebb3a6	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	113	internal-id	-	##rspAttribute			
 b2d035fa76	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	114	translate	P1	Scaling Attribute	Attribute=目標屬性#Addon:2457:0;Attribute=屬性#Addon:2479:0;Attribute=性能#Addon:4430:0	縮放屬性	
 d6a454acd4	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	22	preserve	-	Shape Keys (SHP)###SHP			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
@@ -3546,7 +3546,7 @@ dbb6f3668e	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	120	translate	P1	Pri
 ba3e0dbfa4	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	128	preserve	-	{0}			
 edb552afd0	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	129	translate	P1	Connector condition for this shape to be activated.	Condition=狀態#Addon:215:0;Condition=耐久度#Addon:498:0;Condition=條件#Addon:3625:0	啟用此形狀的連接條件。	
 5682ff5ece	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	138	internal-id	-				
-8e2358acaf	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	141	translate	P1	Whether to enable or disable this shape key for the selected items.		要為所選物品啟用或停用此形狀鍵。	
+8e2358acaf	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	141	translate	P1	Whether to enable or disable this shape key for the selected items.		選擇為所選物品啟用或停用此形狀鍵。	
 15a9520f22	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	152	internal-id	-				
 67ff373fdf	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	159	translate	P1	When using all slots, you also need to use all IDs.		使用所有部位時，也必須使用所有 ID。	
 599db21950	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	159	translate	P1	Enable this shape key for all model IDs.	model=模型#glossary	為所有模型 ID 啟用此形狀鍵。	
@@ -3564,7 +3564,7 @@ f357abb4a4	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	226	translate	P1	Mod
 e29e293d76	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	274	translate	P1	Wrists	Wrists=腕部#Addon:748:0	腕部	
 63ebc04402	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	277	translate	P1	Waist	!Waist=腰帶#Addon:743:0	腰部	
 15e34b7660	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	280	translate	P1	Ankles		腳踝	
-d667b49633	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	286	translate	P1	Only activate this shape key if any custom connector shape keys (shpx_[wr|wa|an]_*) are also enabled through matching attributes.		僅在任何自訂連接形狀鍵（shpx_[wr|wa|an]_*）也透過相符的屬性啟用時，才啟用此形狀鍵。	
+d667b49633	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	286	translate	P1	Only activate this shape key if any custom connector shape keys (shpx_[wr|wa|an]_*) are also enabled through matching attributes.		僅在至少一個自訂連接形狀鍵（shpx_[wr|wa|an]_*）也透過相符的屬性啟用時，才啟用此形狀鍵。	
 72cc562187	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	295	internal-id	-				
 6d18d5e9e5	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	296	translate	P1	Any Gender & Race	Gender=性別#Addon:15606:0;!Race=出賽#Addon:9133:0;Race=種族#Lobby:2015:3	任何性別與種族	
 f5a5486a02	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	297	preserve	-	{0} ({1})			
@@ -3664,7 +3664,7 @@ a5d366aa43	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	308	translate	P1	Ad
 196c6b8e50	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	352	internal-id	-				
 9c6d5973ca	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	353	translate	P1	Skip the first N folders when automatically constructing the game path from the file path.		從檔案路徑自動建構遊戲路徑時，略過前 N 個資料夾。	
 fa906e6390	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	356	translate	P1	Add Paths	!Paths=道路#Addon:15243:0	新增路徑	
-f31e219169	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	360	translate	P1	Add the file path converted to a game path to all selected files for the current option, optionally skipping the first N folders.		將轉換為遊戲路徑的檔案路徑新增至目前選項中所有選取的檔案，可選擇略過前 N 個資料夾。	
+f31e219169	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	360	translate	P1	Add the file path converted to a game path to all selected files for the current option, optionally skipping the first N folders.		為目前選項中每個選取的檔案新增由其檔案路徑轉換而成的遊戲路徑，可選擇略過前 N 個資料夾。	
 d7dac0ce3c	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	364	translate	P1	Remove Paths	!Paths=道路#Addon:15243:0	移除路徑	
 85265d328d	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	367	translate	P1	Remove all game paths associated with the selected files in the current option.		移除目前選項中與所選檔案關聯的所有遊戲路徑。	
 6918d6b878	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	373	translate	P1	Delete all selected files entirely from your filesystem, but not their file associations in the mod.\n!!!This can not be reverted!!!	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0;mod=模組#glossary	從你的檔案系統中徹底刪除所有選取的檔案，但不刪除它們在模組中的檔案關聯。\n!!!此操作無法復原!!!	advanced editing window
@@ -3698,7 +3698,7 @@ b8e11a59c0	Penumbra/UI/AdvancedWindow/ModEditWindow.Files.cs	441	translate	P1	Fi
 c768dc0a72	Penumbra/UI/AdvancedWindow/ModEditWindow.Materials.cs	36	internal-id	-				
 ee0fe845c1	Penumbra/UI/AdvancedWindow/ModEditWindow.Materials.cs	40	internal-id	-				
 8ca23fd3ee	Penumbra/UI/AdvancedWindow/ModEditWindow.Materials.cs	48	translate	P1	Save the changed mdl file.\nUse at own risk!		儲存變更後的 mdl 檔案。\n使用風險自負！	
-6b18375757	Penumbra/UI/AdvancedWindow/ModEditWindow.Materials.cs	52	translate	P1	Restore current changes to default.	Restore=恢復預設#Addon:4117:0;Restore=開始復原#Addon:4768:0	將目前的變更恢復預設。	
+6b18375757	Penumbra/UI/AdvancedWindow/ModEditWindow.Materials.cs	52	translate	P1	Restore current changes to default.	!Restore=恢復預設#Addon:4117:0;!Restore=開始復原#Addon:4768:0	將目前變更過的設定還原為預設值。	
 2a5b2f15ea	Penumbra/UI/AdvancedWindow/ModEditWindow.Materials.cs	60	internal-id	-				
 1d453125c4	Penumbra/UI/AdvancedWindow/ModEditWindow.Materials.cs	72	preserve	-				
 62995bccef	Penumbra/UI/AdvancedWindow/ModEditWindow.Meta.cs	21	translate	P1	Meta Manipulations		中繼資料修改	
@@ -4000,7 +4000,7 @@ e6dafcab4a	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	27	translate	P1	
 bab3eb3fd1	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	32	translate	P1	BC3 (Simple Compression for RGBA)		BC3（適用 RGBA 的簡易壓縮）	advanced editing window
 fe862d5da5	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	33	translate	P1	Save the current texture compressed via BC3/DXT5 compression.\nThis offers a 4:1 compression ratio and is quick with acceptable quality, and fully supports RGBA.\n\nGeneric format that can be used for most textures.	texture=貼圖#glossary	以 BC3/DXT5 壓縮儲存目前貼圖。\n壓縮比為 4:1，速度快且品質尚可，並完整支援 RGBA。\n\n可用於大多數貼圖的通用格式。	advanced editing window
 13b3ab2175	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	34	translate	P1	BC4 (Simple Compression for Opaque Grayscale)		BC4（適用不透明灰階的簡易壓縮）	advanced editing window
-1f7c4ae16a	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	35	translate	P1	Save the current texture compressed via BC4 compression.\nThis offers a 8:1 compression ratio and has almost indistinguishable quality, but only supports Grayscale, without Alpha.\n\nCan be used for face paints and legacy marks.	texture=貼圖#glossary	以 BC4 壓縮儲存目前貼圖。\n壓縮比為 8:1，品質幾乎無法分辨差異，但只支援灰階，不含 Alpha。\n\n可用於臉部彩繪與舊版標記。	advanced editing window
+1f7c4ae16a	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	35	translate	P1	Save the current texture compressed via BC4 compression.\nThis offers a 8:1 compression ratio and has almost indistinguishable quality, but only supports Grayscale, without Alpha.\n\nCan be used for face paints and legacy marks.	texture=貼圖#glossary	以 BC4 壓縮儲存目前貼圖。\n壓縮比為 8:1，品質幾乎看不出差異，但只支援灰階，不含 Alpha。\n\n可用於面妝與舊版標記。	advanced editing window
 39215b31ec	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	36	translate	P1	BC5 (Simple Compression for Opaque RG)		BC5（適用不透明 RG 的簡易壓縮）	advanced editing window
 bd23e6669b	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	37	translate	P1	Save the current texture compressed via BC5 compression.\nThis offers a 4:1 compression ratio and has almost indistinguishable quality, but only supports RG, without B or Alpha.\n\nRecommended for index maps, unrecommended for normal maps.	!Recommended=最強裝備#Addon:3197:0;!Recommended=自動組卡#Addon:9421:0;!Recommended=推薦#Addon:9753:0;!Recommended=推薦獎勵#Addon:13965:0;texture=貼圖#glossary	以 BC5 壓縮儲存目前貼圖。\n壓縮比為 4:1，品質幾乎無法分辨差異，但只支援 RG，不含 B 或 Alpha。\n\n建議用於索引貼圖，不建議用於法線貼圖。	advanced editing window
 2e4faa1ec2	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	38	translate	P1	BC7 (Complex Compression for RGBA)		BC7（適用 RGBA 的複雜壓縮）	advanced editing window
@@ -4018,9 +4018,9 @@ f2c9fdda7a	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	100	translate	P1
 b5b6d2be5a	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	111	internal-id	-				
 dd03b69850	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	113	translate	P1	Add the appropriate number of MipMaps to the file.		為檔案加上適當數量的 MipMap。	
 ebef173d96	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	120	internal-id	-	Output			
-f6653ec048	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	135	translate	P1	This saves the texture in place. This is not revertible.	texture=貼圖#glossary	這會原地儲存貼圖。此操作無法復原。	advanced editing window
-96e1df2982	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	136	translate	P1	This saves the texture in place. This is not revertible. Hold {0} to save.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;texture=貼圖#glossary	這會原地儲存貼圖。此操作無法復原。按住 {0} 以儲存。	advanced editing window
-005560c757	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	140	translate	P1	Save in place		原地儲存	
+f6653ec048	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	135	translate	P1	This saves the texture in place. This is not revertible.	texture=貼圖#glossary	這會將貼圖儲存回原檔。此操作無法復原。	advanced editing window
+96e1df2982	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	136	translate	P1	This saves the texture in place. This is not revertible. Hold {0} to save.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;texture=貼圖#glossary	這會將貼圖儲存回原檔。此操作無法復原。按住 {0} 以儲存。	advanced editing window
+005560c757	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	140	translate	P1	Save in place		儲存回原檔	
 c099464ffc	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	149	translate	P1	Save as TEX		儲存為 TEX	
 1d8556bf94	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	150	preserve	-	.tex			
 e1c2b8fcfe	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	152	translate	P1	Export as TGA		匯出為 TGA	
@@ -4030,11 +4030,11 @@ fea0594514	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	156	preserve	-	.
 2ed43231c4	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	158	translate	P1	Export as DDS		匯出為 DDS	
 b9b4ea118d	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	159	preserve	-	.dds			
 7527fcc49c	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	164	translate	P1	Convert to BC7	Convert=轉換#Addon:8647:0;Convert=確定#Addon:13730:0;Convert=變為界內#Addon:13735:0	轉換為 BC7	
-80c467bfb6	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	165	translate	P1	This converts the texture to BC7 format in place. This is not revertible.	texture=貼圖#glossary	這會將貼圖原地轉換為 BC7 格式。此操作無法復原。	
+80c467bfb6	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	165	translate	P1	This converts the texture to BC7 format in place. This is not revertible.	texture=貼圖#glossary	這會將原檔中的貼圖轉換為 BC7 格式。此操作無法復原。	
 58bf31205e	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	174	translate	P1	Convert to BC3	Convert=轉換#Addon:8647:0;Convert=確定#Addon:13730:0;Convert=變為界內#Addon:13735:0	轉換為 BC3	
-02dab7f2ce	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	175	translate	P1	This converts the texture to BC3 format in place. This is not revertible.	texture=貼圖#glossary	這會將貼圖原地轉換為 BC3 格式。此操作無法復原。	
+02dab7f2ce	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	175	translate	P1	This converts the texture to BC3 format in place. This is not revertible.	texture=貼圖#glossary	這會將原檔中的貼圖轉換為 BC3 格式。此操作無法復原。	
 7747124529	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	184	translate	P1	Convert to RGBA	Convert=轉換#Addon:8647:0;Convert=確定#Addon:13730:0;Convert=變為界內#Addon:13735:0	轉換為 RGBA	
-8a6f79f62a	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	185	translate	P1	This converts the texture to RGBA format in place. This is not revertible.	texture=貼圖#glossary	這會將貼圖原地轉換為 RGBA 格式。此操作無法復原。	
+8a6f79f62a	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	185	translate	P1	This converts the texture to RGBA format in place. This is not revertible.	texture=貼圖#glossary	這會將原檔中的貼圖轉換為 RGBA 格式。此操作無法復原。	
 c20ef8578f	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	200	preserve	-	Computing...			
 f22cbb6127	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	206	translate	P1	Could not save file:		無法儲存檔案：	
 ca7b99b470	Penumbra/UI/AdvancedWindow/ModEditWindow.Textures.cs	208	translate	P1	Unknown Error		不明錯誤	
@@ -4089,7 +4089,7 @@ a1ed91ef49	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	303	translate	P1	Change M
 89b417edf2	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	313	translate	P1	Revert all currently made and unsaved changes.	Revert=復原#Addon:6285:0	復原目前所有已做但未儲存的變更。	
 e3aa154304	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	313	translate	P1	No changes made yet.		尚未做任何變更。	
 703369977b	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	318	translate	P1	Model files refer to the skin material they should use. This skin material is always the same, but modders have started using different suffices to differentiate between body types.\n	model=模型#glossary	模型檔案會指定其應使用的皮膚材質。此皮膚材質始終相同，但模組作者開始使用不同的字尾來區分體型。\n	
-32aef5a9fa	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	319	translate	P1	This option allows you to switch the suffix of all model files to another. This changes the files, so you do this on your own risk.\n	model=模型#glossary	此選項可讓你將所有模型檔案的字尾切換為另一個。這會變更檔案，因此請自行承擔風險。\n	
+32aef5a9fa	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	319	translate	P1	This option allows you to switch the suffix of all model files to another. This changes the files, so you do this on your own risk.\n	model=模型#glossary	此選項可變更所有模型檔案所參照的皮膚材質字尾。這會變更檔案，因此風險自負。\n	
 f88394fef0	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	320	translate	P1	If you do not know what the currently used suffix of this mod is, you can leave 'From' blank and it will replace all suffices with 'To', instead of only the matching ones.	mod=模組#glossary	若你不知道此模組目前使用的字尾，可以將 'From' 留空，它會將所有字尾替換為 'To'，而不只替換相符的字尾。	
 40e6d641a3	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	329	translate	P1	Missing Files		遺失檔案	
 b70adf7206	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	334	translate	P1	Remove Missing Files from Mod	mod=模組#glossary	從模組中移除遺失的檔案	
@@ -4105,7 +4105,7 @@ f2e08caed1	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	366	translate	P1	Cancel t
 d7ceb3ef04	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	373	translate	P1	Care was taken that a failure should not destroy the mod but revert to its original state, but you use this at your own risk anyway.	mod=模組#glossary	已盡量確保失敗時不會損壞模組，而是還原至原始狀態，但使用風險仍需自負。	advanced editing window
 2d87a009b2	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	378	translate	P1	\n\nNo duplicates detected! Hold {0} to force normalization anyway.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	\n\n未偵測到重複檔案！按住 {0} 以強制正規化。	advanced editing window
 d6a88ce416	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	384	preserve	-	{0} / {1}			
-a7d2e77322	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	386	translate	P1	Re-Duplicate and Normalize Mod	mod=模組#glossary	還原重複並正規化模組	
+a7d2e77322	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	386	translate	P1	Re-Duplicate and Normalize Mod	mod=模組#glossary	重新建立副本並正規化模組	
 c8aa8ba753	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	398	translate	P1	No duplicates found.		未找到重複檔案。	
 e1e992e868	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	402	translate	P1	Delete and Redirect Duplicates		刪除並重新導向重複檔案	
 a8d6a42ac3	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	408	translate	P1	Frees up {0} from your hard drive.		從你的硬碟釋放 {0}。	
@@ -4213,8 +4213,8 @@ c04aba802a	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	122	internal-id	-
 5c0a0216ff	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	125	internal-id	-				
 0b649f7ca9	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	131	translate	P1	Game Path		遊戲路徑	
 ae709346b8	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	132	translate	P1	Actual Path		實際路徑	
-173b5e3cf7	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	150	translate	P1	Dalamud is reporting your FFXIV installation has modified game files. Any mods installed through TexTools will produce this message.	Dalamud=Dalamud#glossary	Dalamud 回報你的 FFXIV 安裝中有被修改的遊戲檔案。任何透過 TexTools 安裝的模組都會產生此訊息。	
-944589074a	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	151	translate	P1	Penumbra and some other plugins assume your FFXIV installation is unmodified in order to work.		Penumbra 與其他部分插件需要你的 FFXIV 安裝未經修改才能運作。	
+173b5e3cf7	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	150	translate	P1	Dalamud is reporting your FFXIV installation has modified game files. Any mods installed through TexTools will produce this message.	Dalamud=Dalamud#glossary	Dalamud 回報你已安裝的 FFXIV 含有經過修改的遊戲檔案。任何透過 TexTools 安裝的模組都會產生此訊息。	
+944589074a	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	151	translate	P1	Penumbra and some other plugins assume your FFXIV installation is unmodified in order to work.		Penumbra 和其他一些插件以 FFXIV 的遊戲檔案未經修改為前提。	
 f3c2641d46	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	153	translate	P1	Data displayed here may be inaccurate because of this, which, in turn, can break functionality relying on it, such as Character Pack exports/imports, or mod synchronization functions provided by other plugins.	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0;mod=模組#glossary	因此，此處顯示的資料可能不正確，進而可能使依賴這些資料的功能失效，例如角色包的匯出／匯入，或其他插件提供的模組同步功能。	
 a968618296	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	155	translate	P1	"Exit the game, open XIVLauncher, click the arrow next to Log In and select ""repair game files"" to resolve this issue. Afterwards, do not install any mods with TexTools. Your plugin configurations will remain, as will mods enabled in Penumbra."	plugin=插件#glossary	請結束遊戲，開啟 XIVLauncher，點擊「Log In」旁的箭頭並選擇「repair game files」以解決此問題。之後請勿再用 TexTools 安裝任何模組。你的插件設定會保留，Penumbra 中已啟用的模組也是。	
 f0b8b8deb0	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	165	translate	P1	Refresh Character List	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	重新整理角色清單	
@@ -4248,8 +4248,8 @@ ac2eaeafd6	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	514	translate	P1	Sho
 78315a9672	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	515	translate	P1	Show other players and what they own.	Other Players=其他玩家#Addon:7979:0	顯示其他玩家以及他們擁有的對象。	advanced editing window
 e89711cdc9	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	516	translate	P1	Show non-player entities handled by the game server.		顯示由遊戲伺服器處理的非玩家實體。	advanced editing window
 dadab3f3a9	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	517	translate	P1	Show non-player entities handled locally.		顯示在本機處理的非玩家實體。	advanced editing window
-239ad1bffa	Penumbra/UI/ChangedItemDrawer.cs	132	translate	P1	This item is changed through a single effective change.\n		此物品經由一項有效變更而改變。\n	
-069ad98579	Penumbra/UI/ChangedItemDrawer.cs	134	translate	P1	This item is changed through {0} distinct effective changes.\n		此物品經由 {0} 項不同的有效變更而改變。\n	
+239ad1bffa	Penumbra/UI/ChangedItemDrawer.cs	132	translate	P1	This item is changed through a single effective change.\n		此物品受到一項實際生效的變更影響。\n	
+069ad98579	Penumbra/UI/ChangedItemDrawer.cs	134	translate	P1	This item is changed through {0} distinct effective changes.\n		此物品受到 {0} 項各自生效的變更影響。\n	
 8af30502b7	Penumbra/UI/ChangedItemDrawer.cs	184	internal-id	-	ChangedItemIconFilter			
 c930a323be	Penumbra/UI/ChangedItemDrawer.cs	225	translate	P1	Enable Only This		僅啟用此項	
 e6ee85797b	Penumbra/UI/ChangedItemDrawer.cs	247	internal-id	-	ui/uld/ArmouryBoard.uld			
@@ -5082,7 +5082,7 @@ cacf9cddfa	Penumbra/UI/Classes/Colors.cs	98	translate	P1	Currently Selected Coll
 8a4736c117	Penumbra/UI/Classes/Colors.cs	98	translate	P1	The collection that is currently selected and being edited.	collection=合集#glossary	目前選取並正在編輯的合集。	
 365add2847	Penumbra/UI/Classes/Colors.cs	99	translate	P1	Redundant Collection Assignment	!Collection=重要物品#Addon:12790:0	多餘的合集指派	
 764bd2085c	Penumbra/UI/Classes/Colors.cs	99	translate	P1	A collection assignment that currently has no effect as it is redundant with more general assignments.	collection=合集#glossary	因與更一般的指派重複而目前沒有作用的合集指派。	
-1e09a449d0	Penumbra/UI/Classes/Colors.cs	100	translate	P1	'Use No Mods' Collection Assignment	!Collection=重要物品#Addon:12790:0	「Use No Mods」合集指派	
+1e09a449d0	Penumbra/UI/Classes/Colors.cs	100	translate	P1	'Use No Mods' Collection Assignment	!Collection=重要物品#Addon:12790:0	「不使用模組」合集指派	
 b5a342932e	Penumbra/UI/Classes/Colors.cs	100	translate	P1	A collection assignment set to not use any mods at all.	collection=合集#glossary	設定為完全不使用任何模組的合集指派。	
 74378edc81	Penumbra/UI/Classes/Colors.cs	101	translate	P1	Unassigned Collection Assignment	!Collection=重要物品#Addon:12790:0	未指派的合集指派	
 ded3e812a9	Penumbra/UI/Classes/Colors.cs	101	translate	P1	A collection assignment that is not configured to any collection and thus just has no specific treatment.	collection=合集#glossary	未設定任何合集、因此沒有特殊處理的合集指派。	
@@ -5149,7 +5149,7 @@ a1334b0961	Penumbra/UI/Classes/MigrationSectionDrawer.cs	139	preserve	-	Spinner	
 f7dd4250f6	Penumbra/UI/Classes/MigrationSectionDrawer.cs	161	preserve	-	{0} files {1}, {2} files failed, {3} files found.			u8: consumer takes only ReadOnlySpan<byte>
 0a540d79ce	Penumbra/UI/CollectionTab/CollectionCombo.cs	44	translate	P1	Control and mouse wheel to scroll.	!Control=加工精度#Addon:275:0	按住 Control 並使用滑鼠滾輪捲動。	
 1f6b9e3e18	Penumbra/UI/CollectionTab/CollectionPanel.cs	60	translate	P1	A collection is a set of mod configurations. You can have as many collections as you desire.\n	collection=合集#glossary;mod=模組#glossary	合集是一組模組設定。你可以擁有任意數量的合集。\n	
-a7e6184b4a	Penumbra/UI/CollectionTab/CollectionPanel.cs	61	translate	P1	The collection you are currently editing in the mod tab can be selected here and is highlighted.\n	collection=合集#glossary;mod=模組#glossary	你目前在模組分頁中編輯的合集可在此選取，並會以醒目方式顯示。\n	
+a7e6184b4a	Penumbra/UI/CollectionTab/CollectionPanel.cs	61	translate	P1	The collection you are currently editing in the mod tab can be selected here and is highlighted.\n	collection=合集#glossary;mod=模組#glossary	你目前在模組分頁中編輯的合集可在此選取，並會加以標示。\n	
 9b05f2db63	Penumbra/UI/CollectionTab/CollectionPanel.cs	63	translate	P1	There are functions you can assign these collections to, so different mod configurations apply for different things.\n	mod=模組#glossary	你可以將這些合集指派給不同的功能，讓不同的模組設定套用於不同的對象。\n	
 c613e8a2e1	Penumbra/UI/CollectionTab/CollectionPanel.cs	64	translate	P1	You can assign an existing collection to such a function by clicking the function or dragging the collection over.	collection=合集#glossary	點擊功能或將合集拖曳到功能上，即可將現有合集指派給該功能。	
 fae50c491c	Penumbra/UI/CollectionTab/CollectionPanel.cs	78	translate	P1	Individual 		個別	
@@ -5157,7 +5157,7 @@ a5ed90f51c	Penumbra/UI/CollectionTab/CollectionPanel.cs	79	translate	P1	Assignme
 c12eab1714	Penumbra/UI/CollectionTab/CollectionPanel.cs	112	translate	P1	Currently Active Advanced Assignments		目前作用中的進階指派	
 db56e29ac4	Penumbra/UI/CollectionTab/CollectionPanel.cs	146	translate	P1	Battle- and Event NPCs may apply to more than one ID if they share the same name. This is language dependent. If you change your clients language, verify that your collections are still correctly assigned.	Battle=戰鬥#Addon:663:0;!Event=劇情#Addon:665:0;NPCs=NPC#glossary;!ID=編號#Addon:1897:0	同名的戰鬥 NPC 與事件 NPC 可能會對應到多個 ID。這取決於語言。若變更了用戶端語言，請確認你的合集仍正確指派。	
 3bcbcd895d	Penumbra/UI/CollectionTab/CollectionPanel.cs	153	translate	P1	Also check General Settings for UI characters and inheritance through ownership.	!General Settings=基本設定#Addon:7790:0;!General Settings=整體設定#Addon:14019:0;!General Settings=通用#Addon:15802:0	另請查看一般設定中的介面角色及經由擁有關係的繼承。	
-5787a16ef5	Penumbra/UI/CollectionTab/CollectionPanel.cs	158	translate	P1	Bell Retainers apply to Mannequins, but not to outdoor retainers, since those only carry their owners name.	!Bell=鬧鈴#Addon:16282:0	傳喚鈴僱員會套用於人偶，但不會套用於戶外僱員，因為後者只帶有其擁有者的名稱。	
+5787a16ef5	Penumbra/UI/CollectionTab/CollectionPanel.cs	158	translate	P1	Bell Retainers apply to Mannequins, but not to outdoor retainers, since those only carry their owners name.	!Bell=鬧鈴#Addon:16282:0	傳喚鈴僱員的指派會套用於服裝模特，但不會套用於戶外僱員，因為後者只有其擁有者的名稱。	
 3373d7c822	Penumbra/UI/CollectionTab/CollectionPanel.cs	163	translate	P1	Some NPCs are available as Battle - and Event NPCs and need to be setup for both if desired.	NPCs=NPC#glossary;Battle=戰鬥#Addon:663:0;!Event=劇情#Addon:665:0	有些 NPC 同時屬於戰鬥 NPC 與事件 NPC，若需要則兩者都要設定。	
 70dd727f88	Penumbra/UI/CollectionTab/CollectionPanel.cs	168	translate	P1	Owned NPCs take precedence before unowned NPCs of the same type.	NPCs=NPC#glossary	有擁有者的 NPC 優先於同類型的無主 NPC。	
 1ac733a668	Penumbra/UI/CollectionTab/CollectionPanel.cs	178	internal-id	-				
@@ -5167,7 +5167,7 @@ dd72479af5	Penumbra/UI/CollectionTab/CollectionPanel.cs	232	internal-id	-
 c394b4a125	Penumbra/UI/CollectionTab/CollectionPanel.cs	247	translate	P1	The Default collection can not be renamed.	collection=合集#glossary	無法重新命名 Default 合集。	
 b2c7b47c6f	Penumbra/UI/CollectionTab/CollectionPanel.cs	260	translate	P0	Could not open file {0}.		無法開啟檔案 {0}。	
 8b9431562b	Penumbra/UI/CollectionTab/CollectionPanel.cs	260	translate	P0	Could not open file {0}		無法開啟檔案 {0}	
-615864e41a	Penumbra/UI/CollectionTab/CollectionPanel.cs	269	translate	P1	Open the file\n\t{0}\ncontaining this design in the .json-editor of your choice.\n\nRight-Click to copy identifier to clipboard.	design=設計#glossary	在你選擇的 .json 編輯器中開啟包含此設計的檔案\n\t{0}\n\n右鍵點擊可將識別碼複製到剪貼簿。	
+615864e41a	Penumbra/UI/CollectionTab/CollectionPanel.cs	269	translate	P1	Open the file\n\t{0}\ncontaining this design in the .json-editor of your choice.\n\nRight-Click to copy identifier to clipboard.	design=設計#glossary	請用你選擇的 .json 編輯器開啟以下檔案：\n\t{0}\n此檔案包含此設計。\n\n按滑鼠右鍵可將識別碼複製到剪貼簿。	
 09c1016cf6	Penumbra/UI/CollectionTab/CollectionPanel.cs	279	preserve	-	{0}{1}{2}			
 d6709b3ee7	Penumbra/UI/CollectionTab/CollectionPanel.cs	289	translate	P1	Use no mods.		不使用任何模組。	
 dc2b1ddbd0	Penumbra/UI/CollectionTab/CollectionPanel.cs	296	translate	P1	Remove this assignment.		移除此指派。	
@@ -5180,21 +5180,21 @@ bda435a70c	Penumbra/UI/CollectionTab/CollectionPanel.cs	384	translate	P1	Overrul
 2cae648500	Penumbra/UI/CollectionTab/CollectionPanel.cs	386	translate	P1	Individual 		個別	
 e3e946ae77	Penumbra/UI/CollectionTab/CollectionPanel.cs	386	preserve	-	Assignments.			
 915182e8ad	Penumbra/UI/CollectionTab/CollectionPanel.cs	389	translate	P1	Overruled by 		會被以下覆寫：	
-b69ce5fde4	Penumbra/UI/CollectionTab/CollectionPanel.cs	389	translate	P1	Male Racial Player	Male=男性#Addon:15608:0;Player=玩家#Addon:973:0	男性種族玩家	
+b69ce5fde4	Penumbra/UI/CollectionTab/CollectionPanel.cs	389	translate	P1	Male Racial Player	Male=男性#Addon:15608:0;Player=玩家#Addon:973:0	按種族區分的男性玩家	
 8d06f61012	Penumbra/UI/CollectionTab/CollectionPanel.cs	389	preserve	-	, 			
 aa963e88c6	Penumbra/UI/CollectionTab/CollectionPanel.cs	390	translate	P1	Your Character	!Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	Your Character	
 1c70ac49f8	Penumbra/UI/CollectionTab/CollectionPanel.cs	390	translate	P1	, or 		，或	
 2db357b75c	Penumbra/UI/CollectionTab/CollectionPanel.cs	391	translate	P1	Individual 		個別	
 a2a4db2faa	Penumbra/UI/CollectionTab/CollectionPanel.cs	391	preserve	-	Assignments.			
 3a03c03f44	Penumbra/UI/CollectionTab/CollectionPanel.cs	394	translate	P1	Overruled by 		會被以下覆寫：	
-aa88b19fd7	Penumbra/UI/CollectionTab/CollectionPanel.cs	394	translate	P1	Female Racial Player	Female=女性#Addon:15609:0;Player=玩家#Addon:973:0	女性種族玩家	
+aa88b19fd7	Penumbra/UI/CollectionTab/CollectionPanel.cs	394	translate	P1	Female Racial Player	Female=女性#Addon:15609:0;Player=玩家#Addon:973:0	按種族區分的女性玩家	
 353ccc48f3	Penumbra/UI/CollectionTab/CollectionPanel.cs	394	preserve	-	, 			
 5d1173322a	Penumbra/UI/CollectionTab/CollectionPanel.cs	395	translate	P1	Your Character	!Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	Your Character	
 9217452986	Penumbra/UI/CollectionTab/CollectionPanel.cs	395	translate	P1	, or 		，或	
 2ca6807df7	Penumbra/UI/CollectionTab/CollectionPanel.cs	396	translate	P1	Individual 		個別	
 31fcd42b26	Penumbra/UI/CollectionTab/CollectionPanel.cs	396	preserve	-	Assignments.			
 e935ab06c1	Penumbra/UI/CollectionTab/CollectionPanel.cs	399	translate	P1	Overruled by 		會被以下覆寫：	
-cf3ca0b5ce	Penumbra/UI/CollectionTab/CollectionPanel.cs	399	translate	P1	Male Racial NPC	Male=男性#Addon:15608:0;NPC=NPC#glossary	男性種族 NPC	
+cf3ca0b5ce	Penumbra/UI/CollectionTab/CollectionPanel.cs	399	translate	P1	Male Racial NPC	Male=男性#Addon:15608:0;NPC=NPC#glossary	按種族區分的男性 NPC	
 a98e6b3703	Penumbra/UI/CollectionTab/CollectionPanel.cs	399	preserve	-	, 			
 e10a9dfd20	Penumbra/UI/CollectionTab/CollectionPanel.cs	400	translate	P1	Children		兒童	
 5569ae1cf9	Penumbra/UI/CollectionTab/CollectionPanel.cs	400	preserve	-	, 			
@@ -5203,7 +5203,7 @@ acfb75e489	Penumbra/UI/CollectionTab/CollectionPanel.cs	400	translate	P1	Elderly
 ba92719baa	Penumbra/UI/CollectionTab/CollectionPanel.cs	401	translate	P1	Individual 		個別	
 1c48d67358	Penumbra/UI/CollectionTab/CollectionPanel.cs	401	preserve	-	Assignments.			
 41ec0592d7	Penumbra/UI/CollectionTab/CollectionPanel.cs	404	translate	P1	Overruled by 		會被以下覆寫：	
-ff0cc9f1f1	Penumbra/UI/CollectionTab/CollectionPanel.cs	404	translate	P1	Female Racial NPC	Female=女性#Addon:15609:0;NPC=NPC#glossary	女性種族 NPC	
+ff0cc9f1f1	Penumbra/UI/CollectionTab/CollectionPanel.cs	404	translate	P1	Female Racial NPC	Female=女性#Addon:15609:0;NPC=NPC#glossary	按種族區分的女性 NPC	
 272b01fb32	Penumbra/UI/CollectionTab/CollectionPanel.cs	404	preserve	-	, 			
 136e904530	Penumbra/UI/CollectionTab/CollectionPanel.cs	405	translate	P1	Children		兒童	
 931de00ef3	Penumbra/UI/CollectionTab/CollectionPanel.cs	405	preserve	-	, 			
@@ -5223,7 +5223,7 @@ d369eeef2f	Penumbra/UI/CollectionTab/CollectionPanel.cs	457	translate	P1	New Bel
 2d13153de2	Penumbra/UI/CollectionTab/CollectionPanel.cs	461	translate	P1	New NPC	NPC=NPC#glossary	新增 NPC	
 04874788ed	Penumbra/UI/CollectionTab/CollectionPanel.cs	465	translate	P1	New Owned NPC	NPC=NPC#glossary	新增有擁有者的 NPC	
 146bc2d62b	Penumbra/UI/CollectionTab/CollectionPanel.cs	510	translate	P1	Collection is not used.	!Collection=重要物品#Addon:12790:0	未使用此合集。	
-96f8606435	Penumbra/UI/CollectionTab/CollectionPanel.cs	544	translate	P1	In Use By		使用者	
+96f8606435	Penumbra/UI/CollectionTab/CollectionPanel.cs	544	translate	P1	In Use By		此合集的用途	
 e3bae90e42	Penumbra/UI/CollectionTab/CollectionPanel.cs	573	translate	P1	Inherited by		被以下繼承	
 f6235a005b	Penumbra/UI/CollectionTab/CollectionPanel.cs	601	internal-id	-				
 558df90a8e	Penumbra/UI/CollectionTab/CollectionPanel.cs	606	translate	P1	Mod Name	mod=模組#glossary	模組名稱	
@@ -5257,7 +5257,7 @@ b94856d827	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	74	internal-id	-
 eab9e0eef5	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	100	translate	P1	Please enter a valid retainer name.	Retainer Name=僱員姓名#Lobby:2040:3	請輸入有效的僱員姓名。	
 3a23aa6e3e	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	101	translate	P1	The entered name is not a valid name for a player character.		輸入的名稱不是有效的玩家角色名稱。	
 64f8e7c0ac	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	102	translate	P1	The entered name is not a valid name for a retainer.		輸入的名稱不是有效的僱員名稱。	
-91390251eb	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	103	translate	P1	The Individual you specified has already been assigned a collection.	collection=合集#glossary	你指定的個別對象已經指派了合集。	
+91390251eb	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	103	translate	P1	The Individual you specified has already been assigned a collection.	collection=合集#glossary	你指定的個別對象已被指派合集。	
 47ef0bb5ec	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	104	translate	P1	Please select a valid NPC from the drop down menu first.	NPC=NPC#glossary	請先從下拉式選單中選擇有效的 NPC。	
 e04a7bd120	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	130	internal-id	-	##mountCombo			
 f39d70bb39	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	131	internal-id	-	##companionCombo			
@@ -5275,10 +5275,10 @@ a878809f1b	Penumbra/UI/CollectionTab/InheritanceUi.cs	39	internal-id	-	Inheritan
 ff4db4f455	Penumbra/UI/CollectionTab/InheritanceUi.cs	64	preserve	-	InheritanceHelp			
 a71258bee9	Penumbra/UI/CollectionTab/InheritanceUi.cs	67	translate	P1	Every mod in a collection can have three basic states: 'Enabled', 'Disabled' and 'Unconfigured'.	mod=模組#glossary;collection=合集#glossary	合集中的每個模組都有三種基本狀態：「已啟用」、「已停用」及「未設定」。	
 45597c9a71	Penumbra/UI/CollectionTab/InheritanceUi.cs	68	translate	P1	If the mod is 'Enabled' or 'Disabled', it does not matter if the collection inherits from other collections.	mod=模組#glossary;collection=合集#glossary	若模組為「已啟用」或「已停用」，合集是否繼承其他合集並不影響。	
-568f7a2077	Penumbra/UI/CollectionTab/InheritanceUi.cs	70	translate	P1	If the mod is unconfigured, those inherited-from collections are checked in the order displayed here, including sub-inheritances.	mod=模組#glossary	若模組未設定，則會依此處顯示的順序檢查被繼承的合集，包含子繼承。	
+568f7a2077	Penumbra/UI/CollectionTab/InheritanceUi.cs	70	translate	P1	If the mod is unconfigured, those inherited-from collections are checked in the order displayed here, including sub-inheritances.	mod=模組#glossary	若模組未設定，系統會依此處顯示的順序檢查繼承來源合集，也會檢查間接繼承的合集。	
 dde93eca93	Penumbra/UI/CollectionTab/InheritanceUi.cs	72	translate	P1	If a collection is found in which the mod is either 'Enabled' or 'Disabled', the settings from this collection will be used.	collection=合集#glossary;mod=模組#glossary	若找到模組為「已啟用」或「已停用」的合集，就會使用該合集中的設定。	
 f9311c45d1	Penumbra/UI/CollectionTab/InheritanceUi.cs	73	translate	P1	If no such collection is found, the mod will be treated as disabled.	collection=合集#glossary;mod=模組#glossary	若找不到這樣的合集，模組會被視為停用。	
-67db931197	Penumbra/UI/CollectionTab/InheritanceUi.cs	75	translate	P1	Highlighted collections in the left box are never reached because they are already checked in a sub-inheritance before.		左側框中標示的合集永遠不會被檢查到，因為它們已在先前的子繼承中檢查過。	
+67db931197	Penumbra/UI/CollectionTab/InheritanceUi.cs	75	translate	P1	Highlighted collections in the left box are never reached because they are already checked in a sub-inheritance before.		左側框中標示的合集不會再被檢查，因為先前已透過間接繼承檢查過。	
 31d2a8053f	Penumbra/UI/CollectionTab/InheritanceUi.cs	77	translate	P1	Example		範例	
 ab8f969691	Penumbra/UI/CollectionTab/InheritanceUi.cs	78	translate	P1	Collection A has the Bibo+ body and a Hempen Camise mod enabled.	!Collection=重要物品#Addon:12790:0;hempen camise=緊身小背心#Item:2997:0;mod=模組#glossary	合集 A 啟用了 Bibo+ 身體與一個緊身小背心模組。	
 e84e93a07b	Penumbra/UI/CollectionTab/InheritanceUi.cs	80	translate	P1	Collection B inherits from A, leaves Bibo+ unconfigured, but has the Hempen Camise enabled with different settings than A.	!Collection=重要物品#Addon:12790:0;hempen camise=緊身小背心#Item:2997:0	合集 B 繼承 A，未設定 Bibo+，但以不同於 A 的設定啟用了緊身小背心。	
@@ -5302,9 +5302,9 @@ d05c2e9c45	Penumbra/UI/CollectionTab/InheritanceUi.cs	293	translate	P1	Unknown		
 16f0146130	Penumbra/UI/CollectionTab/InheritanceUi.cs	311	translate	P1	Control + Right-Click to switch the {0} to this one.	!Control=加工精度#Addon:275:0	Control + 右鍵點擊可將{0}切換為此合集。	
 83a1aba312	Penumbra/UI/CollectionTab/InheritanceUi.cs	312	translate	P1	\nControl + Shift + Right-Click to remove this inheritance.	!Control=加工精度#Addon:275:0	\nControl + Shift + 右鍵點擊可移除此繼承。	
 d80af342fc	Penumbra/UI/ConfigWindow.cs	79	translate	P0	There were {0} errors while trying to load IMC files from the game data.\n		從遊戲資料載入 IMC 檔案時發生 {0} 個錯誤。\n	problem window shown instead of the interface
-21b3aebb82	Penumbra/UI/ConfigWindow.cs	80	translate	P0	This usually means that your game installation was corrupted by updating the game while having TexTools mods still active.\n		這通常表示你在 TexTools 模組仍啟用時更新了遊戲，導致遊戲安裝檔損毀。\n	problem window shown instead of the interface
+21b3aebb82	Penumbra/UI/ConfigWindow.cs	80	translate	P0	This usually means that your game installation was corrupted by updating the game while having TexTools mods still active.\n		這通常表示你在 TexTools 模組仍啟用時更新了遊戲，導致已安裝的遊戲檔案損毀。\n	problem window shown instead of the interface
 94781ee948	Penumbra/UI/ConfigWindow.cs	81	translate	P0	It is recommended to not use TexTools and Penumbra (or other Lumina-based tools) at the same time.\n\n		建議不要同時使用 TexTools 與 Penumbra（或其他以 Lumina 為基礎的工具）。\n\n	problem window shown instead of the interface
-d50bb8bceb	Penumbra/UI/ConfigWindow.cs	82	translate	P0	Please use the Launcher's Repair Game Files function to repair your client installation.	!Repair=裝備修理#Addon:107:0;!Repair=修理#Addon:902:0;!Repair=同意修理#Addon:14939:0	請使用啟動器的「修復遊戲檔案」功能修復你的用戶端安裝。	problem window shown instead of the interface
+d50bb8bceb	Penumbra/UI/ConfigWindow.cs	82	translate	P0	Please use the Launcher's Repair Game Files function to repair your client installation.	!Repair=裝備修理#Addon:107:0;!Repair=修理#Addon:902:0;!Repair=同意修理#Addon:14939:0	請使用啟動器的「修復遊戲檔案」功能修復已安裝的遊戲用戶端。	problem window shown instead of the interface
 cd383a8507	Penumbra/UI/ConfigWindow.cs	88	translate	P0	"You are loading a release version of Penumbra from the repository ""{0}"" instead of the official repository.\n"		你正在從儲存庫「{0}」而非官方儲存庫載入 Penumbra 的正式版本。\n	problem window shown instead of the interface
 47b35c5e72	Penumbra/UI/ConfigWindow.cs	89	translate	P0	Please use the official repository at {0} or the suite repository at {1}.\n\n		請使用位於 {0} 的官方儲存庫或位於 {1} 的套件儲存庫。\n\n	problem window shown instead of the interface
 f4097e713f	Penumbra/UI/ConfigWindow.cs	90	translate	P0	If you are developing for Penumbra and see this, you should compile your version in debug mode to avoid it.		若你正在開發 Penumbra 並看到此訊息，請以偵錯模式編譯你的版本以避免此情況。	problem window shown instead of the interface
@@ -5390,7 +5390,7 @@ b8231731c1	Penumbra/UI/ModsTab/Groups/CombiningModGroupEditDrawer.cs	65	preserve
 b6c9ed0536	Penumbra/UI/ModsTab/Groups/CombiningModGroupEditDrawer.cs	77	internal-id	-				
 23cb1ed89b	Penumbra/UI/ModsTab/Groups/CombiningModGroupEditDrawer.cs	90	preserve	-				
 ad27c92a9d	Penumbra/UI/ModsTab/Groups/CombiningModGroupEditDrawer.cs	97	internal-id	-				
-3d8e3ee4d9	Penumbra/UI/ModsTab/Groups/CombiningModGroupEditDrawer.cs	97	translate	P1	Optional Display Name...		選用的顯示名稱...	
+3d8e3ee4d9	Penumbra/UI/ModsTab/Groups/CombiningModGroupEditDrawer.cs	97	translate	P1	Optional Display Name...		顯示名稱（可留空）...	
 bb665d12bc	Penumbra/UI/ModsTab/Groups/ImcModGroupEditDrawer.cs	26	translate	P1	All Variants		所有變體	
 2b2881886f	Penumbra/UI/ModsTab/Groups/ImcModGroupEditDrawer.cs	26	translate	P1	Only Attributes	!Attributes=狀態參數#Addon:758:0;!Attributes=狀態#Addon:3225:0	僅屬性	
 cead1a63bd	Penumbra/UI/ModsTab/Groups/ImcModGroupEditDrawer.cs	31	translate	P1	All Variants		所有變體	
@@ -5485,7 +5485,7 @@ efd3db92fe	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	290	translate	P1	Disable
 44039f4838	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	318	translate	P1	Remove Temporary Settings		移除暫時設定	
 8b25c48e22	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	321	translate	P1	Disable Temporarily		暫時停用	
 7362100ece	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	325	translate	P1	Enable Temporarily		暫時啟用	
-f6550f7a18	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	333	translate	P1	Turn Temporary	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	轉為暫時	
+f6550f7a18	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	333	translate	P1	Turn Temporary	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	複製為暫時設定	
 d88b971d2c	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	340	translate	P1	Set As Default Import Folder	folder=資料夾#glossary	設為預設匯入資料夾	
 7bb2617515	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	353	translate	P1	Clear Default Import Folder	folder=資料夾#glossary	清除預設匯入資料夾	
 6dc818d2fd	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	364	translate	P1	Create a new, empty mod of a given name.	mod=模組#glossary	以指定名稱建立新的空白模組。	
@@ -5495,7 +5495,7 @@ aa3a0946ed	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	383	log	-	Import Mod Pac
 e05721ede6	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	384	log	-	Mod Packs{.ttmp,.ttmp2,.pmp,.pcp},TexTools Mod Packs{.ttmp,.ttmp2},Penumbra Mod Packs{.pmp,.pcp},Archives{.zip,.7z,.rar},Penumbra Character Packs{.pcp}	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0		
 46cd62c636	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	405	translate	P1	Rename Mod:	mod=模組#glossary	重新命名模組：	
 730ac98da4	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	406	internal-id	-				
-21011b6462	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	412	translate	P1	Enter a new name here to rename the changed mod.	mod=模組#glossary	在此輸入新名稱以重新命名變更的模組。	
+21011b6462	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	412	translate	P1	Enter a new name here to rename the changed mod.	mod=模組#glossary	在此輸入新名稱，即可重新命名此模組。	
 83fbbf2166	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	416	preserve	-	mod			noun inserted into an OtterGui (submodule) sentence
 fda4f486ad	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	416	preserve	-	mods			noun inserted into an OtterGui (submodule) sentence
 ae3a1dc7f3	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	420	translate	P1	Open extended help.		開啟進階說明。	
@@ -5521,9 +5521,9 @@ b26fee7dfd	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	467	translate	P1	enabled
 a0ae4df3f5	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	471	translate	P1	collapsed mod folder	folder=資料夾#glossary;mod=模組#glossary	收合的模組資料夾	
 b38e7f27bd	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	473	translate	P1	Middle-click a mod to disable it if it is enabled or enable it if it is disabled.	mod=模組#glossary	以滑鼠中鍵點擊模組，可在啟用時停用它，或在停用時啟用它。	
 fefad009f7	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	476	translate	P1	Holding {0} while middle-clicking lets it inherit, discarding settings.		按住 {0} 並以中鍵點擊可讓模組改為繼承，並捨棄設定。	
-a9d7f64371	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	478	translate	P1	Right-click a mod to enter its sort order, which is its name by default, possibly with a duplicate number.	mod=模組#glossary	右鍵點擊模組可輸入其排序順序，預設為其名稱，可能附帶重複編號。	
-ad4736f671	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	480	translate	P1	A sort order differing from the mods name will not be displayed, it will just be used for ordering.		與模組名稱不同的排序順序不會被顯示，只會用於排序。	
-4ef1d9f499	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	482	translate	P1	If the sort order string contains Forward-Slashes ('/'), the preceding substring will be turned into folders automatically.		若排序順序字串包含正斜線（'/'），前面的子字串會自動轉為資料夾。	
+a9d7f64371	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	478	translate	P1	Right-click a mod to enter its sort order, which is its name by default, possibly with a duplicate number.	mod=模組#glossary	按滑鼠右鍵點選模組可輸入排序用的名稱。預設會使用模組名稱，遇到重名時可能附加編號。	
+ad4736f671	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	480	translate	P1	A sort order differing from the mods name will not be displayed, it will just be used for ordering.		若排序用的名稱與模組名稱不同，該名稱只會用於排序，畫面上不會顯示。	
+4ef1d9f499	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	482	translate	P1	If the sort order string contains Forward-Slashes ('/'), the preceding substring will be turned into folders automatically.		若排序用的名稱含有斜線（'/'），斜線前的文字會自動轉成資料夾。	
 56dcc52131	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	485	translate	P1	You can drag and drop mods and subfolders into existing folders. Dropping them onto mods is the same as dropping them onto the parent of the mod.	mod=模組#glossary	你可以將模組與子資料夾拖放到現有資料夾中。將它們放到模組上，等同於放到該模組的上層資料夾。	
 6856972d06	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	488	translate	P1	You can select multiple mods and folders by holding Control while clicking them, and then drag all of them at once.	!Control=加工精度#Addon:275:0	按住 Control 並點擊可選取多個模組與資料夾，然後一次全部拖曳。	
 7d876f3bac	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	490	translate	P1	Selected mods inside an also selected folder will be ignored when dragging and move inside their folder instead of directly into the target.	folder=資料夾#glossary	位於同樣被選取之資料夾內的已選取模組，在拖曳時會被忽略，並會隨其資料夾移動，而非直接移入目標。	
@@ -5544,11 +5544,11 @@ e009d6d264	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	587	translate	P1	Use Non
 cbd19f6038	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	588	translate	P1	Regularly, a mod has to match all supplied criteria separately.\n	mod=模組#glossary	一般而言，模組必須分別符合所有提供的條件。\n	
 3e74436130	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	589	translate	P1	Put a - in front of a search token to search only for mods not matching the criterion.\n		在搜尋詞前加上 - 可只搜尋不符合該條件的模組。\n	
 9d27606066	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	590	translate	P1	Put a ? in front of a search token to search for mods matching at least one of the '?'-criteria.\n		在搜尋詞前加上 ? 可搜尋至少符合其中一個「?」條件的模組。\n	
-a04bada122	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	591	translate	P1	"Wrap spaces in ""[string with space]"" to match this exact combination of words.\n\n"		"以 ""[含空格的字串]"" 包住空格，可比對此確切的字詞組合。\n\n"	
+a04bada122	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	591	translate	P1	"Wrap spaces in ""[string with space]"" to match this exact combination of words.\n\n"		"將含有空格的字串放在雙引號內，例如 ""[含空格的字串]""，即可比對這組完整字詞。\n\n"	
 aab386ba4b	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	592	translate	P1	"Example: 't:Tag1 t:""Tag 2"" -t:Tag3 -a:None s:Body -c:Hempen ?c:Camise ?n:Top' will match any mod that\n"	!Body=信件內容#Addon:445:0;!Body=身體#Addon:741:0;!Body=身體裝備#Addon:4952:0;!Body=・身體#Addon:11984:0;mod=模組#glossary	"範例：'t:Tag1 t:""Tag 2"" -t:Tag3 -a:None s:Body -c:Hempen ?c:Camise ?n:Top' 會比對符合以下條件的模組\n"	
 47a2a04f63	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	593	translate	P1	    - contains the tags 'tag1' and 'tag 2'\n		    - 包含標籤 'tag1' 與 'tag 2'\n	
 b725c8af83	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	594	translate	P1	    - does not contain the tag 'tag3'\n		    - 不包含標籤 'tag3'\n	
-21c9eaac0c	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	595	translate	P1	    - has any author set (negating None means Any)\n		    - 設有任何作者（否定 None 即表示任何）\n	
+21c9eaac0c	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	595	translate	P1	    - has any author set (negating None means Any)\n		    - 已設定作者（排除 None 就會比對任何已設定的作者）\n	
 f7814aee2d	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	596	translate	P1	    - changes an item of the 'Body' category\n	!Body=信件內容#Addon:445:0;!Body=身體#Addon:741:0;!Body=身體裝備#Addon:4952:0;!Body=・身體#Addon:11984:0	    - 變更了 'Body' 類別的物品\n	
 f16769d0c9	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	597	translate	P1	    - and either contains a changed item with 'camise' in it's name, or has 'top' in the mod's name.	mod=模組#glossary	    - 並且包含名稱中有 'camise' 的變更項目，或模組名稱中有 'top'。	
 ca4a6865bb	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	794	internal-id	-				
@@ -5568,7 +5568,7 @@ f3deb62cc0	Penumbra/UI/ModsTab/ModFilter.cs	37	translate	P1	Newly Imported		新�
 cbb415247b	Penumbra/UI/ModsTab/ModFilter.cs	51	translate	P1	Has Unsolved Conflicts		有未解決的衝突	
 7ea7399817	Penumbra/UI/ModsTab/ModFilter.cs	54	translate	P1	Not Configured		未設定	
 dd42209e3e	Penumbra/UI/ModsTab/ModFilter.cs	55	translate	P1	Inherited Configuration		繼承的設定	
-d0269e809a	Penumbra/UI/ModsTab/ModFilter.cs	56	translate	P1	Own Configuration	Own=自己#Addon:7615:0;Own=子鳥#Addon:9402:0	自己的設定	
+d0269e809a	Penumbra/UI/ModsTab/ModFilter.cs	56	translate	P1	Own Configuration	!Own=自己#Addon:7615:0;!Own=子鳥#Addon:9402:0	此合集直接設定	
 084a2613be	Penumbra/UI/ModsTab/ModPanel.cs	48	internal-id	-	Tabs			
 c92d23d838	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	194	preserve	-	{0}{1}			
 bab63f3177	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	209	preserve	-	Changed Items	Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0		u8 ITab.Label; OtterGui TabBar takes only bytes
@@ -5645,12 +5645,12 @@ c24c36e98a	Penumbra/UI/ModsTab/ModPanelEditTab.cs	127	translate	P1	"Overwrite cu
 9cda82a716	Penumbra/UI/ModsTab/ModPanelEditTab.cs	128	translate	P1	"Create exported archive of current mod at ""{0}""."	mod=模組#glossary	在「{0}」建立目前模組的匯出壓縮檔。	
 e96253d572	Penumbra/UI/ModsTab/ModPanelEditTab.cs	129	translate	P1	Export Mod	mod=模組#glossary	匯出模組	
 48236f65d3	Penumbra/UI/ModsTab/ModPanelEditTab.cs	133	internal-id	-	context			
-b4df0c22e3	Penumbra/UI/ModsTab/ModPanelEditTab.cs	137	translate	P1	"Delete existing mod export ""{0}"" (hold {1} while clicking)."	mod=模組#glossary	刪除現有的模組匯出「{0}」（點擊時按住 {1}）。	
+b4df0c22e3	Penumbra/UI/ModsTab/ModPanelEditTab.cs	137	translate	P1	"Delete existing mod export ""{0}"" (hold {1} while clicking)."	mod=模組#glossary	刪除現有的模組匯出檔「{0}」（點擊時按住 {1}）。	
 287926cea9	Penumbra/UI/ModsTab/ModPanelEditTab.cs	138	translate	P1	"Exported mod ""{0}"" does not exist."	mod=模組#glossary	匯出的模組「{0}」不存在。	
-3c43c70999	Penumbra/UI/ModsTab/ModPanelEditTab.cs	139	translate	P1	Delete Export		刪除匯出	
+3c43c70999	Penumbra/UI/ModsTab/ModPanelEditTab.cs	139	translate	P1	Delete Export		刪除匯出檔	
 da8e3a49d7	Penumbra/UI/ModsTab/ModPanelEditTab.cs	143	translate	P1	"Restore mod from exported file ""{0}"" (hold {1} while clicking)."	!Restore=恢復預設#Addon:4117:0;!Restore=開始復原#Addon:4768:0;mod=模組#glossary	從匯出的檔案「{0}」還原模組（點擊時按住 {1}）。	
 cecf564860	Penumbra/UI/ModsTab/ModPanelEditTab.cs	144	translate	P1	"Exported mod ""{0}"" does not exist."	mod=模組#glossary	匯出的模組「{0}」不存在。	
-4e2acf45bf	Penumbra/UI/ModsTab/ModPanelEditTab.cs	146	translate	P1	Restore From Export	!Restore=恢復預設#Addon:4117:0;!Restore=開始復原#Addon:4768:0	從匯出還原	
+4e2acf45bf	Penumbra/UI/ModsTab/ModPanelEditTab.cs	146	translate	P1	Restore From Export	!Restore=恢復預設#Addon:4117:0;!Restore=開始復原#Addon:4768:0	從匯出檔還原	
 c106f391f1	Penumbra/UI/ModsTab/ModPanelEditTab.cs	156	translate	P1	"Export exists in ""{0}""."		匯出檔案位於「{0}」。	
 a8dc4a9562	Penumbra/UI/ModsTab/ModPanelEditTab.cs	159	internal-id	-	context			ImGui ID or width sample
 89b2624116	Penumbra/UI/ModsTab/ModPanelEditTab.cs	163	translate	P1	Open Backup Directory		開啟備份目錄	
@@ -5678,11 +5678,11 @@ c2088f24bf	Penumbra/UI/ModsTab/ModPanelEditTab.cs	265	internal-id	-
 6210a97db2	Penumbra/UI/ModsTab/ModPanelEditTab.cs	275	translate	P1	Move mod from {0} to {1}.	mod=模組#glossary	將模組從 {0} 移至 {1}。	
 084c0693bf	Penumbra/UI/ModsTab/ModPanelEditTab.cs	276	translate	P1	Move mod from {0} to {1}.	mod=模組#glossary	將模組從 {0} 移至 {1}。	
 9faefbc103	Penumbra/UI/ModsTab/ModPanelEditTab.cs	277	translate	P1	{0} already exists and is not empty.		{0} 已存在且不是空的。	
-9456216b3b	Penumbra/UI/ModsTab/ModPanelEditTab.cs	278	translate	P1	{0} exists as a file.		{0} 已作為檔案存在。	
+9456216b3b	Penumbra/UI/ModsTab/ModPanelEditTab.cs	278	translate	P1	{0} exists as a file.		{0} 已存在，且為檔案。	
 32af041414	Penumbra/UI/ModsTab/ModPanelEditTab.cs	280	translate	P1	{0} contains invalid symbols for FFXIV.		{0} 包含 FFXIV 不允許的符號。	
 7040198802	Penumbra/UI/ModsTab/ModPanelEditTab.cs	281	translate	P1	Unknown error.		不明錯誤。	
 e173824466	Penumbra/UI/ModsTab/ModPanelEditTab.cs	284	translate	P1	Rename Mod Directory	mod=模組#glossary	重新命名模組目錄	
-0b12016cf1	Penumbra/UI/ModsTab/ModPanelEditTab.cs	292	translate	P1	The mod directory name is used to correspond stored settings and sort orders, otherwise it has no influence on anything that is displayed.\n	mod=模組#glossary	模組目錄名稱用於對應已儲存的設定與排序順序，除此之外不會影響任何顯示內容。\n	
+0b12016cf1	Penumbra/UI/ModsTab/ModPanelEditTab.cs	292	translate	P1	The mod directory name is used to correspond stored settings and sort orders, otherwise it has no influence on anything that is displayed.\n	mod=模組#glossary	模組目錄名稱用於對應已儲存的設定與排序用的名稱，除此之外不會影響任何顯示內容。\n	
 b0cd56c3b4	Penumbra/UI/ModsTab/ModPanelEditTab.cs	293	translate	P1	This can currently not be used on pre-existing folders and does not support merges or overwriting.		目前無法用於既有的資料夾，也不支援合併或覆寫。	
 4526ed4846	Penumbra/UI/ModsTab/ModPanelHeader.cs	41	internal-id	-	HeaderChild			
 032800d93d	Penumbra/UI/ModsTab/ModPanelHeader.cs	72	preserve	-	 {0} 			
@@ -5700,15 +5700,15 @@ fb9201f17f	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	80	translate	P1	 and locke
 a42a6d4490	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	85	translate	P1	Changing settings in temporary settings will not save them across sessions.\n		在暫時設定中變更的設定不會跨工作階段保存。\n	
 3fd8e6ea58	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	86	translate	P1	You can click this button to remove the temporary settings and return to your normal settings.		你可以點擊此按鈕移除暫時設定，並回到你的一般設定。	
 620971a4ae	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	97	translate	P1	These settings are inherited from {0}.		這些設定繼承自 {0}。	
-fab107521d	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	110	translate	P1	You can click this button to copy the current settings to the current selection.\n		你可以點擊此按鈕，將目前的設定複製到目前的選擇。\n	
-667c3065bf	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	111	translate	P1	You can also just change any setting, which will copy the settings with the single setting changed to the current selection.		你也可以直接變更任何設定，這會將變更了該項設定的設定複製到目前的選擇。	
+fab107521d	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	110	translate	P1	You can click this button to copy the current settings to the current selection.\n		按一下此按鈕，即可將目前繼承的設定複製到所選合集。\n	
+667c3065bf	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	111	translate	P1	You can also just change any setting, which will copy the settings with the single setting changed to the current selection.		你也可以直接變更任一項設定，系統會帶著這項變更，將整組設定複製到所選合集。	
 2d195dc2f8	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	119	translate	P1	Enabled		已啟用	
 13aecce20a	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	147	internal-id	-				
 64def619e5	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	151	translate	P1	This priority is special-cased to hide this mod in conflict tabs ({0}, {1}).	mod=模組#glossary	此優先順序為特殊值，用於在衝突分頁中隱藏此模組（{0}、{1}）。	
 54c6c04afd	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	176	translate	P1	Priority		優先順序	
 ff6b6a0c6a	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	176	translate	P1	Mods with a higher number here take precedence before Mods with a lower number.\n		此處數字較高的模組優先於數字較低的模組。\n	
 8025f9b695	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	177	translate	P1	That means, if Mod A should overwrite changes from Mod B, Mod A should have a higher priority number than Mod B.	mod=模組#glossary	也就是說，若模組 A 應覆寫模組 B 的變更，模組 A 的優先順序數字應高於模組 B。	
-9356e123e3	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	188	translate	P1	Turn Permanent_	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	轉為永久_	
+9356e123e3	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	188	translate	P1	Turn Permanent_	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	將暫時設定設為永久_	
 108cd58773	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	190	translate	P1	Inherit Settings		繼承設定	
 4aa8f31385	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	198	translate	P1	Inherit Settings		繼承設定	
 94058a05a3	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	199	translate	P1	Remove current settings from this collection so that it can inherit them.\n	collection=合集#glossary	從此合集中移除目前的設定，使其可以繼承設定。\n	
@@ -5717,11 +5717,11 @@ ff6b6a0c6a	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	176	translate	P1	Mods with
 bcfbaae74d	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	202	translate	P1	Remove current settings from this collection so that it can inherit them.\nHold {0} to inherit.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;collection=合集#glossary	從此合集中移除目前的設定，使其可以繼承設定。\n按住 {0} 以繼承。	
 155d026c91	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	204	translate	P1	Inherit Settings		繼承設定	
 5d967306ad	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	205	translate	P1	Remove current settings from this collection so that it can inherit them.\nThe settings are currently locked and can not be changed.	collection=合集#glossary	從此合集中移除目前的設定，使其可以繼承設定。\n設定目前已鎖定，無法變更。	
-203f3cb96e	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	229	translate	P1	Turn Permanent	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	轉為永久	
+203f3cb96e	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	229	translate	P1	Turn Permanent	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	將暫時設定設為永久	
 0378819aad	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	230	translate	P1	Overwrite the actual settings for this mod in this collection with the current temporary settings.	!Overwrite=覆蓋存檔#Addon:7138:0;mod=模組#glossary;collection=合集#glossary	以目前的暫時設定覆寫此合集中此模組的實際設定。	
-9b6002de59	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	232	translate	P1	Turn Permanent	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	轉為永久	
+9b6002de59	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	232	translate	P1	Turn Permanent	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	將暫時設定設為永久	
 eae9a9603b	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	233	translate	P1	Overwrite the actual settings for this mod in this collection with the current temporary settings.\nHold {0} to overwrite.	!Overwrite=覆蓋存檔#Addon:7138:0;Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;mod=模組#glossary;collection=合集#glossary	以目前的暫時設定覆寫此合集中此模組的實際設定。\n按住 {0} 以覆寫。	
-289873d2d2	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	256	translate	P1	Turn Temporary	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	轉為暫時	
+289873d2d2	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	256	translate	P1	Turn Temporary	!Turn=回合#Addon:3603:0;!Turn=行動次數#Addon:7153:0	複製為暫時設定	
 8fbe80b6d9	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	256	translate	P1	Copy the current settings over to temporary settings to experiment with them.		將目前的設定複製為暫時設定，以便進行試驗。	
 5b247de488	Penumbra/UI/ModsTab/ModPanelTabBar.cs	114	translate	P1	Advanced Editing		進階編輯	
 fa1b449578	Penumbra/UI/ModsTab/ModPanelTabBar.cs	122	translate	P1	Clicking this will open a new window in which you can\nedit the following things per option for this mod:\n\n	mod=模組#glossary	點擊此處會開啟新視窗，你可以在其中\n依選項編輯此模組的以下內容：\n\n	
@@ -5753,7 +5753,7 @@ c47349eece	Penumbra/UI/ModsTab/MultiModPanel.cs	117	preserve	-	\n\t
 4c8ccd95de	Penumbra/UI/ModsTab/MultiModPanel.cs	124	translate	P1	Remove from {0} Mods		從 {0} 個模組移除	
 03a99df6cd	Penumbra/UI/ModsTab/MultiModPanel.cs	125	translate	P1	Remove		移除	
 4308b1257e	Penumbra/UI/ModsTab/MultiModPanel.cs	128	translate	P1	No tag specified.		未指定標籤。	
-f74e176fff	Penumbra/UI/ModsTab/MultiModPanel.cs	129	translate	P1	"No selected mod contains the tag ""{0}"" locally."	mod=模組#glossary	沒有任何選取的模組在本機包含標籤「{0}」。	
+f74e176fff	Penumbra/UI/ModsTab/MultiModPanel.cs	129	translate	P1	"No selected mod contains the tag ""{0}"" locally."	mod=模組#glossary	所選模組的本機標籤中都沒有「{0}」。	
 232e027502	Penumbra/UI/ModsTab/MultiModPanel.cs	130	translate	P1	"Remove the local tag ""{0}"" from {1} mods:\n\n\t{2}"		從 {1} 個模組移除本機標籤「{0}」：\n\n\t{2}	
 a6e09d830b	Penumbra/UI/ModsTab/MultiModPanel.cs	130	preserve	-	\n\t			
 adbf82d103	Penumbra/UI/ModsTab/RenameField.cs	17	translate	P1	None		無	
@@ -5835,7 +5835,7 @@ c07c1f39e8	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	147	preserve	-	{0
 f38119271c	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	290	translate	P1	Loaded		已載入	resource logger
 a4f97f1b46	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	291	translate	P1	Loading		載入中	resource logger
 093ffe4777	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	292	translate	P1	Failed		失敗	resource logger
-70bde7ddfe	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	293	translate	P1	Dependency Failed		相依項目失敗	resource logger
+70bde7ddfe	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	293	translate	P1	Dependency Failed		相依項目載入失敗	resource logger
 64dc170799	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	294	translate	P1	Unknown		不明	resource logger
 b590e78f5f	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	295	translate	P1	None		無	resource logger
 ccf4e34674	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	336	translate	P1	Successfully loaded ({0}).		已成功載入（{0}）。	resource logger
@@ -6351,7 +6351,7 @@ e3361c1738	Penumbra/UI/Tabs/ModsTab.cs	84	log	-	{0} Selected Mod\n
 88a0e847d9	Penumbra/UI/Tabs/ModsTab.cs	85	log	-	{0} Inheritances\n			
 fbd3d382f4	Penumbra/UI/Tabs/ModsTab.cs	85	preserve	-	, 			
 06932aee9e	Penumbra/UI/Tabs/ModsTab.cs	107	translate	P1	Redraw:        	redraw=重繪#glossary	重繪：	
-573185d389	Penumbra/UI/Tabs/ModsTab.cs	113	translate	P1	The supported modifiers for '/penumbra redraw' are:\n{0}	!redraw=重繪#glossary	'/penumbra redraw' 支援的修飾參數為：\n{0}	
+573185d389	Penumbra/UI/Tabs/ModsTab.cs	113	translate	P1	The supported modifiers for '/penumbra redraw' are:\n{0}	!redraw=重繪#glossary	'/penumbra redraw' 支援下列參數：\n{0}	
 69919b85fc	Penumbra/UI/Tabs/ModsTab.cs	115	internal-id	-	Redraw			
 f05586b158	Penumbra/UI/Tabs/ModsTab.cs	120	translate	P1	\nCan only be used when you are logged in and your character is available.		\n僅能在你已登入且角色可用時使用。	
 6f97a380b1	Penumbra/UI/Tabs/ModsTab.cs	122	translate	P1	All		全部	
@@ -6361,7 +6361,7 @@ f05586b158	Penumbra/UI/Tabs/ModsTab.cs	120	translate	P1	\nCan only be used when 
 907f820f52	Penumbra/UI/Tabs/ModsTab.cs	130	translate	P1	Target		目標	
 b4c92e5e00	Penumbra/UI/Tabs/ModsTab.cs	130	preserve	-	target			redraw command argument
 33b723b1d3	Penumbra/UI/Tabs/ModsTab.cs	134	translate	P1	\nCan only be used when you have a focus target.	Focus Target=焦點目標#Addon:633:0	\n僅能在你有焦點目標時使用。	
-bbed36d93b	Penumbra/UI/Tabs/ModsTab.cs	136	translate	P1	Focus	!Focus=主要活動#Addon:102637:0	焦點	
+bbed36d93b	Penumbra/UI/Tabs/ModsTab.cs	136	translate	P1	Focus	!Focus=主要活動#Addon:102637:0	焦點目標	
 0d0dd135e3	Penumbra/UI/Tabs/ModsTab.cs	136	preserve	-	focus			redraw command argument
 1d8dd5f0c8	Penumbra/UI/Tabs/ModsTab.cs	140	translate	P1	\nCan currently only be used for indoor furniture.		\n目前僅能用於室內傢俱。	
 2e09a1ed22	Penumbra/UI/Tabs/ModsTab.cs	142	translate	P1	Furniture		傢俱	
@@ -6394,7 +6394,7 @@ cd9bca0c63	Penumbra/UI/Tabs/SettingsTab.cs	113	internal-id	-
 53d246a725	Penumbra/UI/Tabs/SettingsTab.cs	118	translate	P1	Prevent the main window from being resized or moved.		防止主視窗被調整大小或移動。	
 3e9722e6dd	Penumbra/UI/Tabs/SettingsTab.cs	189	parser	-	.			
 c6edae8a39	Penumbra/UI/Tabs/SettingsTab.cs	193	translate	P1	Path is too long. The maximum length is {0}.		路徑過長。最大長度為 {0}。	
-f36a270f49	Penumbra/UI/Tabs/SettingsTab.cs	196	translate	P1	Path is not allowed to be a drive root. Please add a directory.		路徑不可為磁碟根目錄。請加上一個目錄。	
+f36a270f49	Penumbra/UI/Tabs/SettingsTab.cs	196	translate	P1	Path is not allowed to be a drive root. Please add a directory.		路徑不可為磁碟根目錄。請指定磁碟下的資料夾。	
 3b03e49422	Penumbra/UI/Tabs/SettingsTab.cs	200	translate	P1	Path is not allowed to be on your Desktop.		路徑不可位於你的桌面。	
 ef69166dd2	Penumbra/UI/Tabs/SettingsTab.cs	205	translate	P1	Path is not allowed to be in ProgramFiles.		路徑不可位於 ProgramFiles 中。	
 d01cf62ab8	Penumbra/UI/Tabs/SettingsTab.cs	209	translate	P1	Path is not allowed to be inside your Dalamud directories.	Dalamud=Dalamud#glossary	路徑不可位於你的 Dalamud 目錄中。	
@@ -6425,8 +6425,8 @@ fed0acc576	Penumbra/UI/Tabs/SettingsTab.cs	388	translate	P1	Upper Limit for Sing
 44ec401652	Penumbra/UI/Tabs/SettingsTab.cs	389	translate	P1	All Single-Selection Groups with more options than specified here will be displayed as Combo-Boxes at the top.\n	!Combo=連擊#Addon:1041:0	選項數多於此處指定值的所有單選群組，會在頂端以下拉式選單顯示。\n	
 8769ad6033	Penumbra/UI/Tabs/SettingsTab.cs	390	translate	P1	All other Single-Selection Groups will be displayed as a set of Radio-Buttons.		其他所有單選群組會以一組單選按鈕顯示。	
 df4fab9dac	Penumbra/UI/Tabs/SettingsTab.cs	402	internal-id	-				
-98825aff1c	Penumbra/UI/Tabs/SettingsTab.cs	416	translate	P1	Collapsible Option Group Limit	option group=選項群組#glossary	可收合選項群組的下限	
-3835a7cbeb	Penumbra/UI/Tabs/SettingsTab.cs	417	translate	P1	Lower Limit for option groups displaying the Collapse/Expand button at the top.		選項群組在頂端顯示「收合／展開」按鈕的下限。	
+98825aff1c	Penumbra/UI/Tabs/SettingsTab.cs	416	translate	P1	Collapsible Option Group Limit	option group=選項群組#glossary	可收合選項群組的選項數門檻	
+3835a7cbeb	Penumbra/UI/Tabs/SettingsTab.cs	417	translate	P1	Lower Limit for option groups displaying the Collapse/Expand button at the top.		選項群組的選項數超過此值時，頂端會顯示「收合／展開」按鈕。	
 d34e6b883d	Penumbra/UI/Tabs/SettingsTab.cs	424	translate	P1	Open Config Window at Game Start		遊戲啟動時開啟設定視窗	
 626a05c4f0	Penumbra/UI/Tabs/SettingsTab.cs	424	translate	P1	Whether the Penumbra main window should be open or closed after launching the game.		啟動遊戲後，Penumbra 主視窗應為開啟或關閉。	
 40d44873dd	Penumbra/UI/Tabs/SettingsTab.cs	427	translate	P1	Hide Config Window when UI is Hidden	!Hidden=隱藏資源#Addon:627:0	隱藏介面時隱藏設定視窗	
@@ -6437,7 +6437,7 @@ eaf18f0524	Penumbra/UI/Tabs/SettingsTab.cs	435	translate	P1	Hide the Penumbra ma
 bebe97d970	Penumbra/UI/Tabs/SettingsTab.cs	442	translate	P1	Hide the Penumbra main window when you are currently in GPose mode.	GPose=集體動作#Addon:13138:0	當你正處於集體動作模式時，隱藏 Penumbra 主視窗。	
 6a8ec86aee	Penumbra/UI/Tabs/SettingsTab.cs	453	translate	P1	Automatically Select Character-Associated Collection	!Select Character=選擇角色#Addon:9871:0;!Collection=重要物品#Addon:12790:0	自動選擇與角色關聯的合集	
 9508a364bb	Penumbra/UI/Tabs/SettingsTab.cs	454	translate	P1	On every login, automatically select the collection associated with the current character as the current collection for editing.	collection=合集#glossary	每次登入時，自動將與目前角色關聯的合集選為正在編輯的目前合集。	
-712cb23675	Penumbra/UI/Tabs/SettingsTab.cs	456	translate	P1	Print Chat Command Success Messages to Chat	Chat=聊天#Addon:1212:0;Command=項目#Addon:1783:0;Command=指令#Addon:4965:0;Messages=訊息#Addon:2581:0	將聊天指令成功訊息輸出至聊天	
+712cb23675	Penumbra/UI/Tabs/SettingsTab.cs	456	translate	P1	Print Chat Command Success Messages to Chat	Chat=聊天#Addon:1212:0;Command=項目#Addon:1783:0;Command=指令#Addon:4965:0;Messages=訊息#Addon:2581:0	在訊息視窗顯示聊天指令成功訊息	
 ccc715196d	Penumbra/UI/Tabs/SettingsTab.cs	457	translate	P1	Chat Commands usually print messages on failure but also on success to confirm your action. You can disable this here.	Chat=聊天#Addon:1212:0;Commands=功能#Addon:1308:0;Commands=指令#Addon:10462:0	聊天指令通常會在失敗時輸出訊息，也會在成功時輸出以確認你的操作。你可以在此停用。	
 41b8c7a207	Penumbra/UI/Tabs/SettingsTab.cs	459	translate	P1	Hide Redraw Bar in Mod Panel	mod=模組#glossary;redraw=重繪#glossary	在模組面板中隱藏重繪列	
 80d4dbf685	Penumbra/UI/Tabs/SettingsTab.cs	459	translate	P1	Hides the lower redraw buttons in the mod panel in your Mods tab.	mod=模組#glossary;redraw=重繪#glossary	隱藏模組分頁之模組面板下方的重繪按鈕。	
@@ -6467,7 +6467,7 @@ f4eb3c9df7	Penumbra/UI/Tabs/SettingsTab.cs	514	translate	P1	Takes precedence bef
 561fe9a727	Penumbra/UI/Tabs/SettingsTab.cs	515	translate	P1	Use {0} in Inspect Windows	!Inspect=調查#Addon:10736:0	在查看視窗使用{0}	
 afb070787d	Penumbra/UI/Tabs/SettingsTab.cs	516	translate	P1	Use the appropriate individual collection for the character you are currently inspecting, based on their name.	collection=合集#glossary	依據名稱，對你目前正在查看的角色使用對應的個別合集。	
 0ca6088773	Penumbra/UI/Tabs/SettingsTab.cs	518	translate	P1	Use {0} based on Ownership		依據擁有者使用{0}	
-43aaf94621	Penumbra/UI/Tabs/SettingsTab.cs	519	translate	P1	Use the owner's name to determine the appropriate individual collection for mounts, companions, accessories and combat pets.	collection=合集#glossary	使用擁有者的名稱，為坐騎、寵物、時尚配件與召喚獸決定對應的個別合集。	
+43aaf94621	Penumbra/UI/Tabs/SettingsTab.cs	519	translate	P1	Use the owner's name to determine the appropriate individual collection for mounts, companions, accessories and combat pets.	collection=合集#glossary	依擁有者的名稱，判斷坐騎、搭檔、時尚配件與戰鬥用召喚獸適用的個別合集。	
 02df86bab2	Penumbra/UI/Tabs/SettingsTab.cs	528	internal-id	-				
 3921ef355d	Penumbra/UI/Tabs/SettingsTab.cs	544	translate	P1	Sort Mode		排序模式	
 8dbceea07e	Penumbra/UI/Tabs/SettingsTab.cs	544	translate	P1	Choose the sort mode for the mod selector in the mods tab.	mod=模組#glossary	選擇模組分頁中模組選擇器的排序模式。	
@@ -6481,7 +6481,7 @@ fd0af29907	Penumbra/UI/Tabs/SettingsTab.cs	588	translate	P1	Mod Deletion Modifie
 7be173c1ca	Penumbra/UI/Tabs/SettingsTab.cs	596	translate	P1	Incognito Modifier	incognito=匿名#glossary	匿名修飾鍵	
 250c5585d5	Penumbra/UI/Tabs/SettingsTab.cs	597	translate	P1	A modifier you need to hold while clicking the Incognito or Temporary Settings Mode button for it to take effect.	incognito=匿名#glossary	點擊「匿名」或「暫時設定模式」按鈕時需按住才會生效的修飾鍵。	
 6b3a509544	Penumbra/UI/Tabs/SettingsTab.cs	610	translate	P1	Use Temporary Settings Per Default		預設使用暫時設定	
-ca4d1ffc0b	Penumbra/UI/Tabs/SettingsTab.cs	611	translate	P1	When you make any changes to your collection, apply them as temporary changes first and require a click to 'turn permanent' if you want to keep them.	collection=合集#glossary	當你對合集做任何變更時，先將其套用為暫時變更，若想保留需點擊「轉為永久」。	
+ca4d1ffc0b	Penumbra/UI/Tabs/SettingsTab.cs	611	translate	P1	When you make any changes to your collection, apply them as temporary changes first and require a click to 'turn permanent' if you want to keep them.	collection=合集#glossary	變更合集時，先套用為暫時變更。若要保留，請按「將暫時設定設為永久」。	
 dc2411eea9	Penumbra/UI/Tabs/SettingsTab.cs	613	translate	P1	Replace Non-Standard Symbols On Import		匯入時取代非標準符號	
 8f8bb75434	Penumbra/UI/Tabs/SettingsTab.cs	614	translate	P1	Replace all non-ASCII symbols in mod and option names with underscores when importing mods.	mod=模組#glossary	匯入模組時，將模組與選項名稱中所有非 ASCII 符號取代為底線。	
 89d6be5880	Penumbra/UI/Tabs/SettingsTab.cs	616	translate	P1	Always Open Import at Default Directory		一律在預設目錄開啟匯入	
@@ -6538,9 +6538,9 @@ fbc6e5fbbe	Penumbra/UI/Tabs/SettingsTab.cs	828	translate	P1	Edit the raw matrix 
 6377a130f6	Penumbra/UI/Tabs/SettingsTab.cs	856	translate	P1	Advanced		進階	
 84c82abb55	Penumbra/UI/Tabs/SettingsTab.cs	864	translate	P1	Auto Deduplicate on Import		匯入時自動去除重複	glossary: deduplicate=去除重複
 48b7d32435	Penumbra/UI/Tabs/SettingsTab.cs	865	translate	P1	Automatically deduplicate mod files on import. This will make mod file sizes smaller, but deletes (binary identical) files.	mod=模組#glossary	匯入時自動去除重複的模組檔案。這會讓模組檔案變小，但會刪除（二進位完全相同的）檔案。	
-fda3538e28	Penumbra/UI/Tabs/SettingsTab.cs	867	translate	P1	Auto Reduplicate UI Files on PMP Import		匯入 PMP 時自動還原重複的介面檔案	
-4830210818	Penumbra/UI/Tabs/SettingsTab.cs	868	translate	P1	Automatically reduplicate and normalize UI-specific files on import from PMP files. This is STRONGLY recommended because deduplicated UI files crash the game.		從 PMP 檔案匯入時，自動還原並正規化介面專用檔案的重複。強烈建議啟用，因為去除重複的介面檔案會導致遊戲當機。	
-8691d54257	Penumbra/UI/Tabs/SettingsTab.cs	871	translate	P1	Keep Default Metadata Changes on Import		匯入時保留預設的中繼資料變更	
+fda3538e28	Penumbra/UI/Tabs/SettingsTab.cs	867	translate	P1	Auto Reduplicate UI Files on PMP Import		匯入 PMP 時自動為介面檔案重建副本	
+4830210818	Penumbra/UI/Tabs/SettingsTab.cs	868	translate	P1	Automatically reduplicate and normalize UI-specific files on import from PMP files. This is STRONGLY recommended because deduplicated UI files crash the game.		從 PMP 檔案匯入時，自動重建介面專用檔案的副本並加以正規化。強烈建議啟用，因為去除重複的介面檔案會導致遊戲當機。	
+8691d54257	Penumbra/UI/Tabs/SettingsTab.cs	871	translate	P1	Keep Default Metadata Changes on Import		匯入時保留值與預設相同的中繼資料變更	
 15dd282a70	Penumbra/UI/Tabs/SettingsTab.cs	872	translate	P1	Normally, metadata changes that equal their default values, which are sometimes exported by TexTools, are discarded. 		通常，等同於預設值的中繼資料變更（有時由 TexTools 匯出）會被捨棄。	
 cb966e1c6a	Penumbra/UI/Tabs/SettingsTab.cs	873	translate	P1	Toggle this to keep them, for example if an option in a mod is supposed to disable a metadata change from a prior option.	mod=模組#glossary	切換此項可保留它們，例如當模組中的某個選項應停用先前選項的中繼資料變更時。	
 7180c6e159	Penumbra/UI/Tabs/SettingsTab.cs	875	translate	P1	Enable Custom Shape and Attribute Support	Attribute=目標屬性#Addon:2457:0;Attribute=屬性#Addon:2479:0;Attribute=性能#Addon:4430:0;!Support=服務#Addon:1133:0	啟用自訂形狀與屬性支援	
@@ -6548,7 +6548,7 @@ fce0ce9eb9	Penumbra/UI/Tabs/SettingsTab.cs	876	translate	P1	Penumbra will allow 
 a04385754a	Penumbra/UI/Tabs/SettingsTab.cs	891	translate	P1	Enable Penumbra Crash Logging (Experimental)	!Logging=採伐#Addon:4842:0	啟用 Penumbra 當機記錄（實驗性）	
 b7f071cee6	Penumbra/UI/Tabs/SettingsTab.cs	892	translate	P1	Enables Penumbra to launch a secondary process that records some game activity which may or may not help diagnosing Penumbra-related game crashes.		讓 Penumbra 啟動一個次要程序，記錄部分遊戲活動，這可能有助於（也可能無助於）診斷與 Penumbra 相關的遊戲當機。	
 39b914f3c5	Penumbra/UI/Tabs/SettingsTab.cs	908	translate	P1	Use Filesystem Compression		使用檔案系統壓縮	
-b47a7ea08d	Penumbra/UI/Tabs/SettingsTab.cs	909	translate	P1	Use Windows functionality to transparently reduce storage size of mod files on your computer. This might cost performance, but seems to generally be beneficial to performance by shifting more responsibility to the underused CPU and away from the overused hard drives.	mod=模組#glossary	使用 Windows 功能，透明地縮減電腦上模組檔案的儲存空間。這可能會影響效能，但通常似乎有益於效能，因為它將更多工作從負擔過重的硬碟轉移到使用不足的 CPU。	
+b47a7ea08d	Penumbra/UI/Tabs/SettingsTab.cs	909	translate	P1	Use Windows functionality to transparently reduce storage size of mod files on your computer. This might cost performance, but seems to generally be beneficial to performance by shifting more responsibility to the underused CPU and away from the overused hard drives.	mod=模組#glossary	使用 Windows 功能在背景減少電腦上模組檔案占用的空間。這可能降低效能，但一般似乎能改善效能，因為它會將部分工作從負載過重的硬碟轉到仍有餘力的 CPU。	
 64c4018244	Penumbra/UI/Tabs/SettingsTab.cs	917	translate	P1	Compress Existing Files		壓縮現有檔案	
 72efd5b9f3	Penumbra/UI/Tabs/SettingsTab.cs	918	translate	P1	Try to compress all files in your root directory. This will take a while.		嘗試壓縮根目錄中的所有檔案。這需要一段時間。	
 c6e079a07f	Penumbra/UI/Tabs/SettingsTab.cs	920	preserve	-	*.*			
@@ -6640,13 +6640,13 @@ b1ecbc07eb	Penumbra/UI/TutorialService.cs	83	translate	P1	Go here after setting 
 f6543f3c7a	Penumbra/UI/TutorialService.cs	85	translate	P1	On the left, we have the collection selector. Here, we can create new collections - either empty ones or by duplicating existing ones - and delete any collections not needed anymore.\n	collection=合集#glossary	左側是合集選擇器。我們可以在這裡建立新合集（空白的或複製現有的），也可以刪除不再需要的合集。\n	
 7fd0763082	Penumbra/UI/TutorialService.cs	86	translate	P1	There will always be one collection called {0} that can not be deleted.	collection=合集#glossary	永遠會有一個名為 {0} 的合集，且無法刪除。	
 d45e803f98	Penumbra/UI/TutorialService.cs	87	translate	P1	Initial Setup, Step 5: {0}		初始設定，步驟 5：{0}	
-e2d7b052bb	Penumbra/UI/TutorialService.cs	88	translate	P1	The {0} is the one we highlighted in the selector. It is the collection we are currently looking at and editing.\nAny changes we make in our mod settings later in the next tab will edit this collection.\n	collection=合集#glossary;mod=模組#glossary	{0}就是我們在選擇器中醒目顯示的那一個。它是我們目前正在查看與編輯的合集。\n稍後我們在下一個分頁中對模組設定所做的任何變更，都會編輯此合集。\n	
+e2d7b052bb	Penumbra/UI/TutorialService.cs	88	translate	P1	The {0} is the one we highlighted in the selector. It is the collection we are currently looking at and editing.\nAny changes we make in our mod settings later in the next tab will edit this collection.\n	collection=合集#glossary;mod=模組#glossary	{0} 就是我們在選擇器中標示的合集，也是目前正在查看與編輯的合集。\n稍後在下一個分頁對模組設定所做的任何變更，都會套用到此合集。\n	
 6db2e822d4	Penumbra/UI/TutorialService.cs	89	translate	P1	We should already have the collection named {0} selected, and for our simple setup, we do not need to do anything here.\n\n	collection=合集#glossary	我們應該已經選取了名為 {0} 的合集，就簡易設定而言，這裡不需要做任何事。\n\n	
 c910c9b008	Penumbra/UI/TutorialService.cs	90	translate	P1	Initial Setup, Step 6: Simple Assignments		初始設定，步驟 6：簡易指派	
 e644481aee	Penumbra/UI/TutorialService.cs	91	translate	P1	Aside from being a collection of settings, we can also assign collections to different functions. This is used to make different mods apply to different characters.\n	collection=合集#glossary	合集除了是一組設定外，還可以指派給不同的功能。這可讓不同的模組套用於不同的角色。\n	
 a6c058d206	Penumbra/UI/TutorialService.cs	92	translate	P1	The Simple Assignments panel shows you the possible assignments that are enough for most people along with descriptions.\n		簡易指派面板會顯示足以滿足大多數人的可用指派及其說明。\n	
 29a8ab20fa	Penumbra/UI/TutorialService.cs	93	translate	P1	If you are just starting, you can see that the {0} is currently assigned to {1} and {2}.\n		若你剛開始使用，你會看到 {0} 目前已指派給 {1} 與 {2}。\n	
-40983e8472	Penumbra/UI/TutorialService.cs	94	translate	P1	You can also assign 'Use No Mods' instead of a collection by clicking on the function buttons.	collection=合集#glossary	你也可以點擊功能按鈕，改為指派「Use No Mods」而非合集。	
+40983e8472	Penumbra/UI/TutorialService.cs	94	translate	P1	You can also assign 'Use No Mods' instead of a collection by clicking on the function buttons.	collection=合集#glossary	你也可以按功能按鈕，將該功能指派為「不使用模組」，而不必指定合集。	
 a8a76784ed	Penumbra/UI/TutorialService.cs	95	translate	P1	Individual Assignments		個別指派	
 943052a93c	Penumbra/UI/TutorialService.cs	96	translate	P1	In the Individual Assignments panel, you can manually create assignments for very specific characters or monsters, not just yourself or ones you can currently target.		在個別指派面板中，你可以手動為非常特定的角色或魔物建立指派，而不只是你自己或你目前能選為目標的對象。	
 595c15e460	Penumbra/UI/TutorialService.cs	97	translate	P1	Group Assignments		群組指派	
@@ -6656,7 +6656,7 @@ a8a76784ed	Penumbra/UI/TutorialService.cs	95	translate	P1	Individual Assignments
 e9bfe39001	Penumbra/UI/TutorialService.cs	101	translate	P1	Inheritance can be used to make one collection take the settings of another as long as it does not setup the mod in question itself.	collection=合集#glossary;mod=模組#glossary	繼承可讓一個合集在本身未設定某個模組時，採用另一個合集對該模組的設定。	
 83f91e2231	Penumbra/UI/TutorialService.cs	102	translate	P1	Incognito Mode	incognito=匿名#glossary	匿名模式	
 63ac697659	Penumbra/UI/TutorialService.cs	103	translate	P1	This button can toggle Incognito Mode, which shortens all collection names to two letters and a number,\n	incognito=匿名#glossary;collection=合集#glossary	此按鈕可切換匿名模式，將所有合集名稱縮短為兩個字母加一個數字，\n	
-e4c3a21f0d	Penumbra/UI/TutorialService.cs	104	translate	P1	and all displayed individual character names to their initials and world, in case you want to share screenshots.\n	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	並將所有顯示的個別角色名稱縮短為其縮寫與 World，方便你分享螢幕截圖。\n	
+e4c3a21f0d	Penumbra/UI/TutorialService.cs	104	translate	P1	and all displayed individual character names to their initials and world, in case you want to share screenshots.\n	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	並將畫面上顯示的所有個別角色名縮短為首字母與 World，以便分享螢幕截圖。\n	
 029ab1a2d5	Penumbra/UI/TutorialService.cs	105	translate	P1	It is strongly recommended to not show your characters name in public screenshots when using Penumbra.		使用 Penumbra 時，強烈建議不要在公開的螢幕截圖中顯示你的角色名稱。	
 5401af471e	Penumbra/UI/TutorialService.cs	107	translate	P1	Initial Setup, Step 7: Mods		初始設定，步驟 7：模組	
 6c6ba73f91	Penumbra/UI/TutorialService.cs	107	translate	P1	Our last stop is the Mods tab, where you can import and setup your mods.\n\n		我們的最後一站是模組分頁，你可以在此匯入並設定模組。\n\n	
@@ -6677,7 +6677,7 @@ fe4604dada	Penumbra/UI/TutorialService.cs	118	translate	P1	The second button set
 8061151c15	Penumbra/UI/TutorialService.cs	119	translate	P1	The third is a regular collection selector to let you choose among all your collections.	collection=合集#glossary	第三個是一般的合集選擇器，讓你從所有合集中選擇。	
 20b6d088fb	Penumbra/UI/TutorialService.cs	120	translate	P1	Redrawing		重繪	
 84a17ec90c	Penumbra/UI/TutorialService.cs	121	translate	P1	Whenever you change your mod configuration, changes do not immediately take effect. You will need to force the game to reload the relevant files (or if this is not possible, restart the game).\n\n	mod=模組#glossary	每當你變更模組設定時，變更不會立即生效。你需要強制遊戲重新載入相關檔案（若無法這麼做，則需重新啟動遊戲）。\n\n	
-1bc6567412	Penumbra/UI/TutorialService.cs	122	translate	P1	For this, Penumbra has these buttons as well as the '/penumbra redraw' command, which redraws all actors at once. You can also use several modifiers described in the help marker instead.\n\n	redraw=重繪#glossary	為此，Penumbra 提供了這些按鈕以及 '/penumbra redraw' 指令，可一次重繪所有對象。你也可以改用說明標記中描述的數種修飾參數。\n\n	
+1bc6567412	Penumbra/UI/TutorialService.cs	122	translate	P1	For this, Penumbra has these buttons as well as the '/penumbra redraw' command, which redraws all actors at once. You can also use several modifiers described in the help marker instead.\n\n	redraw=重繪#glossary	為此，Penumbra 提供了這些按鈕以及 '/penumbra redraw' 指令，可一次重繪所有對象。你也可以使用說明圖示中列出的參數。\n\n	
 18525c5ee8	Penumbra/UI/TutorialService.cs	123	translate	P1	Feel free to use these slash commands (e.g. '/penumbra redraw self') as a macro, too.	macro=巨集#glossary;!redraw=重繪#glossary	你也可以將這些斜線指令（例如 '/penumbra redraw self'）設成巨集使用。	
 aff03dd462	Penumbra/UI/TutorialService.cs	124	translate	P1	Initial Setup, Step 9: Enabling Mods		初始設定，步驟 9：啟用模組	
 e664e8836f	Penumbra/UI/TutorialService.cs	125	translate	P1	Enable a mod here. Disabled mods will not apply to anything in the current collection.\n\n	mod=模組#glossary;collection=合集#glossary	在此啟用模組。停用的模組不會套用於目前合集中的任何對象。\n\n	
@@ -6697,7 +6697,7 @@ babb20f76d	Penumbra/UI/TutorialService.cs	133	translate	P1	Now you should have a
 1d74624757	Penumbra/UI/TutorialService.cs	138	translate	P1	FAQ 2		常見問題 2	
 72c1673a2b	Penumbra/UI/TutorialService.cs	138	translate	P1	Penumbra can change the skin material a mod uses. This is under advanced editing.	mod=模組#glossary	Penumbra 可以變更模組所使用的皮膚材質。此功能位於進階編輯中。	
 59ca3dba25	Penumbra/UI/TutorialService.cs	139	translate	P1	Favorites	Favorites=常用列表#Addon:1166:0;Favorites=常用配方#Addon:1406:0;Favorites=顯示我的最愛#Addon:2080:0;Favorites=我的最愛#Addon:2081:0;Favorites=常用技能#Addon:13417:0	我的最愛	
-ca71572dc7	Penumbra/UI/TutorialService.cs	140	translate	P1	You can now toggle mods as favorites using this button. You can filter for favorited mods in the mod selector. Favorites are stored locally, not within the mod, but independently of collections.	Favorites=常用列表#Addon:1166:0;Favorites=常用配方#Addon:1406:0;Favorites=顯示我的最愛#Addon:2080:0;Favorites=我的最愛#Addon:2081:0;Favorites=常用技能#Addon:13417:0;mod=模組#glossary	現在你可以使用此按鈕將模組切換為我的最愛。你可以在模組選擇器中篩選我的最愛模組。我的最愛儲存在本機，不在模組內，且獨立於合集之外。	
+ca71572dc7	Penumbra/UI/TutorialService.cs	140	translate	P1	You can now toggle mods as favorites using this button. You can filter for favorited mods in the mod selector. Favorites are stored locally, not within the mod, but independently of collections.	Favorites=常用列表#Addon:1166:0;Favorites=常用配方#Addon:1406:0;Favorites=顯示我的最愛#Addon:2080:0;Favorites=我的最愛#Addon:2081:0;Favorites=常用技能#Addon:13417:0;mod=模組#glossary	現在你可以用這個按鈕將模組加入或移出我的最愛，也能在模組選擇器中篩選我的最愛模組。我的最愛儲存在本機，獨立於模組與合集。	
 368192df54	Penumbra/UI/TutorialService.cs	141	translate	P1	Tags		標籤	
 0453fbbe6b	Penumbra/UI/TutorialService.cs	142	translate	P1	Mods can now have two types of tags:\n\n- Local Tags are those that you can set for yourself. They are stored locally and are not saved in any way in the mod directory itself.\n- Mod Tags are stored in the mod metadata, are set by the mod creator and are exported together with the mod, they can only be edited in the Edit Mod tab.\n\nIf a mod has a tag in its Mod Tags, this overwrites any identical Local Tags.\n\nYou can filter for tags in the mod selector via 't:text'.	mod=模組#glossary	模組現在可以有兩種標籤：\n\n- 本機標籤是你可以為自己設定的標籤。它們儲存在本機，不會以任何方式儲存在模組目錄本身。\n- 模組標籤儲存在模組中繼資料中，由模組作者設定並隨模組一起匯出，只能在 Edit Mod 分頁中編輯。\n\n若模組的模組標籤中有某個標籤，會覆寫任何相同的本機標籤。\n\n你可以在模組選擇器中透過 't:text' 篩選標籤。	
 5c59306ce4	Penumbra/UI/UiHelpers.cs	52	translate	P1	Click to copy to clipboard.		點擊以複製到剪貼簿。	
