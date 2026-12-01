@@ -779,7 +779,7 @@ b6e51eaee5	Penumbra/Collections/Manager/IndividualCollections.Files.cs	192	prese
 e73648622d	Penumbra/Collections/Manager/IndividualCollections.Files.cs	204	translate	P0	Could not migrate {0} ({1}), which can not be a player name nor is it a known NPC name, please look through your individual collections.	Player Name=玩家名#Addon:9818:0;NPC=NPC#glossary	無法遷移 {0}（{1}），它既不可能是玩家名稱，也不是已知的 NPC 名稱，請檢查你的個別合集。	
 b51708693e	Penumbra/Collections/Manager/IndividualCollections.cs	31	log	-	{0} Individual Assignments loaded after delay.			
 1c3553e076	Penumbra/Collections/Manager/IndividualCollections.cs	227	preserve	-	{0} ({1})			
-46583bb7ba	Penumbra/Collections/Manager/IndividualCollections.cs	228	translate	P1	{0} (Retainer)	Retainer=僱員#Addon:532:0;Retainer=僱員名#Addon:1956:0;Retainer=展示管理僱員#Addon:6984:0	{0}（僱員）	
+46583bb7ba	Penumbra/Collections/Manager/IndividualCollections.cs	228	internal-id		{0} (Retainer)	Retainer=僱員#Addon:532:0;Retainer=僱員名#Addon:1956:0;Retainer=展示管理僱員#Addon:6984:0		individual-assignment lookup key and saved Display name, stays English; translated where drawn: Penumbra/UI/CollectionTab/CollectionPanel.cs:421
 65542fcb97	Penumbra/Collections/Manager/IndividualCollections.cs	230	preserve	-	{0} ({1})'s {2}			
 6c0236e670	Penumbra/Collections/Manager/IndividualCollections.cs	232	preserve	-	{0} ({1})			
 9d4584c08c	Penumbra/Collections/Manager/InheritanceManager.cs	89	log	-	Removed {0} from {1} inheritances.			
@@ -5216,42 +5216,43 @@ ff0cc9f1f1	Penumbra/UI/CollectionTab/CollectionPanel.cs	404	translate	P1	Female 
 1287cc602d	Penumbra/UI/CollectionTab/CollectionPanel.cs	405	translate	P1	, or 		，或	
 26c782b6ee	Penumbra/UI/CollectionTab/CollectionPanel.cs	406	translate	P1	Individual 		個別	
 61f699e750	Penumbra/UI/CollectionTab/CollectionPanel.cs	406	preserve	-	Assignments.			
-f7a2fdead0	Penumbra/UI/CollectionTab/CollectionPanel.cs	425	translate	P1	Unassigned		未指派	
-15ee408d3c	Penumbra/UI/CollectionTab/CollectionPanel.cs	426	translate	P1	Use No Mods		不使用模組	
-7223e55f0c	Penumbra/UI/CollectionTab/CollectionPanel.cs	433	preserve	-	{0} ({1})			
-ba0f885e99	Penumbra/UI/CollectionTab/CollectionPanel.cs	438	translate	P1	The current target {0} is not valid for an assignment.		目前的目標 {0} 無法用於指派。	
-9850e407ee	Penumbra/UI/CollectionTab/CollectionPanel.cs	439	translate	P1	{0} (Unavailable)		{0}（無法使用）	
-23022f9758	Penumbra/UI/CollectionTab/CollectionPanel.cs	446	translate	P1	Current Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	目前角色	
-b58bb66a24	Penumbra/UI/CollectionTab/CollectionPanel.cs	449	translate	P1	Current Target		目前目標	
-31fc9be204	Penumbra/UI/CollectionTab/CollectionPanel.cs	453	translate	P1	New Player	Player=玩家#Addon:973:0	新增玩家	
-d369eeef2f	Penumbra/UI/CollectionTab/CollectionPanel.cs	457	translate	P1	New Bell Retainer	!Bell=鬧鈴#Addon:16282:0;Retainer=僱員#Addon:532:0;Retainer=僱員名#Addon:1956:0;Retainer=展示管理僱員#Addon:6984:0	新增傳喚鈴僱員	
-2d13153de2	Penumbra/UI/CollectionTab/CollectionPanel.cs	461	translate	P1	New NPC	NPC=NPC#glossary	新增 NPC	
-04874788ed	Penumbra/UI/CollectionTab/CollectionPanel.cs	465	translate	P1	New Owned NPC	NPC=NPC#glossary	新增有擁有者的 NPC	
-146bc2d62b	Penumbra/UI/CollectionTab/CollectionPanel.cs	510	translate	P1	Collection is not used.	!Collection=重要物品#Addon:12790:0	未使用此合集。	
-96f8606435	Penumbra/UI/CollectionTab/CollectionPanel.cs	544	translate	P1	In Use By		此合集的用途	
-e3bae90e42	Penumbra/UI/CollectionTab/CollectionPanel.cs	573	translate	P1	Inherited by		被以下繼承	
-f6235a005b	Penumbra/UI/CollectionTab/CollectionPanel.cs	601	internal-id	-				
-558df90a8e	Penumbra/UI/CollectionTab/CollectionPanel.cs	606	translate	P1	Mod Name	mod=模組#glossary	模組名稱	
-9675f0db12	Penumbra/UI/CollectionTab/CollectionPanel.cs	607	translate	P1	Inherited From		繼承自	
-9819e9366a	Penumbra/UI/CollectionTab/CollectionPanel.cs	608	translate	P1	State		狀態	
-ca72d5ea8c	Penumbra/UI/CollectionTab/CollectionPanel.cs	609	translate	P1	Priority		優先順序	
-b11c6aacb9	Penumbra/UI/CollectionTab/CollectionPanel.cs	624	internal-id	-				
-04a580407a	Penumbra/UI/CollectionTab/CollectionPanel.cs	639	translate	P1	Clear all {0} unused settings from deleted mods.		清除已刪除模組的全部 {0} 項未使用設定。	
-9dd617a784	Penumbra/UI/CollectionTab/CollectionPanel.cs	640	translate	P1	Clear the currently unused setting from a deleted mods.		清除已刪除模組目前未使用的設定。	
-99219e10bd	Penumbra/UI/CollectionTab/CollectionPanel.cs	648	internal-id	-				
-d438b1d26e	Penumbra/UI/CollectionTab/CollectionPanel.cs	654	translate	P1	Unused Mod Identifier	mod=模組#glossary	未使用的模組識別碼	
-5e9e03244b	Penumbra/UI/CollectionTab/CollectionPanel.cs	655	translate	P1	State		狀態	
-cf50036c14	Penumbra/UI/CollectionTab/CollectionPanel.cs	656	translate	P1	Priority		優先順序	
-6656909c05	Penumbra/UI/CollectionTab/CollectionPanel.cs	664	translate	P1	Delete this unused setting.		刪除此未使用的設定。	
-bf471a15d8	Penumbra/UI/CollectionTab/CollectionPanel.cs	672	internal-id	-				
-15789a74c9	Penumbra/UI/CollectionTab/CollectionPanel.cs	711	preserve	-	♂ {0}			
-c155c3c2b8	Penumbra/UI/CollectionTab/CollectionPanel.cs	712	preserve	-	♀ {0}			
-ff3f9eec80	Penumbra/UI/CollectionTab/CollectionPanel.cs	713	translate	P1	♂ {0} (NPC)	NPC=NPC#glossary	♂ {0}（NPC）	
-64878bf86a	Penumbra/UI/CollectionTab/CollectionPanel.cs	714	translate	P1	♀ {0} (NPC)	NPC=NPC#glossary	♀ {0}（NPC）	
-4880204e26	Penumbra/UI/CollectionTab/CollectionPanel.cs	717	translate	P1	♂ Player	Player=玩家#Addon:973:0	♂ 玩家	
-accaf6ca8c	Penumbra/UI/CollectionTab/CollectionPanel.cs	718	translate	P1	♀ Player	Player=玩家#Addon:973:0	♀ 玩家	
-e6fad34cef	Penumbra/UI/CollectionTab/CollectionPanel.cs	719	translate	P1	♂ NPC	NPC=NPC#glossary	♂ NPC	
-c0a6a1598a	Penumbra/UI/CollectionTab/CollectionPanel.cs	720	translate	P1	♀ NPC	NPC=NPC#glossary	♀ NPC	
+515422faf0	Penumbra/UI/CollectionTab/CollectionPanel.cs	421	translate	P1	{0} (Retainer)	Retainer=僱員#Addon:532:0;Retainer=僱員名#Addon:1956:0;Retainer=展示管理僱員#Addon:6984:0	{0}（僱員）	
+f7a2fdead0	Penumbra/UI/CollectionTab/CollectionPanel.cs	426	translate	P1	Unassigned		未指派	
+15ee408d3c	Penumbra/UI/CollectionTab/CollectionPanel.cs	427	translate	P1	Use No Mods		不使用模組	
+7223e55f0c	Penumbra/UI/CollectionTab/CollectionPanel.cs	434	preserve	-	{0} ({1})			
+ba0f885e99	Penumbra/UI/CollectionTab/CollectionPanel.cs	439	translate	P1	The current target {0} is not valid for an assignment.		目前的目標 {0} 無法用於指派。	
+9850e407ee	Penumbra/UI/CollectionTab/CollectionPanel.cs	440	translate	P1	{0} (Unavailable)		{0}（無法使用）	
+23022f9758	Penumbra/UI/CollectionTab/CollectionPanel.cs	447	translate	P1	Current Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	目前角色	
+b58bb66a24	Penumbra/UI/CollectionTab/CollectionPanel.cs	450	translate	P1	Current Target		目前目標	
+31fc9be204	Penumbra/UI/CollectionTab/CollectionPanel.cs	454	translate	P1	New Player	Player=玩家#Addon:973:0	新增玩家	
+d369eeef2f	Penumbra/UI/CollectionTab/CollectionPanel.cs	458	translate	P1	New Bell Retainer	!Bell=鬧鈴#Addon:16282:0;Retainer=僱員#Addon:532:0;Retainer=僱員名#Addon:1956:0;Retainer=展示管理僱員#Addon:6984:0	新增傳喚鈴僱員	
+2d13153de2	Penumbra/UI/CollectionTab/CollectionPanel.cs	462	translate	P1	New NPC	NPC=NPC#glossary	新增 NPC	
+04874788ed	Penumbra/UI/CollectionTab/CollectionPanel.cs	466	translate	P1	New Owned NPC	NPC=NPC#glossary	新增有擁有者的 NPC	
+146bc2d62b	Penumbra/UI/CollectionTab/CollectionPanel.cs	511	translate	P1	Collection is not used.	!Collection=重要物品#Addon:12790:0	未使用此合集。	
+96f8606435	Penumbra/UI/CollectionTab/CollectionPanel.cs	545	translate	P1	In Use By		此合集的用途	
+e3bae90e42	Penumbra/UI/CollectionTab/CollectionPanel.cs	574	translate	P1	Inherited by		被以下繼承	
+f6235a005b	Penumbra/UI/CollectionTab/CollectionPanel.cs	602	internal-id	-				
+558df90a8e	Penumbra/UI/CollectionTab/CollectionPanel.cs	607	translate	P1	Mod Name	mod=模組#glossary	模組名稱	
+9675f0db12	Penumbra/UI/CollectionTab/CollectionPanel.cs	608	translate	P1	Inherited From		繼承自	
+9819e9366a	Penumbra/UI/CollectionTab/CollectionPanel.cs	609	translate	P1	State		狀態	
+ca72d5ea8c	Penumbra/UI/CollectionTab/CollectionPanel.cs	610	translate	P1	Priority		優先順序	
+b11c6aacb9	Penumbra/UI/CollectionTab/CollectionPanel.cs	625	internal-id	-				
+04a580407a	Penumbra/UI/CollectionTab/CollectionPanel.cs	640	translate	P1	Clear all {0} unused settings from deleted mods.		清除已刪除模組的全部 {0} 項未使用設定。	
+9dd617a784	Penumbra/UI/CollectionTab/CollectionPanel.cs	641	translate	P1	Clear the currently unused setting from a deleted mods.		清除已刪除模組目前未使用的設定。	
+99219e10bd	Penumbra/UI/CollectionTab/CollectionPanel.cs	649	internal-id	-				
+d438b1d26e	Penumbra/UI/CollectionTab/CollectionPanel.cs	655	translate	P1	Unused Mod Identifier	mod=模組#glossary	未使用的模組識別碼	
+5e9e03244b	Penumbra/UI/CollectionTab/CollectionPanel.cs	656	translate	P1	State		狀態	
+cf50036c14	Penumbra/UI/CollectionTab/CollectionPanel.cs	657	translate	P1	Priority		優先順序	
+6656909c05	Penumbra/UI/CollectionTab/CollectionPanel.cs	665	translate	P1	Delete this unused setting.		刪除此未使用的設定。	
+bf471a15d8	Penumbra/UI/CollectionTab/CollectionPanel.cs	673	internal-id	-				
+15789a74c9	Penumbra/UI/CollectionTab/CollectionPanel.cs	712	preserve	-	♂ {0}			
+c155c3c2b8	Penumbra/UI/CollectionTab/CollectionPanel.cs	713	preserve	-	♀ {0}			
+ff3f9eec80	Penumbra/UI/CollectionTab/CollectionPanel.cs	714	translate	P1	♂ {0} (NPC)	NPC=NPC#glossary	♂ {0}（NPC）	
+64878bf86a	Penumbra/UI/CollectionTab/CollectionPanel.cs	715	translate	P1	♀ {0} (NPC)	NPC=NPC#glossary	♀ {0}（NPC）	
+4880204e26	Penumbra/UI/CollectionTab/CollectionPanel.cs	718	translate	P1	♂ Player	Player=玩家#Addon:973:0	♂ 玩家	
+accaf6ca8c	Penumbra/UI/CollectionTab/CollectionPanel.cs	719	translate	P1	♀ Player	Player=玩家#Addon:973:0	♀ 玩家	
+e6fad34cef	Penumbra/UI/CollectionTab/CollectionPanel.cs	720	translate	P1	♂ NPC	NPC=NPC#glossary	♂ NPC	
+c0a6a1598a	Penumbra/UI/CollectionTab/CollectionPanel.cs	721	translate	P1	♀ NPC	NPC=NPC#glossary	♀ NPC	
 973f159ccb	Penumbra/UI/CollectionTab/CollectionSelector.cs	57	translate	P1	The selected collection {0} can not be deleted.	collection=合集#glossary	無法刪除所選的合集 {0}。	
 7db3fcc611	Penumbra/UI/CollectionTab/CollectionSelector.cs	58	translate	P1	Delete the currently selected collection {0}. Hold {1} to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;collection=合集#glossary	刪除目前所選的合集 {0}。按住 {1} 以刪除。	
 7cbb78d717	Penumbra/UI/CollectionTab/CollectionSelector.cs	74	internal-id	-	Collection	Collection=重要物品#Addon:12790:0		drag-drop payload

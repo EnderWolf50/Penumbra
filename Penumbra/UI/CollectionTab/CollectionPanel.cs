@@ -418,6 +418,7 @@ public sealed class CollectionPanel(
     private string Name(ActorIdentifier id, string? name)
         => incognito.IncognitoMode && id.Type is IdentifierType.Player or IdentifierType.Owned
             ? id.Incognito(name)
+            : name is not null && id.Type is IdentifierType.Retainer ? Loc.F("{0} (Retainer)", id.PlayerName)
             : name ?? id.ToString();
 
     /// <summary> Respect incognito mode for names of collections. </summary>
