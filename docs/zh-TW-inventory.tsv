@@ -185,6 +185,7 @@ ea09926864	Penumbra/Api/IpcLaunchingProvider.cs	17	log	-	[IPC] Invoked Penumbra.
 d5acb50fdc	Penumbra/Api/IpcLaunchingProvider.cs	25	log	-	[IPC] Could not invoke Penumbra.Launching IPC:\n{0}			
 e0ce74a65e	Penumbra/Api/IpcProviders.cs	78	preserve	-	Penumbra.ApiVersions			
 fda08a3c2e	Penumbra/Api/IpcProviders.cs	79	preserve	-	Penumbra.ApiVersion			
+5f3c78993d	Penumbra/Api/IpcProviders.cs	110	preserve	-	Penumbra.CreateTemporaryCollection.V5			
 93e8e624fd	Penumbra/Api/IpcTester/CollectionsIpcTester.cs	32	translate	P2	Collections			
 8e4f5fd7be	Penumbra/Api/IpcTester/CollectionsIpcTester.cs	36	translate	P2	Collection Type	Collection=重要物品#Addon:12790:0		
 623dca3cfd	Penumbra/Api/IpcTester/CollectionsIpcTester.cs	37	translate	P2	Object Index			
@@ -779,7 +780,7 @@ b6e51eaee5	Penumbra/Collections/Manager/IndividualCollections.Files.cs	192	prese
 e73648622d	Penumbra/Collections/Manager/IndividualCollections.Files.cs	204	translate	P0	Could not migrate {0} ({1}), which can not be a player name nor is it a known NPC name, please look through your individual collections.	Player Name=玩家名#Addon:9818:0;NPC=NPC#glossary	無法遷移 {0}（{1}），它既不可能是玩家名稱，也不是已知的 NPC 名稱，請檢查你的個別合集。	
 b51708693e	Penumbra/Collections/Manager/IndividualCollections.cs	31	log	-	{0} Individual Assignments loaded after delay.			
 1c3553e076	Penumbra/Collections/Manager/IndividualCollections.cs	227	preserve	-	{0} ({1})			
-46583bb7ba	Penumbra/Collections/Manager/IndividualCollections.cs	228	internal-id		{0} (Retainer)	Retainer=僱員#Addon:532:0;Retainer=僱員名#Addon:1956:0;Retainer=展示管理僱員#Addon:6984:0		individual-assignment lookup key and saved Display name, stays English; translated where drawn: Penumbra/UI/CollectionTab/CollectionPanel.cs:421
+46583bb7ba	Penumbra/Collections/Manager/IndividualCollections.cs	228	internal-id	-	{0} (Retainer)	Retainer=僱員#Addon:532:0;Retainer=僱員名#Addon:1956:0;Retainer=展示管理僱員#Addon:6984:0		individual-assignment lookup key and saved Display name, stays English; translated where drawn: Penumbra/UI/CollectionTab/CollectionPanel.cs:421
 65542fcb97	Penumbra/Collections/Manager/IndividualCollections.cs	230	preserve	-	{0} ({1})'s {2}			
 6c0236e670	Penumbra/Collections/Manager/IndividualCollections.cs	232	preserve	-	{0} ({1})			
 9d4584c08c	Penumbra/Collections/Manager/InheritanceManager.cs	89	log	-	Removed {0} from {1} inheritances.			
@@ -4254,31 +4255,31 @@ ac2eaeafd6	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	514	translate	P1	Sho
 78315a9672	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	515	translate	P1	Show other players and what they own.	Other Players=其他玩家#Addon:7979:0	顯示其他玩家以及他們擁有的對象。	advanced editing window
 e89711cdc9	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	516	translate	P1	Show non-player entities handled by the game server.		顯示由遊戲伺服器處理的非玩家實體。	advanced editing window
 dadab3f3a9	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	517	translate	P1	Show non-player entities handled locally.		顯示在本機處理的非玩家實體。	advanced editing window
-239ad1bffa	Penumbra/UI/ChangedItemDrawer.cs	132	translate	P1	This item is changed through a single effective change.\n		此物品受到一項實際生效的變更影響。\n	
-069ad98579	Penumbra/UI/ChangedItemDrawer.cs	134	translate	P1	This item is changed through {0} distinct effective changes.\n		此物品受到 {0} 項各自生效的變更影響。\n	
-8af30502b7	Penumbra/UI/ChangedItemDrawer.cs	184	internal-id	-	ChangedItemIconFilter			
-c930a323be	Penumbra/UI/ChangedItemDrawer.cs	225	translate	P1	Enable Only This		僅啟用此項	
-e6ee85797b	Penumbra/UI/ChangedItemDrawer.cs	247	internal-id	-	ui/uld/ArmouryBoard.uld			
-fb76623bdf	Penumbra/UI/ChangedItemDrawer.cs	258	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-7093d549e3	Penumbra/UI/ChangedItemDrawer.cs	259	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-9480212e63	Penumbra/UI/ChangedItemDrawer.cs	260	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-a0d1f8a700	Penumbra/UI/ChangedItemDrawer.cs	261	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-447c93b9f4	Penumbra/UI/ChangedItemDrawer.cs	262	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-15efd57257	Penumbra/UI/ChangedItemDrawer.cs	263	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-4a873c1b57	Penumbra/UI/ChangedItemDrawer.cs	264	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-ef16e8ff61	Penumbra/UI/ChangedItemDrawer.cs	265	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-f81cfe415f	Penumbra/UI/ChangedItemDrawer.cs	266	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-49e7a6d8f3	Penumbra/UI/ChangedItemDrawer.cs	267	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-803193af45	Penumbra/UI/ChangedItemDrawer.cs	268	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
-77577b689e	Penumbra/UI/ChangedItemDrawer.cs	269	internal-id	-	ui/icon/062000/062044_hr1.tex			
-1a2490b511	Penumbra/UI/ChangedItemDrawer.cs	270	internal-id	-	ui/icon/062000/062043_hr1.tex			
-8d0ad4a2a4	Penumbra/UI/ChangedItemDrawer.cs	271	internal-id	-	ui/icon/062000/062045_hr1.tex			
-e757c5c43b	Penumbra/UI/ChangedItemDrawer.cs	272	internal-id	-	ui/icon/062000/062001_hr1.tex			
-a03238fd26	Penumbra/UI/ChangedItemDrawer.cs	275	internal-id	-	ui/icon/114000/114052_hr1.tex			
-56d8cdcafc	Penumbra/UI/ChangedItemDrawer.cs	284	internal-id	-	ui/uld/levelup2_hr1.tex			
-cf1fa6b161	Penumbra/UI/ChangedItemDrawer.cs	294	preserve	-	Penumbra.UnkItemIcon			
-1366882da0	Penumbra/UI/ChangedItemDrawer.cs	299	internal-id	-	ui/icon/000000/000019_hr1.tex			
-bfc3cc200d	Penumbra/UI/ChangedItemDrawer.cs	315	preserve	-	Penumbra.EmoteItemIcon			
+239ad1bffa	Penumbra/UI/ChangedItemDrawer.cs	134	translate	P1	This item is changed through a single effective change.\n		此物品受到一項實際生效的變更影響。\n	
+069ad98579	Penumbra/UI/ChangedItemDrawer.cs	136	translate	P1	This item is changed through {0} distinct effective changes.\n		此物品受到 {0} 項各自生效的變更影響。\n	
+8af30502b7	Penumbra/UI/ChangedItemDrawer.cs	186	internal-id	-	ChangedItemIconFilter			
+c930a323be	Penumbra/UI/ChangedItemDrawer.cs	227	translate	P1	Enable Only This		僅啟用此項	
+e6ee85797b	Penumbra/UI/ChangedItemDrawer.cs	249	internal-id	-	ui/uld/ArmouryBoard.uld			
+fb76623bdf	Penumbra/UI/ChangedItemDrawer.cs	260	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+7093d549e3	Penumbra/UI/ChangedItemDrawer.cs	261	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+9480212e63	Penumbra/UI/ChangedItemDrawer.cs	262	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+a0d1f8a700	Penumbra/UI/ChangedItemDrawer.cs	263	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+447c93b9f4	Penumbra/UI/ChangedItemDrawer.cs	264	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+15efd57257	Penumbra/UI/ChangedItemDrawer.cs	265	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+4a873c1b57	Penumbra/UI/ChangedItemDrawer.cs	266	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+ef16e8ff61	Penumbra/UI/ChangedItemDrawer.cs	267	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+f81cfe415f	Penumbra/UI/ChangedItemDrawer.cs	268	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+49e7a6d8f3	Penumbra/UI/ChangedItemDrawer.cs	269	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+803193af45	Penumbra/UI/ChangedItemDrawer.cs	270	internal-id	-	ui/uld/ArmouryBoard_hr1.tex			
+77577b689e	Penumbra/UI/ChangedItemDrawer.cs	271	internal-id	-	ui/icon/062000/062044_hr1.tex			
+1a2490b511	Penumbra/UI/ChangedItemDrawer.cs	272	internal-id	-	ui/icon/062000/062043_hr1.tex			
+8d0ad4a2a4	Penumbra/UI/ChangedItemDrawer.cs	273	internal-id	-	ui/icon/062000/062045_hr1.tex			
+e757c5c43b	Penumbra/UI/ChangedItemDrawer.cs	274	internal-id	-	ui/icon/062000/062001_hr1.tex			
+a03238fd26	Penumbra/UI/ChangedItemDrawer.cs	277	internal-id	-	ui/icon/114000/114052_hr1.tex			
+56d8cdcafc	Penumbra/UI/ChangedItemDrawer.cs	286	internal-id	-	ui/uld/levelup2_hr1.tex			
+cf1fa6b161	Penumbra/UI/ChangedItemDrawer.cs	296	preserve	-	Penumbra.UnkItemIcon			
+1366882da0	Penumbra/UI/ChangedItemDrawer.cs	301	internal-id	-	ui/icon/000000/000019_hr1.tex			
+bfc3cc200d	Penumbra/UI/ChangedItemDrawer.cs	317	preserve	-	Penumbra.EmoteItemIcon			
 eecd39ff50	Penumbra/UI/ChangedItemIconFlag.cs	66	translate	P1	Ring	Ring=戒指#Addon:14640:0	戒指	kept decision 638; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
 8e981af161	Penumbra/UI/ChangedItemIconFlag.cs	67	translate	P1	Monster	Monster=魔物#Addon:9632:0	魔物	kept decision 635; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
 cff3e5d15f	Penumbra/UI/ChangedItemIconFlag.cs	68	translate	P1	Demi-Human		亞人	kept decision 631; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237

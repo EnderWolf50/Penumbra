@@ -55,7 +55,9 @@ public class ChangedItemDrawer : IDisposable, IUiService
         slot = 0;
         foreach (var (item, flag) in LowerNames.Zip(ChangedItemFlagExtensions.Order))
         {
-            if (item.Contains(lowerInput, StringComparison.Ordinal))
+            // The category tooltips are drawn translated under tw, so the name read off them matches too; Loc.T is the English otherwise.
+            if (item.Contains(lowerInput, StringComparison.Ordinal)
+             || Loc.T(flag.ToDescription()).ToLowerInvariant().Contains(lowerInput, StringComparison.Ordinal))
                 slot |= flag;
         }
 
