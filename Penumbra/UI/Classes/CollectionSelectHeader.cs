@@ -106,7 +106,7 @@ public class CollectionSelectHeader : IUiService
         var collection = _activeCollections.Default;
         return CheckCollection(collection) switch
         {
-            CollectionState.Empty => (collection, "None", Loc.T("The base collection is configured to use no mods."), true),
+            CollectionState.Empty => (collection, Loc.T("None"), Loc.T("The base collection is configured to use no mods."), true),
             CollectionState.Selected => (collection, collection.Identity.Name,
                 Loc.T("The configured base collection is already selected as the current collection."), true),
             CollectionState.Available => (collection, collection.Identity.Name,
@@ -120,7 +120,7 @@ public class CollectionSelectHeader : IUiService
         var collection = _resolver.PlayerCollection();
         return CheckCollection(collection) switch
         {
-            CollectionState.Empty => (collection, "None", Loc.T("The loaded player character is configured to use no mods."), true),
+            CollectionState.Empty => (collection, Loc.T("None"), Loc.T("The loaded player character is configured to use no mods."), true),
             CollectionState.Selected => (collection, collection.Identity.Name,
                 Loc.T("The collection configured to apply to the loaded player character is already selected as the current collection."), true),
             CollectionState.Available => (collection, collection.Identity.Name,
@@ -135,7 +135,7 @@ public class CollectionSelectHeader : IUiService
         var collection = _activeCollections.Interface;
         return CheckCollection(collection) switch
         {
-            CollectionState.Empty => (collection, "None", Loc.T("The interface collection is configured to use no mods."), true),
+            CollectionState.Empty => (collection, Loc.T("None"), Loc.T("The interface collection is configured to use no mods."), true),
             CollectionState.Selected => (collection, collection.Identity.Name,
                 Loc.T("The configured interface collection is already selected as the current collection."), true),
             CollectionState.Available => (collection, collection.Identity.Name,

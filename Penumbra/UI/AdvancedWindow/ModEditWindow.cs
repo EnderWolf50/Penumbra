@@ -259,7 +259,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
                 return Loc.T("All Races and Genders");
 
             var (gender, race) = raceCode.Split();
-            return $"({raceCode.ToRaceCode()}) {race.ToName()} {gender.ToName()} ";
+            return $"({raceCode.ToRaceCode()}) {race.ToTwName()} {gender.ToTwName()} ";
         }
 
         private static void DrawRaceCodeCombo(Vector2 buttonSize)

@@ -90,7 +90,7 @@ public class TutorialService : IUiService
             .Register(Loc.T("Initial Setup, Step 6: Simple Assignments"),
                 Loc.T("Aside from being a collection of settings, we can also assign collections to different functions. This is used to make different mods apply to different characters.\n")
               + Loc.T("The Simple Assignments panel shows you the possible assignments that are enough for most people along with descriptions.\n")
-              + Loc.F("If you are just starting, you can see that the {0} is currently assigned to {1} and {2}.\n", ModCollectionIdentity.DefaultCollectionName, CollectionType.Default.ToName(), CollectionType.Interface.ToName())
+              + Loc.F("If you are just starting, you can see that the {0} is currently assigned to {1} and {2}.\n", ModCollectionIdentity.DefaultCollectionName, Loc.T(CollectionType.Default.ToName()), Loc.T(CollectionType.Interface.ToName()))
               + Loc.T("You can also assign 'Use No Mods' instead of a collection by clicking on the function buttons."))
             .Register(Loc.T("Individual Assignments"),
                 Loc.T("In the Individual Assignments panel, you can manually create assignments for very specific characters or monsters, not just yourself or ones you can currently target."))

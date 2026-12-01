@@ -413,7 +413,7 @@ public sealed class ModFileSystemSelector : FileSystemSelector<Mod, ModFileSyste
     }
 
     private void DeleteModButton(Vector2 size)
-        => DeleteSelectionButton(size, _config.DeleteModModifier, "mod", "mods", _modManager.DeleteMod);
+        => DeleteSelectionButton(size, _config.DeleteModModifier, Loc.T("mod"), Loc.T("mods"), _modManager.DeleteMod);
 
     private void AddHelpButton(Vector2 size)
     {

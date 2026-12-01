@@ -74,7 +74,7 @@ public partial class ModEditWindow
             if (gr is GenderRace.Unknown)
                 return false;
 
-            ImUtf8.Text(Loc.F("Dragging .atch for {0}...", gr.ToName()));
+            ImUtf8.Text(Loc.F("Dragging .atch for {0}...", gr.ToTwName()));
             return true;
         });
         var hasAtch = _editor.Files.Atch.Count > 0;

@@ -55,7 +55,7 @@ public partial class ModEditWindow
 
             using var id    = ImUtf8.PushId(index);
             using var color = ImRaii.PushColor(ImGuiCol.Text, ImGui.GetColorU32(ImGuiCol.TextDisabled), deformer.RacialDeformer.IsEmpty);
-            if (ImUtf8.Selectable(name, deformer.GenderRace == _pbdData.SelectedRaceCode))
+            if (ImUtf8.Selectable(deformer.GenderRace.ToTwName(), deformer.GenderRace == _pbdData.SelectedRaceCode))
             {
                 _pbdData.SelectedRaceCode = deformer.GenderRace;
                 _pbdData.SelectedDeformer = deformer.RacialDeformer;
@@ -168,7 +168,7 @@ public partial class ModEditWindow
                  && deformer.RacialDeformer.DeformMatrices.TryGetValue(_pbdData.NewBoneName, out var newBoneMatrix)
                  && !newBoneMatrix.Equals(existingMatrix))
                     Penumbra.Messager.AddMessage(new Notification(
-                        Loc.F("Could not add deformer matrix to {0}, Bone {1} because it already has a deformer that differs from the intended one.", deformer.GenderRace.ToName(), _pbdData.NewBoneName),
+                        Loc.F("Could not add deformer matrix to {0}, Bone {1} because it already has a deformer that differs from the intended one.", deformer.GenderRace.ToTwName(), _pbdData.NewBoneName),
                         NotificationType.Warning));
                 else
                     ret = true;

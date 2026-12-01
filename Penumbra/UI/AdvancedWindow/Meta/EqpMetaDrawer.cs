@@ -85,7 +85,7 @@ public sealed class EqpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImUtf8.HoverTooltip(Loc.T("Model Set ID"));
 
         ImGui.TableNextColumn();
-        ImUtf8.TextFramed(identifier.Slot.ToName(), FrameColor);
+        ImUtf8.TextFramed(identifier.Slot.ToTwName(), FrameColor);
         ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
     }
 
@@ -111,7 +111,7 @@ public sealed class EqpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
             var       eqpFlag      = (EqpEntry)((ulong)flag << offset);
             var       defaultValue = (flag & defaultEntry.Value) != 0;
             var       value        = (flag & entry.Value) != 0;
-            if (Checkmark("##eqp"u8, eqpFlag.ToLocalName(), value, defaultValue, out var newValue))
+            if (Checkmark("##eqp"u8, eqpFlag.ToTwLocalName(), value, defaultValue, out var newValue))
             {
                 entry   = new EqpEntryInternal(newValue ? entry.Value | flag : entry.Value & ~flag);
                 changes = true;

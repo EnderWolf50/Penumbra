@@ -93,15 +93,15 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
         ImUtf8.HoverTooltip(Loc.T("Model Set ID"));
 
         ImGui.TableNextColumn();
-        ImUtf8.TextFramed(identifier.Race.ToName(), FrameColor);
+        ImUtf8.TextFramed(identifier.Race.ToTwName(), FrameColor);
         ImUtf8.HoverTooltip(Loc.T("Model Race"));
 
         ImGui.TableNextColumn();
-        ImUtf8.TextFramed(identifier.Gender.ToName(), FrameColor);
+        ImUtf8.TextFramed(identifier.Gender.ToTwName(), FrameColor);
         ImUtf8.HoverTooltip(Loc.T("Gender"));
 
         ImGui.TableNextColumn();
-        ImUtf8.TextFramed(identifier.Slot.ToName(), FrameColor);
+        ImUtf8.TextFramed(identifier.Slot.ToTwName(), FrameColor);
         ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
     }
 

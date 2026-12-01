@@ -28,7 +28,7 @@ internal sealed class ResourceWatcherTable : Table<Record>
             new ResourceTypeColumn(config) { Label     = Loc.T("Type") },
             new HandleColumn { Label                   = Loc.T("Resource") },
             new LoadStateColumn { Label                = Loc.T("State") },
-            new RefCountColumn { Label                 = "#Ref" },
+            new RefCountColumn { Label                 = Loc.T("#Ref") },
             new DateColumn { Label                     = Loc.T("Time") },
             new Crc64Column { Label                    = "Crc64" },
             new OsThreadColumn { Label                 = "TID" }

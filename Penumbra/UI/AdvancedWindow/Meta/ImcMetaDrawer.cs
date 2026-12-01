@@ -98,7 +98,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.TableNextColumn();
         if (identifier.ObjectType is ObjectType.Equipment or ObjectType.Accessory)
         {
-            ImUtf8.TextFramed(identifier.EquipSlot.ToName(), FrameColor);
+            ImUtf8.TextFramed(identifier.EquipSlot.ToTwName(), FrameColor);
             ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
         }
         else
@@ -114,7 +114,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.TableNextColumn();
         if (identifier.ObjectType is ObjectType.DemiHuman)
         {
-            ImUtf8.TextFramed(identifier.EquipSlot.ToName(), FrameColor);
+            ImUtf8.TextFramed(identifier.EquipSlot.ToTwName(), FrameColor);
             ImUtf8.HoverTooltip(Loc.T("Equip Slot"));
         }
     }

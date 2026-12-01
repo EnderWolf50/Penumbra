@@ -67,10 +67,10 @@ public sealed class RaceCodeTab() : IKnowledgeTab
                 ? Names.CombinedRace(gender is Gender.Male ? Gender.MaleNpc : Gender.FemaleNpc, race)
                 : Names.CombinedRace(gender,                                                    race);
             ImGui.TableNextColumn();
-            ImUtf8.Text(race.ToName());
+            ImUtf8.Text(race.ToTwName());
 
             ImGui.TableNextColumn();
-            ImUtf8.Text(gender.ToName());
+            ImUtf8.Text(gender.ToTwName());
 
             ImGui.TableNextColumn();
             ImUtf8.Text(child ? Loc.T("Child") : Loc.T("Adult"));

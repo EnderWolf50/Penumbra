@@ -101,7 +101,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         ImGui.TableNextColumn();
         if (identifier.GenderRaceCondition is not GenderRace.Unknown)
         {
-            ImUtf8.TextFramed($"{identifier.GenderRaceCondition.ToName()} ({identifier.GenderRaceCondition.ToRaceCode()})", FrameColor);
+            ImUtf8.TextFramed($"{identifier.GenderRaceCondition.ToTwName()} ({identifier.GenderRaceCondition.ToRaceCode()})", FrameColor);
             ImUtf8.HoverTooltip(Loc.T("Gender & Race Code for this attribute to be set."));
         }
         else
@@ -220,7 +220,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         using (var combo = ImUtf8.Combo("##shpGenderRace"u8,
                    identifier.GenderRaceCondition is GenderRace.Unknown
                        ? Loc.T("Any Gender & Race")
-                       : $"{identifier.GenderRaceCondition.ToName()} ({identifier.GenderRaceCondition.ToRaceCode()})"))
+                       : $"{identifier.GenderRaceCondition.ToTwName()} ({identifier.GenderRaceCondition.ToRaceCode()})"))
         {
             if (combo)
             {
@@ -233,7 +233,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
                 foreach (var gr in ShapeAttributeHashSet.GenderRaceValues.Skip(1))
                 {
-                    if (ImUtf8.Selectable($"{gr.ToName()} ({gr.ToRaceCode()})", identifier.GenderRaceCondition == gr)
+                    if (ImUtf8.Selectable($"{gr.ToTwName()} ({gr.ToRaceCode()})", identifier.GenderRaceCondition == gr)
                      && identifier.GenderRaceCondition != gr)
                     {
                         identifier = identifier with { GenderRaceCondition = gr };

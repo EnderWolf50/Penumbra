@@ -637,11 +637,11 @@ dcef3560f9	Penumbra/Collections/Manager/ActiveCollections.cs	488	log	-	[Collecti
 857bb18313	Penumbra/Collections/Manager/ActiveCollections.cs	504	translate	P0	Active Collections File has unknown version and will be reset.		作用中合集檔案的版本不明，將會重設。	
 a42424ac1a	Penumbra/Collections/Manager/ActiveCollections.cs	559	translate	P1	 and Racial Assignments		及種族指派	collections tab tooltip; glossary: assignment=指派
 2b7fee9c9e	Penumbra/Collections/Manager/ActiveCollections.cs	565	translate	P1	Assignment is redundant due to overwriting Male Players and Female Players{0} with an identical collection.\nYou can remove it.	Male=男性#Addon:15608:0;Female=女性#Addon:15609:0;collection=合集#glossary	此指派為多餘，因為它以相同的合集覆寫了男性玩家與女性玩家{0}。\n你可以移除它。	collections tab tooltip
-d6c18f854b	Penumbra/Collections/Manager/ActiveCollections.cs	571	translate	P1	Assignment is redundant due to overwriting Base{0} with an identical collection.\nYou can remove it.	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0;collection=合集#glossary	此指派為多餘，因為它以相同的合集覆寫了 Base{0}。\n你可以移除它。	collections tab tooltip
-4c33f3cbda	Penumbra/Collections/Manager/ActiveCollections.cs	574	translate	P1	Assignment is redundant due to overwriting Base and Female Players{0} with an identical collection.\nYou can remove it.	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0;Female=女性#Addon:15609:0;collection=合集#glossary	此指派為多餘，因為它以相同的合集覆寫了 Base 與女性玩家{0}。\n你可以移除它。	collections tab tooltip
-a47f7fa3e1	Penumbra/Collections/Manager/ActiveCollections.cs	579	translate	P1	Assignment is redundant due to overwriting Base and Male Players{0} with an identical collection.\nYou can remove it.	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0;Male=男性#Addon:15608:0;collection=合集#glossary	此指派為多餘，因為它以相同的合集覆寫了 Base 與男性玩家{0}。\n你可以移除它。	collections tab tooltip
-96afef290c	Penumbra/Collections/Manager/ActiveCollections.cs	591	translate	P1	Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	此指派為多餘，因為已存在相同的任何 World 指派。\n你可以移除它。	collections tab tooltip
-c9fd177e2a	Penumbra/Collections/Manager/ActiveCollections.cs	600	translate	P1	Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	此指派為多餘，因為已存在相同的任何 World 指派。\n你可以移除它。	collections tab tooltip
+d6c18f854b	Penumbra/Collections/Manager/ActiveCollections.cs	571	translate	P1	Assignment is redundant due to overwriting Base{0} with an identical collection.\nYou can remove it.	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0;collection=合集#glossary	此指派為多餘，因為它以相同的合集覆寫了預設{0}。\n你可以移除它。	collections tab tooltip
+4c33f3cbda	Penumbra/Collections/Manager/ActiveCollections.cs	574	translate	P1	Assignment is redundant due to overwriting Base and Female Players{0} with an identical collection.\nYou can remove it.	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0;Female=女性#Addon:15609:0;collection=合集#glossary	此指派為多餘，因為它以相同的合集覆寫了預設與女性玩家{0}。\n你可以移除它。	collections tab tooltip
+a47f7fa3e1	Penumbra/Collections/Manager/ActiveCollections.cs	579	translate	P1	Assignment is redundant due to overwriting Base and Male Players{0} with an identical collection.\nYou can remove it.	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0;Male=男性#Addon:15608:0;collection=合集#glossary	此指派為多餘，因為它以相同的合集覆寫了預設與男性玩家{0}。\n你可以移除它。	collections tab tooltip
+96afef290c	Penumbra/Collections/Manager/ActiveCollections.cs	591	translate	P1	Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	此指派為多餘，因為已存在相同的任何伺服器指派。\n你可以移除它。	collections tab tooltip
+c9fd177e2a	Penumbra/Collections/Manager/ActiveCollections.cs	600	translate	P1	Assignment is redundant due to an identical Any-World assignment existing.\nYou can remove it.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	此指派為多餘，因為已存在相同的任何伺服器指派。\n你可以移除它。	collections tab tooltip
 574048f3a1	Penumbra/Collections/Manager/ActiveCollections.cs	605	translate	P1	Assignment is redundant due to an identical unowned NPC assignment existing.\nYou can remove it.	NPC=NPC#glossary	此指派為多餘，因為已存在相同的無主 NPC 指派。\n你可以移除它。	collections tab tooltip
 7d9b84c7d1	Penumbra/Collections/Manager/ActiveCollections.cs	636	translate	P1	Assignment is currently redundant due to overwriting {0} with an identical collection.\nYou can remove them.	collection=合集#glossary	此指派目前為多餘，因為它以相同的合集覆寫了 {0}。\n你可以移除它們。	collections tab tooltip
 3a9ead19e2	Penumbra/Collections/Manager/ActiveCollections.cs	637	translate	P1	Assignment is currently redundant due to overwriting {0} and {1} with an identical collection.\nYou can remove them.	collection=合集#glossary	此指派目前為多餘，因為它以相同的合集覆寫了 {0} 與 {1}。\n你可以移除它們。	collections tab tooltip
@@ -665,11 +665,11 @@ f030026d60	Penumbra/Collections/Manager/CollectionStorage.cs	305	translate	P0	Un
 18e11ba81c	Penumbra/Collections/Manager/CollectionType.cs	315	parser	-	base			
 a9c7133700	Penumbra/Collections/Manager/CollectionType.cs	321	parser	-	ui			
 c0403faa27	Penumbra/Collections/Manager/CollectionType.cs	327	parser	-	selected			
-99a7ccf65c	Penumbra/Collections/Manager/CollectionType.cs	351	preserve	-	Your Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
+99a7ccf65c	Penumbra/Collections/Manager/CollectionType.cs	351	translate	P1	Your Character	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	你的角色	kept decision 66; CollectionType.ToName is also a /penumbra collection argument and stays English; wrapped at use: Penumbra/UI/CollectionTab/CollectionPanel.cs:326 (Loc.Label), Penumbra/UI/TutorialService.cs:93
 24342c1534	Penumbra/Collections/Manager/CollectionType.cs	352	preserve	-	Non-Player Children	Player=玩家#Addon:973:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 2e242abdce	Penumbra/Collections/Manager/CollectionType.cs	353	preserve	-	Non-Player Elderly	Player=玩家#Addon:973:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
-39f437ef51	Penumbra/Collections/Manager/CollectionType.cs	354	preserve	-	Male Player Characters	Male=男性#Addon:15608:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
-30a41f4200	Penumbra/Collections/Manager/CollectionType.cs	355	preserve	-	Male Non-Player Characters	Male=男性#Addon:15608:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
+39f437ef51	Penumbra/Collections/Manager/CollectionType.cs	354	translate	P1	Male Player Characters	Male=男性#Addon:15608:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0	男性玩家角色	kept decision 65; CollectionType.ToName is also a /penumbra collection argument and stays English; wrapped at use: Penumbra/UI/CollectionTab/CollectionPanel.cs:326 (Loc.Label), Penumbra/UI/TutorialService.cs:93
+30a41f4200	Penumbra/Collections/Manager/CollectionType.cs	355	translate	P1	Male Non-Player Characters	Male=男性#Addon:15608:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0	男性非玩家角色	kept decision 64; CollectionType.ToName is also a /penumbra collection argument and stays English; wrapped at use: Penumbra/UI/CollectionTab/CollectionPanel.cs:326 (Loc.Label), Penumbra/UI/TutorialService.cs:93
 da34f17f70	Penumbra/Collections/Manager/CollectionType.cs	356	preserve	-	Male {0}	Male=男性#Addon:15608:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 54a87c78f5	Penumbra/Collections/Manager/CollectionType.cs	357	preserve	-	Male {0}	Male=男性#Addon:15608:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 1c62ade17a	Penumbra/Collections/Manager/CollectionType.cs	358	preserve	-	Male {0}	Male=男性#Addon:15608:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
@@ -702,8 +702,8 @@ f4c9e00e8c	Penumbra/Collections/Manager/CollectionType.cs	382	preserve	-	Male {0
 f35b8ea466	Penumbra/Collections/Manager/CollectionType.cs	385	preserve	-	Male {0} (NPC)	Male=男性#Addon:15608:0;NPC=NPC#glossary		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 53f874ec21	Penumbra/Collections/Manager/CollectionType.cs	386	preserve	-	Male {0} (NPC)	Male=男性#Addon:15608:0;NPC=NPC#glossary		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 5ba7c47fc4	Penumbra/Collections/Manager/CollectionType.cs	387	preserve	-	Male {0} (NPC)	Male=男性#Addon:15608:0;NPC=NPC#glossary		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
-2c8adf8a91	Penumbra/Collections/Manager/CollectionType.cs	388	preserve	-	Female Player Characters	Female=女性#Addon:15609:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
-65566ba645	Penumbra/Collections/Manager/CollectionType.cs	389	preserve	-	Female Non-Player Characters	Female=女性#Addon:15609:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
+2c8adf8a91	Penumbra/Collections/Manager/CollectionType.cs	388	translate	P1	Female Player Characters	Female=女性#Addon:15609:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0	女性玩家角色	kept decision 62; CollectionType.ToName is also a /penumbra collection argument and stays English; wrapped at use: Penumbra/UI/CollectionTab/CollectionPanel.cs:326 (Loc.Label), Penumbra/UI/TutorialService.cs:93
+65566ba645	Penumbra/Collections/Manager/CollectionType.cs	389	translate	P1	Female Non-Player Characters	Female=女性#Addon:15609:0;Player=玩家#Addon:973:0;Characters=角色#Addon:9874:0	女性非玩家角色	kept decision 61; CollectionType.ToName is also a /penumbra collection argument and stays English; wrapped at use: Penumbra/UI/CollectionTab/CollectionPanel.cs:326 (Loc.Label), Penumbra/UI/TutorialService.cs:93
 4e8e789641	Penumbra/Collections/Manager/CollectionType.cs	390	preserve	-	Female {0}	Female=女性#Addon:15609:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 c05d6b26cd	Penumbra/Collections/Manager/CollectionType.cs	391	preserve	-	Female {0}	Female=女性#Addon:15609:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 ac39bab968	Penumbra/Collections/Manager/CollectionType.cs	392	preserve	-	Female {0}	Female=女性#Addon:15609:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
@@ -737,8 +737,8 @@ fde52f89c4	Penumbra/Collections/Manager/CollectionType.cs	413	preserve	-	Female 
 a18a08ea31	Penumbra/Collections/Manager/CollectionType.cs	420	preserve	-	Female {0} (NPC)	Female=女性#Addon:15609:0;NPC=NPC#glossary		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 2acdf5fac9	Penumbra/Collections/Manager/CollectionType.cs	421	preserve	-	Female {0} (NPC)	Female=女性#Addon:15609:0;NPC=NPC#glossary		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 583355e0da	Penumbra/Collections/Manager/CollectionType.cs	422	preserve	-	Collection	Collection=重要物品#Addon:12790:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
-927114691f	Penumbra/Collections/Manager/CollectionType.cs	423	preserve	-	Base	Base=基礎物品#Addon:3703:0;Base=基本酬勞#Addon:5443:0;Base=基礎#Addon:7022:0		CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
-3d7e494473	Penumbra/Collections/Manager/CollectionType.cs	424	preserve	-	Interface			CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
+927114691f	Penumbra/Collections/Manager/CollectionType.cs	423	translate	P1	Base	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0	預設	kept decision 60 (Default); CollectionType.ToName is also a /penumbra collection argument and stays English; wrapped at use: Penumbra/UI/CollectionTab/CollectionPanel.cs:326 (Loc.Label), Penumbra/UI/TutorialService.cs:93
+3d7e494473	Penumbra/Collections/Manager/CollectionType.cs	424	translate	P1	Interface		介面	kept decision 63; CollectionType.ToName is also a /penumbra collection argument and stays English; wrapped at use: Penumbra/UI/CollectionTab/CollectionPanel.cs:326 (Loc.Label), Penumbra/UI/TutorialService.cs:93
 ff5bc7d645	Penumbra/Collections/Manager/CollectionType.cs	425	preserve	-	Individual			CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 cb453c3350	Penumbra/Collections/Manager/CollectionType.cs	426	preserve	-	Current			CollectionType.ToName is also parsed as a /penumbra collection argument (CollectionType.TryParse)
 e74d7b1f7d	Penumbra/Collections/Manager/CollectionType.cs	433	translate	P1	World, Music, Furniture, baseline for characters and monsters not specialized.	!World=全 World#Addon:1292:0;!World=world#Addon:1570:0;!World=全世界#Addon:1571:0;!World=界內招募#Addon:10891:0;!World=World內招募#Addon:10917:0;!World=World#Addon:13634:0;!World=World名#Addon:15833:0;Music=音樂#Addon:1507:0	遊戲世界、音樂、家具，以及未另行指定的角色與魔物所用的基準合集。	
@@ -903,8 +903,8 @@ ac62c7a55b	Penumbra/CommandHandler.cs	258	translate	P0	 or 		 或
 75f04247a5	Penumbra/CommandHandler.cs	260	preserve	-	    》》》 			
 e50ccf3d37	Penumbra/CommandHandler.cs	260	preserve	-	p			
 7cc7e14df4	Penumbra/CommandHandler.cs	260	preserve	-	 | 			
-afbd0897b9	Penumbra/CommandHandler.cs	261	translate	P0	[Player Name]@<World Name>	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@<World名>	
-2f5a77216e	Penumbra/CommandHandler.cs	262	translate	P0	, if no @ is provided, Any World is used.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	，若未提供 @，則使用任何 World。	
+afbd0897b9	Penumbra/CommandHandler.cs	261	translate	P0	[Player Name]@<World Name>	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@<伺服器名>	
+2f5a77216e	Penumbra/CommandHandler.cs	262	translate	P0	, if no @ is provided, Any World is used.	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	，若未提供 @，則使用任何伺服器。	
 e3fb3b98d0	Penumbra/CommandHandler.cs	263	preserve	-	    》》》 			
 09b4d89249	Penumbra/CommandHandler.cs	263	preserve	-	r			
 1b2b5cb7cc	Penumbra/CommandHandler.cs	263	preserve	-	 | 			
@@ -930,7 +930,7 @@ c2550bda4a	Penumbra/CommandHandler.cs	271	translate	P0	[NPC Type]	NPC=NPC#glossa
 ae8ce4a75c	Penumbra/CommandHandler.cs	272	preserve	-	 : 			
 9025804d09	Penumbra/CommandHandler.cs	273	translate	P0	[NPC Name]	NPC=NPC#glossary	[NPC 名稱]	
 571fa3ae56	Penumbra/CommandHandler.cs	273	preserve	-	 | 			
-82d096480a	Penumbra/CommandHandler.cs	273	translate	P0	[Player Name]@<World Name>	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@<World名>	
+82d096480a	Penumbra/CommandHandler.cs	273	translate	P0	[Player Name]@<World Name>	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	[玩家名]@<伺服器名>	
 d001526d3e	Penumbra/CommandHandler.cs	273	preserve	-	.			
 faef7e9207	Penumbra/CommandHandler.cs	282	translate	P0	The argument 		參數	
 dedd321a43	Penumbra/CommandHandler.cs	283	translate	P0	 is not a valid collection type.	collection=合集#glossary	 不是有效的合集類型。	
@@ -4279,15 +4279,15 @@ a03238fd26	Penumbra/UI/ChangedItemDrawer.cs	275	internal-id	-	ui/icon/114000/114
 cf1fa6b161	Penumbra/UI/ChangedItemDrawer.cs	294	preserve	-	Penumbra.UnkItemIcon			
 1366882da0	Penumbra/UI/ChangedItemDrawer.cs	299	internal-id	-	ui/icon/000000/000019_hr1.tex			
 bfc3cc200d	Penumbra/UI/ChangedItemDrawer.cs	315	preserve	-	Penumbra.EmoteItemIcon			
-eecd39ff50	Penumbra/UI/ChangedItemIconFlag.cs	66	preserve	-	Ring	Ring=戒指#Addon:14640:0		category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-8e981af161	Penumbra/UI/ChangedItemIconFlag.cs	67	preserve	-	Monster	Monster=魔物#Addon:9632:0		category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-cff3e5d15f	Penumbra/UI/ChangedItemIconFlag.cs	68	preserve	-	Demi-Human			category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-e70263b91a	Penumbra/UI/ChangedItemIconFlag.cs	69	preserve	-	Customization			category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-be10c8872b	Penumbra/UI/ChangedItemIconFlag.cs	70	preserve	-	Action			category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-611c9683bb	Penumbra/UI/ChangedItemIconFlag.cs	71	preserve	-	Emote	Emote=做出動作#Addon:635:0		category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-e63dbdd266	Penumbra/UI/ChangedItemIconFlag.cs	72	preserve	-	Weapon (Mainhand)			category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-c352ba0773	Penumbra/UI/ChangedItemIconFlag.cs	73	preserve	-	Weapon (Offhand)			category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
-57f2622a35	Penumbra/UI/ChangedItemIconFlag.cs	74	preserve	-	Other			category name also matched by the mod filter s: token (ChangedItemDrawer.LowerNames)
+eecd39ff50	Penumbra/UI/ChangedItemIconFlag.cs	66	translate	P1	Ring	Ring=戒指#Addon:14640:0	戒指	kept decision 638; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
+8e981af161	Penumbra/UI/ChangedItemIconFlag.cs	67	translate	P1	Monster	Monster=魔物#Addon:9632:0	魔物	kept decision 635; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
+cff3e5d15f	Penumbra/UI/ChangedItemIconFlag.cs	68	translate	P1	Demi-Human		亞人	kept decision 631; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
+e70263b91a	Penumbra/UI/ChangedItemIconFlag.cs	69	translate	P1	Customization	customization=外貌#glossary	外貌	kept decision 630; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
+be10c8872b	Penumbra/UI/ChangedItemIconFlag.cs	70	translate	P1	Action		技能	kept decision 629; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
+611c9683bb	Penumbra/UI/ChangedItemIconFlag.cs	71	translate	P1	Emote	!Emote=做出動作#Addon:635:0	情感動作	kept decision 632; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237; Emotes=情感動作 (Addon:780)
+e63dbdd266	Penumbra/UI/ChangedItemIconFlag.cs	72	translate	P1	Weapon (Mainhand)		武器（主手）	kept decision 639; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
+c352ba0773	Penumbra/UI/ChangedItemIconFlag.cs	73	translate	P1	Weapon (Offhand)		武器（副手）	kept decision 640; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
+57f2622a35	Penumbra/UI/ChangedItemIconFlag.cs	74	translate	P1	Other		其他	kept decision 637; category name stays English for the mod filter; wrapped at use: Penumbra/UI/ChangedItemDrawer.cs:116, :237
 ed6445d768	Penumbra/UI/Changelog.cs	16	translate	P2	Penumbra Changelog			changelog; deferred
 bcb7daf95d	Penumbra/UI/Changelog.cs	72	translate	P2	Version 1.5.1.0			changelog; deferred
 ffb92cf0ba	Penumbra/UI/Changelog.cs	73	translate	P2	Added the option to export a characters current data as a .pcp modpack in the On-Screen tab.			changelog; deferred
@@ -4915,10 +4915,10 @@ ad3764338c	Penumbra/UI/Changelog.cs	945	translate	P2	Fix various bugs with owner
 3b68bd16ca	Penumbra/UI/Changelog.cs	957	translate	P2	Fix Yourself collection not applying during aesthetician.			changelog; deferred
 85e5f80951	Penumbra/UI/Changelog.cs	960	translate	P2	Version 0.6.0.0			changelog; deferred
 1bdabf3158	Penumbra/UI/Changelog.cs	961	translate	P2	Revamped Individual Collections:			changelog; deferred
-1b21bb5657	Penumbra/UI/Changelog.cs	962	translate	P2	You can now specify individual collections for players (by name) of specific worlds or any world.	By Name=按名字排列#Addon:1173:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		changelog; deferred
+1b21bb5657	Penumbra/UI/Changelog.cs	962	translate	P2	You can now specify individual collections for players (by name) of specific worlds or any world.	By Name=按名字排列#Addon:1173:0;World=伺服器#glossary		changelog; deferred
 8a7c23aff7	Penumbra/UI/Changelog.cs	963	translate	P2	You can also specify NPCs (by grouped name and type of NPC), and owned NPCs (by specifying an NPC and a Player).	NPCs=NPC#glossary;NPC=NPC#glossary;Player=玩家#Addon:973:0		changelog; deferred
-4e28beb5bd	Penumbra/UI/Changelog.cs	966	translate	P2	Migration should move all current names that correspond to NPCs to the appropriate NPC group and all names that can be valid Player names to a Player of any world.	NPCs=NPC#glossary;NPC=NPC#glossary;Player=玩家#Addon:973:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		changelog; deferred
-135e8eee81	Penumbra/UI/Changelog.cs	969	translate	P2	Please look through your Individual Collections to verify everything migrated correctly and corresponds to the game object you want. You might also want to change the 'Player (Any World)' collections to your specific homeworld.	Player=玩家#Addon:973:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0		changelog; deferred
+4e28beb5bd	Penumbra/UI/Changelog.cs	966	translate	P2	Migration should move all current names that correspond to NPCs to the appropriate NPC group and all names that can be valid Player names to a Player of any world.	NPCs=NPC#glossary;NPC=NPC#glossary;Player=玩家#Addon:973:0;World=伺服器#glossary		changelog; deferred
+135e8eee81	Penumbra/UI/Changelog.cs	969	translate	P2	Please look through your Individual Collections to verify everything migrated correctly and corresponds to the game object you want. You might also want to change the 'Player (Any World)' collections to your specific homeworld.	Player=玩家#Addon:973:0;World=伺服器#glossary		changelog; deferred
 1f7ba1ea1c	Penumbra/UI/Changelog.cs	971	translate	P2	You can also manually sort your Individual Collections by drag and drop now.			changelog; deferred
 546d79062f	Penumbra/UI/Changelog.cs	972	translate	P2	This new system is a pretty big rework, so please report any discrepancies or bugs you find.			changelog; deferred
 4108f0d131	Penumbra/UI/Changelog.cs	973	translate	P2	These changes made the specific ownership settings for Retainers and for preferring named over ownership obsolete.			changelog; deferred
@@ -5037,17 +5037,17 @@ faa68dc669	Penumbra/UI/Classes/CollectionSelectHeader.cs	51	internal-id	-	##coll
 b9606d2ba6	Penumbra/UI/Classes/CollectionSelectHeader.cs	71	preserve	-				
 8ae49b4cc7	Penumbra/UI/Classes/CollectionSelectHeader.cs	79	translate	P1	Toggle the temporary settings mode, where all changes you do create temporary settings first and need to be made permanent if desired.		切換暫時設定模式，在此模式下你做的所有變更都會先建立暫時設定，若要保留需再將其設為永久。	
 b2afa733aa	Penumbra/UI/Classes/CollectionSelectHeader.cs	81	translate	P1	\nHold {0} while clicking to toggle.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	\n按住 {0} 並點擊以切換。	
-74d04acae1	Penumbra/UI/Classes/CollectionSelectHeader.cs	109	preserve	-	None			empty collection name
+74d04acae1	Penumbra/UI/Classes/CollectionSelectHeader.cs	109	translate	P1	None		無	kept decision 636
 f7cfc62001	Penumbra/UI/Classes/CollectionSelectHeader.cs	109	translate	P1	The base collection is configured to use no mods.	collection=合集#glossary	基本合集設定為不使用任何模組。	
 aea2dc728c	Penumbra/UI/Classes/CollectionSelectHeader.cs	111	translate	P1	The configured base collection is already selected as the current collection.	collection=合集#glossary	設定的基本合集已選取為目前合集。	
 4171ab5ed9	Penumbra/UI/Classes/CollectionSelectHeader.cs	113	translate	P1	Select the configured base collection {0} as the current collection.	collection=合集#glossary	將設定的基本合集 {0} 選取為目前合集。	
 6250cfc58c	Penumbra/UI/Classes/CollectionSelectHeader.cs	114	log	-	Can not happen.			
-4d80f0e4c8	Penumbra/UI/Classes/CollectionSelectHeader.cs	123	preserve	-	None			empty collection name
+4d80f0e4c8	Penumbra/UI/Classes/CollectionSelectHeader.cs	123	translate	P1	None		無	kept decision 636
 4aeae15cc7	Penumbra/UI/Classes/CollectionSelectHeader.cs	123	translate	P1	The loaded player character is configured to use no mods.		已載入的玩家角色設定為不使用任何模組。	
 04c58bf8c9	Penumbra/UI/Classes/CollectionSelectHeader.cs	125	translate	P1	The collection configured to apply to the loaded player character is already selected as the current collection.	collection=合集#glossary	套用於已載入玩家角色的合集已選取為目前合集。	
 eacc20092d	Penumbra/UI/Classes/CollectionSelectHeader.cs	127	translate	P1	Select the collection {0} that applies to the loaded player character as the current collection.	collection=合集#glossary	將套用於已載入玩家角色的合集 {0} 選取為目前合集。	
 42597c3c73	Penumbra/UI/Classes/CollectionSelectHeader.cs	129	log	-	Can not happen.			
-1cb3d0971c	Penumbra/UI/Classes/CollectionSelectHeader.cs	138	preserve	-	None			empty collection name
+1cb3d0971c	Penumbra/UI/Classes/CollectionSelectHeader.cs	138	translate	P1	None		無	kept decision 636
 fcfa4779c3	Penumbra/UI/Classes/CollectionSelectHeader.cs	138	translate	P1	The interface collection is configured to use no mods.	collection=合集#glossary	介面合集設定為不使用任何模組。	
 ce838ca070	Penumbra/UI/Classes/CollectionSelectHeader.cs	140	translate	P1	The configured interface collection is already selected as the current collection.	collection=合集#glossary	設定的介面合集已選取為目前合集。	
 8422809912	Penumbra/UI/Classes/CollectionSelectHeader.cs	142	translate	P1	Select the configured interface collection {0} as the current collection.	collection=合集#glossary	將設定的介面合集 {0} 選取為目前合集。	
@@ -5187,14 +5187,14 @@ e3e946ae77	Penumbra/UI/CollectionTab/CollectionPanel.cs	386	preserve	-	Assignmen
 915182e8ad	Penumbra/UI/CollectionTab/CollectionPanel.cs	389	translate	P1	Overruled by 		會被以下覆寫：	
 b69ce5fde4	Penumbra/UI/CollectionTab/CollectionPanel.cs	389	translate	P1	Male Racial Player	Male=男性#Addon:15608:0;Player=玩家#Addon:973:0	按種族區分的男性玩家	
 8d06f61012	Penumbra/UI/CollectionTab/CollectionPanel.cs	389	preserve	-	, 			
-aa963e88c6	Penumbra/UI/CollectionTab/CollectionPanel.cs	390	translate	P1	Your Character	!Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	Your Character	
+aa963e88c6	Penumbra/UI/CollectionTab/CollectionPanel.cs	390	translate	P1	Your Character	!Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	你的角色	
 1c70ac49f8	Penumbra/UI/CollectionTab/CollectionPanel.cs	390	translate	P1	, or 		，或	
 2db357b75c	Penumbra/UI/CollectionTab/CollectionPanel.cs	391	translate	P1	Individual 		個別	
 a2a4db2faa	Penumbra/UI/CollectionTab/CollectionPanel.cs	391	preserve	-	Assignments.			
 3a03c03f44	Penumbra/UI/CollectionTab/CollectionPanel.cs	394	translate	P1	Overruled by 		會被以下覆寫：	
 aa88b19fd7	Penumbra/UI/CollectionTab/CollectionPanel.cs	394	translate	P1	Female Racial Player	Female=女性#Addon:15609:0;Player=玩家#Addon:973:0	按種族區分的女性玩家	
 353ccc48f3	Penumbra/UI/CollectionTab/CollectionPanel.cs	394	preserve	-	, 			
-5d1173322a	Penumbra/UI/CollectionTab/CollectionPanel.cs	395	translate	P1	Your Character	!Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	Your Character	
+5d1173322a	Penumbra/UI/CollectionTab/CollectionPanel.cs	395	translate	P1	Your Character	!Character=角色#Addon:230:0;!Character=靠近角色#Addon:4045:0;!Character=人物#Addon:14685:0	你的角色	
 9217452986	Penumbra/UI/CollectionTab/CollectionPanel.cs	395	translate	P1	, or 		，或	
 2ca6807df7	Penumbra/UI/CollectionTab/CollectionPanel.cs	396	translate	P1	Individual 		個別	
 31fcd42b26	Penumbra/UI/CollectionTab/CollectionPanel.cs	396	preserve	-	Assignments.			
@@ -5258,7 +5258,7 @@ c0a6a1598a	Penumbra/UI/CollectionTab/CollectionPanel.cs	720	translate	P1	♀ NPC
 651c7550cc	Penumbra/UI/CollectionTab/CollectionSelector.cs	89	translate	P1	Assigning {0} to...		正在將 {0} 指派至...	
 b94856d827	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	74	internal-id	-				
 769040f832	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	74	translate	P1	Character Name...	Character Name=角色名#Addon:14055:0;Character Name=姓名#Lobby:2038:3	角色名稱...	
-5f05f58794	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	99	translate	P1	Please enter a valid player name and choose an available world or 'Any World'.	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	請輸入有效的玩家名稱，並選擇可用的 World 或「Any World」。	
+5f05f58794	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	99	translate	P1	Please enter a valid player name and choose an available world or 'Any World'.	Player Name=玩家名#Addon:9818:0;World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	請輸入有效的玩家名稱，並選擇可用的伺服器或「Any World」。	
 eab9e0eef5	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	100	translate	P1	Please enter a valid retainer name.	Retainer Name=僱員姓名#Lobby:2040:3	請輸入有效的僱員姓名。	
 3a23aa6e3e	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	101	translate	P1	The entered name is not a valid name for a player character.		輸入的名稱不是有效的玩家角色名稱。	
 64f8e7c0ac	Penumbra/UI/CollectionTab/IndividualAssignmentUi.cs	102	translate	P1	The entered name is not a valid name for a retainer.		輸入的名稱不是有效的僱員名稱。	
@@ -5500,8 +5500,8 @@ e05721ede6	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	384	log	-	Mod Packs{.ttm
 46cd62c636	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	405	translate	P1	Rename Mod:	mod=模組#glossary	重新命名模組：	
 730ac98da4	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	406	internal-id	-				
 21011b6462	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	412	translate	P1	Enter a new name here to rename the changed mod.	mod=模組#glossary	在此輸入新名稱，即可重新命名此模組。	
-83fbbf2166	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	416	preserve	-	mod			noun inserted into an OtterGui (submodule) sentence
-fda4f486ad	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	416	preserve	-	mods			noun inserted into an OtterGui (submodule) sentence
+83fbbf2166	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	416	translate	P1	mod	mod=模組#glossary	模組	kept decision 633; noun inserted into OtterGui's delete button tooltip
+fda4f486ad	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	416	translate	P1	mods		模組	kept decision 634; noun inserted into OtterGui's delete button tooltip
 ae3a1dc7f3	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	420	translate	P1	Open extended help.		開啟進階說明。	
 643caf13f9	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	421	internal-id	-	ExtendedHelp			
 22d7ef469e	Penumbra/UI/ModsTab/ModFileSystemSelector.cs	443	preserve	-	ExtendedHelp			
@@ -5825,7 +5825,7 @@ dbc41d2bc5	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	26	translate	P1	O
 db4b3abb68	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	28	translate	P1	Type		類型	resource logger
 be1a5e433d	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	29	translate	P1	Resource		資源	resource logger
 2015bbae92	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	30	translate	P1	State		狀態	resource logger
-a1c1304e96	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	31	preserve	-	#Ref			resource logger; technical term
+a1c1304e96	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	31	translate	P1	#Ref		引用數	kept decision 441
 484bb07dd6	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	32	translate	P1	Time		時間	resource logger
 9ac502a02e	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	33	preserve	-	Crc64			resource logger; technical term
 5cd55bffa4	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	34	preserve	-	TID			resource logger; technical term
@@ -6392,226 +6392,258 @@ ad909c38e1	Penumbra/UI/Tabs/ResourceTab.cs	102	translate	P1	Click to copy byte-w
 8e78d8446f	Penumbra/UI/Tabs/ResourceTab.cs	115	translate	P1	({0:D2}) {1} (Ex {2}) - {3}		({0:D2}) {1} (Ex {2}) - {3}	
 8b4a8e4a19	Penumbra/UI/Tabs/ResourceTab.cs	128	preserve	-	({0:X8}) {1}{2}{3} - {4}###{5}{6}			
 c825b431c3	Penumbra/UI/Tabs/ResourceTab.cs	129	preserve	-	({0:X8}) {1}{2}{3}{4} - {5}###{6}{7}			
-f2fe6a10f7	Penumbra/UI/Tabs/SettingsTab.cs	32	translate	P0	Settings		設定	
-cd9bca0c63	Penumbra/UI/Tabs/SettingsTab.cs	113	internal-id	-				
-12375af3f4	Penumbra/UI/Tabs/SettingsTab.cs	118	translate	P1	Lock Main Window		鎖定主視窗	
-53d246a725	Penumbra/UI/Tabs/SettingsTab.cs	118	translate	P1	Prevent the main window from being resized or moved.		防止主視窗被調整大小或移動。	
-3e9722e6dd	Penumbra/UI/Tabs/SettingsTab.cs	189	parser	-	.			
-c6edae8a39	Penumbra/UI/Tabs/SettingsTab.cs	193	translate	P1	Path is too long. The maximum length is {0}.		路徑過長。最大長度為 {0}。	
-f36a270f49	Penumbra/UI/Tabs/SettingsTab.cs	196	translate	P1	Path is not allowed to be a drive root. Please add a directory.		路徑不可為磁碟根目錄。請指定磁碟下的資料夾。	
-3b03e49422	Penumbra/UI/Tabs/SettingsTab.cs	200	translate	P1	Path is not allowed to be on your Desktop.		路徑不可位於你的桌面。	
-ef69166dd2	Penumbra/UI/Tabs/SettingsTab.cs	205	translate	P1	Path is not allowed to be in ProgramFiles.		路徑不可位於 ProgramFiles 中。	
-d01cf62ab8	Penumbra/UI/Tabs/SettingsTab.cs	209	translate	P1	Path is not allowed to be inside your Dalamud directories.	Dalamud=Dalamud#glossary	路徑不可位於你的 Dalamud 目錄中。	
-1f8f3e7b14	Penumbra/UI/Tabs/SettingsTab.cs	212	translate	P1	Path is not allowed to be inside your Downloads folder.	folder=資料夾#glossary	路徑不可位於你的下載資料夾中。	
-c65a07d0d4	Penumbra/UI/Tabs/SettingsTab.cs	216	translate	P1	Path is not allowed to be inside your game folder.	folder=資料夾#glossary	路徑不可位於你的遊戲資料夾中。	
-54085b9217	Penumbra/UI/Tabs/SettingsTab.cs	225	translate	P1	Path is not allowed to be cloud-synced.		路徑不可位於雲端同步的位置。	
-81ee9a5ba3	Penumbra/UI/Tabs/SettingsTab.cs	228	translate	P1	Press Enter or Click Here to Save (Current Directory: {0})		按 Enter 或點擊此處以儲存（目前目錄：{0}）	
-5d9cfc98e0	Penumbra/UI/Tabs/SettingsTab.cs	229	translate	P1	Click Here to Save (Current Directory: {0})		點擊此處以儲存（目前目錄：{0}）	
-8f388f7a61	Penumbra/UI/Tabs/SettingsTab.cs	242	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
-fec9682645	Penumbra/UI/Tabs/SettingsTab.cs	252	preserve	-	.			
-e3e080be95	Penumbra/UI/Tabs/SettingsTab.cs	254	log	-	Choose Mod Directory			
-fd4ecb94ae	Penumbra/UI/Tabs/SettingsTab.cs	274	internal-id	-				
-3856418c66	Penumbra/UI/Tabs/SettingsTab.cs	274	translate	P1	Enter Root Directory here (MANDATORY)...		在此輸入根目錄（必填）...	
-aaaa28f788	Penumbra/UI/Tabs/SettingsTab.cs	285	translate	P1	This is where Penumbra will store your extracted mod files.\n	mod=模組#glossary	這是 Penumbra 儲存已解壓縮模組檔案的位置。\n	
-67a2f73dbe	Penumbra/UI/Tabs/SettingsTab.cs	286	translate	P1	TTMP files are not copied, just extracted.\n		TTMP 檔案不會被複製，只會被解壓縮。\n	
-074bc8359b	Penumbra/UI/Tabs/SettingsTab.cs	287	translate	P1	This directory needs to be accessible and you need write access here.\n		此目錄必須可存取，且你需要擁有此處的寫入權限。\n	
-2b242eda93	Penumbra/UI/Tabs/SettingsTab.cs	288	translate	P1	It is recommended that this directory is placed on a fast hard drive, preferably an SSD.\n		建議將此目錄放在高速硬碟上，最好是 SSD。\n	
-dbf8a696bd	Penumbra/UI/Tabs/SettingsTab.cs	289	translate	P1	It should also be placed near the root of a logical drive - the shorter the total path to this folder, the better.\n	folder=資料夾#glossary	也應放在靠近邏輯磁碟根目錄的位置——此資料夾的完整路徑越短越好。\n	
-cbc530ce33	Penumbra/UI/Tabs/SettingsTab.cs	290	translate	P1	Definitely do not place it in your Dalamud directory or any sub-directory thereof.	Dalamud=Dalamud#glossary	絕對不要將它放在你的 Dalamud 目錄或其任何子目錄中。	
-33ae3c6ecf	Penumbra/UI/Tabs/SettingsTab.cs	294	translate	P1	Root Directory		根目錄	
-f9ac04828d	Penumbra/UI/Tabs/SettingsTab.cs	315	translate	P1	Force Penumbra to completely re-scan your root directory as if it was restarted.		強制 Penumbra 如同重新啟動般完整重新掃描你的根目錄。	
-b20fcca2be	Penumbra/UI/Tabs/SettingsTab.cs	316	translate	P1	The currently selected folder is not valid. Please select a different folder.	folder=資料夾#glossary	目前選取的資料夾無效。請選擇其他資料夾。	
-6be70b64e5	Penumbra/UI/Tabs/SettingsTab.cs	317	translate	P1	Rediscover Mods		重新掃描模組	
-241e09925c	Penumbra/UI/Tabs/SettingsTab.cs	325	translate	P1	Enable Mods		啟用模組	
-acd54fcce2	Penumbra/UI/Tabs/SettingsTab.cs	338	translate	P1	General		一般	
-e81fe2f6da	Penumbra/UI/Tabs/SettingsTab.cs	374	internal-id	-				
-fed0acc576	Penumbra/UI/Tabs/SettingsTab.cs	388	translate	P1	Upper Limit for Single-Selection Group Radio Buttons		單選群組單選按鈕的數量上限	
-44ec401652	Penumbra/UI/Tabs/SettingsTab.cs	389	translate	P1	All Single-Selection Groups with more options than specified here will be displayed as Combo-Boxes at the top.\n	!Combo=連擊#Addon:1041:0	選項數多於此處指定值的所有單選群組，會在頂端以下拉式選單顯示。\n	
-8769ad6033	Penumbra/UI/Tabs/SettingsTab.cs	390	translate	P1	All other Single-Selection Groups will be displayed as a set of Radio-Buttons.		其他所有單選群組會以一組單選按鈕顯示。	
-df4fab9dac	Penumbra/UI/Tabs/SettingsTab.cs	402	internal-id	-				
-98825aff1c	Penumbra/UI/Tabs/SettingsTab.cs	416	translate	P1	Collapsible Option Group Limit	option group=選項群組#glossary	可收合選項群組的選項數門檻	
-3835a7cbeb	Penumbra/UI/Tabs/SettingsTab.cs	417	translate	P1	Lower Limit for option groups displaying the Collapse/Expand button at the top.		選項群組的選項數超過此值時，頂端會顯示「收合／展開」按鈕。	
-d34e6b883d	Penumbra/UI/Tabs/SettingsTab.cs	424	translate	P1	Open Config Window at Game Start		遊戲啟動時開啟設定視窗	
-626a05c4f0	Penumbra/UI/Tabs/SettingsTab.cs	424	translate	P1	Whether the Penumbra main window should be open or closed after launching the game.		啟動遊戲後，Penumbra 主視窗應為開啟或關閉。	
-40d44873dd	Penumbra/UI/Tabs/SettingsTab.cs	427	translate	P1	Hide Config Window when UI is Hidden	!Hidden=隱藏資源#Addon:627:0	隱藏介面時隱藏設定視窗	
-76228579ea	Penumbra/UI/Tabs/SettingsTab.cs	428	translate	P1	Hide the Penumbra main window when you manually hide the in-game user interface.		當你手動隱藏遊戲內使用者介面時，隱藏 Penumbra 主視窗。	
-4e3668e192	Penumbra/UI/Tabs/SettingsTab.cs	434	translate	P1	Hide Config Window when in Cutscenes		過場動畫中隱藏設定視窗	
-eaf18f0524	Penumbra/UI/Tabs/SettingsTab.cs	435	translate	P1	Hide the Penumbra main window when you are currently watching a cutscene.	cutscene=過場動畫#glossary	當你正在觀看過場動畫時，隱藏 Penumbra 主視窗。	
-933a9d9f0b	Penumbra/UI/Tabs/SettingsTab.cs	441	translate	P1	Hide Config Window when in GPose	GPose=集體動作#Addon:13138:0	集體動作中隱藏設定視窗	
-bebe97d970	Penumbra/UI/Tabs/SettingsTab.cs	442	translate	P1	Hide the Penumbra main window when you are currently in GPose mode.	GPose=集體動作#Addon:13138:0	當你正處於集體動作模式時，隱藏 Penumbra 主視窗。	
-6a8ec86aee	Penumbra/UI/Tabs/SettingsTab.cs	453	translate	P1	Automatically Select Character-Associated Collection	!Select Character=選擇角色#Addon:9871:0;!Collection=重要物品#Addon:12790:0	自動選擇與角色關聯的合集	
-9508a364bb	Penumbra/UI/Tabs/SettingsTab.cs	454	translate	P1	On every login, automatically select the collection associated with the current character as the current collection for editing.	collection=合集#glossary	每次登入時，自動將與目前角色關聯的合集選為正在編輯的目前合集。	
-712cb23675	Penumbra/UI/Tabs/SettingsTab.cs	456	translate	P1	Print Chat Command Success Messages to Chat	Chat=聊天#Addon:1212:0;Command=項目#Addon:1783:0;Command=指令#Addon:4965:0;Messages=訊息#Addon:2581:0	在訊息視窗顯示聊天指令成功訊息	
-ccc715196d	Penumbra/UI/Tabs/SettingsTab.cs	457	translate	P1	Chat Commands usually print messages on failure but also on success to confirm your action. You can disable this here.	Chat=聊天#Addon:1212:0;Commands=功能#Addon:1308:0;Commands=指令#Addon:10462:0	聊天指令通常會在失敗時輸出訊息，也會在成功時輸出以確認你的操作。你可以在此停用。	
-41b8c7a207	Penumbra/UI/Tabs/SettingsTab.cs	459	translate	P1	Hide Redraw Bar in Mod Panel	mod=模組#glossary;redraw=重繪#glossary	在模組面板中隱藏重繪列	
-80d4dbf685	Penumbra/UI/Tabs/SettingsTab.cs	459	translate	P1	Hides the lower redraw buttons in the mod panel in your Mods tab.	mod=模組#glossary;redraw=重繪#glossary	隱藏模組分頁之模組面板下方的重繪按鈕。	
-5fbd28296c	Penumbra/UI/Tabs/SettingsTab.cs	461	translate	P1	Hide Changed Item Filters	!Item=道具#Addon:355:0;!Item=裝備#Addon:856:0;!Item=道具名#Addon:2163:0;!Item=物品#Addon:2167:0;!Item=物品名#Addon:3403:0;!Item=所需道具#Addon:4376:0;!Item=籌備委託品#Addon:4576:0;!Item=接受道具#Addon:4930:0;!Item=搜尋範圍#Addon:12206:0;Filters=分類#Addon:7542:0;Filters=顯示設定#Addon:13315:0;Filters=篩選#Addon:16781:0	隱藏變更項目篩選器	
-7bfc205f0d	Penumbra/UI/Tabs/SettingsTab.cs	461	translate	P1	Hides the category filter line in the Changed Items tab and the Changed Items mod panel.	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0;mod=模組#glossary	在變更項目分頁與模組面板的變更項目中，隱藏類別篩選列。	
-a43eacec6d	Penumbra/UI/Tabs/SettingsTab.cs	472	internal-id	-	##ChangedItemMode			
-a3ebca9ca8	Penumbra/UI/Tabs/SettingsTab.cs	477	translate	P1	Mod Changed Item Display	!Item=道具#Addon:355:0;!Item=裝備#Addon:856:0;!Item=道具名#Addon:2163:0;!Item=物品#Addon:2167:0;!Item=物品名#Addon:3403:0;!Item=所需道具#Addon:4376:0;!Item=籌備委託品#Addon:4576:0;!Item=接受道具#Addon:4930:0;!Item=搜尋範圍#Addon:12206:0;mod=模組#glossary	模組變更項目顯示方式	
-19877199e6	Penumbra/UI/Tabs/SettingsTab.cs	478	translate	P1	Configure how to display the changed items of a single mod in the mods info panel.	mod=模組#glossary	設定在模組資訊面板中，單一模組的變更項目如何顯示。	
-3c40f95bc8	Penumbra/UI/Tabs/SettingsTab.cs	480	translate	P1	Omit Machinist Offhands in Changed Items	!Omit=條件外對象#Addon:2248:0;Machinist=機工士#Addon:1073:0;!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0	在變更項目中省略機工士副手	
-7ae289921a	Penumbra/UI/Tabs/SettingsTab.cs	481	translate	P1	Omits all Aetherotransformers (machinist offhands) in the changed items tabs because any change on them changes all of them at the moment.\n\n	Machinist=機工士#Addon:1073:0	在變更項目分頁中省略所有以太變換器（機工士副手），因為目前對其中任一個的變更都會改變全部。\n\n	glossary: Aetherotransformer=以太變換器
-ccc9fdc16e	Penumbra/UI/Tabs/SettingsTab.cs	482	translate	P1	Changing this triggers a rediscovery of your mods so all changed items can be updated.		變更此設定會重新掃描你的模組，以便更新所有變更項目。	
-620ae1ab3e	Penumbra/UI/Tabs/SettingsTab.cs	488	translate	P1	Hide Priority Numbers in Mod Selector	mod=模組#glossary	在模組選擇器中隱藏優先順序數字	
-fa8be27828	Penumbra/UI/Tabs/SettingsTab.cs	489	translate	P1	Hides the bracketed non-zero priority numbers displayed in the mod selector when there is enough space for them.	mod=模組#glossary	空間足夠時，隱藏模組選擇器中以括號顯示的非零優先順序數字。	
-7a4586d9b2	Penumbra/UI/Tabs/SettingsTab.cs	498	translate	P1	Use Interface Collection for other Plugin UIs	!Collection=重要物品#Addon:12790:0;plugin=插件#glossary	讓其他插件介面使用介面合集	
-f4f30ec036	Penumbra/UI/Tabs/SettingsTab.cs	499	translate	P1	Use the collection assigned to your interface for other plugins requesting UI-textures and icons through Dalamud.	Dalamud=Dalamud#glossary;collection=合集#glossary	對於透過 Dalamud 請求介面貼圖與圖示的其他插件，使用指派給介面的合集。	
-99537305bc	Penumbra/UI/Tabs/SettingsTab.cs	501	translate	P1	Use {0} in Lobby		在大廳使用{0}	
-c452f2b2d1	Penumbra/UI/Tabs/SettingsTab.cs	502	translate	P1	If this is disabled, no mods are applied to characters in the lobby or at the aesthetician.		若停用此項，大廳中或美容師處的角色將不會套用任何模組。	
-565b10e577	Penumbra/UI/Tabs/SettingsTab.cs	504	translate	P1	Use {0} in Character Window	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	在角色視窗使用{0}	
-5841eb8975	Penumbra/UI/Tabs/SettingsTab.cs	505	translate	P1	Use the individual collection for your characters name or the Your Character collection in your main character window, if it is set.	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0;collection=合集#glossary	在你的主要角色視窗中，使用你角色名稱的個別合集或 Your Character 合集（若已設定）。	
-24a6cbd0ff	Penumbra/UI/Tabs/SettingsTab.cs	507	translate	P1	Use {0} in Adventurer Cards		在冒險者銘牌使用{0}	
-76b2d1e230	Penumbra/UI/Tabs/SettingsTab.cs	508	translate	P1	Use the appropriate individual collection for the adventurer card you are currently looking at, based on the adventurer's name.	collection=合集#glossary	依據冒險者的名稱，對你目前查看的冒險者銘牌使用對應的個別合集。	
-6ae1d0fb71	Penumbra/UI/Tabs/SettingsTab.cs	510	translate	P1	Use {0} in Try-On Window		在試穿視窗使用{0}	
-f7d0a9587a	Penumbra/UI/Tabs/SettingsTab.cs	511	translate	P1	Use the individual collection for your character's name in your try-on, dye preview or glamour plate window, if it is set.	Glamour Plate=投影範本#Addon:3185:0;collection=合集#glossary	在試穿、染色預覽或投影範本視窗中，使用你角色名稱的個別合集（若已設定）。	
-8cc03e6442	Penumbra/UI/Tabs/SettingsTab.cs	513	translate	P1	Use No Mods in Inspect Windows	!Inspect=調查#Addon:10736:0	在查看視窗中不使用模組	
-9159dcaa32	Penumbra/UI/Tabs/SettingsTab.cs	513	translate	P1	Use the empty collection for characters you are inspecting, regardless of the character.\n	!The Empty=空無大地#PlaceName:3143:0;collection=合集#glossary	不論角色為何，對你正在查看的角色使用空白合集。\n	
-f4eb3c9df7	Penumbra/UI/Tabs/SettingsTab.cs	514	translate	P1	Takes precedence before the next option.		優先於下一個選項。	
-561fe9a727	Penumbra/UI/Tabs/SettingsTab.cs	515	translate	P1	Use {0} in Inspect Windows	!Inspect=調查#Addon:10736:0	在查看視窗使用{0}	
-afb070787d	Penumbra/UI/Tabs/SettingsTab.cs	516	translate	P1	Use the appropriate individual collection for the character you are currently inspecting, based on their name.	collection=合集#glossary	依據名稱，對你目前正在查看的角色使用對應的個別合集。	
-0ca6088773	Penumbra/UI/Tabs/SettingsTab.cs	518	translate	P1	Use {0} based on Ownership		依據擁有者使用{0}	
-43aaf94621	Penumbra/UI/Tabs/SettingsTab.cs	519	translate	P1	Use the owner's name to determine the appropriate individual collection for mounts, companions, accessories and combat pets.	collection=合集#glossary	依擁有者的名稱，判斷坐騎、搭檔、時尚配件與戰鬥用召喚獸適用的個別合集。	
-02df86bab2	Penumbra/UI/Tabs/SettingsTab.cs	528	internal-id	-				
-3921ef355d	Penumbra/UI/Tabs/SettingsTab.cs	544	translate	P1	Sort Mode		排序模式	
-8dbceea07e	Penumbra/UI/Tabs/SettingsTab.cs	544	translate	P1	Choose the sort mode for the mod selector in the mods tab.	mod=模組#glossary	選擇模組分頁中模組選擇器的排序模式。	
-249da233e5	Penumbra/UI/Tabs/SettingsTab.cs	550	internal-id	-				
-1ca82faf8e	Penumbra/UI/Tabs/SettingsTab.cs	569	translate	P1	Select which of the two renaming input fields are visible when opening the right-click context menu of a mod in the mod selector.	mod=模組#glossary	選擇在模組選擇器中右鍵開啟模組操作選單時，要顯示兩個重新命名輸入欄位中的哪些。	
-34cbe90c7e	Penumbra/UI/Tabs/SettingsTab.cs	572	translate	P1	Rename Fields in Mod Context Menu	!Fields=分類#Addon:8972:0;mod=模組#glossary	模組操作選單中的重新命名欄位	
-c324bca673	Penumbra/UI/Tabs/SettingsTab.cs	581	translate	P1	Open Folders by Default		預設展開資料夾	
-b670e23f44	Penumbra/UI/Tabs/SettingsTab.cs	581	translate	P1	Whether to start with all folders collapsed or expanded in the mod selector.	mod=模組#glossary	模組選擇器啟動時，所有資料夾要收合或展開。	
-fd0af29907	Penumbra/UI/Tabs/SettingsTab.cs	588	translate	P1	Mod Deletion Modifier	mod=模組#glossary	刪除模組修飾鍵	
-43b2516675	Penumbra/UI/Tabs/SettingsTab.cs	589	translate	P1	A modifier you need to hold while clicking the Delete Mod button for it to take effect.	mod=模組#glossary	點擊「刪除模組」按鈕時需按住才會生效的修飾鍵。	
-7be173c1ca	Penumbra/UI/Tabs/SettingsTab.cs	596	translate	P1	Incognito Modifier	incognito=匿名#glossary	匿名修飾鍵	
-250c5585d5	Penumbra/UI/Tabs/SettingsTab.cs	597	translate	P1	A modifier you need to hold while clicking the Incognito or Temporary Settings Mode button for it to take effect.	incognito=匿名#glossary	點擊「匿名」或「暫時設定模式」按鈕時需按住才會生效的修飾鍵。	
-6b3a509544	Penumbra/UI/Tabs/SettingsTab.cs	610	translate	P1	Use Temporary Settings Per Default		預設使用暫時設定	
-ca4d1ffc0b	Penumbra/UI/Tabs/SettingsTab.cs	611	translate	P1	When you make any changes to your collection, apply them as temporary changes first and require a click to 'turn permanent' if you want to keep them.	collection=合集#glossary	變更合集時，先套用為暫時變更。若要保留，請按「將暫時設定設為永久」。	
-dc2411eea9	Penumbra/UI/Tabs/SettingsTab.cs	613	translate	P1	Replace Non-Standard Symbols On Import		匯入時取代非標準符號	
-8f8bb75434	Penumbra/UI/Tabs/SettingsTab.cs	614	translate	P1	Replace all non-ASCII symbols in mod and option names with underscores when importing mods.	mod=模組#glossary	匯入模組時，將模組與選項名稱中所有非 ASCII 符號取代為底線。	
-89d6be5880	Penumbra/UI/Tabs/SettingsTab.cs	616	translate	P1	Always Open Import at Default Directory		一律在預設目錄開啟匯入	
-789b3b862c	Penumbra/UI/Tabs/SettingsTab.cs	617	translate	P1	Open the import window at the location specified here every time, forgetting your previous path.		每次都在此處指定的位置開啟匯入視窗，不記住你先前的路徑。	
-bc0993444e	Penumbra/UI/Tabs/SettingsTab.cs	619	translate	P1	Handle PCP Files		處理 PCP 檔案	
-9bf05305e4	Penumbra/UI/Tabs/SettingsTab.cs	620	translate	P1	When encountering specific mods, usually but not necessarily denoted by a .pcp file ending, Penumbra will automatically try to create an associated collection and assign it to a specific character for this mod package. This can turn this behaviour off if unwanted.	collection=合集#glossary;mod=模組#glossary	遇到特定模組（通常但不一定以 .pcp 副檔名標示）時，Penumbra 會自動嘗試為此模組包建立關聯的合集，並將其指派給特定角色。若不需要，可在此關閉此行為。	
-9394c41dc2	Penumbra/UI/Tabs/SettingsTab.cs	625	translate	P1	Delete all PCP Mods	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0	刪除所有 PCP 模組	
-bc34a4c035	Penumbra/UI/Tabs/SettingsTab.cs	625	translate	P1	Deletes all mods tagged with 'PCP' from the mod list.	mod=模組#glossary	從模組清單中刪除所有標有 'PCP' 標籤的模組。	
-4cba701c72	Penumbra/UI/Tabs/SettingsTab.cs	628	translate	P1	Hold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0}。	
-53c21b02f4	Penumbra/UI/Tabs/SettingsTab.cs	631	translate	P1	Delete all PCP Collections	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0	刪除所有 PCP 合集	
-550e1c3b48	Penumbra/UI/Tabs/SettingsTab.cs	631	translate	P1	Deletes all collections whose name starts with 'PCP/' from the collection list.	collection=合集#glossary	從合集清單中刪除所有名稱以 'PCP/' 開頭的合集。	
-5404bf04be	Penumbra/UI/Tabs/SettingsTab.cs	635	translate	P1	Hold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0}。	
-66bd607555	Penumbra/UI/Tabs/SettingsTab.cs	637	translate	P1	Allow Other Plugins Access to PCP Handling		允許其他插件存取 PCP 處理	
-735522d0cd	Penumbra/UI/Tabs/SettingsTab.cs	638	translate	P1	When creating or importing PCP files, other plugins can add and interpret their own data to the character.json file.		建立或匯入 PCP 檔案時，其他插件可在 character.json 檔案中加入並解讀它們自己的資料。	
-9f0bdeef26	Penumbra/UI/Tabs/SettingsTab.cs	641	translate	P1	Create PCP Collections		建立 PCP 合集	
-55de8b1ec9	Penumbra/UI/Tabs/SettingsTab.cs	642	translate	P1	When importing PCP files, create the associated collection.	collection=合集#glossary	匯入 PCP 檔案時，建立關聯的合集。	
-a1493be35a	Penumbra/UI/Tabs/SettingsTab.cs	645	translate	P1	Assign PCP Collections		指派 PCP 合集	
-c87c21edc3	Penumbra/UI/Tabs/SettingsTab.cs	646	translate	P1	When importing PCP files and creating the associated collection, assign it to the associated character.	collection=合集#glossary	匯入 PCP 檔案並建立關聯的合集時，將其指派給關聯的角色。	
-0d25201cc3	Penumbra/UI/Tabs/SettingsTab.cs	653	translate	P1	Enable Directory Watcher		啟用目錄監看	
-54084054bc	Penumbra/UI/Tabs/SettingsTab.cs	654	translate	P1	Enables a File Watcher that automatically listens for Mod files that enter a specified directory, causing Penumbra to open a popup to import these mods.	mod=模組#glossary	啟用檔案監看器，自動偵測進入指定目錄的模組檔案，並讓 Penumbra 開啟彈出視窗以匯入這些模組。	
-1e1c4f1a81	Penumbra/UI/Tabs/SettingsTab.cs	656	translate	P1	Enable Fully Automatic Import		啟用全自動匯入	
-821a27e836	Penumbra/UI/Tabs/SettingsTab.cs	657	translate	P1	Uses the File Watcher in order to skip the query popup and automatically import any new mods.		使用檔案監看器略過詢問彈出視窗，自動匯入任何新模組。	
-956c02092e	Penumbra/UI/Tabs/SettingsTab.cs	671	internal-id	-				
-bfeb2e1624	Penumbra/UI/Tabs/SettingsTab.cs	678	preserve	-	{0}			
-96f0e98dba	Penumbra/UI/Tabs/SettingsTab.cs	679	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
-69d1caf76d	Penumbra/UI/Tabs/SettingsTab.cs	687	log	-	Choose Default Import Directory			
-682a3ed91b	Penumbra/UI/Tabs/SettingsTab.cs	698	translate	P1	Default Mod Import Directory	mod=模組#glossary	預設模組匯入目錄	
-66d14f07fd	Penumbra/UI/Tabs/SettingsTab.cs	699	translate	P1	Set the directory that gets opened when using the file picker to import mods for the first time.		設定首次使用檔案選擇器匯入模組時開啟的目錄。	
-9660e32bd5	Penumbra/UI/Tabs/SettingsTab.cs	711	internal-id	-				
-23dfb1e9fb	Penumbra/UI/Tabs/SettingsTab.cs	718	preserve	-	{0}			
-bff34b763f	Penumbra/UI/Tabs/SettingsTab.cs	719	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
-b02cfa66ce	Penumbra/UI/Tabs/SettingsTab.cs	726	log	-	Choose Default Export Directory			
-8b93d985c1	Penumbra/UI/Tabs/SettingsTab.cs	734	translate	P1	Default Mod Export Directory	mod=模組#glossary	預設模組匯出目錄	
-b57d4a5ce4	Penumbra/UI/Tabs/SettingsTab.cs	735	translate	P1	Set the directory mods get saved to when using the export function or loaded from when reimporting backups.\n		設定使用匯出功能時儲存模組的目錄，或重新匯入備份時載入的目錄。\n	
-38fffbe9a6	Penumbra/UI/Tabs/SettingsTab.cs	736	translate	P1	Keep this empty to use the root directory.		留白以使用根目錄。	
-ca0e4dc123	Penumbra/UI/Tabs/SettingsTab.cs	748	internal-id	-				
-557d1275a1	Penumbra/UI/Tabs/SettingsTab.cs	759	preserve	-	{0}			
-42ffcf6c35	Penumbra/UI/Tabs/SettingsTab.cs	760	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
-2d2cdf836c	Penumbra/UI/Tabs/SettingsTab.cs	767	log	-	Choose Automatic Import Directory			
-a2778bdb01	Penumbra/UI/Tabs/SettingsTab.cs	775	translate	P1	Automatic Import Director		自動匯入目錄	
-5544ddc9cd	Penumbra/UI/Tabs/SettingsTab.cs	776	translate	P1	Choose the Directory the File Watcher listens to.		選擇檔案監看器監看的目錄。	
-bbc4875a47	Penumbra/UI/Tabs/SettingsTab.cs	784	internal-id	-				
-a8b4d6aef0	Penumbra/UI/Tabs/SettingsTab.cs	790	translate	P1	Default Mod Author	mod=模組#glossary	預設模組作者	
-3762c7279e	Penumbra/UI/Tabs/SettingsTab.cs	790	translate	P1	Set the default author stored for newly created mods.		設定新建立模組所儲存的預設作者。	
-fd298fbad7	Penumbra/UI/Tabs/SettingsTab.cs	798	internal-id	-				
-1f1c3e07b7	Penumbra/UI/Tabs/SettingsTab.cs	804	translate	P1	Default Mod Import Organizational Folder	folder=資料夾#glossary;mod=模組#glossary	預設模組匯入整理資料夾	
-1f80157f28	Penumbra/UI/Tabs/SettingsTab.cs	805	translate	P1	Set the default Penumbra mod folder to place newly imported mods into.\nLeave blank to import into Root.	folder=資料夾#glossary;mod=模組#glossary	設定放置新匯入模組的預設 Penumbra 模組資料夾。\n留白則匯入至根目錄。	
-595558c235	Penumbra/UI/Tabs/SettingsTab.cs	813	internal-id	-				
-829ee8f5d3	Penumbra/UI/Tabs/SettingsTab.cs	819	translate	P1	Default PCP Organizational Folder	folder=資料夾#glossary	預設 PCP 整理資料夾	
-cb08aab16b	Penumbra/UI/Tabs/SettingsTab.cs	820	translate	P1	The folder any penumbra character packs are moved to on import.\nLeave blank to import into Root.	folder=資料夾#glossary	匯入時 Penumbra 角色包會移入的資料夾。\n留白則匯入至根目錄。	
-613c4f5432	Penumbra/UI/Tabs/SettingsTab.cs	827	translate	P1	Advanced Editing: Edit Raw Tile UV Transforms		進階編輯：編輯原始圖塊 UV 變換	
-fbc6e5fbbe	Penumbra/UI/Tabs/SettingsTab.cs	828	translate	P1	Edit the raw matrix components of tile UV transforms, instead of having them decomposed into scale, rotation and shear.		直接編輯圖塊 UV 變換的原始矩陣分量，而非將其分解為縮放、旋轉與斜切。	
-35518867f6	Penumbra/UI/Tabs/SettingsTab.cs	837	translate	P1	Colors		顏色	
-6377a130f6	Penumbra/UI/Tabs/SettingsTab.cs	856	translate	P1	Advanced		進階	
-84c82abb55	Penumbra/UI/Tabs/SettingsTab.cs	864	translate	P1	Auto Deduplicate on Import		匯入時自動去除重複	glossary: deduplicate=去除重複
-48b7d32435	Penumbra/UI/Tabs/SettingsTab.cs	865	translate	P1	Automatically deduplicate mod files on import. This will make mod file sizes smaller, but deletes (binary identical) files.	mod=模組#glossary	匯入時自動去除重複的模組檔案。這會讓模組檔案變小，但會刪除（二進位完全相同的）檔案。	
-fda3538e28	Penumbra/UI/Tabs/SettingsTab.cs	867	translate	P1	Auto Reduplicate UI Files on PMP Import		匯入 PMP 時自動為介面檔案重建副本	
-4830210818	Penumbra/UI/Tabs/SettingsTab.cs	868	translate	P1	Automatically reduplicate and normalize UI-specific files on import from PMP files. This is STRONGLY recommended because deduplicated UI files crash the game.		從 PMP 檔案匯入時，自動重建介面專用檔案的副本並加以正規化。強烈建議啟用，因為去除重複的介面檔案會導致遊戲當機。	
-8691d54257	Penumbra/UI/Tabs/SettingsTab.cs	871	translate	P1	Keep Default Metadata Changes on Import		匯入時保留值與預設相同的中繼資料變更	
-15dd282a70	Penumbra/UI/Tabs/SettingsTab.cs	872	translate	P1	Normally, metadata changes that equal their default values, which are sometimes exported by TexTools, are discarded. 		通常，等同於預設值的中繼資料變更（有時由 TexTools 匯出）會被捨棄。	
-cb966e1c6a	Penumbra/UI/Tabs/SettingsTab.cs	873	translate	P1	Toggle this to keep them, for example if an option in a mod is supposed to disable a metadata change from a prior option.	mod=模組#glossary	切換此項可保留它們，例如當模組中的某個選項應停用先前選項的中繼資料變更時。	
-7180c6e159	Penumbra/UI/Tabs/SettingsTab.cs	875	translate	P1	Enable Custom Shape and Attribute Support	Attribute=目標屬性#Addon:2457:0;Attribute=屬性#Addon:2479:0;Attribute=性能#Addon:4430:0;!Support=服務#Addon:1133:0	啟用自訂形狀與屬性支援	
-fce0ce9eb9	Penumbra/UI/Tabs/SettingsTab.cs	876	translate	P1	Penumbra will allow for custom shape keys and attributes for modded models to be considered and combined.		Penumbra 會考量並組合模組模型的自訂形狀鍵與屬性。	
-a04385754a	Penumbra/UI/Tabs/SettingsTab.cs	891	translate	P1	Enable Penumbra Crash Logging (Experimental)	!Logging=採伐#Addon:4842:0	啟用 Penumbra 當機記錄（實驗性）	
-b7f071cee6	Penumbra/UI/Tabs/SettingsTab.cs	892	translate	P1	Enables Penumbra to launch a secondary process that records some game activity which may or may not help diagnosing Penumbra-related game crashes.		讓 Penumbra 啟動一個次要程序，記錄部分遊戲活動，這可能有助於（也可能無助於）診斷與 Penumbra 相關的遊戲當機。	
-39b914f3c5	Penumbra/UI/Tabs/SettingsTab.cs	908	translate	P1	Use Filesystem Compression		使用檔案系統壓縮	
-b47a7ea08d	Penumbra/UI/Tabs/SettingsTab.cs	909	translate	P1	Use Windows functionality to transparently reduce storage size of mod files on your computer. This might cost performance, but seems to generally be beneficial to performance by shifting more responsibility to the underused CPU and away from the overused hard drives.	mod=模組#glossary	使用 Windows 功能在背景減少電腦上模組檔案占用的空間。這可能降低效能，但一般似乎能改善效能，因為它會將部分工作從負載過重的硬碟轉到仍有餘力的 CPU。	
-64c4018244	Penumbra/UI/Tabs/SettingsTab.cs	917	translate	P1	Compress Existing Files		壓縮現有檔案	
-72efd5b9f3	Penumbra/UI/Tabs/SettingsTab.cs	918	translate	P1	Try to compress all files in your root directory. This will take a while.		嘗試壓縮根目錄中的所有檔案。這需要一段時間。	
-c6e079a07f	Penumbra/UI/Tabs/SettingsTab.cs	920	preserve	-	*.*			
-eaf963648b	Penumbra/UI/Tabs/SettingsTab.cs	924	translate	P1	Decompress Existing Files		解壓縮現有檔案	
-9ade5b4c17	Penumbra/UI/Tabs/SettingsTab.cs	925	translate	P1	Try to decompress all files in your root directory. This will take a while.		嘗試解壓縮根目錄中的所有檔案。這需要一段時間。	
-eca88b9cbf	Penumbra/UI/Tabs/SettingsTab.cs	927	preserve	-	*.*			
-702c0bacf5	Penumbra/UI/Tabs/SettingsTab.cs	935	translate	P1	Gathering Files...	!Gathering=採集特性#Addon:276:0;!Gathering=獲得力#Addon:277:0;!Gathering=採集資訊#Addon:1922:0;!Gathering=大地使者#Addon:13234:0;!Gathering=開拓採集#Addon:15391:0	正在收集檔案...	
-c8dd8c179f	Penumbra/UI/Tabs/SettingsTab.cs	937	translate	P1	Cancel the mass action.		取消大量操作。	
-0f573f10be	Penumbra/UI/Tabs/SettingsTab.cs	955	translate	P1	Size is smaller than default: This may look undesirable.		尺寸小於預設值：外觀可能不理想。	
-724d1b687e	Penumbra/UI/Tabs/SettingsTab.cs	956	translate	P1	Width is smaller than default: This may look undesirable.		寬度小於預設值：外觀可能不理想。	
-9bc2f60b20	Penumbra/UI/Tabs/SettingsTab.cs	958	translate	P1	Height is smaller than default: This may look undesirable.		高度小於預設值：外觀可能不理想。	
-f0dfa1ffdb	Penumbra/UI/Tabs/SettingsTab.cs	962	internal-id	-				
-a61c8b0362	Penumbra/UI/Tabs/SettingsTab.cs	968	internal-id	-				
-278323ec98	Penumbra/UI/Tabs/SettingsTab.cs	973	translate	P1	Reset		重設	
-603bd1ecd0	Penumbra/UI/Tabs/SettingsTab.cs	974	translate	P1	Reset minimum dimensions to ({0}, {1}).		將最小尺寸重設為 ({0}, {1})。	
-ed1f28d8e6	Penumbra/UI/Tabs/SettingsTab.cs	982	translate	P1	Minimum Window Dimensions		最小視窗尺寸	
-4862360a01	Penumbra/UI/Tabs/SettingsTab.cs	983	translate	P1	Set the minimum dimensions for resizing this window. Reducing these dimensions may cause the window to look bad or more confusing and is not recommended.		設定調整此視窗大小時的最小尺寸。縮小這些尺寸可能讓視窗看起來不佳或更混亂，不建議這麼做。	
-01cd48207f	Penumbra/UI/Tabs/SettingsTab.cs	1001	preserve	-	M			
-15474d52b8	Penumbra/UI/Tabs/SettingsTab.cs	1002	internal-id	-				
-f7d86f7c7a	Penumbra/UI/Tabs/SettingsTab.cs	1002	preserve	-	HDR			technical term
-6332916b65	Penumbra/UI/Tabs/SettingsTab.cs	1002	preserve	-	SDR			technical term
-eb11d482b0	Penumbra/UI/Tabs/SettingsTab.cs	1006	preserve	-	HDR			technical term
-f8bae6624d	Penumbra/UI/Tabs/SettingsTab.cs	1012	preserve	-	SDR			technical term
-70e0b6a7a5	Penumbra/UI/Tabs/SettingsTab.cs	1021	translate	P1	Diffuse Dynamic Range		漫反射動態範圍	
-1291ba018b	Penumbra/UI/Tabs/SettingsTab.cs	1022	translate	P1	Set the dynamic range that can be used for diffuse colors in materials without causing visual artifacts.\n		設定材質中漫反射顏色可使用而不產生視覺瑕疵的動態範圍。\n	
-55d50c7191	Penumbra/UI/Tabs/SettingsTab.cs	1023	translate	P1	Changing this setting requires a game restart. It also only works if Wait for Plugins on Startup is enabled.		變更此設定需要重新啟動遊戲。且僅在啟用「啟動時等待插件」時有效。	
-9a14d3df50	Penumbra/UI/Tabs/SettingsTab.cs	1030	internal-id	-				
-5c178249c3	Penumbra/UI/Tabs/SettingsTab.cs	1042	translate	P1	Enable HTTP API		啟用 HTTP API	
-184b907945	Penumbra/UI/Tabs/SettingsTab.cs	1043	translate	P1	Enables other applications, e.g. Anamnesis, to use some Penumbra functions, like requesting redraws.		允許其他應用程式（例如 Anamnesis）使用部分 Penumbra 功能，例如請求重繪。	
-f245b564be	Penumbra/UI/Tabs/SettingsTab.cs	1050	internal-id	-				
-7e2cd23962	Penumbra/UI/Tabs/SettingsTab.cs	1057	translate	P1	Enable Debug Mode		啟用除錯模式	
-5132876cb4	Penumbra/UI/Tabs/SettingsTab.cs	1058	translate	P1	[DEBUG] Enable the Debug Tab and Resource Manager Tab as well as some additional data collection. Also open the config window on plugin load.	plugin=插件#glossary	[除錯] 啟用除錯分頁與資源管理員分頁以及部分額外資料收集，並在載入插件時開啟設定視窗。	
-34dbd99158	Penumbra/UI/Tabs/SettingsTab.cs	1064	translate	P1	Reload Resident Resources	!Resources=開拓素材#Addon:14334:0	重新載入常駐資源	
-218f649b0e	Penumbra/UI/Tabs/SettingsTab.cs	1065	translate	P1	Reload some specific files that the game keeps in memory at all times.\nYou usually should not need to do this.	!In Memory=第一個朋友#Quest:69517:0	重新載入遊戲一直保留在記憶體中的某些特定檔案。\n通常你不需要這麼做。	
-c40fc34cb7	Penumbra/UI/Tabs/SettingsTab.cs	1073	translate	P1	Reload Fonts		重新載入字型	
-5845c93834	Penumbra/UI/Tabs/SettingsTab.cs	1073	translate	P1	Force the game to reload its font files.		強制遊戲重新載入其字型檔案。	
-ef37f9c007	Penumbra/UI/Tabs/SettingsTab.cs	1083	preserve	-	{0}%			
-98f8d6b0b0	Penumbra/UI/Tabs/SettingsTab.cs	1085	translate	P1	Cancel		取消	
-eedd49d9b3	Penumbra/UI/Tabs/SettingsTab.cs	1093	translate	P1	Clear Unused Local Mod Data Files	mod=模組#glossary	清除未使用的本機模組資料檔案	
-b037c6ac63	Penumbra/UI/Tabs/SettingsTab.cs	1094	translate	P1	Delete all local mod data files that do not correspond to currently installed mods.	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0;mod=模組#glossary	刪除所有與目前已安裝模組不對應的本機模組資料檔案。	
-4745346957	Penumbra/UI/Tabs/SettingsTab.cs	1098	translate	P1	Hold {0} while clicking to delete files.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0} 以刪除檔案。	
-e5015db85c	Penumbra/UI/Tabs/SettingsTab.cs	1100	translate	P1	Clear Backup Files		清除備份檔案	
-1b19ca2c26	Penumbra/UI/Tabs/SettingsTab.cs	1101	translate	P1	Delete all backups of .json configuration files in your configuration folder and all backups of mod group files in your mod directory.	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0;folder=資料夾#glossary;mod=模組#glossary	刪除設定資料夾中所有 .json 設定檔的備份，以及模組目錄中所有模組群組檔案的備份。	
-e52c88de9e	Penumbra/UI/Tabs/SettingsTab.cs	1105	translate	P1	Hold {0} while clicking to delete files.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0} 以刪除檔案。	
-23f807750f	Penumbra/UI/Tabs/SettingsTab.cs	1107	translate	P1	Clear All Unused Settings		清除所有未使用的設定	
-f0dac94338	Penumbra/UI/Tabs/SettingsTab.cs	1108	translate	P1	Remove all mod settings in all of your collections that do not correspond to currently installed mods.	mod=模組#glossary	移除你所有合集中與目前已安裝模組不對應的模組設定。	
-103a0f5f9f	Penumbra/UI/Tabs/SettingsTab.cs	1112	translate	P1	Hold {0} while clicking to remove settings.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0} 以移除設定。	
-1b9653a4b8	Penumbra/UI/Tabs/SettingsTab.cs	1121	translate	P1	Wait for Plugins on Startup (Disabled, can not access Dalamud Configuration)	Dalamud=Dalamud#glossary	啟動時等待插件（已停用，無法存取 Dalamud 設定）	
-a6537a739a	Penumbra/UI/Tabs/SettingsTab.cs	1125	translate	P1	Wait for Plugins on Startup		啟動時等待插件	
-f6b3257428	Penumbra/UI/Tabs/SettingsTab.cs	1126	translate	P1	Some mods need to change files that are loaded once when the game starts and never afterwards.\n		有些模組需要變更遊戲啟動時只載入一次、之後不再載入的檔案。\n	
-bd40968697	Penumbra/UI/Tabs/SettingsTab.cs	1127	translate	P1	This can cause issues with Penumbra loading after the files are already loaded.\n		若 Penumbra 在這些檔案已載入後才載入，可能會造成問題。\n	
-22621e6e5c	Penumbra/UI/Tabs/SettingsTab.cs	1128	translate	P1	This setting causes the game to wait until certain plugins have finished loading, making those mods work (in the base collection).\n\n	collection=合集#glossary	此設定會讓遊戲等到特定插件載入完成，使這些模組能夠運作（在基本合集中）。\n\n	
-ab14eaa31c	Penumbra/UI/Tabs/SettingsTab.cs	1129	translate	P1	This changes a setting in the Dalamud Configuration found at /xlsettings -> General.	Dalamud=Dalamud#glossary	這會變更 Dalamud 設定中位於 /xlsettings -> 一般 的設定。	
-5b91fdaf9b	Penumbra/UI/Tabs/SettingsTab.cs	1131	preserve	-	doWaitForPluginsOnStartup			
-e840261683	Penumbra/UI/Tabs/SettingsTab.cs	1156	translate	P1	Restart Tutorial		重新開始教學	
-5e1bd64b02	Penumbra/UI/Tabs/SettingsTab.cs	1163	translate	P1	Show Changelogs		顯示更新日誌	
-48ce24e0ea	Penumbra/UI/Tabs/SettingsTab.cs	1172	translate	P1	Tags		標籤	
-9f4a9a5990	Penumbra/UI/Tabs/SettingsTab.cs	1175	translate	P1	Predefined Tags: 		預設標籤：	
-9154060c5c	Penumbra/UI/Tabs/SettingsTab.cs	1176	translate	P1	Predefined tags that can be added or removed from mods with a single click.		只需點擊一下即可對模組新增或移除的預設標籤。	
+f2fe6a10f7	Penumbra/UI/Tabs/SettingsTab.cs	34	translate	P0	Settings		設定	
+cd9bca0c63	Penumbra/UI/Tabs/SettingsTab.cs	115	internal-id	-				
+12375af3f4	Penumbra/UI/Tabs/SettingsTab.cs	120	translate	P1	Lock Main Window		鎖定主視窗	
+53d246a725	Penumbra/UI/Tabs/SettingsTab.cs	120	translate	P1	Prevent the main window from being resized or moved.		防止主視窗被調整大小或移動。	
+3e9722e6dd	Penumbra/UI/Tabs/SettingsTab.cs	191	parser	-	.			
+c6edae8a39	Penumbra/UI/Tabs/SettingsTab.cs	195	translate	P1	Path is too long. The maximum length is {0}.		路徑過長。最大長度為 {0}。	
+f36a270f49	Penumbra/UI/Tabs/SettingsTab.cs	198	translate	P1	Path is not allowed to be a drive root. Please add a directory.		路徑不可為磁碟根目錄。請指定磁碟下的資料夾。	
+3b03e49422	Penumbra/UI/Tabs/SettingsTab.cs	202	translate	P1	Path is not allowed to be on your Desktop.		路徑不可位於你的桌面。	
+ef69166dd2	Penumbra/UI/Tabs/SettingsTab.cs	207	translate	P1	Path is not allowed to be in ProgramFiles.		路徑不可位於 ProgramFiles 中。	
+d01cf62ab8	Penumbra/UI/Tabs/SettingsTab.cs	211	translate	P1	Path is not allowed to be inside your Dalamud directories.	Dalamud=Dalamud#glossary	路徑不可位於你的 Dalamud 目錄中。	
+1f8f3e7b14	Penumbra/UI/Tabs/SettingsTab.cs	214	translate	P1	Path is not allowed to be inside your Downloads folder.	folder=資料夾#glossary	路徑不可位於你的下載資料夾中。	
+c65a07d0d4	Penumbra/UI/Tabs/SettingsTab.cs	218	translate	P1	Path is not allowed to be inside your game folder.	folder=資料夾#glossary	路徑不可位於你的遊戲資料夾中。	
+54085b9217	Penumbra/UI/Tabs/SettingsTab.cs	227	translate	P1	Path is not allowed to be cloud-synced.		路徑不可位於雲端同步的位置。	
+81ee9a5ba3	Penumbra/UI/Tabs/SettingsTab.cs	230	translate	P1	Press Enter or Click Here to Save (Current Directory: {0})		按 Enter 或點擊此處以儲存（目前目錄：{0}）	
+5d9cfc98e0	Penumbra/UI/Tabs/SettingsTab.cs	231	translate	P1	Click Here to Save (Current Directory: {0})		點擊此處以儲存（目前目錄：{0}）	
+8f388f7a61	Penumbra/UI/Tabs/SettingsTab.cs	244	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
+fec9682645	Penumbra/UI/Tabs/SettingsTab.cs	254	preserve	-	.			
+e3e080be95	Penumbra/UI/Tabs/SettingsTab.cs	256	log	-	Choose Mod Directory			
+fd4ecb94ae	Penumbra/UI/Tabs/SettingsTab.cs	276	internal-id	-				
+3856418c66	Penumbra/UI/Tabs/SettingsTab.cs	276	translate	P1	Enter Root Directory here (MANDATORY)...		在此輸入根目錄（必填）...	
+aaaa28f788	Penumbra/UI/Tabs/SettingsTab.cs	287	translate	P1	This is where Penumbra will store your extracted mod files.\n	mod=模組#glossary	這是 Penumbra 儲存已解壓縮模組檔案的位置。\n	
+67a2f73dbe	Penumbra/UI/Tabs/SettingsTab.cs	288	translate	P1	TTMP files are not copied, just extracted.\n		TTMP 檔案不會被複製，只會被解壓縮。\n	
+074bc8359b	Penumbra/UI/Tabs/SettingsTab.cs	289	translate	P1	This directory needs to be accessible and you need write access here.\n		此目錄必須可存取，且你需要擁有此處的寫入權限。\n	
+2b242eda93	Penumbra/UI/Tabs/SettingsTab.cs	290	translate	P1	It is recommended that this directory is placed on a fast hard drive, preferably an SSD.\n		建議將此目錄放在高速硬碟上，最好是 SSD。\n	
+dbf8a696bd	Penumbra/UI/Tabs/SettingsTab.cs	291	translate	P1	It should also be placed near the root of a logical drive - the shorter the total path to this folder, the better.\n	folder=資料夾#glossary	也應放在靠近邏輯磁碟根目錄的位置——此資料夾的完整路徑越短越好。\n	
+cbc530ce33	Penumbra/UI/Tabs/SettingsTab.cs	292	translate	P1	Definitely do not place it in your Dalamud directory or any sub-directory thereof.	Dalamud=Dalamud#glossary	絕對不要將它放在你的 Dalamud 目錄或其任何子目錄中。	
+33ae3c6ecf	Penumbra/UI/Tabs/SettingsTab.cs	296	translate	P1	Root Directory		根目錄	
+f9ac04828d	Penumbra/UI/Tabs/SettingsTab.cs	317	translate	P1	Force Penumbra to completely re-scan your root directory as if it was restarted.		強制 Penumbra 如同重新啟動般完整重新掃描你的根目錄。	
+b20fcca2be	Penumbra/UI/Tabs/SettingsTab.cs	318	translate	P1	The currently selected folder is not valid. Please select a different folder.	folder=資料夾#glossary	目前選取的資料夾無效。請選擇其他資料夾。	
+6be70b64e5	Penumbra/UI/Tabs/SettingsTab.cs	319	translate	P1	Rediscover Mods		重新掃描模組	
+241e09925c	Penumbra/UI/Tabs/SettingsTab.cs	327	translate	P1	Enable Mods		啟用模組	
+acd54fcce2	Penumbra/UI/Tabs/SettingsTab.cs	340	translate	P1	General		一般	
+e81fe2f6da	Penumbra/UI/Tabs/SettingsTab.cs	376	internal-id	-				
+fed0acc576	Penumbra/UI/Tabs/SettingsTab.cs	390	translate	P1	Upper Limit for Single-Selection Group Radio Buttons		單選群組單選按鈕的數量上限	
+44ec401652	Penumbra/UI/Tabs/SettingsTab.cs	391	translate	P1	All Single-Selection Groups with more options than specified here will be displayed as Combo-Boxes at the top.\n	!Combo=連擊#Addon:1041:0	選項數多於此處指定值的所有單選群組，會在頂端以下拉式選單顯示。\n	
+8769ad6033	Penumbra/UI/Tabs/SettingsTab.cs	392	translate	P1	All other Single-Selection Groups will be displayed as a set of Radio-Buttons.		其他所有單選群組會以一組單選按鈕顯示。	
+df4fab9dac	Penumbra/UI/Tabs/SettingsTab.cs	404	internal-id	-				
+98825aff1c	Penumbra/UI/Tabs/SettingsTab.cs	418	translate	P1	Collapsible Option Group Limit	option group=選項群組#glossary	可收合選項群組的選項數門檻	
+3835a7cbeb	Penumbra/UI/Tabs/SettingsTab.cs	419	translate	P1	Lower Limit for option groups displaying the Collapse/Expand button at the top.		選項群組的選項數超過此值時，頂端會顯示「收合／展開」按鈕。	
+d34e6b883d	Penumbra/UI/Tabs/SettingsTab.cs	426	translate	P1	Open Config Window at Game Start		遊戲啟動時開啟設定視窗	
+626a05c4f0	Penumbra/UI/Tabs/SettingsTab.cs	426	translate	P1	Whether the Penumbra main window should be open or closed after launching the game.		啟動遊戲後，Penumbra 主視窗應為開啟或關閉。	
+40d44873dd	Penumbra/UI/Tabs/SettingsTab.cs	429	translate	P1	Hide Config Window when UI is Hidden	!Hidden=隱藏資源#Addon:627:0	隱藏介面時隱藏設定視窗	
+76228579ea	Penumbra/UI/Tabs/SettingsTab.cs	430	translate	P1	Hide the Penumbra main window when you manually hide the in-game user interface.		當你手動隱藏遊戲內使用者介面時，隱藏 Penumbra 主視窗。	
+4e3668e192	Penumbra/UI/Tabs/SettingsTab.cs	436	translate	P1	Hide Config Window when in Cutscenes		過場動畫中隱藏設定視窗	
+eaf18f0524	Penumbra/UI/Tabs/SettingsTab.cs	437	translate	P1	Hide the Penumbra main window when you are currently watching a cutscene.	cutscene=過場動畫#glossary	當你正在觀看過場動畫時，隱藏 Penumbra 主視窗。	
+933a9d9f0b	Penumbra/UI/Tabs/SettingsTab.cs	443	translate	P1	Hide Config Window when in GPose	GPose=集體動作#Addon:13138:0	集體動作中隱藏設定視窗	
+bebe97d970	Penumbra/UI/Tabs/SettingsTab.cs	444	translate	P1	Hide the Penumbra main window when you are currently in GPose mode.	GPose=集體動作#Addon:13138:0	當你正處於集體動作模式時，隱藏 Penumbra 主視窗。	
+6a8ec86aee	Penumbra/UI/Tabs/SettingsTab.cs	455	translate	P1	Automatically Select Character-Associated Collection	!Select Character=選擇角色#Addon:9871:0;!Collection=重要物品#Addon:12790:0	自動選擇與角色關聯的合集	
+9508a364bb	Penumbra/UI/Tabs/SettingsTab.cs	456	translate	P1	On every login, automatically select the collection associated with the current character as the current collection for editing.	collection=合集#glossary	每次登入時，自動將與目前角色關聯的合集選為正在編輯的目前合集。	
+712cb23675	Penumbra/UI/Tabs/SettingsTab.cs	458	translate	P1	Print Chat Command Success Messages to Chat	Chat=聊天#Addon:1212:0;Command=項目#Addon:1783:0;Command=指令#Addon:4965:0;Messages=訊息#Addon:2581:0	在訊息視窗顯示聊天指令成功訊息	
+ccc715196d	Penumbra/UI/Tabs/SettingsTab.cs	459	translate	P1	Chat Commands usually print messages on failure but also on success to confirm your action. You can disable this here.	Chat=聊天#Addon:1212:0;Commands=功能#Addon:1308:0;Commands=指令#Addon:10462:0	聊天指令通常會在失敗時輸出訊息，也會在成功時輸出以確認你的操作。你可以在此停用。	
+41b8c7a207	Penumbra/UI/Tabs/SettingsTab.cs	461	translate	P1	Hide Redraw Bar in Mod Panel	mod=模組#glossary;redraw=重繪#glossary	在模組面板中隱藏重繪列	
+80d4dbf685	Penumbra/UI/Tabs/SettingsTab.cs	461	translate	P1	Hides the lower redraw buttons in the mod panel in your Mods tab.	mod=模組#glossary;redraw=重繪#glossary	隱藏模組分頁之模組面板下方的重繪按鈕。	
+5fbd28296c	Penumbra/UI/Tabs/SettingsTab.cs	463	translate	P1	Hide Changed Item Filters	!Item=道具#Addon:355:0;!Item=裝備#Addon:856:0;!Item=道具名#Addon:2163:0;!Item=物品#Addon:2167:0;!Item=物品名#Addon:3403:0;!Item=所需道具#Addon:4376:0;!Item=籌備委託品#Addon:4576:0;!Item=接受道具#Addon:4930:0;!Item=搜尋範圍#Addon:12206:0;Filters=分類#Addon:7542:0;Filters=顯示設定#Addon:13315:0;Filters=篩選#Addon:16781:0	隱藏變更項目篩選器	
+7bfc205f0d	Penumbra/UI/Tabs/SettingsTab.cs	463	translate	P1	Hides the category filter line in the Changed Items tab and the Changed Items mod panel.	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0;mod=模組#glossary	在變更項目分頁與模組面板的變更項目中，隱藏類別篩選列。	
+a43eacec6d	Penumbra/UI/Tabs/SettingsTab.cs	474	internal-id	-	##ChangedItemMode			
+a3ebca9ca8	Penumbra/UI/Tabs/SettingsTab.cs	479	translate	P1	Mod Changed Item Display	!Item=道具#Addon:355:0;!Item=裝備#Addon:856:0;!Item=道具名#Addon:2163:0;!Item=物品#Addon:2167:0;!Item=物品名#Addon:3403:0;!Item=所需道具#Addon:4376:0;!Item=籌備委託品#Addon:4576:0;!Item=接受道具#Addon:4930:0;!Item=搜尋範圍#Addon:12206:0;mod=模組#glossary	模組變更項目顯示方式	
+19877199e6	Penumbra/UI/Tabs/SettingsTab.cs	480	translate	P1	Configure how to display the changed items of a single mod in the mods info panel.	mod=模組#glossary	設定在模組資訊面板中，單一模組的變更項目如何顯示。	
+3c40f95bc8	Penumbra/UI/Tabs/SettingsTab.cs	482	translate	P1	Omit Machinist Offhands in Changed Items	!Omit=條件外對象#Addon:2248:0;Machinist=機工士#Addon:1073:0;!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0	在變更項目中省略機工士副手	
+7ae289921a	Penumbra/UI/Tabs/SettingsTab.cs	483	translate	P1	Omits all Aetherotransformers (machinist offhands) in the changed items tabs because any change on them changes all of them at the moment.\n\n	Machinist=機工士#Addon:1073:0	在變更項目分頁中省略所有以太變換器（機工士副手），因為目前對其中任一個的變更都會改變全部。\n\n	glossary: Aetherotransformer=以太變換器
+ccc9fdc16e	Penumbra/UI/Tabs/SettingsTab.cs	484	translate	P1	Changing this triggers a rediscovery of your mods so all changed items can be updated.		變更此設定會重新掃描你的模組，以便更新所有變更項目。	
+620ae1ab3e	Penumbra/UI/Tabs/SettingsTab.cs	490	translate	P1	Hide Priority Numbers in Mod Selector	mod=模組#glossary	在模組選擇器中隱藏優先順序數字	
+fa8be27828	Penumbra/UI/Tabs/SettingsTab.cs	491	translate	P1	Hides the bracketed non-zero priority numbers displayed in the mod selector when there is enough space for them.	mod=模組#glossary	空間足夠時，隱藏模組選擇器中以括號顯示的非零優先順序數字。	
+7a4586d9b2	Penumbra/UI/Tabs/SettingsTab.cs	500	translate	P1	Use Interface Collection for other Plugin UIs	!Collection=重要物品#Addon:12790:0;plugin=插件#glossary	讓其他插件介面使用介面合集	
+f4f30ec036	Penumbra/UI/Tabs/SettingsTab.cs	501	translate	P1	Use the collection assigned to your interface for other plugins requesting UI-textures and icons through Dalamud.	Dalamud=Dalamud#glossary;collection=合集#glossary	對於透過 Dalamud 請求介面貼圖與圖示的其他插件，使用指派給介面的合集。	
+99537305bc	Penumbra/UI/Tabs/SettingsTab.cs	503	translate	P1	Use {0} in Lobby		在大廳使用{0}	
+c452f2b2d1	Penumbra/UI/Tabs/SettingsTab.cs	504	translate	P1	If this is disabled, no mods are applied to characters in the lobby or at the aesthetician.		若停用此項，大廳中或美容師處的角色將不會套用任何模組。	
+565b10e577	Penumbra/UI/Tabs/SettingsTab.cs	506	translate	P1	Use {0} in Character Window	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0	在角色視窗使用{0}	
+5841eb8975	Penumbra/UI/Tabs/SettingsTab.cs	507	translate	P1	Use the individual collection for your characters name or the Your Character collection in your main character window, if it is set.	Character=角色#Addon:230:0;Character=靠近角色#Addon:4045:0;Character=人物#Addon:14685:0;collection=合集#glossary	在你的主要角色視窗中，使用你角色名稱的個別合集或 Your Character 合集（若已設定）。	
+24a6cbd0ff	Penumbra/UI/Tabs/SettingsTab.cs	509	translate	P1	Use {0} in Adventurer Cards		在冒險者銘牌使用{0}	
+76b2d1e230	Penumbra/UI/Tabs/SettingsTab.cs	510	translate	P1	Use the appropriate individual collection for the adventurer card you are currently looking at, based on the adventurer's name.	collection=合集#glossary	依據冒險者的名稱，對你目前查看的冒險者銘牌使用對應的個別合集。	
+6ae1d0fb71	Penumbra/UI/Tabs/SettingsTab.cs	512	translate	P1	Use {0} in Try-On Window		在試穿視窗使用{0}	
+f7d0a9587a	Penumbra/UI/Tabs/SettingsTab.cs	513	translate	P1	Use the individual collection for your character's name in your try-on, dye preview or glamour plate window, if it is set.	Glamour Plate=投影範本#Addon:3185:0;collection=合集#glossary	在試穿、染色預覽或投影範本視窗中，使用你角色名稱的個別合集（若已設定）。	
+8cc03e6442	Penumbra/UI/Tabs/SettingsTab.cs	515	translate	P1	Use No Mods in Inspect Windows	!Inspect=調查#Addon:10736:0	在查看視窗中不使用模組	
+9159dcaa32	Penumbra/UI/Tabs/SettingsTab.cs	515	translate	P1	Use the empty collection for characters you are inspecting, regardless of the character.\n	!The Empty=空無大地#PlaceName:3143:0;collection=合集#glossary	不論角色為何，對你正在查看的角色使用空白合集。\n	
+f4eb3c9df7	Penumbra/UI/Tabs/SettingsTab.cs	516	translate	P1	Takes precedence before the next option.		優先於下一個選項。	
+561fe9a727	Penumbra/UI/Tabs/SettingsTab.cs	517	translate	P1	Use {0} in Inspect Windows	!Inspect=調查#Addon:10736:0	在查看視窗使用{0}	
+afb070787d	Penumbra/UI/Tabs/SettingsTab.cs	518	translate	P1	Use the appropriate individual collection for the character you are currently inspecting, based on their name.	collection=合集#glossary	依據名稱，對你目前正在查看的角色使用對應的個別合集。	
+0ca6088773	Penumbra/UI/Tabs/SettingsTab.cs	520	translate	P1	Use {0} based on Ownership		依據擁有者使用{0}	
+43aaf94621	Penumbra/UI/Tabs/SettingsTab.cs	521	translate	P1	Use the owner's name to determine the appropriate individual collection for mounts, companions, accessories and combat pets.	collection=合集#glossary	依擁有者的名稱，判斷坐騎、搭檔、時尚配件與戰鬥用召喚獸適用的個別合集。	
+02df86bab2	Penumbra/UI/Tabs/SettingsTab.cs	530	internal-id	-				
+3921ef355d	Penumbra/UI/Tabs/SettingsTab.cs	546	translate	P1	Sort Mode		排序模式	
+8dbceea07e	Penumbra/UI/Tabs/SettingsTab.cs	546	translate	P1	Choose the sort mode for the mod selector in the mods tab.	mod=模組#glossary	選擇模組分頁中模組選擇器的排序模式。	
+e747f494bc	Penumbra/UI/Tabs/SettingsTab.cs	553	parser	-	Folders First			
+a9997e10ce	Penumbra/UI/Tabs/SettingsTab.cs	553	translate	P1	Folders First		資料夾優先	OtterGui sort mode, translated where drawn
+820549fea3	Penumbra/UI/Tabs/SettingsTab.cs	554	parser	-	Lexicographical			
+2dda3d0ff0	Penumbra/UI/Tabs/SettingsTab.cs	554	translate	P1	Lexicographical		字典順序	OtterGui sort mode, translated where drawn
+5f53b3af4b	Penumbra/UI/Tabs/SettingsTab.cs	555	parser	-	Folders First (Inverted)			
+d96f12ae18	Penumbra/UI/Tabs/SettingsTab.cs	555	translate	P1	Folders First (Inverted)		反向資料夾優先	OtterGui sort mode, translated where drawn
+1be3e2ca72	Penumbra/UI/Tabs/SettingsTab.cs	556	parser	-	Lexicographical (Inverted)			
+3dbbf7755b	Penumbra/UI/Tabs/SettingsTab.cs	556	translate	P1	Lexicographical (Inverted)		反向字典順序	OtterGui sort mode, translated where drawn
+a7ed60d350	Penumbra/UI/Tabs/SettingsTab.cs	557	parser	-	Folders Last			
+c439ab4613	Penumbra/UI/Tabs/SettingsTab.cs	557	translate	P1	Folders Last		資料夾置後	OtterGui sort mode, translated where drawn
+0c8db87864	Penumbra/UI/Tabs/SettingsTab.cs	558	parser	-	Folders Last (Inverted)			
+e077e7fe31	Penumbra/UI/Tabs/SettingsTab.cs	558	translate	P1	Folders Last (Inverted)		反向資料夾置後	OtterGui sort mode, translated where drawn
+8236cdbdf2	Penumbra/UI/Tabs/SettingsTab.cs	559	parser	-	Internal Order			
+fd1e06153d	Penumbra/UI/Tabs/SettingsTab.cs	559	translate	P1	Internal Order		內部順序	OtterGui sort mode, translated where drawn
+c8b3db77cb	Penumbra/UI/Tabs/SettingsTab.cs	560	parser	-	Internal Order (Inverted)			
+8a889d0674	Penumbra/UI/Tabs/SettingsTab.cs	560	translate	P1	Internal Order (Inverted)		反向內部順序	OtterGui sort mode, translated where drawn
+b089ef62c9	Penumbra/UI/Tabs/SettingsTab.cs	567	parser	-	Folders First			
+ee295b8b47	Penumbra/UI/Tabs/SettingsTab.cs	567	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves lexicographically.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有子資料夾，再依字典順序排列所有項目。	OtterGui sort mode, translated where drawn
+5e3e9bf117	Penumbra/UI/Tabs/SettingsTab.cs	568	parser	-	Lexicographical			
+2f8ac3e726	Penumbra/UI/Tabs/SettingsTab.cs	568	translate	P1	In each folder, sort all children lexicographically.	folder=資料夾#glossary	在每個資料夾中，依字典順序排列所有子項。	OtterGui sort mode, translated where drawn
+4a75afa324	Penumbra/UI/Tabs/SettingsTab.cs	569	parser	-	Folders First (Inverted)			
+be5e5a8ba8	Penumbra/UI/Tabs/SettingsTab.cs	569	translate	P1	In each folder, sort all subfolders in inverse lexicographical order, then sort all leaves in inverse lexicographical order.	folder=資料夾#glossary	在每個資料夾中，先依反向字典順序排列所有子資料夾，再依反向字典順序排列所有項目。	OtterGui sort mode, translated where drawn
+b67daa683f	Penumbra/UI/Tabs/SettingsTab.cs	570	parser	-	Lexicographical (Inverted)			
+d31fb88594	Penumbra/UI/Tabs/SettingsTab.cs	570	translate	P1	In each folder, sort all children in inverse lexicographical order.	folder=資料夾#glossary	在每個資料夾中，依反向字典順序排列所有子項。	OtterGui sort mode, translated where drawn
+1d1a72e451	Penumbra/UI/Tabs/SettingsTab.cs	571	parser	-	Folders Last			
+f33c80cf97	Penumbra/UI/Tabs/SettingsTab.cs	571	translate	P1	In each folder, sort all leaves lexicographically, then sort all subfolders lexicographically.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有項目，再依字典順序排列所有子資料夾。	OtterGui sort mode, translated where drawn
+faa4c1591f	Penumbra/UI/Tabs/SettingsTab.cs	572	parser	-	Folders Last (Inverted)			
+92d1819078	Penumbra/UI/Tabs/SettingsTab.cs	572	translate	P1	In each folder, sort all leaves in inverse lexicographical order, then sort all subfolders in inverse lexicographical order.	folder=資料夾#glossary	在每個資料夾中，先依反向字典順序排列所有項目，再依反向字典順序排列所有子資料夾。	OtterGui sort mode, translated where drawn
+f8caeefe8b	Penumbra/UI/Tabs/SettingsTab.cs	573	parser	-	Internal Order			
+27bafcd8b7	Penumbra/UI/Tabs/SettingsTab.cs	573	translate	P1	In each folder, sort all children in order of their identifiers (i.e. in order of their creation in the filesystem).	folder=資料夾#glossary	在每個資料夾中，依識別碼順序排列所有子項（即依其在檔案系統中建立的順序）。	OtterGui sort mode, translated where drawn
+31900fc798	Penumbra/UI/Tabs/SettingsTab.cs	574	parser	-	Internal Order (Inverted)			
+ff4cd20627	Penumbra/UI/Tabs/SettingsTab.cs	574	translate	P1	In each folder, sort all children in inverse order of their identifiers (i.e. in inverse order of their creation in the filesystem).	folder=資料夾#glossary	在每個資料夾中，依識別碼的反向順序排列所有子項（即依其在檔案系統中建立的反向順序）。	OtterGui sort mode, translated where drawn
+249da233e5	Penumbra/UI/Tabs/SettingsTab.cs	581	internal-id	-				
+1ca82faf8e	Penumbra/UI/Tabs/SettingsTab.cs	600	translate	P1	Select which of the two renaming input fields are visible when opening the right-click context menu of a mod in the mod selector.	mod=模組#glossary	選擇在模組選擇器中右鍵開啟模組操作選單時，要顯示兩個重新命名輸入欄位中的哪些。	
+34cbe90c7e	Penumbra/UI/Tabs/SettingsTab.cs	603	translate	P1	Rename Fields in Mod Context Menu	!Fields=分類#Addon:8972:0;mod=模組#glossary	模組操作選單中的重新命名欄位	
+c324bca673	Penumbra/UI/Tabs/SettingsTab.cs	612	translate	P1	Open Folders by Default		預設展開資料夾	
+b670e23f44	Penumbra/UI/Tabs/SettingsTab.cs	612	translate	P1	Whether to start with all folders collapsed or expanded in the mod selector.	mod=模組#glossary	模組選擇器啟動時，所有資料夾要收合或展開。	
+fd0af29907	Penumbra/UI/Tabs/SettingsTab.cs	619	translate	P1	Mod Deletion Modifier	mod=模組#glossary	刪除模組修飾鍵	
+43b2516675	Penumbra/UI/Tabs/SettingsTab.cs	620	translate	P1	A modifier you need to hold while clicking the Delete Mod button for it to take effect.	mod=模組#glossary	點擊「刪除模組」按鈕時需按住才會生效的修飾鍵。	
+7be173c1ca	Penumbra/UI/Tabs/SettingsTab.cs	627	translate	P1	Incognito Modifier	incognito=匿名#glossary	匿名修飾鍵	
+250c5585d5	Penumbra/UI/Tabs/SettingsTab.cs	628	translate	P1	A modifier you need to hold while clicking the Incognito or Temporary Settings Mode button for it to take effect.	incognito=匿名#glossary	點擊「匿名」或「暫時設定模式」按鈕時需按住才會生效的修飾鍵。	
+6b3a509544	Penumbra/UI/Tabs/SettingsTab.cs	641	translate	P1	Use Temporary Settings Per Default		預設使用暫時設定	
+ca4d1ffc0b	Penumbra/UI/Tabs/SettingsTab.cs	642	translate	P1	When you make any changes to your collection, apply them as temporary changes first and require a click to 'turn permanent' if you want to keep them.	collection=合集#glossary	變更合集時，先套用為暫時變更。若要保留，請按「將暫時設定設為永久」。	
+dc2411eea9	Penumbra/UI/Tabs/SettingsTab.cs	644	translate	P1	Replace Non-Standard Symbols On Import		匯入時取代非標準符號	
+8f8bb75434	Penumbra/UI/Tabs/SettingsTab.cs	645	translate	P1	Replace all non-ASCII symbols in mod and option names with underscores when importing mods.	mod=模組#glossary	匯入模組時，將模組與選項名稱中所有非 ASCII 符號取代為底線。	
+89d6be5880	Penumbra/UI/Tabs/SettingsTab.cs	647	translate	P1	Always Open Import at Default Directory		一律在預設目錄開啟匯入	
+789b3b862c	Penumbra/UI/Tabs/SettingsTab.cs	648	translate	P1	Open the import window at the location specified here every time, forgetting your previous path.		每次都在此處指定的位置開啟匯入視窗，不記住你先前的路徑。	
+bc0993444e	Penumbra/UI/Tabs/SettingsTab.cs	650	translate	P1	Handle PCP Files		處理 PCP 檔案	
+9bf05305e4	Penumbra/UI/Tabs/SettingsTab.cs	651	translate	P1	When encountering specific mods, usually but not necessarily denoted by a .pcp file ending, Penumbra will automatically try to create an associated collection and assign it to a specific character for this mod package. This can turn this behaviour off if unwanted.	collection=合集#glossary;mod=模組#glossary	遇到特定模組（通常但不一定以 .pcp 副檔名標示）時，Penumbra 會自動嘗試為此模組包建立關聯的合集，並將其指派給特定角色。若不需要，可在此關閉此行為。	
+9394c41dc2	Penumbra/UI/Tabs/SettingsTab.cs	656	translate	P1	Delete all PCP Mods	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0	刪除所有 PCP 模組	
+bc34a4c035	Penumbra/UI/Tabs/SettingsTab.cs	656	translate	P1	Deletes all mods tagged with 'PCP' from the mod list.	mod=模組#glossary	從模組清單中刪除所有標有 'PCP' 標籤的模組。	
+4cba701c72	Penumbra/UI/Tabs/SettingsTab.cs	659	translate	P1	Hold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0}。	
+53c21b02f4	Penumbra/UI/Tabs/SettingsTab.cs	662	translate	P1	Delete all PCP Collections	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0	刪除所有 PCP 合集	
+550e1c3b48	Penumbra/UI/Tabs/SettingsTab.cs	662	translate	P1	Deletes all collections whose name starts with 'PCP/' from the collection list.	collection=合集#glossary	從合集清單中刪除所有名稱以 'PCP/' 開頭的合集。	
+5404bf04be	Penumbra/UI/Tabs/SettingsTab.cs	666	translate	P1	Hold {0} while clicking.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0}。	
+66bd607555	Penumbra/UI/Tabs/SettingsTab.cs	668	translate	P1	Allow Other Plugins Access to PCP Handling		允許其他插件存取 PCP 處理	
+735522d0cd	Penumbra/UI/Tabs/SettingsTab.cs	669	translate	P1	When creating or importing PCP files, other plugins can add and interpret their own data to the character.json file.		建立或匯入 PCP 檔案時，其他插件可在 character.json 檔案中加入並解讀它們自己的資料。	
+9f0bdeef26	Penumbra/UI/Tabs/SettingsTab.cs	672	translate	P1	Create PCP Collections		建立 PCP 合集	
+55de8b1ec9	Penumbra/UI/Tabs/SettingsTab.cs	673	translate	P1	When importing PCP files, create the associated collection.	collection=合集#glossary	匯入 PCP 檔案時，建立關聯的合集。	
+a1493be35a	Penumbra/UI/Tabs/SettingsTab.cs	676	translate	P1	Assign PCP Collections		指派 PCP 合集	
+c87c21edc3	Penumbra/UI/Tabs/SettingsTab.cs	677	translate	P1	When importing PCP files and creating the associated collection, assign it to the associated character.	collection=合集#glossary	匯入 PCP 檔案並建立關聯的合集時，將其指派給關聯的角色。	
+0d25201cc3	Penumbra/UI/Tabs/SettingsTab.cs	684	translate	P1	Enable Directory Watcher		啟用目錄監看	
+54084054bc	Penumbra/UI/Tabs/SettingsTab.cs	685	translate	P1	Enables a File Watcher that automatically listens for Mod files that enter a specified directory, causing Penumbra to open a popup to import these mods.	mod=模組#glossary	啟用檔案監看器，自動偵測進入指定目錄的模組檔案，並讓 Penumbra 開啟彈出視窗以匯入這些模組。	
+1e1c4f1a81	Penumbra/UI/Tabs/SettingsTab.cs	687	translate	P1	Enable Fully Automatic Import		啟用全自動匯入	
+821a27e836	Penumbra/UI/Tabs/SettingsTab.cs	688	translate	P1	Uses the File Watcher in order to skip the query popup and automatically import any new mods.		使用檔案監看器略過詢問彈出視窗，自動匯入任何新模組。	
+956c02092e	Penumbra/UI/Tabs/SettingsTab.cs	702	internal-id	-				
+bfeb2e1624	Penumbra/UI/Tabs/SettingsTab.cs	709	preserve	-	{0}			
+96f0e98dba	Penumbra/UI/Tabs/SettingsTab.cs	710	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
+69d1caf76d	Penumbra/UI/Tabs/SettingsTab.cs	718	log	-	Choose Default Import Directory			
+682a3ed91b	Penumbra/UI/Tabs/SettingsTab.cs	729	translate	P1	Default Mod Import Directory	mod=模組#glossary	預設模組匯入目錄	
+66d14f07fd	Penumbra/UI/Tabs/SettingsTab.cs	730	translate	P1	Set the directory that gets opened when using the file picker to import mods for the first time.		設定首次使用檔案選擇器匯入模組時開啟的目錄。	
+9660e32bd5	Penumbra/UI/Tabs/SettingsTab.cs	742	internal-id	-				
+23dfb1e9fb	Penumbra/UI/Tabs/SettingsTab.cs	749	preserve	-	{0}			
+bff34b763f	Penumbra/UI/Tabs/SettingsTab.cs	750	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
+b02cfa66ce	Penumbra/UI/Tabs/SettingsTab.cs	757	log	-	Choose Default Export Directory			
+8b93d985c1	Penumbra/UI/Tabs/SettingsTab.cs	765	translate	P1	Default Mod Export Directory	mod=模組#glossary	預設模組匯出目錄	
+b57d4a5ce4	Penumbra/UI/Tabs/SettingsTab.cs	766	translate	P1	Set the directory mods get saved to when using the export function or loaded from when reimporting backups.\n		設定使用匯出功能時儲存模組的目錄，或重新匯入備份時載入的目錄。\n	
+38fffbe9a6	Penumbra/UI/Tabs/SettingsTab.cs	767	translate	P1	Keep this empty to use the root directory.		留白以使用根目錄。	
+ca0e4dc123	Penumbra/UI/Tabs/SettingsTab.cs	779	internal-id	-				
+557d1275a1	Penumbra/UI/Tabs/SettingsTab.cs	790	preserve	-	{0}			
+42ffcf6c35	Penumbra/UI/Tabs/SettingsTab.cs	791	translate	P1	Select a directory via dialog.		透過對話方塊選擇目錄。	
+2d2cdf836c	Penumbra/UI/Tabs/SettingsTab.cs	798	log	-	Choose Automatic Import Directory			
+a2778bdb01	Penumbra/UI/Tabs/SettingsTab.cs	806	translate	P1	Automatic Import Director		自動匯入目錄	
+5544ddc9cd	Penumbra/UI/Tabs/SettingsTab.cs	807	translate	P1	Choose the Directory the File Watcher listens to.		選擇檔案監看器監看的目錄。	
+bbc4875a47	Penumbra/UI/Tabs/SettingsTab.cs	815	internal-id	-				
+a8b4d6aef0	Penumbra/UI/Tabs/SettingsTab.cs	821	translate	P1	Default Mod Author	mod=模組#glossary	預設模組作者	
+3762c7279e	Penumbra/UI/Tabs/SettingsTab.cs	821	translate	P1	Set the default author stored for newly created mods.		設定新建立模組所儲存的預設作者。	
+fd298fbad7	Penumbra/UI/Tabs/SettingsTab.cs	829	internal-id	-				
+1f1c3e07b7	Penumbra/UI/Tabs/SettingsTab.cs	835	translate	P1	Default Mod Import Organizational Folder	folder=資料夾#glossary;mod=模組#glossary	預設模組匯入整理資料夾	
+1f80157f28	Penumbra/UI/Tabs/SettingsTab.cs	836	translate	P1	Set the default Penumbra mod folder to place newly imported mods into.\nLeave blank to import into Root.	folder=資料夾#glossary;mod=模組#glossary	設定放置新匯入模組的預設 Penumbra 模組資料夾。\n留白則匯入至根目錄。	
+595558c235	Penumbra/UI/Tabs/SettingsTab.cs	844	internal-id	-				
+829ee8f5d3	Penumbra/UI/Tabs/SettingsTab.cs	850	translate	P1	Default PCP Organizational Folder	folder=資料夾#glossary	預設 PCP 整理資料夾	
+cb08aab16b	Penumbra/UI/Tabs/SettingsTab.cs	851	translate	P1	The folder any penumbra character packs are moved to on import.\nLeave blank to import into Root.	folder=資料夾#glossary	匯入時 Penumbra 角色包會移入的資料夾。\n留白則匯入至根目錄。	
+613c4f5432	Penumbra/UI/Tabs/SettingsTab.cs	858	translate	P1	Advanced Editing: Edit Raw Tile UV Transforms		進階編輯：編輯原始圖塊 UV 變換	
+fbc6e5fbbe	Penumbra/UI/Tabs/SettingsTab.cs	859	translate	P1	Edit the raw matrix components of tile UV transforms, instead of having them decomposed into scale, rotation and shear.		直接編輯圖塊 UV 變換的原始矩陣分量，而非將其分解為縮放、旋轉與斜切。	
+35518867f6	Penumbra/UI/Tabs/SettingsTab.cs	868	translate	P1	Colors		顏色	
+6377a130f6	Penumbra/UI/Tabs/SettingsTab.cs	887	translate	P1	Advanced		進階	
+84c82abb55	Penumbra/UI/Tabs/SettingsTab.cs	895	translate	P1	Auto Deduplicate on Import		匯入時自動去除重複	glossary: deduplicate=去除重複
+48b7d32435	Penumbra/UI/Tabs/SettingsTab.cs	896	translate	P1	Automatically deduplicate mod files on import. This will make mod file sizes smaller, but deletes (binary identical) files.	mod=模組#glossary	匯入時自動去除重複的模組檔案。這會讓模組檔案變小，但會刪除（二進位完全相同的）檔案。	
+fda3538e28	Penumbra/UI/Tabs/SettingsTab.cs	898	translate	P1	Auto Reduplicate UI Files on PMP Import		匯入 PMP 時自動為介面檔案重建副本	
+4830210818	Penumbra/UI/Tabs/SettingsTab.cs	899	translate	P1	Automatically reduplicate and normalize UI-specific files on import from PMP files. This is STRONGLY recommended because deduplicated UI files crash the game.		從 PMP 檔案匯入時，自動重建介面專用檔案的副本並加以正規化。強烈建議啟用，因為去除重複的介面檔案會導致遊戲當機。	
+8691d54257	Penumbra/UI/Tabs/SettingsTab.cs	902	translate	P1	Keep Default Metadata Changes on Import		匯入時保留值與預設相同的中繼資料變更	
+15dd282a70	Penumbra/UI/Tabs/SettingsTab.cs	903	translate	P1	Normally, metadata changes that equal their default values, which are sometimes exported by TexTools, are discarded. 		通常，等同於預設值的中繼資料變更（有時由 TexTools 匯出）會被捨棄。	
+cb966e1c6a	Penumbra/UI/Tabs/SettingsTab.cs	904	translate	P1	Toggle this to keep them, for example if an option in a mod is supposed to disable a metadata change from a prior option.	mod=模組#glossary	切換此項可保留它們，例如當模組中的某個選項應停用先前選項的中繼資料變更時。	
+7180c6e159	Penumbra/UI/Tabs/SettingsTab.cs	906	translate	P1	Enable Custom Shape and Attribute Support	Attribute=目標屬性#Addon:2457:0;Attribute=屬性#Addon:2479:0;Attribute=性能#Addon:4430:0;!Support=服務#Addon:1133:0	啟用自訂形狀與屬性支援	
+fce0ce9eb9	Penumbra/UI/Tabs/SettingsTab.cs	907	translate	P1	Penumbra will allow for custom shape keys and attributes for modded models to be considered and combined.		Penumbra 會考量並組合模組模型的自訂形狀鍵與屬性。	
+a04385754a	Penumbra/UI/Tabs/SettingsTab.cs	922	translate	P1	Enable Penumbra Crash Logging (Experimental)	!Logging=採伐#Addon:4842:0	啟用 Penumbra 當機記錄（實驗性）	
+b7f071cee6	Penumbra/UI/Tabs/SettingsTab.cs	923	translate	P1	Enables Penumbra to launch a secondary process that records some game activity which may or may not help diagnosing Penumbra-related game crashes.		讓 Penumbra 啟動一個次要程序，記錄部分遊戲活動，這可能有助於（也可能無助於）診斷與 Penumbra 相關的遊戲當機。	
+39b914f3c5	Penumbra/UI/Tabs/SettingsTab.cs	939	translate	P1	Use Filesystem Compression		使用檔案系統壓縮	
+b47a7ea08d	Penumbra/UI/Tabs/SettingsTab.cs	940	translate	P1	Use Windows functionality to transparently reduce storage size of mod files on your computer. This might cost performance, but seems to generally be beneficial to performance by shifting more responsibility to the underused CPU and away from the overused hard drives.	mod=模組#glossary	使用 Windows 功能在背景減少電腦上模組檔案占用的空間。這可能降低效能，但一般似乎能改善效能，因為它會將部分工作從負載過重的硬碟轉到仍有餘力的 CPU。	
+64c4018244	Penumbra/UI/Tabs/SettingsTab.cs	948	translate	P1	Compress Existing Files		壓縮現有檔案	
+72efd5b9f3	Penumbra/UI/Tabs/SettingsTab.cs	949	translate	P1	Try to compress all files in your root directory. This will take a while.		嘗試壓縮根目錄中的所有檔案。這需要一段時間。	
+c6e079a07f	Penumbra/UI/Tabs/SettingsTab.cs	951	preserve	-	*.*			
+eaf963648b	Penumbra/UI/Tabs/SettingsTab.cs	955	translate	P1	Decompress Existing Files		解壓縮現有檔案	
+9ade5b4c17	Penumbra/UI/Tabs/SettingsTab.cs	956	translate	P1	Try to decompress all files in your root directory. This will take a while.		嘗試解壓縮根目錄中的所有檔案。這需要一段時間。	
+eca88b9cbf	Penumbra/UI/Tabs/SettingsTab.cs	958	preserve	-	*.*			
+702c0bacf5	Penumbra/UI/Tabs/SettingsTab.cs	966	translate	P1	Gathering Files...	!Gathering=採集特性#Addon:276:0;!Gathering=獲得力#Addon:277:0;!Gathering=採集資訊#Addon:1922:0;!Gathering=大地使者#Addon:13234:0;!Gathering=開拓採集#Addon:15391:0	正在收集檔案...	
+c8dd8c179f	Penumbra/UI/Tabs/SettingsTab.cs	968	translate	P1	Cancel the mass action.		取消大量操作。	
+0f573f10be	Penumbra/UI/Tabs/SettingsTab.cs	986	translate	P1	Size is smaller than default: This may look undesirable.		尺寸小於預設值：外觀可能不理想。	
+724d1b687e	Penumbra/UI/Tabs/SettingsTab.cs	987	translate	P1	Width is smaller than default: This may look undesirable.		寬度小於預設值：外觀可能不理想。	
+9bc2f60b20	Penumbra/UI/Tabs/SettingsTab.cs	989	translate	P1	Height is smaller than default: This may look undesirable.		高度小於預設值：外觀可能不理想。	
+f0dfa1ffdb	Penumbra/UI/Tabs/SettingsTab.cs	993	internal-id	-				
+a61c8b0362	Penumbra/UI/Tabs/SettingsTab.cs	999	internal-id	-				
+278323ec98	Penumbra/UI/Tabs/SettingsTab.cs	1004	translate	P1	Reset		重設	
+603bd1ecd0	Penumbra/UI/Tabs/SettingsTab.cs	1005	translate	P1	Reset minimum dimensions to ({0}, {1}).		將最小尺寸重設為 ({0}, {1})。	
+ed1f28d8e6	Penumbra/UI/Tabs/SettingsTab.cs	1013	translate	P1	Minimum Window Dimensions		最小視窗尺寸	
+4862360a01	Penumbra/UI/Tabs/SettingsTab.cs	1014	translate	P1	Set the minimum dimensions for resizing this window. Reducing these dimensions may cause the window to look bad or more confusing and is not recommended.		設定調整此視窗大小時的最小尺寸。縮小這些尺寸可能讓視窗看起來不佳或更混亂，不建議這麼做。	
+01cd48207f	Penumbra/UI/Tabs/SettingsTab.cs	1032	preserve	-	M			
+15474d52b8	Penumbra/UI/Tabs/SettingsTab.cs	1033	internal-id	-				
+f7d86f7c7a	Penumbra/UI/Tabs/SettingsTab.cs	1033	preserve	-	HDR			technical term
+6332916b65	Penumbra/UI/Tabs/SettingsTab.cs	1033	preserve	-	SDR			technical term
+eb11d482b0	Penumbra/UI/Tabs/SettingsTab.cs	1037	preserve	-	HDR			technical term
+f8bae6624d	Penumbra/UI/Tabs/SettingsTab.cs	1043	preserve	-	SDR			technical term
+70e0b6a7a5	Penumbra/UI/Tabs/SettingsTab.cs	1052	translate	P1	Diffuse Dynamic Range		漫反射動態範圍	
+1291ba018b	Penumbra/UI/Tabs/SettingsTab.cs	1053	translate	P1	Set the dynamic range that can be used for diffuse colors in materials without causing visual artifacts.\n		設定材質中漫反射顏色可使用而不產生視覺瑕疵的動態範圍。\n	
+55d50c7191	Penumbra/UI/Tabs/SettingsTab.cs	1054	translate	P1	Changing this setting requires a game restart. It also only works if Wait for Plugins on Startup is enabled.		變更此設定需要重新啟動遊戲。且僅在啟用「啟動時等待插件」時有效。	
+9a14d3df50	Penumbra/UI/Tabs/SettingsTab.cs	1061	internal-id	-				
+5c178249c3	Penumbra/UI/Tabs/SettingsTab.cs	1073	translate	P1	Enable HTTP API		啟用 HTTP API	
+184b907945	Penumbra/UI/Tabs/SettingsTab.cs	1074	translate	P1	Enables other applications, e.g. Anamnesis, to use some Penumbra functions, like requesting redraws.		允許其他應用程式（例如 Anamnesis）使用部分 Penumbra 功能，例如請求重繪。	
+f245b564be	Penumbra/UI/Tabs/SettingsTab.cs	1081	internal-id	-				
+7e2cd23962	Penumbra/UI/Tabs/SettingsTab.cs	1088	translate	P1	Enable Debug Mode		啟用除錯模式	
+5132876cb4	Penumbra/UI/Tabs/SettingsTab.cs	1089	translate	P1	[DEBUG] Enable the Debug Tab and Resource Manager Tab as well as some additional data collection. Also open the config window on plugin load.	plugin=插件#glossary	[除錯] 啟用除錯分頁與資源管理員分頁以及部分額外資料收集，並在載入插件時開啟設定視窗。	
+34dbd99158	Penumbra/UI/Tabs/SettingsTab.cs	1095	translate	P1	Reload Resident Resources	!Resources=開拓素材#Addon:14334:0	重新載入常駐資源	
+218f649b0e	Penumbra/UI/Tabs/SettingsTab.cs	1096	translate	P1	Reload some specific files that the game keeps in memory at all times.\nYou usually should not need to do this.	!In Memory=第一個朋友#Quest:69517:0	重新載入遊戲一直保留在記憶體中的某些特定檔案。\n通常你不需要這麼做。	
+c40fc34cb7	Penumbra/UI/Tabs/SettingsTab.cs	1104	translate	P1	Reload Fonts		重新載入字型	
+5845c93834	Penumbra/UI/Tabs/SettingsTab.cs	1104	translate	P1	Force the game to reload its font files.		強制遊戲重新載入其字型檔案。	
+ef37f9c007	Penumbra/UI/Tabs/SettingsTab.cs	1114	preserve	-	{0}%			
+98f8d6b0b0	Penumbra/UI/Tabs/SettingsTab.cs	1116	translate	P1	Cancel		取消	
+eedd49d9b3	Penumbra/UI/Tabs/SettingsTab.cs	1124	translate	P1	Clear Unused Local Mod Data Files	mod=模組#glossary	清除未使用的本機模組資料檔案	
+b037c6ac63	Penumbra/UI/Tabs/SettingsTab.cs	1125	translate	P1	Delete all local mod data files that do not correspond to currently installed mods.	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0;mod=模組#glossary	刪除所有與目前已安裝模組不對應的本機模組資料檔案。	
+4745346957	Penumbra/UI/Tabs/SettingsTab.cs	1129	translate	P1	Hold {0} while clicking to delete files.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0} 以刪除檔案。	
+e5015db85c	Penumbra/UI/Tabs/SettingsTab.cs	1131	translate	P1	Clear Backup Files		清除備份檔案	
+1b19ca2c26	Penumbra/UI/Tabs/SettingsTab.cs	1132	translate	P1	Delete all backups of .json configuration files in your configuration folder and all backups of mod group files in your mod directory.	!Delete All=全部刪除#Addon:11488:0;!Delete All=刪除全部貼紙#Addon:14086:0;folder=資料夾#glossary;mod=模組#glossary	刪除設定資料夾中所有 .json 設定檔的備份，以及模組目錄中所有模組群組檔案的備份。	
+e52c88de9e	Penumbra/UI/Tabs/SettingsTab.cs	1136	translate	P1	Hold {0} while clicking to delete files.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0} 以刪除檔案。	
+23f807750f	Penumbra/UI/Tabs/SettingsTab.cs	1138	translate	P1	Clear All Unused Settings		清除所有未使用的設定	
+f0dac94338	Penumbra/UI/Tabs/SettingsTab.cs	1139	translate	P1	Remove all mod settings in all of your collections that do not correspond to currently installed mods.	mod=模組#glossary	移除你所有合集中與目前已安裝模組不對應的模組設定。	
+103a0f5f9f	Penumbra/UI/Tabs/SettingsTab.cs	1143	translate	P1	Hold {0} while clicking to remove settings.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	點擊時按住 {0} 以移除設定。	
+1b9653a4b8	Penumbra/UI/Tabs/SettingsTab.cs	1152	translate	P1	Wait for Plugins on Startup (Disabled, can not access Dalamud Configuration)	Dalamud=Dalamud#glossary	啟動時等待插件（已停用，無法存取 Dalamud 設定）	
+a6537a739a	Penumbra/UI/Tabs/SettingsTab.cs	1156	translate	P1	Wait for Plugins on Startup		啟動時等待插件	
+f6b3257428	Penumbra/UI/Tabs/SettingsTab.cs	1157	translate	P1	Some mods need to change files that are loaded once when the game starts and never afterwards.\n		有些模組需要變更遊戲啟動時只載入一次、之後不再載入的檔案。\n	
+bd40968697	Penumbra/UI/Tabs/SettingsTab.cs	1158	translate	P1	This can cause issues with Penumbra loading after the files are already loaded.\n		若 Penumbra 在這些檔案已載入後才載入，可能會造成問題。\n	
+22621e6e5c	Penumbra/UI/Tabs/SettingsTab.cs	1159	translate	P1	This setting causes the game to wait until certain plugins have finished loading, making those mods work (in the base collection).\n\n	collection=合集#glossary	此設定會讓遊戲等到特定插件載入完成，使這些模組能夠運作（在基本合集中）。\n\n	
+ab14eaa31c	Penumbra/UI/Tabs/SettingsTab.cs	1160	translate	P1	This changes a setting in the Dalamud Configuration found at /xlsettings -> General.	Dalamud=Dalamud#glossary	這會變更 Dalamud 設定中位於 /xlsettings -> 一般 的設定。	
+5b91fdaf9b	Penumbra/UI/Tabs/SettingsTab.cs	1162	preserve	-	doWaitForPluginsOnStartup			
+e840261683	Penumbra/UI/Tabs/SettingsTab.cs	1187	translate	P1	Restart Tutorial		重新開始教學	
+5e1bd64b02	Penumbra/UI/Tabs/SettingsTab.cs	1194	translate	P1	Show Changelogs		顯示更新日誌	
+48ce24e0ea	Penumbra/UI/Tabs/SettingsTab.cs	1203	translate	P1	Tags		標籤	
+9f4a9a5990	Penumbra/UI/Tabs/SettingsTab.cs	1206	translate	P1	Predefined Tags: 		預設標籤：	
+9154060c5c	Penumbra/UI/Tabs/SettingsTab.cs	1207	translate	P1	Predefined tags that can be added or removed from mods with a single click.		只需點擊一下即可對模組新增或移除的預設標籤。	
 379cb061ca	Penumbra/UI/TutorialService.cs	46	translate	P1	Selected Collection	!Collection=重要物品#Addon:12790:0	選取的合集	
 e4fa769859	Penumbra/UI/TutorialService.cs	47	translate	P1	Base Collection	!Base=基礎物品#Addon:3703:0;!Base=基本酬勞#Addon:5443:0;!Base=基礎#Addon:7022:0;!Collection=重要物品#Addon:12790:0	基本合集	
 c7314619d6	Penumbra/UI/TutorialService.cs	48	translate	P1	Interface Collection	!Collection=重要物品#Addon:12790:0	介面合集	
@@ -6660,7 +6692,7 @@ a8a76784ed	Penumbra/UI/TutorialService.cs	95	translate	P1	Individual Assignments
 e9bfe39001	Penumbra/UI/TutorialService.cs	101	translate	P1	Inheritance can be used to make one collection take the settings of another as long as it does not setup the mod in question itself.	collection=合集#glossary;mod=模組#glossary	繼承可讓一個合集在本身未設定某個模組時，採用另一個合集對該模組的設定。	
 83f91e2231	Penumbra/UI/TutorialService.cs	102	translate	P1	Incognito Mode	incognito=匿名#glossary	匿名模式	
 63ac697659	Penumbra/UI/TutorialService.cs	103	translate	P1	This button can toggle Incognito Mode, which shortens all collection names to two letters and a number,\n	incognito=匿名#glossary;collection=合集#glossary	此按鈕可切換匿名模式，將所有合集名稱縮短為兩個字母加一個數字，\n	
-e4c3a21f0d	Penumbra/UI/TutorialService.cs	104	translate	P1	and all displayed individual character names to their initials and world, in case you want to share screenshots.\n	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	並將畫面上顯示的所有個別角色名縮短為首字母與 World，以便分享螢幕截圖。\n	
+e4c3a21f0d	Penumbra/UI/TutorialService.cs	104	translate	P1	and all displayed individual character names to their initials and world, in case you want to share screenshots.\n	World=全 World#Addon:1292:0;World=world#Addon:1570:0;World=全世界#Addon:1571:0;World=界內招募#Addon:10891:0;World=World內招募#Addon:10917:0;World=World#Addon:13634:0;World=World名#Addon:15833:0	並將畫面上顯示的所有個別角色名縮短為首字母與伺服器，以便分享螢幕截圖。\n	
 029ab1a2d5	Penumbra/UI/TutorialService.cs	105	translate	P1	It is strongly recommended to not show your characters name in public screenshots when using Penumbra.		使用 Penumbra 時，強烈建議不要在公開的螢幕截圖中顯示你的角色名稱。	
 5401af471e	Penumbra/UI/TutorialService.cs	107	translate	P1	Initial Setup, Step 7: Mods		初始設定，步驟 7：模組	
 6c6ba73f91	Penumbra/UI/TutorialService.cs	107	translate	P1	Our last stop is the Mods tab, where you can import and setup your mods.\n\n		我們的最後一站是模組分頁，你可以在此匯入並設定模組。\n\n	
@@ -6704,6 +6736,97 @@ babb20f76d	Penumbra/UI/TutorialService.cs	133	translate	P1	Now you should have a
 ca71572dc7	Penumbra/UI/TutorialService.cs	140	translate	P1	You can now toggle mods as favorites using this button. You can filter for favorited mods in the mod selector. Favorites are stored locally, not within the mod, but independently of collections.	Favorites=常用列表#Addon:1166:0;Favorites=常用配方#Addon:1406:0;Favorites=顯示我的最愛#Addon:2080:0;Favorites=我的最愛#Addon:2081:0;Favorites=常用技能#Addon:13417:0;mod=模組#glossary	現在你可以用這個按鈕將模組加入或移出我的最愛，也能在模組選擇器中篩選我的最愛模組。我的最愛儲存在本機，獨立於模組與合集。	
 368192df54	Penumbra/UI/TutorialService.cs	141	translate	P1	Tags		標籤	
 0453fbbe6b	Penumbra/UI/TutorialService.cs	142	translate	P1	Mods can now have two types of tags:\n\n- Local Tags are those that you can set for yourself. They are stored locally and are not saved in any way in the mod directory itself.\n- Mod Tags are stored in the mod metadata, are set by the mod creator and are exported together with the mod, they can only be edited in the Edit Mod tab.\n\nIf a mod has a tag in its Mod Tags, this overwrites any identical Local Tags.\n\nYou can filter for tags in the mod selector via 't:text'.	mod=模組#glossary	模組現在可以有兩種標籤：\n\n- 本機標籤是你可以為自己設定的標籤。它們儲存在本機，不會以任何方式儲存在模組目錄本身。\n- 模組標籤儲存在模組中繼資料中，由模組作者設定並隨模組一起匯出，只能在 Edit Mod 分頁中編輯。\n\n若模組的模組標籤中有某個標籤，會覆寫任何相同的本機標籤。\n\n你可以在模組選擇器中透過 't:text' 篩選標籤。	
+ef4cb93420	Penumbra/UI/TwGameDataNames.cs	12	translate	P1	Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	頭部	Penumbra.GameData name drawn by Penumbra
+4a33b3b478	Penumbra/UI/TwGameDataNames.cs	13	translate	P1	Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	手臂	Penumbra.GameData name drawn by Penumbra
+17be238015	Penumbra/UI/TwGameDataNames.cs	14	translate	P1	Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	腿部	Penumbra.GameData name drawn by Penumbra
+123d9bfd49	Penumbra/UI/TwGameDataNames.cs	15	translate	P1	Feet	Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	腳部	Penumbra.GameData name drawn by Penumbra
+adf164f804	Penumbra/UI/TwGameDataNames.cs	16	translate	P1	Body	Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	身體	Penumbra.GameData name drawn by Penumbra
+5c622576ce	Penumbra/UI/TwGameDataNames.cs	17	translate	P1	Earrings	Earrings=耳飾#Addon:14639:0	耳飾	Penumbra.GameData name drawn by Penumbra
+a776ce6448	Penumbra/UI/TwGameDataNames.cs	18	translate	P1	Necklace	Necklace=項鍊#Addon:14638:0	項鍊	Penumbra.GameData name drawn by Penumbra
+0779f4dc36	Penumbra/UI/TwGameDataNames.cs	19	translate	P1	Right Ring	Right Ring=右指#Addon:749:0	右指	Penumbra.GameData name drawn by Penumbra
+8854f884c8	Penumbra/UI/TwGameDataNames.cs	20	translate	P1	Left Ring	Left Ring=左指#Addon:750:0	左指	Penumbra.GameData name drawn by Penumbra
+44b2eeb70f	Penumbra/UI/TwGameDataNames.cs	21	translate	P1	Bracelets		手鐲	Penumbra.GameData name drawn by Penumbra
+e1cefbcf21	Penumbra/UI/TwGameDataNames.cs	22	translate	P1	Primary Weapon		主手	Penumbra.GameData name drawn by Penumbra
+efd07a4adc	Penumbra/UI/TwGameDataNames.cs	23	translate	P1	Secondary Weapon		副手	Penumbra.GameData name drawn by Penumbra
+e221b40a3c	Penumbra/UI/TwGameDataNames.cs	30	translate	P1	Glasses		眼鏡	Penumbra.GameData name drawn by Penumbra
+4ece41f0f7	Penumbra/UI/TwGameDataNames.cs	37	translate	P1	Midlander	Midlander=中原之民#Tribe:1:0	中原之民	Penumbra.GameData name drawn by Penumbra
+1873894b8f	Penumbra/UI/TwGameDataNames.cs	38	translate	P1	Highlander	Highlander=高地之民#Tribe:2:0	高地之民	Penumbra.GameData name drawn by Penumbra
+2ef0179ce4	Penumbra/UI/TwGameDataNames.cs	39	translate	P1	Elezen	Elezen=精靈族#Race:2:0	精靈族	Penumbra.GameData name drawn by Penumbra
+94881659c2	Penumbra/UI/TwGameDataNames.cs	40	translate	P1	Lalafell	Lalafell=拉拉菲爾族#Race:3:0	拉拉菲爾族	Penumbra.GameData name drawn by Penumbra
+ace0c4dbcc	Penumbra/UI/TwGameDataNames.cs	41	translate	P1	Miqo'te	Miqo'te=貓魅族#Race:4:0	貓魅族	Penumbra.GameData name drawn by Penumbra
+6fb0ffe35e	Penumbra/UI/TwGameDataNames.cs	42	translate	P1	Roegadyn	Roegadyn=魯加族#Race:5:0	魯加族	Penumbra.GameData name drawn by Penumbra
+3aeac2565c	Penumbra/UI/TwGameDataNames.cs	43	translate	P1	Au Ra	Au Ra=敖龍族#Race:6:0	敖龍族	Penumbra.GameData name drawn by Penumbra
+fd599c58a4	Penumbra/UI/TwGameDataNames.cs	44	translate	P1	Hrothgar	Hrothgar=硌獅族#Race:7:0	硌獅族	Penumbra.GameData name drawn by Penumbra
+53c4a10d81	Penumbra/UI/TwGameDataNames.cs	45	translate	P1	Viera	Viera=維艾拉族#Race:8:0	維艾拉族	Penumbra.GameData name drawn by Penumbra
+0afdfe1ba4	Penumbra/UI/TwGameDataNames.cs	52	translate	P1	Male	Male=男性#Addon:15608:0	男性	Penumbra.GameData name drawn by Penumbra
+f7ccfd5958	Penumbra/UI/TwGameDataNames.cs	53	translate	P1	Female	Female=女性#Addon:15609:0	女性	Penumbra.GameData name drawn by Penumbra
+f389d6b69c	Penumbra/UI/TwGameDataNames.cs	54	translate	P1	Male (Child)	Male=男性#Addon:15608:0	男性（兒童）	Penumbra.GameData name drawn by Penumbra
+0979377b6a	Penumbra/UI/TwGameDataNames.cs	55	translate	P1	Female (Child)	Female=女性#Addon:15609:0	女性（兒童）	Penumbra.GameData name drawn by Penumbra
+c2dfe014ff	Penumbra/UI/TwGameDataNames.cs	63	preserve	-	{0} - {1}			GenderRace.ToName format, no words
+dfa90d5c37	Penumbra/UI/TwGameDataNames.cs	69	translate	P1	Enabled		已啟用	Penumbra.GameData name drawn by Penumbra
+8178de05b4	Penumbra/UI/TwGameDataNames.cs	70	translate	P1	Hide Waist	!Waist=腰帶#Addon:743:0	隱藏腰部	Penumbra.GameData name drawn by Penumbra
+1f9d42e22b	Penumbra/UI/TwGameDataNames.cs	71	translate	P1	Hide Thigh Pads		隱藏大腿護墊	Penumbra.GameData name drawn by Penumbra
+95b30208aa	Penumbra/UI/TwGameDataNames.cs	72	translate	P1	Hide Small Gloves		隱藏小型手套	Penumbra.GameData name drawn by Penumbra
+247eff3f7d	Penumbra/UI/TwGameDataNames.cs	73	translate	P1	Hide Glove Cuffs		隱藏手套袖口	Penumbra.GameData name drawn by Penumbra
+dc608ecb97	Penumbra/UI/TwGameDataNames.cs	74	translate	P1	Hide Medium Gloves	Medium=中#Addon:6372:0;Medium=中圖#Addon:13552:0;Medium=中型#Addon:14388:0	隱藏中型手套	Penumbra.GameData name drawn by Penumbra
+e05e047c59	Penumbra/UI/TwGameDataNames.cs	75	translate	P1	Hide Large Gloves	Large=大型#Addon:5654:0;Large=大#Addon:6371:0;Large=較大#Addon:7976:0;Large=大圖#Addon:13554:0;Large=大尺寸#Addon:13620:0	隱藏大型手套	Penumbra.GameData name drawn by Penumbra
+0341c5fab5	Penumbra/UI/TwGameDataNames.cs	76	translate	P1	Hide Gorget		隱藏護頸	Penumbra.GameData name drawn by Penumbra
+e252d903b7	Penumbra/UI/TwGameDataNames.cs	77	translate	P1	Show Legs	Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	顯示腿部	Penumbra.GameData name drawn by Penumbra
+72a36ed705	Penumbra/UI/TwGameDataNames.cs	78	translate	P1	Show Hands	Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	顯示手臂	Penumbra.GameData name drawn by Penumbra
+61ba8384f8	Penumbra/UI/TwGameDataNames.cs	79	translate	P1	Show Head	Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	顯示頭部	Penumbra.GameData name drawn by Penumbra
+8a79e58855	Penumbra/UI/TwGameDataNames.cs	80	translate	P1	Show Necklace	Necklace=項鍊#Addon:14638:0	顯示項鍊	Penumbra.GameData name drawn by Penumbra
+916e380c9a	Penumbra/UI/TwGameDataNames.cs	81	translate	P1	Show Bracelet		顯示手鐲	Penumbra.GameData name drawn by Penumbra
+9f7c7aa85d	Penumbra/UI/TwGameDataNames.cs	82	translate	P1	Show Tail		顯示尾巴	Penumbra.GameData name drawn by Penumbra
+06750b5287	Penumbra/UI/TwGameDataNames.cs	83	translate	P1	Disable Breast Physics		停用胸部物理	Penumbra.GameData name drawn by Penumbra
+73a76cec1f	Penumbra/UI/TwGameDataNames.cs	84	translate	P1	Uses EVP Table		使用 EVP 表	Penumbra.GameData name drawn by Penumbra
+232ce24ea4	Penumbra/UI/TwGameDataNames.cs	85	translate	P1	Enabled		已啟用	Penumbra.GameData name drawn by Penumbra
+e058dabce2	Penumbra/UI/TwGameDataNames.cs	86	translate	P1	Hide Knee Pads		隱藏護膝	Penumbra.GameData name drawn by Penumbra
+6c49201f4f	Penumbra/UI/TwGameDataNames.cs	87	translate	P1	Hide Small Boots		隱藏小型靴子	Penumbra.GameData name drawn by Penumbra
+91e89d9cb8	Penumbra/UI/TwGameDataNames.cs	88	translate	P1	Hide Medium Boots	Medium=中#Addon:6372:0;Medium=中圖#Addon:13552:0;Medium=中型#Addon:14388:0	隱藏中型靴子	Penumbra.GameData name drawn by Penumbra
+3dfa0b7c95	Penumbra/UI/TwGameDataNames.cs	89	translate	P1	Unknown 20		未知 20	Penumbra.GameData name drawn by Penumbra
+05ad6d33e6	Penumbra/UI/TwGameDataNames.cs	90	translate	P1	Show Foot		顯示腳部	Penumbra.GameData name drawn by Penumbra
+b80f9788ff	Penumbra/UI/TwGameDataNames.cs	91	translate	P1	Show Tail		顯示尾巴	Penumbra.GameData name drawn by Penumbra
+3b81113c94	Penumbra/UI/TwGameDataNames.cs	92	translate	P1	Unknown 23		未知 23	Penumbra.GameData name drawn by Penumbra
+46f27bc557	Penumbra/UI/TwGameDataNames.cs	93	translate	P1	Enabled		已啟用	Penumbra.GameData name drawn by Penumbra
+8d790b45c2	Penumbra/UI/TwGameDataNames.cs	94	translate	P1	Hide Elbow		隱藏手肘	Penumbra.GameData name drawn by Penumbra
+822b00a8de	Penumbra/UI/TwGameDataNames.cs	95	translate	P1	Hide Forearm		隱藏前臂	Penumbra.GameData name drawn by Penumbra
+cbcad5aa81	Penumbra/UI/TwGameDataNames.cs	96	translate	P1	Unknown 27		未知 27	Penumbra.GameData name drawn by Penumbra
+2e999e800b	Penumbra/UI/TwGameDataNames.cs	97	translate	P1	Show Bracelet		顯示手鐲	Penumbra.GameData name drawn by Penumbra
+fdd4c40632	Penumbra/UI/TwGameDataNames.cs	98	translate	P1	Show Left Ring	!Show Left=展現左側#Emote:242:0;Ring=戒指#Addon:14640:0	顯示左手戒指	Penumbra.GameData name drawn by Penumbra
+a52e3e75eb	Penumbra/UI/TwGameDataNames.cs	99	translate	P1	Show Right Ring	!Show Right=展現右側#Emote:241:0;Ring=戒指#Addon:14640:0	顯示右手戒指	Penumbra.GameData name drawn by Penumbra
+c8eeaae911	Penumbra/UI/TwGameDataNames.cs	100	translate	P1	Unknown 31		未知 31	Penumbra.GameData name drawn by Penumbra
+3d0fcafc74	Penumbra/UI/TwGameDataNames.cs	101	translate	P1	Enabled		已啟用	Penumbra.GameData name drawn by Penumbra
+164f24dc73	Penumbra/UI/TwGameDataNames.cs	102	translate	P1	Hide Knees		隱藏膝蓋	Penumbra.GameData name drawn by Penumbra
+8958b1a4ba	Penumbra/UI/TwGameDataNames.cs	103	translate	P1	Hide Calves		隱藏小腿	Penumbra.GameData name drawn by Penumbra
+09fd94b947	Penumbra/UI/TwGameDataNames.cs	104	translate	P1	Hide Ankles		隱藏腳踝	Penumbra.GameData name drawn by Penumbra
+f12f37a0b4	Penumbra/UI/TwGameDataNames.cs	105	translate	P1	Unknown 36		未知 36	Penumbra.GameData name drawn by Penumbra
+a119d4f36b	Penumbra/UI/TwGameDataNames.cs	106	translate	P1	Unknown 37		未知 37	Penumbra.GameData name drawn by Penumbra
+9fde00347b	Penumbra/UI/TwGameDataNames.cs	107	translate	P1	Unknown 38		未知 38	Penumbra.GameData name drawn by Penumbra
+4dee7d315f	Penumbra/UI/TwGameDataNames.cs	108	translate	P1	Unknown 39		未知 39	Penumbra.GameData name drawn by Penumbra
+9df7fa7f84	Penumbra/UI/TwGameDataNames.cs	109	translate	P1	Enabled		已啟用	Penumbra.GameData name drawn by Penumbra
+d706b1005d	Penumbra/UI/TwGameDataNames.cs	110	translate	P1	Hide Scalp		隱藏頭皮	Penumbra.GameData name drawn by Penumbra
+b4a7e6e55e	Penumbra/UI/TwGameDataNames.cs	111	translate	P1	Hide Hair		隱藏頭髮	Penumbra.GameData name drawn by Penumbra
+f3bd1a41c4	Penumbra/UI/TwGameDataNames.cs	112	translate	P1	Show Hair Override		顯示頭髮覆蓋	Penumbra.GameData name drawn by Penumbra
+0850624508	Penumbra/UI/TwGameDataNames.cs	113	translate	P1	Hide Neck	Neck=頸部#Addon:747:0	隱藏頸部	Penumbra.GameData name drawn by Penumbra
+4555eb463e	Penumbra/UI/TwGameDataNames.cs	114	translate	P1	Show Necklace	Necklace=項鍊#Addon:14638:0	顯示項鍊	Penumbra.GameData name drawn by Penumbra
+82b117a9ce	Penumbra/UI/TwGameDataNames.cs	115	translate	P1	Show Earrings (Hyur, Roegadyn)	Earrings=耳飾#Addon:14639:0;Hyur=人族#Race:1:0;Roegadyn=魯加族#Race:5:0	顯示耳飾（人族、魯加族）	Penumbra.GameData name drawn by Penumbra
+7ccd76bb82	Penumbra/UI/TwGameDataNames.cs	116	translate	P1	Show Earrings (Elezen, Lalafell)	Earrings=耳飾#Addon:14639:0;Elezen=精靈族#Race:2:0;Lalafell=拉拉菲爾族#Race:3:0	顯示耳飾（精靈族、拉拉菲爾族）	Penumbra.GameData name drawn by Penumbra
+b36aa34ba3	Penumbra/UI/TwGameDataNames.cs	117	translate	P1	Show Earrings (Miqo'te, Hrothgar, Viera)	Earrings=耳飾#Addon:14639:0;Miqo'te=貓魅族#Race:4:0;Hrothgar=硌獅族#Race:7:0;Viera=維艾拉族#Race:8:0	顯示耳飾（貓魅族、硌獅族、維艾拉族）	Penumbra.GameData name drawn by Penumbra
+26b9e28455	Penumbra/UI/TwGameDataNames.cs	118	translate	P1	Show Earrings (Au Ra)	Earrings=耳飾#Addon:14639:0;Au Ra=敖龍族#Race:6:0	顯示耳飾（敖龍族）	Penumbra.GameData name drawn by Penumbra
+47b0cff467	Penumbra/UI/TwGameDataNames.cs	119	translate	P1	Show Ears (Human)	!Ears=耳部#Addon:746:0	顯示耳朵（人類）	Penumbra.GameData name drawn by Penumbra
+dbfe514d70	Penumbra/UI/TwGameDataNames.cs	120	translate	P1	Show Ears (Miqo'te)	!Ears=耳部#Addon:746:0;Miqo'te=貓魅族#Race:4:0	顯示耳朵（貓魅族）	Penumbra.GameData name drawn by Penumbra
+ae0bc6bc14	Penumbra/UI/TwGameDataNames.cs	121	translate	P1	Show Ears (Au Ra)	!Ears=耳部#Addon:746:0;Au Ra=敖龍族#Race:6:0	顯示耳朵（敖龍族）	Penumbra.GameData name drawn by Penumbra
+edef435dcd	Penumbra/UI/TwGameDataNames.cs	122	translate	P1	Show Ears (Viera)	!Ears=耳部#Addon:746:0;Viera=維艾拉族#Race:8:0	顯示耳朵（維艾拉族）	Penumbra.GameData name drawn by Penumbra
+fd58bb9666	Penumbra/UI/TwGameDataNames.cs	123	translate	P1	Disable Hair Physics (Bangs)		停用頭髮物理（瀏海）	Penumbra.GameData name drawn by Penumbra
+6cd298c5ca	Penumbra/UI/TwGameDataNames.cs	124	translate	P1	Disable Hair Physics (Sides, Back)	!Sides=數值#Addon:9446:0	停用頭髮物理（兩側、後方）	Penumbra.GameData name drawn by Penumbra
+20b6fa4848	Penumbra/UI/TwGameDataNames.cs	125	translate	P1	Show on Hrothgar	Hrothgar=硌獅族#Race:7:0	在硌獅族上顯示	Penumbra.GameData name drawn by Penumbra
+c00852f41b	Penumbra/UI/TwGameDataNames.cs	126	translate	P1	Show on Viera	Viera=維艾拉族#Race:8:0	在維艾拉族上顯示	Penumbra.GameData name drawn by Penumbra
+bfb5836750	Penumbra/UI/TwGameDataNames.cs	127	translate	P1	Uses EVP Table		使用 EVP 表	Penumbra.GameData name drawn by Penumbra
+0995764150	Penumbra/UI/TwGameDataNames.cs	128	translate	P1	Unknown 59		未知 59	Penumbra.GameData name drawn by Penumbra
+fc6d21232e	Penumbra/UI/TwGameDataNames.cs	129	translate	P1	Unknown 60		未知 60	Penumbra.GameData name drawn by Penumbra
+0e8ad8936a	Penumbra/UI/TwGameDataNames.cs	130	translate	P1	Unknown 61		未知 61	Penumbra.GameData name drawn by Penumbra
+2947d3520b	Penumbra/UI/TwGameDataNames.cs	131	translate	P1	Unknown 62		未知 62	Penumbra.GameData name drawn by Penumbra
+97295724b6	Penumbra/UI/TwGameDataNames.cs	132	translate	P1	Unknown 63		未知 63	Penumbra.GameData name drawn by Penumbra
 5c59306ce4	Penumbra/UI/UiHelpers.cs	52	translate	P1	Click to copy to clipboard.		點擊以複製到剪貼簿。	
 ab0a27d80f	Penumbra/UI/UiHelpers.cs	56	translate	P1	Copy Support Info to Clipboard	!Support=服務#Addon:1133:0	將支援資訊複製到剪貼簿	
 fc2c6bf702	Penumbra/UI/UiHelpers.cs	69	translate	P0	Copied Support Info to Clipboard.	!Support=服務#Addon:1133:0	已將支援資訊複製到剪貼簿。	

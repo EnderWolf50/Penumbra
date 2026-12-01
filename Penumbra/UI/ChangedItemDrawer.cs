@@ -113,7 +113,7 @@ public class ChangedItemDrawer : IDisposable, IUiService
             using var tt = ImRaii.Tooltip();
             ImGui.Image(icon.Handle, new Vector2(_smallestIconWidth));
             ImGui.SameLine();
-            ImGuiUtil.DrawTextButton(iconFlagType.ToDescription(), new Vector2(0, _smallestIconWidth), 0);
+            ImGuiUtil.DrawTextButton(Loc.T(iconFlagType.ToDescription()), new Vector2(0, _smallestIconWidth), 0);
         }
     }
 
@@ -234,7 +234,7 @@ public class ChangedItemDrawer : IDisposable, IUiService
                 using var tt = ImRaii.Tooltip();
                 ImGui.Image(icon.Handle, new Vector2(_smallestIconWidth));
                 ImGui.SameLine();
-                ImGuiUtil.DrawTextButton(type.ToDescription(), new Vector2(0, _smallestIconWidth), 0);
+                ImGuiUtil.DrawTextButton(Loc.T(type.ToDescription()), new Vector2(0, _smallestIconWidth), 0);
             }
 
             return localRet;

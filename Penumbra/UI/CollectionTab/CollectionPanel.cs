@@ -323,7 +323,7 @@ public sealed class CollectionPanel(
                                 : ImGui.GetColorU32(ImGuiCol.Button), !invalid)
             .Push(ImGuiCol.Border, borderColor == 0 ? ImGui.GetColorU32(ImGuiCol.TextDisabled) : borderColor);
         using var disabled = ImRaii.Disabled(invalid);
-        var       button   = ImGui.Button(text, width) || ImGui.IsItemClicked(ImGuiMouseButton.Right);
+        var       button   = ImGui.Button(Loc.Label(text), width) || ImGui.IsItemClicked(ImGuiMouseButton.Right);
         var       hovered  = redundancy.Length > 0 && ImGui.IsItemHovered();
         DrawIndividualDragSource(text, id);
         DrawIndividualDragTarget(id);
