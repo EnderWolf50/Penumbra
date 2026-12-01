@@ -182,7 +182,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
     private static void DrawIdentifier(AtchIdentifier identifier)
     {
         ImGui.TableNextColumn();
-        ImUtf8.TextFramed(identifier.Race.ToName(), FrameColor);
+        ImUtf8.TextFramed(identifier.Race.ToTwName(), FrameColor);
         ImUtf8.HoverTooltip(Loc.T("Model Race"));
 
         ImGui.TableNextColumn();
