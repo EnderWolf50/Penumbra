@@ -9,7 +9,7 @@ public class OnScreenTab(ResourceTreeViewerFactory resourceTreeViewerFactory) : 
     private readonly ResourceTreeViewer _viewer = resourceTreeViewerFactory.Create(0, delegate { }, delegate { });
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("On-Screen###On-Screen");
+        => Loc.U8Label("On-Screen");
 
     public void DrawContent()
         => _viewer.Draw();

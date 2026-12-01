@@ -234,7 +234,7 @@ public partial class ModEditWindow : Window, IDisposable, IUiService
         _materialTab.Draw();
         DrawTextureTab();
         _shaderPackageTab.Draw();
-        using (var tab = ImUtf8.TabItem(Loc.U8("Item Swap###Item Swap")))
+        using (var tab = ImUtf8.TabItem(Loc.U8Label("Item Swap")))
         {
             if (tab)
                 _itemSwapTab.DrawContent();

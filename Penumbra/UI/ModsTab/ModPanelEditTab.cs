@@ -37,7 +37,7 @@ public class ModPanelEditTab(
     private Mod                _mod  = null!;
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Edit Mod###Edit Mod");
+        => Loc.U8Label("Edit Mod");
 
     public void DrawContent()
     {

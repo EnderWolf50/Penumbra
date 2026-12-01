@@ -58,10 +58,26 @@ internal static class Loc
         return suffix < 0 ? translated : translated + english[suffix..];
     }
 
+    // For a label that is also an ImGui ID (window, tab, popup, combo item, header): the English stays
+    // exactly as it was, so English IDs and saved window state do not change; the translation keeps the
+    // English as its ID, so it stays stable while the language is tw.
+    public static string Label(string english)
+    {
+        var translated = T(english);
+        return ReferenceEquals(translated, english) || translated == english ? english : translated + "###" + english;
+    }
+
     // For a consumer that takes only ReadOnlySpan<byte> (a u8 literal's type): null-terminated UTF-8 span.
     public static ReadOnlySpan<byte> U8(string english)
+        => Terminated(T(english));
+
+    // Loc.Label as UTF-8, for a u8 label that is also an ImGui ID.
+    public static ReadOnlySpan<byte> U8Label(string english)
+        => Terminated(Label(english));
+
+    private static ReadOnlySpan<byte> Terminated(string text)
     {
-        var bytes = Utf8.GetOrAdd(T(english), static text =>
+        var bytes = Utf8.GetOrAdd(text, static text =>
         {
             var count = Encoding.UTF8.GetByteCount(text);
             var buf   = new byte[count + 1];

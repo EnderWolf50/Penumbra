@@ -29,7 +29,7 @@ public class SettingsTab : ITab, IUiService
     public const int RootDirectoryMaxLength = 64;
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Settings###Settings");
+        => Loc.U8Label("Settings");
 
     private readonly Configuration               _config;
     private readonly FontReloader                _fontReloader;

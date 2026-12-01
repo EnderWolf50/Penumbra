@@ -7,7 +7,7 @@ namespace Penumbra.UI.Tabs;
 public class MessagesTab(MessageService messages) : ITab, IUiService
 {
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Messages###Messages");
+        => Loc.U8Label("Messages");
 
     public bool IsVisible
         => messages.Count > 0;

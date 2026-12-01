@@ -89,7 +89,7 @@ public class ItemSwapTab : IDisposable, ITab, IUiService
     }
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Item Swap###Item Swap");
+        => Loc.U8Label("Item Swap");
 
     public void DrawContent()
     {

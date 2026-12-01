@@ -19,7 +19,7 @@ public class ModPanelDescriptionTab(
     private readonly TagButtons _modTags   = new();
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Description###Description");
+        => Loc.U8Label("Description");
 
     public void DrawContent()
     {

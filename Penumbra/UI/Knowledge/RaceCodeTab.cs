@@ -7,7 +7,7 @@ namespace Penumbra.UI.Knowledge;
 public sealed class RaceCodeTab() : IKnowledgeTab
 {
     public ReadOnlySpan<byte> Name
-        => Loc.U8("Race Codes###Race Codes");
+        => Loc.U8("Race Codes");
 
     public ReadOnlySpan<byte> SearchTags
         => "deformersracecodesmodel"u8;

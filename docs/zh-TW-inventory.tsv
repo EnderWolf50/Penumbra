@@ -1901,7 +1901,7 @@ a85afd26b8	Penumbra/Meta/Manipulations/GlobalEqpType.cs	50	translate	P1	Always H
 b2aff18175	Penumbra/Meta/Manipulations/GlobalEqpType.cs	51	translate	P1	Always Hide Ears (Viera)	!Ears=耳部#Addon:746:0;Viera=維艾拉族#Race:8:0	一律隱藏耳朵（維艾拉族）	
 c05d871b0a	Penumbra/Meta/Manipulations/GlobalEqpType.cs	52	translate	P1	Always Hide Ears (Miqo'te)	!Ears=耳部#Addon:746:0;Miqo'te=貓魅族#Race:4:0	一律隱藏耳朵（貓魅族）	
 63b0020383	Penumbra/Meta/Manipulations/GlobalEqpType.cs	53	preserve	-	\u0000			
-6234180249	Penumbra/Meta/Manipulations/GlobalEqpType.cs	59	translate	P1	Prevents the game from hiding earrings through other models when a specific earring is worn.		防止遊戲在配戴特定耳環時透過其他模型隱藏耳環。	
+6234180249	Penumbra/Meta/Manipulations/GlobalEqpType.cs	59	translate	P1	Prevents the game from hiding earrings through other models when a specific earring is worn.		防止遊戲在配戴特定耳飾時透過其他模型隱藏耳飾。	
 d58adf9b28	Penumbra/Meta/Manipulations/GlobalEqpType.cs	61	translate	P1	Prevents the game from hiding necklaces through other models when a specific necklace is worn.		防止遊戲在配戴特定項鍊時透過其他模型隱藏項鍊。	
 b4b03f574c	Penumbra/Meta/Manipulations/GlobalEqpType.cs	63	translate	P1	Prevents the game from hiding bracelets through other models when a specific bracelet is worn.		防止遊戲在配戴特定手鐲時透過其他模型隱藏手鐲。	
 d27f8c4288	Penumbra/Meta/Manipulations/GlobalEqpType.cs	65	translate	P1	Prevents the game from hiding rings worn on the right finger through other models when a specific ring is worn on the right finger.		防止遊戲在右手指配戴特定戒指時透過其他模型隱藏右手指戒指。	
@@ -3003,7 +3003,7 @@ d603dafef6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	582	preser
 09ffe54207	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	586	translate	P1	Field #23		欄位 #23	
 fcc35849e4	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	586	preserve	-	%.2f			
 6a06564c57	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	595	translate	P1	Apply Preview Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	套用預覽染色	
-f1dd033dba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	602	translate	P1	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色頻道	
+f1dd033dba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	602	translate	P1	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色通道	
 2eaf78c643	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	602	preserve	-	%d			
 d4af453338	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	607	internal-id	-	##dyeTemplate			
 e639a75b25	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	615	translate	P1	Dye Template	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;template=範本#glossary	染色範本	
@@ -3178,7 +3178,7 @@ f0e0529372	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	284	
 43814d9773	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	284	translate	P1	Tile Opacity		圖塊不透明度	
 e6ebb14653	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	284	preserve	-	%.0f%%			
 5d926af337	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	internal-id	-	##DyeChannel			
-bfdbb0fcf0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	translate	P1	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色頻道	
+bfdbb0fcf0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	translate	P1	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色通道	
 1b63012fd6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	internal-id	-	%hhd			advanced editing window; ImGui format string
 fd3db1d0a5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	299	internal-id	-	##dyeTemplate			
 accd180790	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	306	translate	P1	Dye Template	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;template=範本#glossary	染色範本	
@@ -3240,47 +3240,47 @@ bd1f3463e7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	81	pres
 bc9ac54359	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	82	preserve	-	verticalfog.shpk			
 0e3bb1ffe8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	83	preserve	-	water.shpk			
 b7aca42250	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	84	preserve	-	weather.shpk			
-67e33c2032	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	87	translate	P1	Vertex Shaders: ???\nPixel Shaders: ???		頂點著色器：???\n像素著色器：???	
-5b679dd257	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	91	translate	P1	Shader	shader=著色器#glossary	著色器	advanced editing window
-ae3f53de6d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	146	translate	P1	Shader ({0})	shader=著色器#glossary	著色器（{0}）	advanced editing window
-65ecf73e9d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	155	log	-	Failure to load file data.			
-4fb9a20efe	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	163	translate	P0	Could not load {0}.		無法載入 {0}。	
-88f7f4754f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	192	preserve	-	ShaderKeys			
-00f90f0c25	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	291	preserve	-	\n\n			
-cea26d1f79	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	294	preserve	-	#{0}			
-df5b74552b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	295	translate	P1	Vertex Shaders ({0}): {1}		頂點著色器（{0}）：{1}	advanced editing window
-87ba2757ba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	295	preserve	-	, 			
-a0f0c42270	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	298	preserve	-	#{0}			
-ba53bc0b6f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	299	translate	P1	\nPixel Shaders ({0}): {1}		\n像素著色器（{0}）：{1}	advanced editing window
-4b545ae244	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	299	preserve	-	, 			
-7e0a4dc6d1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	309	preserve	-	\n\n			
-5337e8a411	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	312	preserve	-	#{0}			
-07ba0e3aec	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	313	translate	P1	Pixel Shaders ({0}): {1}		像素著色器（{0}）：{1}	advanced editing window
-03765b77ff	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	313	preserve	-	, 			
-534f18d17c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	323	external-schema	-	Comment			advanced editing window; shader package dev-kit JSON key
-580acbc6fa	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	343	translate	P1	Unable to find a suitable shader (.shpk) file for cross-references. Some functionality will be missing.	shader=著色器#glossary	找不到適合交叉參照的著色器（.shpk）檔案。部分功能將無法使用。	
-e3f669b1b3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	347	translate	P1	No dev-kit file found for this material's shaders. Please install one for optimal editing experience, such as actual constant names instead of hexadecimal identifiers.		找不到此材質之著色器的開發套件檔案。請安裝一個以獲得最佳編輯體驗，例如以實際的常數名稱取代十六進位識別碼。	
-51a4ed6c9b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	358	translate	P1	Shader Package: 	shader=著色器#glossary	著色器封裝：	
-0fd745fe74	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	364	translate	P1	Shader Package	shader=著色器#glossary	著色器封裝	
-d3095f8fb1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	386	translate	P1	Shader Flags	shader=著色器#glossary	著色器旗標	
-58b661aea8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	401	translate	P1	Click to copy file path to clipboard.		點擊以將檔案路徑複製到剪貼簿。	advanced editing window
-2c4ee194c5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	403	translate	P1	Associated .shpk file: None		關聯的 .shpk 檔案：無	advanced editing window
-386505469e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	404	translate	P1	Associated .shpk file: {0}		關聯的 .shpk 檔案：{0}	advanced editing window
-e2bfe23c61	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	406	translate	P1	Associated dev-kit file: None		關聯的開發套件檔案：無	advanced editing window
-57321cab09	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	407	translate	P1	Associated dev-kit file: {0}		關聯的開發套件檔案：{0}	advanced editing window
-355a7caf89	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	409	translate	P1	Base dev-kit file: None	Base=基礎物品#Addon:3703:0;Base=基本酬勞#Addon:5443:0;Base=基礎#Addon:7022:0	基礎開發套件檔案：無	advanced editing window
-37e2d5db98	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	410	translate	P1	Base dev-kit file: {0}	Base=基礎物品#Addon:3703:0;Base=基本酬勞#Addon:5443:0;Base=基礎#Addon:7022:0	基礎開發套件檔案：{0}	advanced editing window
-bea9ec5a3d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	418	translate	P1	Associate Custom .shpk File		關聯自訂 .shpk 檔案	
-ab94b74fa7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	419	log	-	Associate Custom .shpk File...			
-c7742d4d3a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	419	preserve	-	.shpk			
-27cfcc9349	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	427	translate	P1	Associate Default .shpk File		關聯預設 .shpk 檔案	
-10323ffd92	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	434	translate	P1	Associate Unmodded .shpk File		關聯未修改的 .shpk 檔案	
-87e01015ce	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	456	preserve	-	0x{0:X8}			
-7ce8f6600c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	460	preserve	-				
-c80d42fe37	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	486	preserve	-	{0}: {1}			
-fcd437a884	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	487	preserve	-	\n\n			
-d013bab1e0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	491	preserve	-	{0}: {1}			
-02b4ccd564	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	503	translate	P1	Candidate Shaders		候選著色器	
+5b679dd257	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	89	translate	P1	Shader	shader=著色器#glossary	著色器	advanced editing window
+ae3f53de6d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	144	translate	P1	Shader ({0})	shader=著色器#glossary	著色器（{0}）	advanced editing window
+65ecf73e9d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	153	log	-	Failure to load file data.			
+4fb9a20efe	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	161	translate	P0	Could not load {0}.		無法載入 {0}。	
+88f7f4754f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	190	preserve	-	ShaderKeys			
+00f90f0c25	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	289	preserve	-	\n\n			
+cea26d1f79	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	292	preserve	-	#{0}			
+df5b74552b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	293	translate	P1	Vertex Shaders ({0}): {1}		頂點著色器（{0}）：{1}	advanced editing window
+87ba2757ba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	293	preserve	-	, 			
+a0f0c42270	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	296	preserve	-	#{0}			
+ba53bc0b6f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	297	translate	P1	\nPixel Shaders ({0}): {1}		\n像素著色器（{0}）：{1}	advanced editing window
+4b545ae244	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	297	preserve	-	, 			
+7e0a4dc6d1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	307	preserve	-	\n\n			
+5337e8a411	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	310	preserve	-	#{0}			
+07ba0e3aec	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	311	translate	P1	Pixel Shaders ({0}): {1}		像素著色器（{0}）：{1}	advanced editing window
+03765b77ff	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	311	preserve	-	, 			
+534f18d17c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	321	external-schema	-	Comment			advanced editing window; shader package dev-kit JSON key
+580acbc6fa	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	341	translate	P1	Unable to find a suitable shader (.shpk) file for cross-references. Some functionality will be missing.	shader=著色器#glossary	找不到適合交叉參照的著色器（.shpk）檔案。部分功能將無法使用。	
+e3f669b1b3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	345	translate	P1	No dev-kit file found for this material's shaders. Please install one for optimal editing experience, such as actual constant names instead of hexadecimal identifiers.		找不到此材質之著色器的開發套件檔案。請安裝一個以獲得最佳編輯體驗，例如以實際的常數名稱取代十六進位識別碼。	
+51a4ed6c9b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	356	translate	P1	Shader Package: 	shader=著色器#glossary	著色器封裝：	
+0fd745fe74	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	362	translate	P1	Shader Package	shader=著色器#glossary	著色器封裝	
+d3095f8fb1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	384	translate	P1	Shader Flags	shader=著色器#glossary	著色器旗標	
+58b661aea8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	399	translate	P1	Click to copy file path to clipboard.		點擊以將檔案路徑複製到剪貼簿。	advanced editing window
+2c4ee194c5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	401	translate	P1	Associated .shpk file: None		關聯的 .shpk 檔案：無	advanced editing window
+386505469e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	402	translate	P1	Associated .shpk file: {0}		關聯的 .shpk 檔案：{0}	advanced editing window
+e2bfe23c61	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	404	translate	P1	Associated dev-kit file: None		關聯的開發套件檔案：無	advanced editing window
+57321cab09	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	405	translate	P1	Associated dev-kit file: {0}		關聯的開發套件檔案：{0}	advanced editing window
+355a7caf89	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	407	translate	P1	Base dev-kit file: None	Base=基礎物品#Addon:3703:0;Base=基本酬勞#Addon:5443:0;Base=基礎#Addon:7022:0	基礎開發套件檔案：無	advanced editing window
+37e2d5db98	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	408	translate	P1	Base dev-kit file: {0}	Base=基礎物品#Addon:3703:0;Base=基本酬勞#Addon:5443:0;Base=基礎#Addon:7022:0	基礎開發套件檔案：{0}	advanced editing window
+bea9ec5a3d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	416	translate	P1	Associate Custom .shpk File		關聯自訂 .shpk 檔案	
+ab94b74fa7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	417	log	-	Associate Custom .shpk File...			
+c7742d4d3a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	417	preserve	-	.shpk			
+27cfcc9349	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	425	translate	P1	Associate Default .shpk File		關聯預設 .shpk 檔案	
+10323ffd92	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	432	translate	P1	Associate Unmodded .shpk File		關聯未修改的 .shpk 檔案	
+87e01015ce	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	454	preserve	-	0x{0:X8}			
+7ce8f6600c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	458	preserve	-				
+c80d42fe37	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	484	preserve	-	{0}: {1}			
+fcd437a884	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	485	preserve	-	\n\n			
+d013bab1e0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	489	preserve	-	{0}: {1}			
+02b4ccd564	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	501	translate	P1	Candidate Shaders		候選著色器	
+41f1c8b0ca	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	504	translate	P1	Vertex Shaders: ???\nPixel Shaders: ???		頂點著色器：???\n像素著色器：???	
 80b448efad	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	37	preserve	-	0x{0:X8}			
 96d68fe77d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	66	external-schema	-	Samplers			advanced editing window; shader package dev-kit JSON key
 28aa18569a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	111	translate	P1	Tile the texture at every UV integer junction.\n\nFor example, for U values between 0 and 3, the texture is repeated three times.	texture=貼圖#glossary	在每個 UV 整數交界處重複平鋪貼圖。\n\n例如當 U 值介於 0 到 3 之間時，貼圖會重複三次。	
@@ -5098,14 +5098,14 @@ ec3d069be0	Penumbra/UI/Classes/Colors.cs	103	translate	P1	In-Game Highlight (Pri
 9c29fdf56f	Penumbra/UI/Classes/Colors.cs	103	translate	P1	An in-game element that has been highlighted for ease of editing.		為方便編輯而標示的遊戲內元素。	
 8f77f6ab06	Penumbra/UI/Classes/Colors.cs	104	translate	P1	In-Game Highlight (Secondary)	highlight=標示#glossary	遊戲內標示（次要）	
 b81486e20f	Penumbra/UI/Classes/Colors.cs	104	translate	P1	Another in-game element that has been highlighted for ease of editing.		為方便編輯而標示的另一個遊戲內元素。	
-0bb04f8d2d	Penumbra/UI/Classes/Colors.cs	105	translate	P1	On-Screen: You		On-Screen：你	
-924a479d8f	Penumbra/UI/Classes/Colors.cs	105	translate	P1	You and what you own (mount, minion, accessory, pets and so on), in the On-Screen tab.		你以及你擁有的物件（坐騎、寵物、時尚配件、召喚獸等），顯示於 On-Screen 分頁。	
-8ef4d64fde	Penumbra/UI/Classes/Colors.cs	106	translate	P1	On-Screen: Other Players	Other Players=其他玩家#Addon:7979:0	On-Screen：其他玩家	
-ed64516f35	Penumbra/UI/Classes/Colors.cs	106	translate	P1	Other players and what they own, in the On-Screen tab.	Other Players=其他玩家#Addon:7979:0	其他玩家及其擁有的物件，顯示於 On-Screen 分頁。	
-24b9c728bb	Penumbra/UI/Classes/Colors.cs	107	translate	P1	On-Screen: Non-Players (Networked)		On-Screen：非玩家（伺服器）	
-6ccaf1e220	Penumbra/UI/Classes/Colors.cs	107	translate	P1	Non-player entities handled by the game server, in the On-Screen tab.		由遊戲伺服器處理的非玩家實體，顯示於 On-Screen 分頁。	
-ef4079b074	Penumbra/UI/Classes/Colors.cs	108	translate	P1	On-Screen: Non-Players (Local)		On-Screen：非玩家（本機）	
-569fa1edc9	Penumbra/UI/Classes/Colors.cs	108	translate	P1	Non-player entities handled locally, in the On-Screen tab.		在本機處理的非玩家實體，顯示於 On-Screen 分頁。	
+0bb04f8d2d	Penumbra/UI/Classes/Colors.cs	105	translate	P1	On-Screen: You		畫面中：你	
+924a479d8f	Penumbra/UI/Classes/Colors.cs	105	translate	P1	You and what you own (mount, minion, accessory, pets and so on), in the On-Screen tab.		你以及你擁有的物件（坐騎、寵物、時尚配件、召喚獸等），顯示於「畫面中」分頁。	
+8ef4d64fde	Penumbra/UI/Classes/Colors.cs	106	translate	P1	On-Screen: Other Players	Other Players=其他玩家#Addon:7979:0	畫面中：其他玩家	
+ed64516f35	Penumbra/UI/Classes/Colors.cs	106	translate	P1	Other players and what they own, in the On-Screen tab.	Other Players=其他玩家#Addon:7979:0	其他玩家及其擁有的物件，顯示於「畫面中」分頁。	
+24b9c728bb	Penumbra/UI/Classes/Colors.cs	107	translate	P1	On-Screen: Non-Players (Networked)		畫面中：非玩家（伺服器）	
+6ccaf1e220	Penumbra/UI/Classes/Colors.cs	107	translate	P1	Non-player entities handled by the game server, in the On-Screen tab.		由遊戲伺服器處理的非玩家實體，顯示於「畫面中」分頁。	
+ef4079b074	Penumbra/UI/Classes/Colors.cs	108	translate	P1	On-Screen: Non-Players (Local)		畫面中：非玩家（本機）	
+569fa1edc9	Penumbra/UI/Classes/Colors.cs	108	translate	P1	Non-player entities handled locally, in the On-Screen tab.		在本機處理的非玩家實體，顯示於「畫面中」分頁。	
 67130ce328	Penumbra/UI/Classes/Colors.cs	109	translate	P1	Predefined Tags: Add Tag		預設標籤：新增標籤	
 54c0c2fcc6	Penumbra/UI/Classes/Colors.cs	109	translate	P1	A predefined tag that is not present on the current mod and can be added.	mod=模組#glossary	目前模組尚未擁有、可以新增的預設標籤。	
 b50757f586	Penumbra/UI/Classes/Colors.cs	110	translate	P1	Predefined Tags: Remove Tag		預設標籤：移除標籤	

@@ -24,7 +24,7 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
     private readonly List<(ModCollection, ModCollection, uint, ModState)> _cache = [];
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Collections###Collections");
+        => Loc.U8Label("Collections");
 
     public void DrawContent()
     {

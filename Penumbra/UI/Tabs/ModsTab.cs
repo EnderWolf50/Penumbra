@@ -39,7 +39,7 @@ public class ModsTab(
         => modManager.Valid;
 
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Mods###Mods");
+        => Loc.U8Label("Mods");
 
     public void DrawHeader()
         => tutorial.OpenTutorial(BasicTutorialSteps.Mods);

@@ -84,8 +84,6 @@ public partial class MtrlTab
         "weather.shpk",
     ];
 
-    private static ReadOnlyMemory<byte> UnknownShadersString => Loc.U8("Vertex Shaders: ???\nPixel Shaders: ???").ToArray();
-
     private string[]? _shpkNames;
 
     private string    _shaderHeader             = Loc.T("Shader###Shader");
@@ -108,7 +106,7 @@ public partial class MtrlTab
     private readonly HashSet<int>         _vertexShaders = new(16);
     private readonly HashSet<int>         _pixelShaders  = new(16);
     private          bool                 _shadersKnown;
-    private          ReadOnlyMemory<byte> _shadersString = UnknownShadersString;
+    private          ReadOnlyMemory<byte> _shadersString = ReadOnlyMemory<byte>.Empty; // Empty: unknown, drawn translated
 
     private string[] GetShpkNames()
     {
@@ -317,7 +315,7 @@ public partial class MtrlTab
         }
         else
         {
-            _shadersString = UnknownShadersString;
+            _shadersString = ReadOnlyMemory<byte>.Empty;
         }
 
         _shaderComment = TryGetShpkDevkitData<string>("Comment", null, true) ?? string.Empty;
@@ -503,7 +501,7 @@ public partial class MtrlTab
         using (var node = ImUtf8.TreeNode(Loc.T("Candidate Shaders")))
         {
             if (node)
-                ImUtf8.Text(_shadersString.Span);
+                ImUtf8.Text(_shadersString.IsEmpty ? Loc.U8("Vertex Shaders: ???\nPixel Shaders: ???") : _shadersString.Span);
         }
 
         if (_shaderComment.Length > 0)

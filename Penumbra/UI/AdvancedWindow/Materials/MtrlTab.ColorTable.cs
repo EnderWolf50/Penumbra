@@ -261,7 +261,7 @@ public partial class MtrlTab
         ref var row = ref table[rowIdx];
         var     dye = dyeTable?[rowIdx] ?? default;
 
-        ret |= CtColorPicker(Loc.U8("Diffuse Color###Diffuse Color"), default, row.DiffuseColor,
+        ret |= CtColorPicker(Loc.U8Label("Diffuse Color"), default, row.DiffuseColor,
             c => table[rowIdx].DiffuseColor = c);
         if (dyeTable != null)
         {
@@ -272,7 +272,7 @@ public partial class MtrlTab
             CtColorPicker("##dyePreviewDiffuseColor"u8, Loc.U8("Dye Preview for Diffuse Color"), dyePack?.DiffuseColor);
         }
 
-        ret |= CtColorPicker(Loc.U8("Specular Color###Specular Color"), default, row.SpecularColor,
+        ret |= CtColorPicker(Loc.U8Label("Specular Color"), default, row.SpecularColor,
             c => table[rowIdx].SpecularColor = c);
         if (dyeTable != null)
         {
@@ -283,7 +283,7 @@ public partial class MtrlTab
             CtColorPicker("##dyePreviewSpecularColor"u8, Loc.U8("Dye Preview for Specular Color"), dyePack?.SpecularColor);
         }
 
-        ret |= CtColorPicker(Loc.U8("Emissive Color###Emissive Color"), default, row.EmissiveColor,
+        ret |= CtColorPicker(Loc.U8Label("Emissive Color"), default, row.EmissiveColor,
             c => table[rowIdx].EmissiveColor = c);
         if (dyeTable != null)
         {
@@ -313,7 +313,7 @@ public partial class MtrlTab
         var     dye = dyeTable?[rowIdx] ?? default;
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(isRowB ? Loc.U8("Field #19###Field #19") : Loc.U8("Anisotropy Degree###Anisotropy Degree"), default, row.Anisotropy, "%.2f"u8, 0.0f, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(isRowB ? Loc.U8Label("Field #19") : Loc.U8Label("Anisotropy Degree"), default, row.Anisotropy, "%.2f"u8, 0.0f, HalfMaxValue, 0.1f,
             v => table[rowIdx].Anisotropy = v);
         if (dyeTable != null)
         {
@@ -342,7 +342,7 @@ public partial class MtrlTab
         var     dye = dyeTable?[rowIdx] ?? default;
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Shader ID###Shader ID"), default, row.ShaderId, "%d"u8, (ushort)0, (ushort)255, 0.25f,
+        ret |= CtDragScalar(Loc.U8Label("Shader ID"), default, row.ShaderId, "%d"u8, (ushort)0, (ushort)255, 0.25f,
             v => table[rowIdx].ShaderId = v);
 
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
@@ -372,7 +372,7 @@ public partial class MtrlTab
         ImGui.Dummy(new Vector2(64.0f, 0.0f));
         ImGui.SameLine();
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Sphere Map Intensity###Sphere Map Intensity"), default, (float)row.SphereMapMask * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f,
+        ret |= CtDragScalar(Loc.U8Label("Sphere Map Intensity"), default, (float)row.SphereMapMask * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f,
             HalfMaxValue * 100.0f,                    1.0f,
             v => table[rowIdx].SphereMapMask = (Half)(v * 0.01f));
         if (dyeTable != null)
@@ -406,7 +406,7 @@ public partial class MtrlTab
             ImGui.Dummy(new Vector2(scalarSize, 0.0f));
             ImUtf8.SameLineInner();
             ImGui.SetNextItemWidth(scalarSize);
-            ret |= CtDragScalar(Loc.U8("Tile Opacity###Tile Opacity"), default, (float)row.TileAlpha * 100.0f, "%.0f%%"u8, 0.0f, HalfMaxValue * 100.0f, 1.0f,
+            ret |= CtDragScalar(Loc.U8Label("Tile Opacity"), default, (float)row.TileAlpha * 100.0f, "%.0f%%"u8, 0.0f, HalfMaxValue * 100.0f, 1.0f,
                 v => table[rowIdx].TileAlpha = (Half)(v * 0.01f));
 
             ret |= CtTileTransformMatrix(row.TileTransform, scalarSize, true,
@@ -435,7 +435,7 @@ public partial class MtrlTab
         var     dye = dyeTable?[rowIdx] ?? default;
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Roughness###Roughness"), default, (float)row.Roughness * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f, HalfMaxValue * 100.0f,
+        ret |= CtDragScalar(Loc.U8Label("Roughness"), default, (float)row.Roughness * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f, HalfMaxValue * 100.0f,
             1.0f,
             v => table[rowIdx].Roughness = (Half)(v * 0.01f));
         if (dyeTable != null)
@@ -450,7 +450,7 @@ public partial class MtrlTab
 
         ImGui.SameLine(subColWidth);
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Metalness###Metalness"), default, (float)row.Metalness * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f, HalfMaxValue * 100.0f,
+        ret |= CtDragScalar(Loc.U8Label("Metalness"), default, (float)row.Metalness * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f, HalfMaxValue * 100.0f,
             1.0f,
             v => table[rowIdx].Metalness = (Half)(v * 0.01f));
         if (dyeTable != null)
@@ -481,7 +481,7 @@ public partial class MtrlTab
         var     dye = dyeTable?[rowIdx] ?? default;
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Sheen###Sheen"), default, (float)row.SheenRate * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f, HalfMaxValue * 100.0f, 1.0f,
+        ret |= CtDragScalar(Loc.U8Label("Sheen"), default, (float)row.SheenRate * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f, HalfMaxValue * 100.0f, 1.0f,
             v => table[rowIdx].SheenRate = (Half)(v * 0.01f));
         if (dyeTable != null)
         {
@@ -495,7 +495,7 @@ public partial class MtrlTab
 
         ImGui.SameLine(subColWidth);
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Sheen Tint###Sheen Tint"), default, (float)row.SheenTintRate * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f,
+        ret |= CtDragScalar(Loc.U8Label("Sheen Tint"), default, (float)row.SheenTintRate * 100.0f, "%.0f%%"u8, HalfMinValue * 100.0f,
             HalfMaxValue * 100.0f,          1.0f,
             v => table[rowIdx].SheenTintRate = (Half)(v * 0.01f));
         if (dyeTable != null)
@@ -509,7 +509,7 @@ public partial class MtrlTab
         }
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Sheen Roughness###Sheen Roughness"), default, 100.0f / (float)row.SheenAperture, "%.0f%%"u8, 100.0f / HalfMaxValue,
+        ret |= CtDragScalar(Loc.U8Label("Sheen Roughness"), default, 100.0f / (float)row.SheenAperture, "%.0f%%"u8, 100.0f / HalfMaxValue,
             100.0f / HalfEpsilon,                1.0f,
             v => table[rowIdx].SheenAperture = (Half)(100.0f / v));
         if (dyeTable != null)
@@ -541,7 +541,7 @@ public partial class MtrlTab
         var     dye = dyeTable?[rowIdx] ?? default;
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #11###Field #11"), default, row.Scalar11, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #11"), default, row.Scalar11, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar11 = v);
         if (dyeTable != null)
         {
@@ -556,34 +556,34 @@ public partial class MtrlTab
         ImGui.Dummy(new Vector2(ImGui.GetTextLineHeight() / 2));
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #3###Field #3"), default, row.Scalar3, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #3"), default, row.Scalar3, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar3 = v);
 
         ImGui.SameLine(subColWidth);
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #7###Field #7"), default, row.Scalar7, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #7"), default, row.Scalar7, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar7 = v);
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #15###Field #15"), default, row.Scalar15, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #15"), default, row.Scalar15, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar15 = v);
 
         ImGui.SameLine(subColWidth);
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #17###Field #17"), default, row.Scalar17, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #17"), default, row.Scalar17, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar17 = v);
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #20###Field #20"), default, row.Scalar20, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #20"), default, row.Scalar20, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar20 = v);
 
         ImGui.SameLine(subColWidth);
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #22###Field #22"), default, row.Scalar22, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #22"), default, row.Scalar22, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar22 = v);
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragHalf(Loc.U8("Field #23###Field #23"), default, row.Scalar23, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
+        ret |= CtDragHalf(Loc.U8Label("Field #23"), default, row.Scalar23, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f,
             v => table[rowIdx].Scalar23 = v);
 
         return ret;
@@ -599,7 +599,7 @@ public partial class MtrlTab
         ref var dye = ref dyeTable[rowIdx];
 
         ImGui.SetNextItemWidth(scalarSize);
-        ret |= CtDragScalar(Loc.U8("Dye Channel###Dye Channel"), default, dye.Channel + 1, "%d"u8, 1, StainService.ChannelCount, 0.1f,
+        ret |= CtDragScalar(Loc.U8Label("Dye Channel"), default, dye.Channel + 1, "%d"u8, 1, StainService.ChannelCount, 0.1f,
             value => dyeTable[rowIdx].Channel = (byte)(Math.Clamp(value, 1, StainService.ChannelCount) - 1));
         ImGui.SameLine(subColWidth);
         ImGui.SetNextItemWidth(scalarSize);

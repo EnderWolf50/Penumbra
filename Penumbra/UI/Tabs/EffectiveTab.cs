@@ -20,7 +20,7 @@ public class EffectiveTab(CollectionManager collectionManager, CollectionSelectH
     : ITab, IUiService
 {
     public ReadOnlySpan<byte> Label
-        => Loc.U8("Effective Changes###Effective Changes");
+        => Loc.U8Label("Effective Changes");
 
     public void DrawContent()
     {
