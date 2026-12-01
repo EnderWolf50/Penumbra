@@ -107,6 +107,8 @@ public sealed class IpcProviders : IDisposable, IApiService
             IpcSubscribers.GetPlayerResourceTrees.Provider(pi, api.ResourceTree),
 
             IpcSubscribers.CreateTemporaryCollection.Provider(pi, api.Temporary),
+            new FuncProvider<string, Guid>(pi, "Penumbra.CreateTemporaryCollection.V5",
+                name => api.Temporary.CreateTemporaryCollection(string.Empty, name).Item2), // backward compatibility (LoporritSync)
             IpcSubscribers.DeleteTemporaryCollection.Provider(pi, api.Temporary),
             IpcSubscribers.AssignTemporaryCollection.Provider(pi, api.Temporary),
             IpcSubscribers.AddTemporaryModAll.Provider(pi, api.Temporary),
