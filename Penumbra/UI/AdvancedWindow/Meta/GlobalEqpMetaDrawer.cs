@@ -13,7 +13,7 @@ public sealed class GlobalEqpMetaDrawer(ModMetaEditor editor, MetaFileManager me
     : MetaDrawer<GlobalEqpManipulation, byte>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Global Equipment Parameter Edits (Global EQP)###GEQP"u8;
+        => Loc.U8("Global Equipment Parameter Edits (Global EQP)###GEQP");
 
     public override int NumColumns
         => 4;
@@ -30,7 +30,7 @@ public sealed class GlobalEqpMetaDrawer(ModMetaEditor editor, MetaFileManager me
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current global EQP manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.GlobalEqp)));
+        CopyToClipboardButton(Loc.U8("Copy all current global EQP manipulations to clipboard."), new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.GlobalEqp)));
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);

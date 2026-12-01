@@ -19,7 +19,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     : MetaDrawer<AtrIdentifier, AtrEntry>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Attributes(ATR)###ATR"u8;
+        => Loc.U8("Attributes(ATR)###ATR");
 
     private ShapeAttributeString _buffer = ShapeAttributeString.TryRead("atrx_"u8, out var s) ? s : ShapeAttributeString.Empty;
     private bool                 _identifierValid;
@@ -39,7 +39,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current ATR manipulations to clipboard."u8,
+        CopyToClipboardButton(Loc.U8("Copy all current ATR manipulations to clipboard."),
             new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Atr)));
 
         ImGui.TableNextColumn();
@@ -167,7 +167,7 @@ public sealed class AtrMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
             }
         }
 
-        ImUtf8.HoverTooltip("Primary ID - You can usually find this as the 'e####' part of an item path or similar for customizations."u8);
+        ImUtf8.HoverTooltip(Loc.F("Primary ID - You can usually find this as the 'e{0}' part of an item path or similar for customizations.", "####"));
 
         return ret;
     }

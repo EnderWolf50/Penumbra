@@ -55,7 +55,7 @@ public sealed class CollectionsTab : IDisposable, ITab, IUiService
     }
 
     public ReadOnlySpan<byte> Label
-        => "Collections"u8;
+        => Loc.U8("Collections###Collections");
 
     public void DrawContent()
     {

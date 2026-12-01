@@ -24,7 +24,7 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
     private readonly List<(ModCollection, ModCollection, uint, ModState)> _cache = [];
 
     public ReadOnlySpan<byte> Label
-        => "Collections"u8;
+        => Loc.U8("Collections###Collections");
 
     public void DrawContent()
     {
@@ -102,10 +102,10 @@ public class ModPanelCollectionsTab(CollectionManager manager, ModFileSystemSele
     private static ReadOnlySpan<byte> ToText(ModState state)
         => state switch
         {
-            ModState.Unconfigured => "Unconfigured"u8,
-            ModState.Enabled      => "Enabled"u8,
-            ModState.Disabled     => "Disabled"u8,
-            _                     => "Unknown"u8,
+            ModState.Unconfigured => Loc.U8("Unconfigured"),
+            ModState.Enabled      => Loc.U8("Enabled"),
+            ModState.Disabled     => Loc.U8("Disabled"),
+            _                     => Loc.U8("Unknown"),
         };
 
     private (int Direct, int Inherited) CountUsage(Mod mod)

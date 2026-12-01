@@ -206,7 +206,7 @@ public class ModPanelChangedItemsTab(
     }
 
     public ReadOnlySpan<byte> Label
-        => "Changed Items"u8;
+        => Loc.U8("Changed Items###Changed Items");
 
     public bool IsVisible
         => selector.Selected!.ChangedItems.Count > 0;

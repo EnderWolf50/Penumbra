@@ -18,7 +18,7 @@ public sealed class EqpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     : MetaDrawer<EqpIdentifier, EqpEntryInternal>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Equipment Parameter Edits (EQP)###EQP"u8;
+        => Loc.U8("Equipment Parameter Edits (EQP)###EQP");
 
     public override int NumColumns
         => 5;
@@ -35,7 +35,7 @@ public sealed class EqpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current EQP manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Eqp)));
+        CopyToClipboardButton(Loc.U8("Copy all current EQP manipulations to clipboard."), new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Eqp)));
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
@@ -124,7 +124,7 @@ public sealed class EqpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         var ret = IdInput("##eqpPrimaryId"u8, unscaledWidth, identifier.SetId.Id, out var setId, 0, ExpandedEqpGmpBase.Count - 1,
             identifier.SetId.Id <= 1);
         ImUtf8.HoverTooltip(
-            "Model Set ID - You can usually find this as the 'e####' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that."u8);
+            Loc.F("Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.", "####"));
         if (ret)
             identifier = identifier with { SetId = setId };
         return ret;

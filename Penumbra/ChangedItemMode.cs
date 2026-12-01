@@ -15,20 +15,20 @@ public static class ChangedItemModeExtensions
     public static ReadOnlySpan<byte> ToName(this ChangedItemMode mode)
         => mode switch
         {
-            ChangedItemMode.GroupedCollapsed => "Grouped (Collapsed)"u8,
-            ChangedItemMode.GroupedExpanded  => "Grouped (Expanded)"u8,
-            ChangedItemMode.Alphabetical     => "Alphabetical"u8,
-            _                                => "Error"u8,
+            ChangedItemMode.GroupedCollapsed => Loc.U8("Grouped (Collapsed)"),
+            ChangedItemMode.GroupedExpanded  => Loc.U8("Grouped (Expanded)"),
+            ChangedItemMode.Alphabetical     => Loc.U8("Alphabetical"),
+            _                                => Loc.U8("Error"),
         };
 
     public static ReadOnlySpan<byte> ToTooltip(this ChangedItemMode mode)
         => mode switch
         {
             ChangedItemMode.GroupedCollapsed =>
-                "Display items as groups by their model and slot. Collapse those groups to a single item by default. Prefers items with more changes affecting them or configured items as the main item."u8,
+                Loc.U8("Display items as groups by their model and slot. Collapse those groups to a single item by default. Prefers items with more changes affecting them or configured items as the main item."),
             ChangedItemMode.GroupedExpanded =>
-                "Display items as groups by their model and slot. Expand those groups showing all items by default. Prefers items with more changes affecting them or configured items as the main item."u8,
-            ChangedItemMode.Alphabetical => "Display all changed items in a single list sorted alphabetically."u8,
+                Loc.U8("Display items as groups by their model and slot. Expand those groups showing all items by default. Prefers items with more changes affecting them or configured items as the main item."),
+            ChangedItemMode.Alphabetical => Loc.U8("Display all changed items in a single list sorted alphabetically."),
             _                            => ""u8,
         };
 

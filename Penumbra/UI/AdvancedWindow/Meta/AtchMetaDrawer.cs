@@ -23,7 +23,7 @@ namespace Penumbra.UI.AdvancedWindow.Meta;
 public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Attachment Points (ATCH)###ATCH"u8;
+        => Loc.U8("Attachment Points (ATCH)###ATCH");
 
     public override int NumColumns
         => 10;
@@ -97,7 +97,7 @@ public sealed class AtchMetaDrawer : MetaDrawer<AtchIdentifier, AtchEntry>, ISer
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current ATCH manipulations to clipboard."u8,
+        CopyToClipboardButton(Loc.U8("Copy all current ATCH manipulations to clipboard."),
             new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Atch)));
 
         ImGui.TableNextColumn();

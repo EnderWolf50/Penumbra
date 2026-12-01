@@ -467,9 +467,9 @@ public class ResourceTreeViewer(
     private static ReadOnlySpan<byte> GetPathStatusLabel(ResourceNode.PathStatus status)
         => status switch
         {
-            ResourceNode.PathStatus.External    => "(managed by external tools)"u8,
-            ResourceNode.PathStatus.NonExistent => "(not found)"u8,
-            _                                   => "(unavailable)"u8,
+            ResourceNode.PathStatus.External    => Loc.U8("(managed by external tools)"),
+            ResourceNode.PathStatus.NonExistent => Loc.U8("(not found)"),
+            _                                   => Loc.U8("(unavailable)"),
         };
 
     private static string GetPathStatusDescription(ResourceNode.PathStatus status)

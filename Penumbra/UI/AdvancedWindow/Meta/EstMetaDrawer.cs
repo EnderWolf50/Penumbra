@@ -17,7 +17,7 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     : MetaDrawer<EstIdentifier, EstEntry>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Extra Skeleton Parameters (EST)###EST"u8;
+        => Loc.U8("Extra Skeleton Parameters (EST)###EST");
 
     public override int NumColumns
         => 7;
@@ -34,7 +34,7 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current EST manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Est)));
+        CopyToClipboardButton(Loc.U8("Copy all current EST manipulations to clipboard."), new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Est)));
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
@@ -120,7 +120,7 @@ public sealed class EstMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         var ret = IdInput("##estPrimaryId"u8, unscaledWidth, identifier.SetId.Id, out var setId, 0, ExpandedEqpGmpBase.Count - 1,
             identifier.SetId.Id <= 1);
         ImUtf8.HoverTooltip(
-            "Model Set ID - You can usually find this as the 'e####' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that."u8);
+            Loc.F("Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.", "####"));
         if (ret)
             identifier = identifier with { SetId = setId };
         return ret;

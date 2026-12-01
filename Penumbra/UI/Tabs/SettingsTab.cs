@@ -29,7 +29,7 @@ public class SettingsTab : ITab, IUiService
     public const int RootDirectoryMaxLength = 64;
 
     public ReadOnlySpan<byte> Label
-        => "Settings"u8;
+        => Loc.U8("Settings###Settings");
 
     private readonly Configuration               _config;
     private readonly FontReloader                _fontReloader;
@@ -1054,8 +1054,8 @@ public class SettingsTab : ITab, IUiService
         }
 
         ImGui.SameLine();
-        ImGuiUtil.LabeledHelpMarker("Enable Debug Mode",
-            "[DEBUG] Enable the Debug Tab and Resource Manager Tab as well as some additional data collection. Also open the config window on plugin load.");
+        ImGuiUtil.LabeledHelpMarker(Loc.T("Enable Debug Mode"),
+            Loc.T("[DEBUG] Enable the Debug Tab and Resource Manager Tab as well as some additional data collection. Also open the config window on plugin load."));
     }
 
     /// <summary> Draw a button that reloads resident resources. </summary>

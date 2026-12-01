@@ -16,7 +16,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     : MetaDrawer<GmpIdentifier, GmpEntry>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Visor/Gimmick Edits (GMP)###GMP"u8;
+        => Loc.U8("Visor/Gimmick Edits (GMP)###GMP");
 
     public override int NumColumns
         => 7;
@@ -33,7 +33,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current Gmp manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Gmp)));
+        CopyToClipboardButton(Loc.U8("Copy all current Gmp manipulations to clipboard."), new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Gmp)));
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);
@@ -98,7 +98,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
         var rotationWidth = 75 * ImUtf8.GlobalScale;
         ImGui.TableNextColumn();
-        if (DragInput("##gmpRotationA"u8, "Rotation A in Degrees"u8, rotationWidth, entry.RotationA, defaultEntry.RotationA, out var rotationA,
+        if (DragInput("##gmpRotationA"u8, Loc.U8("Rotation A in Degrees"), rotationWidth, entry.RotationA, defaultEntry.RotationA, out var rotationA,
                 (ushort)0,                (ushort)360,               0.05f,         !disabled))
         {
             entry   = entry with { RotationA = rotationA };
@@ -106,7 +106,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         }
 
         ImUtf8.SameLineInner();
-        if (DragInput("##gmpRotationB"u8, "Rotation B in Degrees"u8, rotationWidth, entry.RotationB, defaultEntry.RotationB, out var rotationB,
+        if (DragInput("##gmpRotationB"u8, Loc.U8("Rotation B in Degrees"), rotationWidth, entry.RotationB, defaultEntry.RotationB, out var rotationB,
                 (ushort)0,                (ushort)360,               0.05f,         !disabled))
         {
             entry   = entry with { RotationB = rotationB };
@@ -114,7 +114,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         }
 
         ImUtf8.SameLineInner();
-        if (DragInput("##gmpRotationC"u8, "Rotation C in Degrees"u8, rotationWidth, entry.RotationC, defaultEntry.RotationC, out var rotationC,
+        if (DragInput("##gmpRotationC"u8, Loc.U8("Rotation C in Degrees"), rotationWidth, entry.RotationC, defaultEntry.RotationC, out var rotationC,
                 (ushort)0,                (ushort)360,               0.05f,         !disabled))
         {
             entry   = entry with { RotationC = rotationC };
@@ -123,7 +123,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
         var unkWidth = 50 * ImUtf8.GlobalScale;
         ImGui.TableNextColumn();
-        if (DragInput("##gmpUnkA"u8, "Animation Type A?"u8, unkWidth, entry.UnknownA, defaultEntry.UnknownA, out var unknownA,
+        if (DragInput("##gmpUnkA"u8, Loc.U8("Animation Type A?"), unkWidth, entry.UnknownA, defaultEntry.UnknownA, out var unknownA,
                 (byte)0,             (byte)15,              0.01f,    !disabled))
         {
             entry   = entry with { UnknownA = unknownA };
@@ -131,7 +131,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         }
 
         ImUtf8.SameLineInner();
-        if (DragInput("##gmpUnkB"u8, "Animation Type B?"u8, unkWidth, entry.UnknownB, defaultEntry.UnknownB, out var unknownB,
+        if (DragInput("##gmpUnkB"u8, Loc.U8("Animation Type B?"), unkWidth, entry.UnknownB, defaultEntry.UnknownB, out var unknownB,
                 (byte)0,             (byte)15,              0.01f,    !disabled))
         {
             entry   = entry with { UnknownB = unknownB };
@@ -146,7 +146,7 @@ public sealed class GmpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         var ret = IdInput("##gmpPrimaryId"u8, unscaledWidth, identifier.SetId.Id, out var setId, 1, ExpandedEqpGmpBase.Count - 1,
             identifier.SetId.Id <= 1);
         ImUtf8.HoverTooltip(
-            "Model Set ID - You can usually find this as the 'e####' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that."u8);
+            Loc.F("Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.", "####"));
         if (ret)
             identifier = new GmpIdentifier(setId);
         return ret;

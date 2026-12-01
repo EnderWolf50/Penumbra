@@ -84,7 +84,7 @@ public partial class MtrlTab
         "weather.shpk",
     ];
 
-    private static readonly byte[] UnknownShadersString = "Vertex Shaders: ???\nPixel Shaders: ???"u8.ToArray();
+    private static ReadOnlyMemory<byte> UnknownShadersString => Loc.U8("Vertex Shaders: ???\nPixel Shaders: ???").ToArray();
 
     private string[]? _shpkNames;
 

@@ -504,17 +504,17 @@ public partial class MtrlTab
         {
             var tmp = value;
             ImGui.SetNextItemWidth(floatSize);
-            ret |= CtDragHalf("##TileTransformUU"u8, "Tile Repeat U"u8, ref tmp.UU, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
+            ret |= CtDragHalf("##TileTransformUU"u8, Loc.U8("Tile Repeat U"), ref tmp.UU, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
             ImUtf8.SameLineInner();
             ImGui.SetNextItemWidth(floatSize);
-            ret |= CtDragHalf("##TileTransformVV"u8, "Tile Repeat V"u8, ref tmp.VV, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
+            ret |= CtDragHalf("##TileTransformVV"u8, Loc.U8("Tile Repeat V"), ref tmp.VV, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
             if (!twoRowLayout)
                 ImUtf8.SameLineInner();
             ImGui.SetNextItemWidth(floatSize);
-            ret |= CtDragHalf("##TileTransformUV"u8, "Tile Skew U"u8, ref tmp.UV, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
+            ret |= CtDragHalf("##TileTransformUV"u8, Loc.U8("Tile Skew U"), ref tmp.UV, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
             ImUtf8.SameLineInner();
             ImGui.SetNextItemWidth(floatSize);
-            ret |= CtDragHalf("##TileTransformVU"u8, "Tile Skew V"u8, ref tmp.VU, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
+            ret |= CtDragHalf("##TileTransformVU"u8, Loc.U8("Tile Skew V"), ref tmp.VU, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
             if (!ret || tmp == value)
                 return false;
 
@@ -526,23 +526,23 @@ public partial class MtrlTab
             rotation *= 180.0f / MathF.PI;
             shear    *= 180.0f / MathF.PI;
             ImGui.SetNextItemWidth(floatSize);
-            var scaleXChanged = CtDragScalar("##TileScaleU"u8, "Tile Scale U"u8, ref scale.X, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
+            var scaleXChanged = CtDragScalar("##TileScaleU"u8, Loc.U8("Tile Scale U"), ref scale.X, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
             var activated     = ImGui.IsItemActivated();
             var deactivated   = ImGui.IsItemDeactivated();
             ImUtf8.SameLineInner();
             ImGui.SetNextItemWidth(floatSize);
-            var scaleYChanged = CtDragScalar("##TileScaleV"u8, "Tile Scale V"u8, ref scale.Y, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
+            var scaleYChanged = CtDragScalar("##TileScaleV"u8, Loc.U8("Tile Scale V"), ref scale.Y, "%.2f"u8, HalfMinValue, HalfMaxValue, 0.1f);
             activated   |= ImGui.IsItemActivated();
             deactivated |= ImGui.IsItemDeactivated();
             if (!twoRowLayout)
                 ImUtf8.SameLineInner();
             ImGui.SetNextItemWidth(floatSize);
-            var rotationChanged = CtDragScalar("##TileRotation"u8, "Tile Rotation"u8, ref rotation, "%.0f°"u8, -180.0f, 180.0f, 1.0f);
+            var rotationChanged = CtDragScalar("##TileRotation"u8, Loc.U8("Tile Rotation"), ref rotation, "%.0f°"u8, -180.0f, 180.0f, 1.0f);
             activated   |= ImGui.IsItemActivated();
             deactivated |= ImGui.IsItemDeactivated();
             ImUtf8.SameLineInner();
             ImGui.SetNextItemWidth(floatSize);
-            var shearChanged = CtDragScalar("##TileShear"u8, "Tile Shear"u8, ref shear, "%.0f°"u8, -90.0f, 90.0f, 1.0f);
+            var shearChanged = CtDragScalar("##TileShear"u8, Loc.U8("Tile Shear"), ref shear, "%.0f°"u8, -90.0f, 90.0f, 1.0f);
             activated   |= ImGui.IsItemActivated();
             deactivated |= ImGui.IsItemDeactivated();
             if (deactivated)

@@ -65,7 +65,7 @@ public sealed class KnowledgeWindow : Window, IUiService
         using var group = ImUtf8.Group();
         using (ImRaii.PushStyle(ImGuiStyleVar.FrameRounding, 0).Push(ImGuiStyleVar.ItemSpacing, Vector2.Zero))
         {
-            ImUtf8.TextFramed(_selected == null ? "No Selection"u8 : _selected.Name, ImGui.GetColorU32(ImGuiCol.FrameBg),
+            ImUtf8.TextFramed(_selected == null ? Loc.U8("No Selection") : _selected.Name, ImGui.GetColorU32(ImGuiCol.FrameBg),
                 new Vector2(ImGui.GetContentRegionAvail().X, 0));
         }
 

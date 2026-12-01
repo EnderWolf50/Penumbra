@@ -17,7 +17,7 @@ public sealed class RspMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     : MetaDrawer<RspIdentifier, RspEntry>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Racial Scaling Edits (RSP)###RSP"u8;
+        => Loc.U8("Racial Scaling Edits (RSP)###RSP");
 
     public override int NumColumns
         => 5;
@@ -34,7 +34,7 @@ public sealed class RspMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current RSP manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Rsp)));
+        CopyToClipboardButton(Loc.U8("Copy all current RSP manipulations to clipboard."), new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Rsp)));
 
         ImGui.TableNextColumn();
         var canAdd = !Editor.Contains(Identifier);

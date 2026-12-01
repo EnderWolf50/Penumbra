@@ -162,7 +162,7 @@ public sealed class ModGroupEditDrawer(
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void DrawGroupDescription(IModGroup group)
     {
-        if (ImUtf8.IconButton(FontAwesomeIcon.Edit, "Edit group description."u8))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Edit, Loc.U8("Edit group description.")))
             descriptionPopup.Open(group);
     }
 
@@ -234,13 +234,15 @@ public sealed class ModGroupEditDrawer(
         var isDefaultOption = group.DefaultSettings.HasFlag(optionIdx);
         if (ImUtf8.Checkbox("##default"u8, ref isDefaultOption))
             ModManager.OptionEditor.ChangeModGroupDefaultOption(group, group.DefaultSettings.SetBit(optionIdx, isDefaultOption));
-        ImUtf8.HoverTooltip($"{(isDefaultOption ? "Disable"u8 : "Enable"u8)} {option.Name} per default in this group.");
+        ImUtf8.HoverTooltip(isDefaultOption
+            ? Loc.F("Disable {0} per default in this group.", option.Name)
+            : Loc.F("Enable {0} per default in this group.", option.Name));
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal void DrawOptionDescription(IModOption option)
     {
-        if (ImUtf8.IconButton(FontAwesomeIcon.Edit, "Edit option description."u8))
+        if (ImUtf8.IconButton(FontAwesomeIcon.Edit, Loc.U8("Edit option description.")))
             descriptionPopup.Open(option);
     }
 

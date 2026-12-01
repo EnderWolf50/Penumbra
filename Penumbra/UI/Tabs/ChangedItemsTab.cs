@@ -23,7 +23,7 @@ public class ChangedItemsTab(
     : ITab, IUiService
 {
     public ReadOnlySpan<byte> Label
-        => "Changed Items"u8;
+        => Loc.U8("Changed Items###Changed Items");
 
     private LowerString _changedItemFilter    = LowerString.Empty;
     private LowerString _changedItemModFilter = LowerString.Empty;

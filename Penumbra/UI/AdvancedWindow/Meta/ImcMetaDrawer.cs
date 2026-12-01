@@ -17,7 +17,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     : MetaDrawer<ImcIdentifier, ImcEntry>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Variant Edits (IMC)###IMC"u8;
+        => Loc.U8("Variant Edits (IMC)###IMC");
 
     public override int NumColumns
         => 10;
@@ -36,7 +36,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current IMC manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Imc)));
+        CopyToClipboardButton(Loc.U8("Copy all current IMC manipulations to clipboard."), new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Imc)));
         ImGui.TableNextColumn();
         var canAdd = _fileExists && !Editor.Contains(Identifier);
         var tt     = canAdd ? Loc.T("Stage this edit.") : !_fileExists ? Loc.T("This IMC file does not exist.") : Loc.T("This entry is already edited.");
@@ -182,8 +182,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     {
         var ret = IdInput("##imcPrimaryId"u8, unscaledWidth, identifier.PrimaryId.Id, out var newId, 0, ushort.MaxValue,
             identifier.PrimaryId.Id <= 1);
-        ImUtf8.HoverTooltip("Primary ID - You can usually find this as the 'x####' part of an item path.\n"u8
-          + "This should generally not be left <= 1 unless you explicitly want that."u8);
+        ImUtf8.HoverTooltip(Loc.F("Primary ID - You can usually find this as the 'x{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.", "####"));
         if (ret)
             identifier = identifier with { PrimaryId = newId };
         return ret;
@@ -231,7 +230,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
     public static bool DrawMaterialId(ImcEntry defaultEntry, ref ImcEntry entry, bool addDefault, float unscaledWidth = 45)
     {
-        if (!DragInput("##materialId"u8, "Material ID"u8, unscaledWidth * ImUtf8.GlobalScale, entry.MaterialId, defaultEntry.MaterialId,
+        if (!DragInput("##materialId"u8, Loc.U8("Material ID"), unscaledWidth * ImUtf8.GlobalScale, entry.MaterialId, defaultEntry.MaterialId,
                 out var newValue,        (byte)1,         byte.MaxValue,                      0.01f,            addDefault))
             return false;
 
@@ -241,7 +240,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
     public static bool DrawMaterialAnimationId(ImcEntry defaultEntry, ref ImcEntry entry, bool addDefault, float unscaledWidth = 45)
     {
-        if (!DragInput("##mAnimId"u8,             "Material Animation ID"u8, unscaledWidth * ImUtf8.GlobalScale, entry.MaterialAnimationId,
+        if (!DragInput("##mAnimId"u8,             Loc.U8("Material Animation ID"), unscaledWidth * ImUtf8.GlobalScale, entry.MaterialAnimationId,
                 defaultEntry.MaterialAnimationId, out var newValue,          (byte)0, byte.MaxValue, 0.01f, addDefault))
             return false;
 
@@ -251,7 +250,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
     public static bool DrawDecalId(ImcEntry defaultEntry, ref ImcEntry entry, bool addDefault, float unscaledWidth = 45)
     {
-        if (!DragInput("##decalId"u8, "Decal ID"u8,  unscaledWidth * ImUtf8.GlobalScale, entry.DecalId, defaultEntry.DecalId, out var newValue,
+        if (!DragInput("##decalId"u8, Loc.U8("Decal ID"),  unscaledWidth * ImUtf8.GlobalScale, entry.DecalId, defaultEntry.DecalId, out var newValue,
                 (byte)0,              byte.MaxValue, 0.01f,                              addDefault))
             return false;
 
@@ -261,7 +260,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
     public static bool DrawVfxId(ImcEntry defaultEntry, ref ImcEntry entry, bool addDefault, float unscaledWidth = 45)
     {
-        if (!DragInput("##vfxId"u8, "VFX ID"u8, unscaledWidth * ImUtf8.GlobalScale, entry.VfxId, defaultEntry.VfxId, out var newValue, (byte)0,
+        if (!DragInput("##vfxId"u8, Loc.U8("VFX ID"), unscaledWidth * ImUtf8.GlobalScale, entry.VfxId, defaultEntry.VfxId, out var newValue, (byte)0,
                 byte.MaxValue,      0.01f,      addDefault))
             return false;
 
@@ -271,7 +270,7 @@ public sealed class ImcMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
 
     public static bool DrawSoundId(ImcEntry defaultEntry, ref ImcEntry entry, bool addDefault, float unscaledWidth = 45)
     {
-        if (!DragInput("##soundId"u8, "Sound ID"u8,  unscaledWidth * ImUtf8.GlobalScale, entry.SoundId, defaultEntry.SoundId, out var newValue,
+        if (!DragInput("##soundId"u8, Loc.U8("Sound ID"),  unscaledWidth * ImUtf8.GlobalScale, entry.SoundId, defaultEntry.SoundId, out var newValue,
                 (byte)0,              byte.MaxValue, 0.01f,                              addDefault))
             return false;
 

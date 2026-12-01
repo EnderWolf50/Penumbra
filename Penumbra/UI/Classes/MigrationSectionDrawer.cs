@@ -54,8 +54,8 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         ImUtf8.Checkbox(Loc.T("Create Backups During Manual Migration"), ref _createBackups);
     }
 
-    private static ReadOnlySpan<byte> MigrationTooltip
-        => "Cancel the migration. This does not revert already finished migrations."u8;
+    private static string MigrationTooltip
+        => Loc.T("Cancel the migration. This does not revert already finished migrations.");
 
     private void DrawMdlMigration()
     {
@@ -63,9 +63,9 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
             migrationManager.MigrateMdlDirectory(config.ModDirectory, _createBackups);
 
         ImUtf8.SameLineInner();
-        DrawCancelButton(MigrationManager.TaskType.MdlMigration, "Cancel the migration. This does not revert already finished migrations."u8);
+        DrawCancelButton(MigrationManager.TaskType.MdlMigration, MigrationTooltip);
         DrawSpinner(migrationManager is { CurrentTask: MigrationManager.TaskType.MdlMigration, IsRunning: true });
-        DrawData(migrationManager.MdlMigration, "No model files found."u8, "migrated"u8);
+        DrawData(migrationManager.MdlMigration, Loc.T("No model files found."), Loc.T("migrated"));
     }
 
     private void DrawMtrlMigration()
@@ -76,12 +76,12 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         ImUtf8.SameLineInner();
         DrawCancelButton(MigrationManager.TaskType.MtrlMigration, MigrationTooltip);
         DrawSpinner(migrationManager is { CurrentTask: MigrationManager.TaskType.MtrlMigration, IsRunning: true });
-        DrawData(migrationManager.MtrlMigration, "No material files found."u8, "migrated"u8);
+        DrawData(migrationManager.MtrlMigration, Loc.T("No material files found."), Loc.T("migrated"));
     }
 
 
-    private static ReadOnlySpan<byte> CleanupTooltip
-        => "Cancel the cleanup. This is not revertible."u8;
+    private static string CleanupTooltip
+        => Loc.T("Cancel the cleanup. This is not revertible.");
 
     private void DrawMdlCleanup()
     {
@@ -91,7 +91,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         ImUtf8.SameLineInner();
         DrawCancelButton(MigrationManager.TaskType.MdlCleanup, CleanupTooltip);
         DrawSpinner(migrationManager is { CurrentTask: MigrationManager.TaskType.MdlCleanup, IsRunning: true });
-        DrawData(migrationManager.MdlCleanup, "No model backup files found."u8, "deleted"u8);
+        DrawData(migrationManager.MdlCleanup, Loc.T("No model backup files found."), Loc.T("deleted"));
     }
 
     private void DrawMtrlCleanup()
@@ -102,11 +102,11 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         ImUtf8.SameLineInner();
         DrawCancelButton(MigrationManager.TaskType.MtrlCleanup, CleanupTooltip);
         DrawSpinner(migrationManager is { CurrentTask: MigrationManager.TaskType.MtrlCleanup, IsRunning: true });
-        DrawData(migrationManager.MtrlCleanup, "No material backup files found."u8, "deleted"u8);
+        DrawData(migrationManager.MtrlCleanup, Loc.T("No material backup files found."), Loc.T("deleted"));
     }
 
-    private static ReadOnlySpan<byte> RestorationTooltip
-        => "Cancel the restoration. This does not revert already finished restoration."u8;
+    private static string RestorationTooltip
+        => Loc.T("Cancel the restoration. This does not revert already finished restoration.");
 
     private void DrawMdlRestore()
     {
@@ -116,7 +116,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         ImUtf8.SameLineInner();
         DrawCancelButton(MigrationManager.TaskType.MdlRestoration, RestorationTooltip);
         DrawSpinner(migrationManager is { CurrentTask: MigrationManager.TaskType.MdlRestoration, IsRunning: true });
-        DrawData(migrationManager.MdlRestoration, "No model backup files found."u8, "restored"u8);
+        DrawData(migrationManager.MdlRestoration, Loc.T("No model backup files found."), Loc.T("restored"));
     }
 
     private void DrawMtrlRestore()
@@ -127,7 +127,7 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         ImUtf8.SameLineInner();
         DrawCancelButton(MigrationManager.TaskType.MtrlRestoration, RestorationTooltip);
         DrawSpinner(migrationManager is { CurrentTask: MigrationManager.TaskType.MtrlRestoration, IsRunning: true });
-        DrawData(migrationManager.MtrlRestoration, "No material backup files found."u8, "restored"u8);
+        DrawData(migrationManager.MtrlRestoration, Loc.T("No material backup files found."), Loc.T("restored"));
     }
 
     private static void DrawSpinner(bool enabled)
@@ -139,14 +139,14 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         ImUtf8.Spinner("Spinner"u8, ImGui.GetTextLineHeight() / 2, 2, ImGui.GetColorU32(ImGuiCol.Text));
     }
 
-    private void DrawCancelButton(MigrationManager.TaskType task, ReadOnlySpan<byte> tooltip)
+    private void DrawCancelButton(MigrationManager.TaskType task, string tooltip)
     {
         using var _ = ImUtf8.PushId((int)task);
         if (ImUtf8.ButtonEx(Loc.T("Cancel"), tooltip, disabled: !migrationManager.IsRunning || task != migrationManager.CurrentTask))
             migrationManager.Cancel();
     }
 
-    private static void DrawData(MigrationManager.MigrationData data, ReadOnlySpan<byte> empty, ReadOnlySpan<byte> action)
+    private static void DrawData(MigrationManager.MigrationData data, string empty, string action)
     {
         if (!data.HasData)
         {
@@ -158,6 +158,6 @@ public class MigrationSectionDrawer(MigrationManager migrationManager, Configura
         if (total == 0)
             ImUtf8.TextFrameAligned(empty);
         else
-            ImUtf8.TextFrameAligned($"{data.Changed} files {action}, {data.Failed} files failed, {total} files found.");
+            ImUtf8.TextFrameAligned(Loc.F("{0} files {1}, {2} files failed, {3} files found.", data.Changed, action, data.Failed, total));
     }
 }

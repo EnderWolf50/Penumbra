@@ -30,7 +30,7 @@ public class ModPanelSettingsTab(
     private int? _currentPriority;
 
     public ReadOnlySpan<byte> Label
-        => "Settings"u8;
+        => Loc.U8("Settings###Settings");
 
     public void DrawHeader()
         => tutorial.OpenTutorial(BasicTutorialSteps.ModOptions);

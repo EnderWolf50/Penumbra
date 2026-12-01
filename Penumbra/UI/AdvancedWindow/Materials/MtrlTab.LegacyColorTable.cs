@@ -114,64 +114,64 @@ public partial class MtrlTab
 
         ImGui.TableNextColumn();
         using var dis = ImRaii.Disabled(disabled);
-        ret |= CtColorPicker("##Diffuse"u8, "Diffuse Color"u8, row.DiffuseColor,
+        ret |= CtColorPicker("##Diffuse"u8, Loc.U8("Diffuse Color"), row.DiffuseColor,
             c => table[rowIdx].DiffuseColor = c);
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeDiffuse"u8, "Apply Diffuse Color on Dye"u8, dye.DiffuseColor,
+            ret |= CtApplyStainCheckbox("##dyeDiffuse"u8, Loc.U8("Apply Diffuse Color on Dye"), dye.DiffuseColor,
                 b => dyeTable[rowIdx].DiffuseColor = b);
         }
 
         ImGui.TableNextColumn();
-        ret |= CtColorPicker("##Specular"u8, "Specular Color"u8, row.SpecularColor,
+        ret |= CtColorPicker("##Specular"u8, Loc.U8("Specular Color"), row.SpecularColor,
             c => table[rowIdx].SpecularColor = c);
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeSpecular"u8, "Apply Specular Color on Dye"u8, dye.SpecularColor,
+            ret |= CtApplyStainCheckbox("##dyeSpecular"u8, Loc.U8("Apply Specular Color on Dye"), dye.SpecularColor,
                 b => dyeTable[rowIdx].SpecularColor = b);
         }
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(pctSize);
-        ret |= CtDragScalar("##SpecularMask"u8, "Specular Strength"u8, (float)row.SpecularMask * 100.0f, "%.0f%%"u8, 0f, HalfMaxValue * 100.0f,
+        ret |= CtDragScalar("##SpecularMask"u8, Loc.U8("Specular Strength"), (float)row.SpecularMask * 100.0f, "%.0f%%"u8, 0f, HalfMaxValue * 100.0f,
             1.0f,
             v => table[rowIdx].SpecularMask = (Half)(v * 0.01f));
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeSpecularMask"u8, "Apply Specular Strength on Dye"u8, dye.SpecularMask,
+            ret |= CtApplyStainCheckbox("##dyeSpecularMask"u8, Loc.U8("Apply Specular Strength on Dye"), dye.SpecularMask,
                 b => dyeTable[rowIdx].SpecularMask = b);
         }
 
         ImGui.TableNextColumn();
-        ret |= CtColorPicker("##Emissive"u8, "Emissive Color"u8, row.EmissiveColor,
+        ret |= CtColorPicker("##Emissive"u8, Loc.U8("Emissive Color"), row.EmissiveColor,
             c => table[rowIdx].EmissiveColor = c);
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeEmissive"u8, "Apply Emissive Color on Dye"u8, dye.EmissiveColor,
+            ret |= CtApplyStainCheckbox("##dyeEmissive"u8, Loc.U8("Apply Emissive Color on Dye"), dye.EmissiveColor,
                 b => dyeTable[rowIdx].EmissiveColor = b);
         }
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(floatSize);
         var glossStrengthMin = ImGui.GetIO().KeyCtrl ? 0.0f : HalfEpsilon;
-        ret |= CtDragHalf("##Shininess"u8, "Gloss Strength"u8, row.Shininess, "%.1f"u8, glossStrengthMin, HalfMaxValue,
+        ret |= CtDragHalf("##Shininess"u8, Loc.U8("Gloss Strength"), row.Shininess, "%.1f"u8, glossStrengthMin, HalfMaxValue,
             Math.Max(0.1f, (float)row.Shininess * 0.025f),
             v => table[rowIdx].Shininess = v);
 
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeShininess"u8, "Apply Gloss Strength on Dye"u8, dye.Shininess,
+            ret |= CtApplyStainCheckbox("##dyeShininess"u8, Loc.U8("Apply Gloss Strength on Dye"), dye.Shininess,
                 b => dyeTable[rowIdx].Shininess = b);
         }
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(intSize);
-        ret |= CtTileIndexPicker("##TileIndex"u8, "Tile Index"u8, row.TileIndex, true,
+        ret |= CtTileIndexPicker("##TileIndex"u8, Loc.U8("Tile Index"), row.TileIndex, true,
             value => table[rowIdx].TileIndex = value);
 
         ImGui.TableNextColumn();
@@ -221,67 +221,67 @@ public partial class MtrlTab
 
         ImGui.TableNextColumn();
         using var dis = ImRaii.Disabled(disabled);
-        ret |= CtColorPicker("##Diffuse"u8, "Diffuse Color"u8, row.DiffuseColor,
+        ret |= CtColorPicker("##Diffuse"u8, Loc.U8("Diffuse Color"), row.DiffuseColor,
             c => table[rowIdx].DiffuseColor = c);
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeDiffuse"u8, "Apply Diffuse Color on Dye"u8, dye.DiffuseColor,
+            ret |= CtApplyStainCheckbox("##dyeDiffuse"u8, Loc.U8("Apply Diffuse Color on Dye"), dye.DiffuseColor,
                 b => dyeTable[rowIdx].DiffuseColor = b);
         }
 
         ImGui.TableNextColumn();
-        ret |= CtColorPicker("##Specular"u8, "Specular Color"u8, row.SpecularColor,
+        ret |= CtColorPicker("##Specular"u8, Loc.U8("Specular Color"), row.SpecularColor,
             c => table[rowIdx].SpecularColor = c);
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeSpecular"u8, "Apply Specular Color on Dye"u8, dye.SpecularColor,
+            ret |= CtApplyStainCheckbox("##dyeSpecular"u8, Loc.U8("Apply Specular Color on Dye"), dye.SpecularColor,
                 b => dyeTable[rowIdx].SpecularColor = b);
         }
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(pctSize);
-        ret |= CtDragScalar("##SpecularMask"u8, "Specular Strength"u8, (float)row.Scalar7 * 100.0f, "%.0f%%"u8, 0f, HalfMaxValue * 100.0f, 1.0f,
+        ret |= CtDragScalar("##SpecularMask"u8, Loc.U8("Specular Strength"), (float)row.Scalar7 * 100.0f, "%.0f%%"u8, 0f, HalfMaxValue * 100.0f, 1.0f,
             v => table[rowIdx].Scalar7 = (Half)(v * 0.01f));
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeSpecularMask"u8, "Apply Specular Strength on Dye"u8, dye.Metalness,
+            ret |= CtApplyStainCheckbox("##dyeSpecularMask"u8, Loc.U8("Apply Specular Strength on Dye"), dye.Metalness,
                 b => dyeTable[rowIdx].Metalness = b);
         }
 
         ImGui.TableNextColumn();
-        ret |= CtColorPicker("##Emissive"u8, "Emissive Color"u8, row.EmissiveColor,
+        ret |= CtColorPicker("##Emissive"u8, Loc.U8("Emissive Color"), row.EmissiveColor,
             c => table[rowIdx].EmissiveColor = c);
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeEmissive"u8, "Apply Emissive Color on Dye"u8, dye.EmissiveColor,
+            ret |= CtApplyStainCheckbox("##dyeEmissive"u8, Loc.U8("Apply Emissive Color on Dye"), dye.EmissiveColor,
                 b => dyeTable[rowIdx].EmissiveColor = b);
         }
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(floatSize);
         var glossStrengthMin = ImGui.GetIO().KeyCtrl ? 0.0f : HalfEpsilon;
-        ret |= CtDragHalf("##Shininess"u8, "Gloss Strength"u8, row.Scalar3, "%.1f"u8, glossStrengthMin, HalfMaxValue,
+        ret |= CtDragHalf("##Shininess"u8, Loc.U8("Gloss Strength"), row.Scalar3, "%.1f"u8, glossStrengthMin, HalfMaxValue,
             Math.Max(0.1f, (float)row.Scalar3 * 0.025f),
             v => table[rowIdx].Scalar3 = v);
 
         if (dyeTable != null)
         {
             ImUtf8.SameLineInner();
-            ret |= CtApplyStainCheckbox("##dyeShininess"u8, "Apply Gloss Strength on Dye"u8, dye.Scalar3,
+            ret |= CtApplyStainCheckbox("##dyeShininess"u8, Loc.U8("Apply Gloss Strength on Dye"), dye.Scalar3,
                 b => dyeTable[rowIdx].Scalar3 = b);
         }
 
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(intSize);
-        ret |= CtTileIndexPicker("##TileIndex"u8, "Tile Index"u8, row.TileIndex, true,
+        ret |= CtTileIndexPicker("##TileIndex"u8, Loc.U8("Tile Index"), row.TileIndex, true,
             value => table[rowIdx].TileIndex = value);
         ImUtf8.SameLineInner();
         ImGui.SetNextItemWidth(pctSize);
-        ret |= CtDragScalar("##TileAlpha"u8, "Tile Opacity"u8, (float)row.TileAlpha * 100.0f, "%.0f%%"u8, 0f, HalfMaxValue * 100.0f, 1.0f,
+        ret |= CtDragScalar("##TileAlpha"u8, Loc.U8("Tile Opacity"), (float)row.TileAlpha * 100.0f, "%.0f%%"u8, 0f, HalfMaxValue * 100.0f, 1.0f,
             v => table[rowIdx].TileAlpha = (Half)(v * 0.01f));
 
         ImGui.TableNextColumn();
@@ -292,7 +292,7 @@ public partial class MtrlTab
         {
             ImGui.TableNextColumn();
             ImGui.SetNextItemWidth(byteSize);
-            ret |= CtDragScalar("##DyeChannel"u8, "Dye Channel"u8, dye.Channel + 1, "%hhd"u8, 1, StainService.ChannelCount, 0.25f,
+            ret |= CtDragScalar("##DyeChannel"u8, Loc.U8("Dye Channel"), dye.Channel + 1, "%hhd"u8, 1, StainService.ChannelCount, 0.25f,
                 value => dyeTable[rowIdx].Channel = (byte)(Math.Clamp(value, 1, StainService.ChannelCount) - 1));
             ImUtf8.SameLineInner();
             _stainService.LegacyTemplateCombo.CurrentDyeChannel = dye.Channel;

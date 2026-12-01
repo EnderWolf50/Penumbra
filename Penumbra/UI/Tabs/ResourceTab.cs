@@ -17,7 +17,7 @@ public class ResourceTab(Configuration config, ResourceManagerService resourceMa
     : ITab, IUiService
 {
     public ReadOnlySpan<byte> Label
-        => "Resource Manager"u8;
+        => Loc.U8("Resource Manager###Resource Manager");
 
     public bool IsVisible
         => config.DebugMode;

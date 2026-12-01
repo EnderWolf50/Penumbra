@@ -18,7 +18,7 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
     : MetaDrawer<EqdpIdentifier, EqdpEntryInternal>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Racial Model Edits (EQDP)###EQDP"u8;
+        => Loc.U8("Racial Model Edits (EQDP)###EQDP");
 
     public override int NumColumns
         => 7;
@@ -35,7 +35,7 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current EQDP manipulations to clipboard."u8, new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Eqdp)));
+        CopyToClipboardButton(Loc.U8("Copy all current EQDP manipulations to clipboard."), new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Eqdp)));
 
         ImGui.TableNextColumn();
         var validRaceCode = CharacterUtilityData.EqdpIdx(Identifier.GenderRace, false) >= 0;
@@ -110,14 +110,14 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
         var       changes = false;
         using var dis     = ImRaii.Disabled(disabled);
         ImGui.TableNextColumn();
-        if (Checkmark("Material##eqdp"u8, "\0"u8, entry.Material, defaultEntry.Material, out var newMaterial))
+        if (Checkmark(Loc.U8("Material##eqdp"), "\0"u8, entry.Material, defaultEntry.Material, out var newMaterial))
         {
             entry   = entry with { Material = newMaterial };
             changes = true;
         }
 
         ImGui.SameLine();
-        if (Checkmark("Model##eqdp"u8, "\0"u8, entry.Model, defaultEntry.Model, out var newModel))
+        if (Checkmark(Loc.U8("Model##eqdp"), "\0"u8, entry.Model, defaultEntry.Model, out var newModel))
         {
             entry   = entry with { Model = newModel };
             changes = true;
@@ -131,7 +131,7 @@ public sealed class EqdpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFil
         var ret = IdInput("##eqdpPrimaryId"u8, unscaledWidth, identifier.SetId.Id, out var setId, 0, ExpandedEqpGmpBase.Count - 1,
             identifier.SetId.Id <= 1);
         ImUtf8.HoverTooltip(
-            "Model Set ID - You can usually find this as the 'e####' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that."u8);
+            Loc.F("Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.", "####"));
         if (ret)
             identifier = identifier with { SetId = setId };
         return ret;

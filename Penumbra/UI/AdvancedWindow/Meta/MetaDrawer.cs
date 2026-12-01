@@ -104,7 +104,7 @@ public abstract class MetaDrawer<TIdentifier, TEntry>(ModMetaEditor editor, Meta
             newValue = newValue <= minValue ? minValue : newValue >= maxValue ? maxValue : newValue;
 
         if (addDefault)
-            ImUtf8.HoverTooltip($"{tooltip}\nDefault Value: {defaultValue}");
+            ImUtf8.HoverTooltip(Loc.F("{0}\nDefault Value: {1}", System.Text.Encoding.UTF8.GetString(tooltip), defaultValue));
         else
             ImUtf8.HoverTooltip(ImGuiHoveredFlags.AllowWhenDisabled, tooltip);
 
@@ -146,7 +146,7 @@ public abstract class MetaDrawer<TIdentifier, TEntry>(ModMetaEditor editor, Meta
     protected void DrawMetaButtons(TIdentifier identifier, TEntry entry)
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy this manipulation to clipboard."u8, new Lazy<JToken?>(() => new JArray { MetaDictionary.Serialize(identifier, entry)! }));
+        CopyToClipboardButton(Loc.U8("Copy this manipulation to clipboard."), new Lazy<JToken?>(() => new JArray { MetaDictionary.Serialize(identifier, entry)! }));
 
         ImGui.TableNextColumn();
         if (ImUtf8.IconButton(FontAwesomeIcon.Trash, Loc.T("Delete this meta manipulation."), default))

@@ -108,12 +108,12 @@ public partial class MtrlTab
         => addressMode switch
         {
             TextureAddressMode.Wrap =>
-                "Tile the texture at every UV integer junction.\n\nFor example, for U values between 0 and 3, the texture is repeated three times."u8,
+                Loc.U8("Tile the texture at every UV integer junction.\n\nFor example, for U values between 0 and 3, the texture is repeated three times."),
             TextureAddressMode.Mirror =>
-                "Flip the texture at every UV integer junction.\n\nFor U values between 0 and 1, for example, the texture is addressed normally; between 1 and 2, the texture is mirrored; between 2 and 3, the texture is normal again; and so on."u8,
+                Loc.U8("Flip the texture at every UV integer junction.\n\nFor U values between 0 and 1, for example, the texture is addressed normally; between 1 and 2, the texture is mirrored; between 2 and 3, the texture is normal again; and so on."),
             TextureAddressMode.Clamp =>
-                "Texture coordinates outside the range [0.0, 1.0] are set to the texture color at 0.0 or 1.0, respectively."u8,
-            TextureAddressMode.Border => "Texture coordinates outside the range [0.0, 1.0] are set to the border color (generally black)."u8,
+                Loc.U8("Texture coordinates outside the range [0.0, 1.0] are set to the texture color at 0.0 or 1.0, respectively."),
+            TextureAddressMode.Border => Loc.U8("Texture coordinates outside the range [0.0, 1.0] are set to the border color (generally black)."),
             _                         => ""u8,
         };
 

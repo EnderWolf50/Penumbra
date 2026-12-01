@@ -577,13 +577,13 @@ ed6537801a	Penumbra/Api/TempModManager.cs	58	log	-	Removing temporary mod with t
 01b188822c	Penumbra/Api/TempModManager.cs	94	log	-	new 			
 f34b70106d	Penumbra/Api/TempModManager.cs	101	log	-	Triggering global mod change for {0}temporary Mod {1}.			
 91253d2927	Penumbra/Api/TempModManager.cs	101	log	-	new 			
-ee5c8cd56d	Penumbra/ChangedItemMode.cs	18	preserve	-	Grouped (Collapsed)			u8: consumer takes only ReadOnlySpan<byte>
-3da3acb20c	Penumbra/ChangedItemMode.cs	19	preserve	-	Grouped (Expanded)	Expanded=展開#Addon:7644:0		u8: consumer takes only ReadOnlySpan<byte>
-3268d9871c	Penumbra/ChangedItemMode.cs	20	preserve	-	Alphabetical	Alphabetical=按好友名字排序#Addon:1675:0		u8: consumer takes only ReadOnlySpan<byte>
-0fd92e86e5	Penumbra/ChangedItemMode.cs	21	preserve	-	Error			fallback for an invalid enum value
-069c1d8a69	Penumbra/ChangedItemMode.cs	28	preserve	-	Display items as groups by their model and slot. Collapse those groups to a single item by default. Prefers items with more changes affecting them or configured items as the main item.			u8: consumer takes only ReadOnlySpan<byte>
-b0ef10f407	Penumbra/ChangedItemMode.cs	30	preserve	-	Display items as groups by their model and slot. Expand those groups showing all items by default. Prefers items with more changes affecting them or configured items as the main item.			u8: consumer takes only ReadOnlySpan<byte>
-71cc0aa204	Penumbra/ChangedItemMode.cs	31	preserve	-	Display all changed items in a single list sorted alphabetically.	Display All=全部顯示#Addon:6333:0;Display All=顯示全員#Addon:12919:0		u8: consumer takes only ReadOnlySpan<byte>
+ee5c8cd56d	Penumbra/ChangedItemMode.cs	18	translate	P1	Grouped (Collapsed)		依群組（折疊）	
+3da3acb20c	Penumbra/ChangedItemMode.cs	19	translate	P1	Grouped (Expanded)	Expanded=展開#Addon:7644:0	依群組（展開）	
+3268d9871c	Penumbra/ChangedItemMode.cs	20	translate	P1	Alphabetical	!Alphabetical=按好友名字排序#Addon:1675:0	依字母順序	
+0fd92e86e5	Penumbra/ChangedItemMode.cs	21	translate	P1	Error		錯誤	
+069c1d8a69	Penumbra/ChangedItemMode.cs	28	translate	P1	Display items as groups by their model and slot. Collapse those groups to a single item by default. Prefers items with more changes affecting them or configured items as the main item.	model=模型#glossary	依模型與部位將道具分組顯示。預設將各群組折疊為單一項目，並優先以受更多變更影響或已設定的道具作為主項目。	
+b0ef10f407	Penumbra/ChangedItemMode.cs	30	translate	P1	Display items as groups by their model and slot. Expand those groups showing all items by default. Prefers items with more changes affecting them or configured items as the main item.	model=模型#glossary	依模型與部位將道具分組顯示。預設展開各群組以顯示所有項目，並優先以受更多變更影響或已設定的道具作為主項目。	
+71cc0aa204	Penumbra/ChangedItemMode.cs	31	translate	P1	Display all changed items in a single list sorted alphabetically.	!Display All=全部顯示#Addon:6333:0;!Display All=顯示全員#Addon:12919:0	以單一清單依字母順序顯示所有變更項目。	
 112451d886	Penumbra/ChangedItemMode.cs	32	preserve	-				
 f984432b6e	Penumbra/Collections/Cache/AtchCache.cs	50	log	-	Invalid Atch File for {0} requested.			
 6380117553	Penumbra/Collections/Cache/AtchCache.cs	64	log	-	Could not apply ATCH Manipulation {0}:\n{1}			
@@ -1890,27 +1890,27 @@ fa78ad7e8f	Penumbra/Meta/Manipulations/GlobalEqpManipulation.cs	89	preserve	-	Al
 298d947e9d	Penumbra/Meta/Manipulations/GlobalEqpManipulation.cs	93	preserve	-	All Au Ra Horns	Au Ra=敖龍族#Race:6:0		metadata manipulation identifier
 5be881625e	Penumbra/Meta/Manipulations/GlobalEqpManipulation.cs	95	preserve	-	All Viera Ears	Viera=維艾拉族#Race:8:0;Ears=耳部#Addon:746:0		metadata manipulation identifier
 e71cca5882	Penumbra/Meta/Manipulations/GlobalEqpManipulation.cs	97	preserve	-	All Miqo'te Ears	Miqo'te=貓魅族#Race:4:0;Ears=耳部#Addon:746:0		metadata manipulation identifier
-1704e7b3aa	Penumbra/Meta/Manipulations/GlobalEqpType.cs	43	preserve	-	Always Show Earrings	Earrings=耳飾#Addon:14639:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-7dc680532f	Penumbra/Meta/Manipulations/GlobalEqpType.cs	44	preserve	-	Always Show Necklaces			advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-d3010847ab	Penumbra/Meta/Manipulations/GlobalEqpType.cs	45	preserve	-	Always Show Bracelets			advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-87e0ae03a7	Penumbra/Meta/Manipulations/GlobalEqpType.cs	46	preserve	-	Always Show Rings (Right Finger)	Rings=戒指#Addon:1384:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-4d65c1905d	Penumbra/Meta/Manipulations/GlobalEqpType.cs	47	preserve	-	Always Show Rings (Left Finger)	Rings=戒指#Addon:1384:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-d86f1e3f0c	Penumbra/Meta/Manipulations/GlobalEqpType.cs	48	preserve	-	Always Show Hats for Hrothgar	Hrothgar=硌獅族#Race:7:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-ca6d40fcb3	Penumbra/Meta/Manipulations/GlobalEqpType.cs	49	preserve	-	Always Show Hats for Viera	Viera=維艾拉族#Race:8:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-a85afd26b8	Penumbra/Meta/Manipulations/GlobalEqpType.cs	50	preserve	-	Always Hide Horns (Au Ra)	Au Ra=敖龍族#Race:6:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-b2aff18175	Penumbra/Meta/Manipulations/GlobalEqpType.cs	51	preserve	-	Always Hide Ears (Viera)	Ears=耳部#Addon:746:0;Viera=維艾拉族#Race:8:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-c05d871b0a	Penumbra/Meta/Manipulations/GlobalEqpType.cs	52	preserve	-	Always Hide Ears (Miqo'te)	Ears=耳部#Addon:746:0;Miqo'te=貓魅族#Race:4:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
+1704e7b3aa	Penumbra/Meta/Manipulations/GlobalEqpType.cs	43	translate	P1	Always Show Earrings	Earrings=耳飾#Addon:14639:0	一律顯示耳飾	
+7dc680532f	Penumbra/Meta/Manipulations/GlobalEqpType.cs	44	translate	P1	Always Show Necklaces		一律顯示項鍊	
+d3010847ab	Penumbra/Meta/Manipulations/GlobalEqpType.cs	45	translate	P1	Always Show Bracelets		一律顯示手鐲	
+87e0ae03a7	Penumbra/Meta/Manipulations/GlobalEqpType.cs	46	translate	P1	Always Show Rings (Right Finger)	Rings=戒指#Addon:1384:0	一律顯示戒指（右手指）	
+4d65c1905d	Penumbra/Meta/Manipulations/GlobalEqpType.cs	47	translate	P1	Always Show Rings (Left Finger)	Rings=戒指#Addon:1384:0	一律顯示戒指（左手指）	
+d86f1e3f0c	Penumbra/Meta/Manipulations/GlobalEqpType.cs	48	translate	P1	Always Show Hats for Hrothgar	Hrothgar=硌獅族#Race:7:0	一律顯示硌獅族帽子	
+ca6d40fcb3	Penumbra/Meta/Manipulations/GlobalEqpType.cs	49	translate	P1	Always Show Hats for Viera	Viera=維艾拉族#Race:8:0	一律顯示維艾拉族帽子	
+a85afd26b8	Penumbra/Meta/Manipulations/GlobalEqpType.cs	50	translate	P1	Always Hide Horns (Au Ra)	Au Ra=敖龍族#Race:6:0	一律隱藏角（敖龍族）	
+b2aff18175	Penumbra/Meta/Manipulations/GlobalEqpType.cs	51	translate	P1	Always Hide Ears (Viera)	!Ears=耳部#Addon:746:0;Viera=維艾拉族#Race:8:0	一律隱藏耳朵（維艾拉族）	
+c05d871b0a	Penumbra/Meta/Manipulations/GlobalEqpType.cs	52	translate	P1	Always Hide Ears (Miqo'te)	!Ears=耳部#Addon:746:0;Miqo'te=貓魅族#Race:4:0	一律隱藏耳朵（貓魅族）	
 63b0020383	Penumbra/Meta/Manipulations/GlobalEqpType.cs	53	preserve	-	\u0000			
-6234180249	Penumbra/Meta/Manipulations/GlobalEqpType.cs	59	preserve	-	Prevents the game from hiding earrings through other models when a specific earring is worn.			advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-d58adf9b28	Penumbra/Meta/Manipulations/GlobalEqpType.cs	61	preserve	-	Prevents the game from hiding necklaces through other models when a specific necklace is worn.			advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-b4b03f574c	Penumbra/Meta/Manipulations/GlobalEqpType.cs	63	preserve	-	Prevents the game from hiding bracelets through other models when a specific bracelet is worn.			advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-d27f8c4288	Penumbra/Meta/Manipulations/GlobalEqpType.cs	65	preserve	-	Prevents the game from hiding rings worn on the right finger through other models when a specific ring is worn on the right finger.			advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-727acaa989	Penumbra/Meta/Manipulations/GlobalEqpType.cs	67	preserve	-	Prevents the game from hiding rings worn on the left finger through other models when a specific ring is worn on the left finger.			advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-32feab8363	Penumbra/Meta/Manipulations/GlobalEqpType.cs	69	preserve	-	Prevents the game from hiding any hats for Hrothgar that are normally flagged to not display on them.	Hrothgar=硌獅族#Race:7:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-6321ccfdbc	Penumbra/Meta/Manipulations/GlobalEqpType.cs	71	preserve	-	Prevents the game from hiding any hats for Viera that are normally flagged to not display on them.	Viera=維艾拉族#Race:8:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-bff5b2af8d	Penumbra/Meta/Manipulations/GlobalEqpType.cs	72	preserve	-	Forces the game to hide Au Ra horns regardless of headwear.	Au Ra=敖龍族#Race:6:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-615cf13ae1	Penumbra/Meta/Manipulations/GlobalEqpType.cs	73	preserve	-	Forces the game to hide Viera ears regardless of headwear.	Viera=維艾拉族#Race:8:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
-a3bd4d1f27	Penumbra/Meta/Manipulations/GlobalEqpType.cs	74	preserve	-	Forces the game to hide Miqo'te ears regardless of headwear.	Miqo'te=貓魅族#Race:4:0		advanced meta editor; u8: consumer takes only ReadOnlySpan<byte> (GlobalEqpType.ToName/ToDescription return bytes)
+6234180249	Penumbra/Meta/Manipulations/GlobalEqpType.cs	59	translate	P1	Prevents the game from hiding earrings through other models when a specific earring is worn.		防止遊戲在配戴特定耳環時透過其他模型隱藏耳環。	
+d58adf9b28	Penumbra/Meta/Manipulations/GlobalEqpType.cs	61	translate	P1	Prevents the game from hiding necklaces through other models when a specific necklace is worn.		防止遊戲在配戴特定項鍊時透過其他模型隱藏項鍊。	
+b4b03f574c	Penumbra/Meta/Manipulations/GlobalEqpType.cs	63	translate	P1	Prevents the game from hiding bracelets through other models when a specific bracelet is worn.		防止遊戲在配戴特定手鐲時透過其他模型隱藏手鐲。	
+d27f8c4288	Penumbra/Meta/Manipulations/GlobalEqpType.cs	65	translate	P1	Prevents the game from hiding rings worn on the right finger through other models when a specific ring is worn on the right finger.		防止遊戲在右手指配戴特定戒指時透過其他模型隱藏右手指戒指。	
+727acaa989	Penumbra/Meta/Manipulations/GlobalEqpType.cs	67	translate	P1	Prevents the game from hiding rings worn on the left finger through other models when a specific ring is worn on the left finger.		防止遊戲在左手指配戴特定戒指時透過其他模型隱藏左手指戒指。	
+32feab8363	Penumbra/Meta/Manipulations/GlobalEqpType.cs	69	translate	P1	Prevents the game from hiding any hats for Hrothgar that are normally flagged to not display on them.	Hrothgar=硌獅族#Race:7:0	防止遊戲隱藏原本標記為不在硌獅族身上顯示的任何帽子。	
+6321ccfdbc	Penumbra/Meta/Manipulations/GlobalEqpType.cs	71	translate	P1	Prevents the game from hiding any hats for Viera that are normally flagged to not display on them.	Viera=維艾拉族#Race:8:0	防止遊戲隱藏原本標記為不在維艾拉族身上顯示的任何帽子。	
+bff5b2af8d	Penumbra/Meta/Manipulations/GlobalEqpType.cs	72	translate	P1	Forces the game to hide Au Ra horns regardless of headwear.	Au Ra=敖龍族#Race:6:0	無論頭部裝備為何，強制遊戲隱藏敖龍族的角。	
+615cf13ae1	Penumbra/Meta/Manipulations/GlobalEqpType.cs	73	translate	P1	Forces the game to hide Viera ears regardless of headwear.	Viera=維艾拉族#Race:8:0	無論頭部裝備為何，強制遊戲隱藏維艾拉族的耳朵。	
+a3bd4d1f27	Penumbra/Meta/Manipulations/GlobalEqpType.cs	74	translate	P1	Forces the game to hide Miqo'te ears regardless of headwear.	Miqo'te=貓魅族#Race:4:0	無論頭部裝備為何，強制遊戲隱藏貓魅族的耳朵。	
 f9349925e4	Penumbra/Meta/Manipulations/GlobalEqpType.cs	75	preserve	-	\u0000			
 88e7101fe3	Penumbra/Meta/Manipulations/Gmp.cs	18	preserve	-	Gmp - {0}			metadata manipulation identifier
 5f5380c136	Penumbra/Meta/Manipulations/Gmp.cs	29	preserve	-	SetId			
@@ -2219,10 +2219,10 @@ b20dae9dba	Penumbra/Mods/ItemSwap/ItemSwap.cs	228	parser	-	a{0:D4}
 597c90995b	Penumbra/Mods/Manager/ModCacheManager.cs	141	preserve	-	\u0000			
 3bfb48ddd2	Penumbra/Mods/Manager/ModDataEditor.cs	190	log	-	Could not move local data file {0} to {1}:\n{2}			
 49a216f7e4	Penumbra/Mods/Manager/ModExportManager.cs	62	log	-	Could not create Export Directory:\n{0}			
-b999da0726	Penumbra/Mods/Manager/ModFileSystem.cs	41	preserve	-	Import Date (Older First)			u8 OtterGui ISortMode member; consumer takes only bytes
-5d7203a0d9	Penumbra/Mods/Manager/ModFileSystem.cs	44	preserve	-	In each folder, sort all subfolders lexicographically, then sort all leaves using their import date.	folder=資料夾#glossary		u8 OtterGui ISortMode member; consumer takes only bytes
-a78da1b739	Penumbra/Mods/Manager/ModFileSystem.cs	53	preserve	-	Import Date (Newer First)			u8 OtterGui ISortMode member; consumer takes only bytes
-4fe277c6f8	Penumbra/Mods/Manager/ModFileSystem.cs	56	preserve	-	In each folder, sort all subfolders lexicographically, then sort all leaves using their inverse import date.	folder=資料夾#glossary		u8 OtterGui ISortMode member; consumer takes only bytes
+b999da0726	Penumbra/Mods/Manager/ModFileSystem.cs	41	translate	P1	Import Date (Older First)		匯入日期（舊的優先）	
+5d7203a0d9	Penumbra/Mods/Manager/ModFileSystem.cs	44	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves using their import date.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有子資料夾，再依匯入日期排列所有項目。	
+a78da1b739	Penumbra/Mods/Manager/ModFileSystem.cs	53	translate	P1	Import Date (Newer First)		匯入日期（新的優先）	
+4fe277c6f8	Penumbra/Mods/Manager/ModFileSystem.cs	56	translate	P1	In each folder, sort all subfolders lexicographically, then sort all leaves using their inverse import date.	folder=資料夾#glossary	在每個資料夾中，先依字典順序排列所有子資料夾，再依反序匯入日期排列所有項目。	
 c64446b227	Penumbra/Mods/Manager/ModFileSystem.cs	70	log	-	Reloaded mod filesystem.			
 4e787b0f1f	Penumbra/Mods/Manager/ModFileSystem.cs	107	translate	P0	Could not move newly imported mod {0} to default import folder {1}.	folder=資料夾#glossary;mod=模組#glossary	無法將新匯入的模組 {0} 移至預設匯入資料夾 {1}。	
 184a582996	Penumbra/Mods/Manager/ModFileSystem.cs	137	parser	-	^{0}( \\(\\d+\\))?$			
@@ -2742,7 +2742,7 @@ d0c6643b59	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	64	translate	P1	Take these 
 11825e293b	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	80	preserve	-	{0} (Swapped)			advanced editing window; default name written to mod data
 3d4495c7d4	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	80	preserve	-	Unknown			advanced editing window; default name written to mod data
 394b99c234	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	82	preserve	-	{0} (Swapped)			advanced editing window; default name written to mod data
-92782d80d6	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	92	preserve	-	Item Swap	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0		advanced editing window; u8 ITab.Label; OtterGui TabBar takes only bytes
+92782d80d6	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	92	translate	P1	Item Swap	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具替換	
 36cd706f3b	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	102	internal-id	-				
 d2c7e6f1fd	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	104	translate	P1	Could not load Customization Swap:\n{0}	customization=外貌#glossary	無法載入外貌替換：\n{0}	
 fe917bb9e6	Penumbra/UI/AdvancedWindow/ItemSwapTab.cs	188	preserve	-	Swaps			advanced editing window; default name written to mod data
@@ -2870,140 +2870,140 @@ f426c4cec3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	38	preserv
 5552b08eb3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	97	internal-id	-	ColorTable			
 d8c7da8926	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	99	internal-id	-	RowHeaderA			
 f96f46a407	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	104	internal-id	-	RowHeaderB			
-2a5caa7ef2	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	110	preserve	-	  Colors			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (DrawHeader)
+2a5caa7ef2	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	110	translate	P1	  Colors		  顏色	
 95eacd67ab	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	111	internal-id	-	ColorTable			
 53bd1a2b2a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	114	internal-id	-	ColorsA			
 ba2ae1e0d3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	120	internal-id	-	ColorsB			
-86b774e5d3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	126	preserve	-	  Physical Parameters	Parameters=狀態參數#Addon:9373:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (DrawHeader)
+86b774e5d3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	126	translate	P1	  Physical Parameters	!Parameters=狀態參數#Addon:9373:0	  物理參數	
 4e0e22b722	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	127	internal-id	-	ColorTable			
 fd34067437	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	130	internal-id	-	PbrA			
 42f6eb5df1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	136	internal-id	-	PbrB			
-13b2890b3b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	142	preserve	-	  Sheen Layer Parameters	Parameters=狀態參數#Addon:9373:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (DrawHeader)
+13b2890b3b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	142	translate	P1	  Sheen Layer Parameters	!Parameters=狀態參數#Addon:9373:0	  光澤層參數	
 cafe2f9ce2	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	143	internal-id	-	ColorTable			
 cd9a9fe008	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	146	internal-id	-	SheenA			
 953fada206	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	152	internal-id	-	SheenB			
-ef25f1c29d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	158	preserve	-	  Pair Blending			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (DrawHeader)
+ef25f1c29d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	158	translate	P1	  Pair Blending		  成對混合	
 f047f57525	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	159	internal-id	-	ColorTable			
 a417bdc48c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	162	internal-id	-	BlendingA			
 06bdd412c7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	168	internal-id	-	BlendingB			
-d5a6ec44ab	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	174	preserve	-	  Material Template	Material=必要素材#Addon:10372:0;template=範本#glossary		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (DrawHeader)
+d5a6ec44ab	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	174	translate	P1	  Material Template	!Material=必要素材#Addon:10372:0;template=範本#glossary	  材質範本	
 2f54042db3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	175	internal-id	-	ColorTable			
 52ab10d681	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	178	internal-id	-	TemplateA			
 0501d133f8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	184	internal-id	-	TemplateB			
-8491939efb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	192	preserve	-	  Dye Properties	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (DrawHeader)
+8491939efb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	192	translate	P1	  Dye Properties	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	  染色屬性	
 7abf8c1f2a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	193	internal-id	-	ColorTable			
 84c02e3154	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	195	internal-id	-	DyeA			
 5274db6807	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	201	internal-id	-	DyeB			
-5cd31bd0a1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	207	preserve	-	  Further Content			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (DrawHeader)
+5cd31bd0a1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	207	translate	P1	  Further Content		  其他內容	
 b6242586c5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	208	internal-id	-	ColorTable			
 7efd621c34	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	211	internal-id	-	FurtherA			
 e168f419f2	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	217	internal-id	-	FurtherB			
 60bd44cd06	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	248	translate	P1	Row {0}{1}		第 {0}{1} 列	advanced editing window
 eaf8e925cb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	248	preserve	-	AB			advanced editing window; row half letter A/B
-d3d7ee7c1a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	264	preserve	-	Diffuse Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+d3d7ee7c1a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	264	translate	P1	Diffuse Color		漫反射顏色	
 3a0bdcd4dd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	269	internal-id	-	##dyeDiffuseColor			
-5e61c0af97	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	269	preserve	-	Apply Diffuse Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+5e61c0af97	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	269	translate	P1	Apply Diffuse Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用漫反射顏色	
 380dd47a1f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	272	internal-id	-	##dyePreviewDiffuseColor			
-43e0a30e83	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	272	preserve	-	Dye Preview for Diffuse Color	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
-1b5e717532	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	275	preserve	-	Specular Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+43e0a30e83	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	272	translate	P1	Dye Preview for Diffuse Color	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	漫反射顏色染色預覽	
+1b5e717532	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	275	translate	P1	Specular Color		鏡面反射顏色	
 e848cb0730	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	280	internal-id	-	##dyeSpecularColor			
-0252c0e747	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	280	preserve	-	Apply Specular Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+0252c0e747	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	280	translate	P1	Apply Specular Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用鏡面反射顏色	
 d75aa6cdde	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	283	internal-id	-	##dyePreviewSpecularColor			
-b0918d7ea9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	283	preserve	-	Dye Preview for Specular Color	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
-fde15883c8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	286	preserve	-	Emissive Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+b0918d7ea9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	283	translate	P1	Dye Preview for Specular Color	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	鏡面反射顏色染色預覽	
+fde15883c8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	286	translate	P1	Emissive Color		自發光顏色	
 5d2d3ff374	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	291	internal-id	-	##dyeEmissiveColor			
-193dd107cd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	291	preserve	-	Apply Emissive Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+193dd107cd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	291	translate	P1	Apply Emissive Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用自發光顏色	
 945c14e8e6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	294	internal-id	-	##dyePreviewEmissiveColor			
-d4aa2f812c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	294	preserve	-	Dye Preview for Emissive Color	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
-7ca490144a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	316	preserve	-	Field #19			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
-42e9585835	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	316	preserve	-	Anisotropy Degree			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+d4aa2f812c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	294	translate	P1	Dye Preview for Emissive Color	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	自發光顏色染色預覽	
+7ca490144a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	316	translate	P1	Field #19		欄位 #19	
+42e9585835	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	316	translate	P1	Anisotropy Degree		各向異性程度	
 5d59b1f669	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	316	preserve	-	%.2f			
 30f89fd25e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	321	internal-id	-	##dyeAnisotropy			
-76516cf781	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	321	preserve	-	Apply Field #19 on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
-1e1ae65bfb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	321	preserve	-	Apply Anisotropy Degree on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+76516cf781	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	321	translate	P1	Apply Field #19 on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用欄位 #19	
+1e1ae65bfb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	321	translate	P1	Apply Anisotropy Degree on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用各向異性程度	
 ade608d577	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	326	internal-id	-	##dyePreviewAnisotropy			
-fe7100afc0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	326	preserve	-	Dye Preview for Field #19	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
-57a8c423b7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	326	preserve	-	Dye Preview for Anisotropy Degree	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+fe7100afc0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	326	translate	P1	Dye Preview for Field #19	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	欄位 #19 染色預覽	
+57a8c423b7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	326	translate	P1	Dye Preview for Anisotropy Degree	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	各向異性程度染色預覽	
 92441e2828	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	327	preserve	-	%.2f			
-4f02aff1dc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	345	preserve	-	Shader ID	ID=編號#Addon:1897:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+4f02aff1dc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	345	translate	P1	Shader ID	!ID=編號#Addon:1897:0;shader=著色器#glossary	著色器 ID	
 fe38faaca2	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	345	preserve	-	%d			
 adec10e754	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	351	internal-id	-	###SphereMapIndex			
 b760fa531b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	354	translate	P1	Sphere Map	!Map=地圖#Addon:467:0;!Map=伽馬修正#Addon:4039:0;!Map=航海圖#Addon:7018:0;!Map=打開地圖#Addon:16932:0	球面貼圖	
 1e3e49fa3d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	362	internal-id	-	##dyeSphereMapIndex			
-6cd01ffbe6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	362	preserve	-	Apply Sphere Map on Dye	Map=地圖#Addon:467:0;Map=伽馬修正#Addon:4039:0;Map=航海圖#Addon:7018:0;Map=打開地圖#Addon:16932:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+6cd01ffbe6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	362	translate	P1	Apply Sphere Map on Dye	!Map=地圖#Addon:467:0;!Map=伽馬修正#Addon:4039:0;!Map=航海圖#Addon:7018:0;!Map=打開地圖#Addon:16932:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用球面貼圖	
 3477e44549	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	368	internal-id	-	###SphereMapIndexDye			
-22f02693e1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	368	preserve	-	Dye Preview for Sphere Map	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;Map=地圖#Addon:467:0;Map=伽馬修正#Addon:4039:0;Map=航海圖#Addon:7018:0;Map=打開地圖#Addon:16932:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
-26cce94539	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	375	preserve	-	Sphere Map Intensity	Map=地圖#Addon:467:0;Map=伽馬修正#Addon:4039:0;Map=航海圖#Addon:7018:0;Map=打開地圖#Addon:16932:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+22f02693e1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	368	translate	P1	Dye Preview for Sphere Map	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;!Map=地圖#Addon:467:0;!Map=伽馬修正#Addon:4039:0;!Map=航海圖#Addon:7018:0;!Map=打開地圖#Addon:16932:0	球面貼圖染色預覽	
+26cce94539	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	375	translate	P1	Sphere Map Intensity	!Map=地圖#Addon:467:0;!Map=伽馬修正#Addon:4039:0;!Map=航海圖#Addon:7018:0;!Map=打開地圖#Addon:16932:0	球面貼圖強度	
 d39bfb832d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	375	preserve	-	%.0f%%			
 1336985146	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	381	internal-id	-	##dyeSphereMapMask			
-ad1627cb92	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	381	preserve	-	Apply Sphere Map Intensity on Dye	Map=地圖#Addon:467:0;Map=伽馬修正#Addon:4039:0;Map=航海圖#Addon:7018:0;Map=打開地圖#Addon:16932:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+ad1627cb92	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	381	translate	P1	Apply Sphere Map Intensity on Dye	!Map=地圖#Addon:467:0;!Map=伽馬修正#Addon:4039:0;!Map=航海圖#Addon:7018:0;!Map=打開地圖#Addon:16932:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用球面貼圖強度	
 c97960c28c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	385	internal-id	-	##dyeSphereMapMask			
-e585f393fd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	385	preserve	-	Dye Preview for Sphere Map Intensity	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;Map=地圖#Addon:467:0;Map=伽馬修正#Addon:4039:0;Map=航海圖#Addon:7018:0;Map=打開地圖#Addon:16932:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+e585f393fd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	385	translate	P1	Dye Preview for Sphere Map Intensity	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;!Map=地圖#Addon:467:0;!Map=伽馬修正#Addon:4039:0;!Map=航海圖#Addon:7018:0;!Map=打開地圖#Addon:16932:0	球面貼圖強度染色預覽	
 649052515e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	385	preserve	-	%.0f%%			
 3bb0def29a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	396	internal-id	-	###TileIndex			
 5e78f7c936	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	399	translate	P1	Tile		圖塊	
 6d7b6da0c1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	403	internal-id	-				
-18349e94eb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	409	preserve	-	Tile Opacity			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+18349e94eb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	409	translate	P1	Tile Opacity		圖塊不透明度	
 ebd4325cd1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	409	preserve	-	%.0f%%			
 3941594331	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	417	translate	P1	Tile Transform		圖塊變換	
-202d2f2a27	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	438	preserve	-	Roughness			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+202d2f2a27	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	438	translate	P1	Roughness		粗糙度	
 4b14e84744	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	438	preserve	-	%.0f%%			
 e78f6b9f85	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	444	internal-id	-	##dyeRoughness			
-153bb3003d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	444	preserve	-	Apply Roughness on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+153bb3003d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	444	translate	P1	Apply Roughness on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用粗糙度	
 0b6837e048	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	448	internal-id	-	##dyePreviewRoughness			
-31ad5fab85	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	448	preserve	-	Dye Preview for Roughness	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+31ad5fab85	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	448	translate	P1	Dye Preview for Roughness	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	粗糙度染色預覽	
 4a363e77c9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	448	preserve	-	%.0f%%			
-760ce5e650	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	453	preserve	-	Metalness			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+760ce5e650	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	453	translate	P1	Metalness		金屬度	
 a2f734847b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	453	preserve	-	%.0f%%			
 8912f90f97	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	459	internal-id	-	##dyeMetalness			
-1ef245ab93	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	459	preserve	-	Apply Metalness on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+1ef245ab93	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	459	translate	P1	Apply Metalness on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用金屬度	
 f48f6d6f01	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	463	internal-id	-	##dyePreviewMetalness			
-98f5d40600	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	463	preserve	-	Dye Preview for Metalness	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+98f5d40600	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	463	translate	P1	Dye Preview for Metalness	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	金屬度染色預覽	
 f9585b53e3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	463	preserve	-	%.0f%%			
-8bf7bad2ba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	484	preserve	-	Sheen			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+8bf7bad2ba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	484	translate	P1	Sheen		光澤層	
 857159d86d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	484	preserve	-	%.0f%%			
 5553292079	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	489	internal-id	-	##dyeSheenRate			
-7f2276ab35	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	489	preserve	-	Apply Sheen on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+7f2276ab35	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	489	translate	P1	Apply Sheen on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用光澤層	
 cd15fbd459	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	493	internal-id	-	##dyePreviewSheenRate			
-454641e4b7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	493	preserve	-	Dye Preview for Sheen	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+454641e4b7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	493	translate	P1	Dye Preview for Sheen	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	光澤層染色預覽	
 1ae6479efe	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	493	preserve	-	%.0f%%			
-73a9d58dca	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	498	preserve	-	Sheen Tint			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+73a9d58dca	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	498	translate	P1	Sheen Tint		光澤層色調	
 a88c24ff9d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	498	preserve	-	%.0f%%			
 1a2b82613e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	504	internal-id	-	##dyeSheenTintRate			
-abd5ff9696	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	504	preserve	-	Apply Sheen Tint on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+abd5ff9696	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	504	translate	P1	Apply Sheen Tint on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用光澤層色調	
 062c9fcc7d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	508	internal-id	-	##dyePreviewSheenTintRate			
-0643ff849b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	508	preserve	-	Dye Preview for Sheen Tint	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+0643ff849b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	508	translate	P1	Dye Preview for Sheen Tint	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	光澤層色調染色預覽	
 0886fd1af0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	508	preserve	-	%.0f%%			
-4ce741de89	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	512	preserve	-	Sheen Roughness			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+4ce741de89	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	512	translate	P1	Sheen Roughness		光澤層粗糙度	
 a1966dbe5d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	512	preserve	-	%.0f%%			
 473f979325	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	518	internal-id	-	##dyeSheenRoughness			
-53fe80bd17	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	518	preserve	-	Apply Sheen Roughness on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+53fe80bd17	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	518	translate	P1	Apply Sheen Roughness on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用光澤層粗糙度	
 4cfb2a6e58	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	522	internal-id	-	##dyePreviewSheenRoughness			
-3ea7ee0d69	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	522	preserve	-	Dye Preview for Sheen Roughness	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+3ea7ee0d69	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	522	translate	P1	Dye Preview for Sheen Roughness	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	光澤層粗糙度染色預覽	
 32e18f5c25	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	523	preserve	-	%.0f%%			
-18816f164c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	544	preserve	-	Field #11			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+18816f164c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	544	translate	P1	Field #11		欄位 #11	
 49093df80f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	544	preserve	-	%.2f			
 f87e7a151f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	549	internal-id	-	##dyeScalar11			
-a45cd352ae	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	549	preserve	-	Apply Field #11 on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+a45cd352ae	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	549	translate	P1	Apply Field #11 on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用欄位 #11	
 1cb85b445c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	553	internal-id	-	##dyePreviewScalar11			
-13dd484af7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	553	preserve	-	Dye Preview for Field #11	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+13dd484af7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	553	translate	P1	Dye Preview for Field #11	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	欄位 #11 染色預覽	
 121bc37edc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	553	preserve	-	%.2f			
-b3eb4ac096	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	559	preserve	-	Field #3			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+b3eb4ac096	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	559	translate	P1	Field #3		欄位 #3	
 ebc8d17b14	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	559	preserve	-	%.2f			
-459e3129b1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	564	preserve	-	Field #7			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+459e3129b1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	564	translate	P1	Field #7		欄位 #7	
 f68c0d7283	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	564	preserve	-	%.2f			
-b0c27591e0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	568	preserve	-	Field #15			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+b0c27591e0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	568	translate	P1	Field #15		欄位 #15	
 a5d14f0bdd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	568	preserve	-	%.2f			
-5c8cbb3cdd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	573	preserve	-	Field #17			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+5c8cbb3cdd	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	573	translate	P1	Field #17		欄位 #17	
 f7289b9638	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	573	preserve	-	%.2f			
-94af87c9c4	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	577	preserve	-	Field #20			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+94af87c9c4	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	577	translate	P1	Field #20		欄位 #20	
 66855755ac	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	577	preserve	-	%.2f			
-9038477491	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	582	preserve	-	Field #22			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+9038477491	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	582	translate	P1	Field #22		欄位 #22	
 d603dafef6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	582	preserve	-	%.2f			
-09ffe54207	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	586	preserve	-	Field #23			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+09ffe54207	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	586	translate	P1	Field #23		欄位 #23	
 fcc35849e4	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	586	preserve	-	%.2f			
 6a06564c57	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	595	translate	P1	Apply Preview Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	套用預覽染色	
-f1dd033dba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	602	preserve	-	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+f1dd033dba	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	602	translate	P1	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色頻道	
 2eaf78c643	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	602	preserve	-	%d			
 d4af453338	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	607	internal-id	-	##dyeTemplate			
 e639a75b25	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ColorTable.cs	615	translate	P1	Dye Template	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;template=範本#glossary	染色範本	
@@ -3031,28 +3031,28 @@ be434a6852	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	284	
 3059efd0b9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	444	preserve	-	-			
 bd6faf7f51	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	478	preserve	-	-			
 5c6ae2cb71	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	507	internal-id	-	##TileTransformUU			
-18c23a682c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	507	preserve	-	Tile Repeat U			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+18c23a682c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	507	translate	P1	Tile Repeat U		圖塊重複 U	
 812f4d929d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	507	preserve	-	%.2f			
 bbee117084	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	510	internal-id	-	##TileTransformVV			
-020fc16c5b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	510	preserve	-	Tile Repeat V			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+020fc16c5b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	510	translate	P1	Tile Repeat V		圖塊重複 V	
 a4cc648186	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	510	preserve	-	%.2f			
 d839786549	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	514	internal-id	-	##TileTransformUV			
-d0112f15e1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	514	preserve	-	Tile Skew U			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+d0112f15e1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	514	translate	P1	Tile Skew U		圖塊傾斜 U	
 4be325a0a8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	514	preserve	-	%.2f			
 210917d25c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	517	internal-id	-	##TileTransformVU			
-a7a16b83e3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	517	preserve	-	Tile Skew V			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+a7a16b83e3	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	517	translate	P1	Tile Skew V		圖塊傾斜 V	
 b932d5832a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	517	preserve	-	%.2f			
 8911ad1b25	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	529	internal-id	-	##TileScaleU			
-818403eebc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	529	preserve	-	Tile Scale U			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+818403eebc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	529	translate	P1	Tile Scale U		圖塊縮放 U	
 8be802ff6d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	529	preserve	-	%.2f			
 6b830d4e79	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	534	internal-id	-	##TileScaleV			
-24b3fba4a0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	534	preserve	-	Tile Scale V			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+24b3fba4a0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	534	translate	P1	Tile Scale V		圖塊縮放 V	
 2e4ba6e25f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	534	preserve	-	%.2f			
 0a319717bc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	540	internal-id	-	##TileRotation			
-7cd9dc9f2a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	540	preserve	-	Tile Rotation	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+7cd9dc9f2a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	540	translate	P1	Tile Rotation	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	圖塊旋轉	
 ec91c7fe96	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	540	preserve	-	%.0f°			
 95d72e51c9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	545	internal-id	-	##TileShear			
-a0014b2005	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	545	preserve	-	Tile Shear			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+a0014b2005	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	545	translate	P1	Tile Shear		圖塊切變	
 ece35bfdd6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.CommonColorTable.cs	545	preserve	-	%.0f°			
 8d19663ee2	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Constants.cs	42	translate	P1	Further Constants		其他常數	advanced editing window
 072f1387d9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Constants.cs	48	preserve	-	0x{0:X8}			
@@ -3123,62 +3123,62 @@ e62716fabf	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	88	t
 ffcad1d1e8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	112	preserve	-	{0,2:D}{1}			
 fba5c2c239	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	112	internal-id	-	AB			
 e06aac5333	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	117	internal-id	-	##Diffuse			
-827707be69	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	117	preserve	-	Diffuse Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+827707be69	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	117	translate	P1	Diffuse Color		漫反射顏色	
 1e8b06ed10	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	122	internal-id	-	##dyeDiffuse			
-80a016aa3b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	122	preserve	-	Apply Diffuse Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+80a016aa3b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	122	translate	P1	Apply Diffuse Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用漫反射顏色	
 ad51a1c042	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	127	internal-id	-	##Specular			
-2c8e25be9b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	127	preserve	-	Specular Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+2c8e25be9b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	127	translate	P1	Specular Color		鏡面反射顏色	
 e4b3069060	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	132	internal-id	-	##dyeSpecular			
-bfee992bfa	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	132	preserve	-	Apply Specular Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+bfee992bfa	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	132	translate	P1	Apply Specular Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用鏡面反射顏色	
 6b473e6cfe	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	138	internal-id	-	##SpecularMask			
-181d502138	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	138	preserve	-	Specular Strength	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+181d502138	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	138	translate	P1	Specular Strength	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0	鏡面反射強度	
 cf89628f1b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	138	preserve	-	%.0f%%			
 2aa7098937	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	144	internal-id	-	##dyeSpecularMask			
-6f18310fff	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	144	preserve	-	Apply Specular Strength on Dye	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+6f18310fff	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	144	translate	P1	Apply Specular Strength on Dye	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用鏡面反射強度	
 06c5743d59	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	149	internal-id	-	##Emissive			
-865af37b7d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	149	preserve	-	Emissive Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+865af37b7d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	149	translate	P1	Emissive Color		自發光顏色	
 7ca0309ca7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	154	internal-id	-	##dyeEmissive			
-e05b4c2bf9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	154	preserve	-	Apply Emissive Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+e05b4c2bf9	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	154	translate	P1	Apply Emissive Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用自發光顏色	
 3c3d96f9cb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	161	internal-id	-	##Shininess			
-be2e7458f6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	161	preserve	-	Gloss Strength	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+be2e7458f6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	161	translate	P1	Gloss Strength	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0	光澤強度	
 a7aad9679b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	161	preserve	-	%.1f			
 fd307cb386	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	168	internal-id	-	##dyeShininess			
-9262e17f09	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	168	preserve	-	Apply Gloss Strength on Dye	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+9262e17f09	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	168	translate	P1	Apply Gloss Strength on Dye	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用光澤強度	
 4a559694fb	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	174	internal-id	-	##TileIndex			
-471004acff	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	174	preserve	-	Tile Index			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+471004acff	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	174	translate	P1	Tile Index		圖塊索引	
 c486097fe5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	184	internal-id	-	##dyeTemplate			
 9172345d28	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	191	translate	P1	Dye Template	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;template=範本#glossary	染色範本	
 b0b1e9546c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	219	preserve	-	{0,2:D}{1}			
 7f167c4ad8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	219	internal-id	-	AB			
 c4bbfbfa0c	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	224	internal-id	-	##Diffuse			
-181f830cdc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	224	preserve	-	Diffuse Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+181f830cdc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	224	translate	P1	Diffuse Color		漫反射顏色	
 015c09af74	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	229	internal-id	-	##dyeDiffuse			
-95bdd4281d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	229	preserve	-	Apply Diffuse Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+95bdd4281d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	229	translate	P1	Apply Diffuse Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用漫反射顏色	
 4cba0868fe	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	234	internal-id	-	##Specular			
-39be767d91	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	234	preserve	-	Specular Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+39be767d91	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	234	translate	P1	Specular Color		鏡面反射顏色	
 6e1c893959	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	239	internal-id	-	##dyeSpecular			
-553b8a9b47	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	239	preserve	-	Apply Specular Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+553b8a9b47	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	239	translate	P1	Apply Specular Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用鏡面反射顏色	
 aadf337a64	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	245	internal-id	-	##SpecularMask			
-86a705d69b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	245	preserve	-	Specular Strength	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+86a705d69b	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	245	translate	P1	Specular Strength	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0	鏡面反射強度	
 fec912c891	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	245	preserve	-	%.0f%%			
 28fa17271a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	250	internal-id	-	##dyeSpecularMask			
-b6adf53c7f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	250	preserve	-	Apply Specular Strength on Dye	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+b6adf53c7f	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	250	translate	P1	Apply Specular Strength on Dye	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用鏡面反射強度	
 f5fae0f6cc	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	255	internal-id	-	##Emissive			
-d589387813	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	255	preserve	-	Emissive Color			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+d589387813	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	255	translate	P1	Emissive Color		自發光顏色	
 3a1ba50e52	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	260	internal-id	-	##dyeEmissive			
-a90b4b1c71	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	260	preserve	-	Apply Emissive Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+a90b4b1c71	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	260	translate	P1	Apply Emissive Color on Dye	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用自發光顏色	
 5dc82cc8b1	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	267	internal-id	-	##Shininess			
-f4973c582e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	267	preserve	-	Gloss Strength	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+f4973c582e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	267	translate	P1	Gloss Strength	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0	光澤強度	
 eb9dbc9ee6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	267	preserve	-	%.1f			
 91a704fb53	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	274	internal-id	-	##dyeShininess			
-9c8ca5832e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	274	preserve	-	Apply Gloss Strength on Dye	Strength=力量#Addon:3226:0;Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+9c8ca5832e	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	274	translate	P1	Apply Gloss Strength on Dye	!Strength=力量#Addon:3226:0;!Strength=強化值#Addon:10416:0;Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色時套用光澤強度	
 4a8b7ec5ad	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	280	internal-id	-	##TileIndex			
-9a999eb456	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	280	preserve	-	Tile Index			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+9a999eb456	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	280	translate	P1	Tile Index		圖塊索引	
 f0e0529372	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	284	internal-id	-	##TileAlpha			
-43814d9773	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	284	preserve	-	Tile Opacity			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+43814d9773	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	284	translate	P1	Tile Opacity		圖塊不透明度	
 e6ebb14653	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	284	preserve	-	%.0f%%			
 5d926af337	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	internal-id	-	##DyeChannel			
-bfdbb0fcf0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	preserve	-	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (color table Ct* helpers)
+bfdbb0fcf0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	translate	P1	Dye Channel	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0	染色頻道	
 1b63012fd6	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	295	internal-id	-	%hhd			advanced editing window; ImGui format string
 fd3db1d0a5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	299	internal-id	-	##dyeTemplate			
 accd180790	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.LegacyColorTable.cs	306	translate	P1	Dye Template	Dye=染色#Addon:4695:0;Dye=開始染色#Addon:4706:0;template=範本#glossary	染色範本	
@@ -3240,7 +3240,7 @@ bd1f3463e7	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	81	pres
 bc9ac54359	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	82	preserve	-	verticalfog.shpk			
 0e3bb1ffe8	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	83	preserve	-	water.shpk			
 b7aca42250	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	84	preserve	-	weather.shpk			
-67e33c2032	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	87	preserve	-	Vertex Shaders: ???\nPixel Shaders: ???			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (static byte[] UnknownShadersString)
+67e33c2032	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	87	translate	P1	Vertex Shaders: ???\nPixel Shaders: ???		頂點著色器：???\n像素著色器：???	
 5b679dd257	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	91	translate	P1	Shader	shader=著色器#glossary	著色器	advanced editing window
 ae3f53de6d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	146	translate	P1	Shader ({0})	shader=著色器#glossary	著色器（{0}）	advanced editing window
 65ecf73e9d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	155	log	-	Failure to load file data.			
@@ -3283,10 +3283,10 @@ d013bab1e0	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	491	pre
 02b4ccd564	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.ShaderPackage.cs	503	translate	P1	Candidate Shaders		候選著色器	
 80b448efad	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	37	preserve	-	0x{0:X8}			
 96d68fe77d	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	66	external-schema	-	Samplers			advanced editing window; shader package dev-kit JSON key
-28aa18569a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	111	preserve	-	Tile the texture at every UV integer junction.\n\nFor example, for U values between 0 and 3, the texture is repeated three times.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (sampler address-mode tooltips)
-4e758b3545	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	113	preserve	-	Flip the texture at every UV integer junction.\n\nFor U values between 0 and 1, for example, the texture is addressed normally; between 1 and 2, the texture is mirrored; between 2 and 3, the texture is normal again; and so on.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (sampler address-mode tooltips)
-e3cc5e3406	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	115	preserve	-	Texture coordinates outside the range [0.0, 1.0] are set to the texture color at 0.0 or 1.0, respectively.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (sampler address-mode tooltips)
-362c66b3f5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	116	preserve	-	Texture coordinates outside the range [0.0, 1.0] are set to the border color (generally black).			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (sampler address-mode tooltips)
+28aa18569a	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	111	translate	P1	Tile the texture at every UV integer junction.\n\nFor example, for U values between 0 and 3, the texture is repeated three times.	texture=貼圖#glossary	在每個 UV 整數交界處重複平鋪貼圖。\n\n例如當 U 值介於 0 到 3 之間時，貼圖會重複三次。	
+4e758b3545	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	113	translate	P1	Flip the texture at every UV integer junction.\n\nFor U values between 0 and 1, for example, the texture is addressed normally; between 1 and 2, the texture is mirrored; between 2 and 3, the texture is normal again; and so on.	texture=貼圖#glossary	在每個 UV 整數交界處翻轉貼圖。\n\n例如當 U 值介於 0 到 1 之間時，貼圖正常對應；介於 1 到 2 之間時鏡像翻轉；介於 2 到 3 之間時再次恢復正常，依此類推。	
+e3cc5e3406	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	115	translate	P1	Texture coordinates outside the range [0.0, 1.0] are set to the texture color at 0.0 or 1.0, respectively.	texture=貼圖#glossary	超出 [0.0, 1.0] 範圍的貼圖座標會分別設為 0.0 或 1.0 處的貼圖顏色。	
+362c66b3f5	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	116	translate	P1	Texture coordinates outside the range [0.0, 1.0] are set to the border color (generally black).	texture=貼圖#glossary	超出 [0.0, 1.0] 範圍的貼圖座標會設為邊框顏色（通常為黑色）。	
 cfb6c07533	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	117	preserve	-				
 c3878d1623	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	126	translate	P1	Textures and Samplers		貼圖與取樣器	
 2d82b87b54	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.Textures.cs	131	internal-id	-				
@@ -3327,13 +3327,13 @@ c83ab94059	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	163	translate	P1	Furt
 93dc883226	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	173	translate	P1	Color Sets		色彩組	
 4bc0d5a117	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	177	preserve	-	#{0:D2} - {1}			
 60b6420f24	Penumbra/UI/AdvancedWindow/Materials/MtrlTab.cs	183	translate	P1	Additional Data (Size: {0})		附加資料（大小：{0}）	
-3d63973d40	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	26	preserve	-	Attachment Points (ATCH)###ATCH			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
+5628f54309	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	26	translate	P1	Attachment Points (ATCH)		附著點 (ATCH)	
 4254d9cdd4	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	52	translate	P1	Could not identify race code from path {0}.		無法從路徑 {0} 識別種族代碼。	advanced editing window
 bb3d1b0971	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	85	translate	P1	The imported .atch file does not contain a race code (cXXXX) in its name.		匯入的 .atch 檔案名稱中不包含種族代碼（cXXXX）。	advanced editing window
 12ef4a7428	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	86	translate	P1	Could not import .atch file:		無法匯入 .atch 檔案：	advanced editing window
 db231d85aa	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	91	translate	P1	Unable to import .atch file.		無法匯入 .atch 檔案。	advanced editing window
 186c45bc5b	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	91	translate	P1	Could not import .atch file:		無法匯入 .atch 檔案：	advanced editing window
-873613e4b4	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	100	preserve	-	Copy all current ATCH manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+873613e4b4	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	100	translate	P1	Copy all current ATCH manipulations to clipboard.		複製目前所有 ATCH 修改至剪貼簿。	
 cd2b17428a	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	105	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 f563e4ae83	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	105	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
 e913e8465b	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	186	translate	P1	Model Race	!Race=出賽#Addon:9133:0;model=模型#glossary;Race=種族#Lobby:2015:3	模型種族	
@@ -3362,9 +3362,9 @@ ad5f30f5e8	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	272	internal-id	-	#
 2e46c725fb	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	272	translate	P1	Attachment Point Type		附加點類型	advanced editing window
 b80525c037	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	284	internal-id	-				
 34190a4240	Penumbra/UI/AdvancedWindow/Meta/AtchMetaDrawer.cs	286	translate	P1	State Entry Index		狀態項目索引	
-be252ca1a9	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	22	preserve	-	Attributes(ATR)###ATR	Attributes=狀態參數#Addon:758:0;Attributes=狀態#Addon:3225:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
+4039c83853	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	22	translate	P1	Attributes(ATR)	!Attributes=狀態參數#Addon:758:0;!Attributes=狀態#Addon:3225:0	屬性 (ATR)	
 d1ba2f852b	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	24	preserve	-	atrx_			
-950f4e7ded	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	42	preserve	-	Copy all current ATR manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+950f4e7ded	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	42	translate	P1	Copy all current ATR manipulations to clipboard.		複製目前所有 ATR 修改至剪貼簿。	
 0d3d22dabc	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	48	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 af53a0ac22	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	50	translate	P1	This entry does not contain a valid attribute.		此項目不包含有效的屬性。	advanced editing window
 97d7c0510c	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	51	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
@@ -3382,7 +3382,8 @@ bc128f56ae	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	150	translate	P1	Whe
 c882898575	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	151	translate	P1	Enable this attribute for all model IDs.	model=模型#glossary	為所有模型 ID 啟用此屬性。	
 df7a308b48	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	157	translate	P1	All IDs		所有 ID	
 c392715cb7	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	163	internal-id	-	##atrPrimaryId			
-ffdb233d0a	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	170	preserve	-	Primary ID - You can usually find this as the 'e	ID=編號#Addon:1897:0		contains #### inside the text; Loc.T would cut it at ##
+af54037950	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	170	translate	P1	Primary ID - You can usually find this as the 'e{0}' part of an item path or similar for customizations.	!ID=編號#Addon:1897:0	主要 ID — 通常可在道具路徑的「e{0}」部分或外貌的類似位置找到。	
+b55310f124	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	170	internal-id	-				
 77e8525760	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	179	internal-id	-				
 ccd4887c6c	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	211	translate	P1	Model Slot	model=模型#glossary	模型部位	
 042b301975	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	220	internal-id	-				
@@ -3394,8 +3395,8 @@ bcc25f6b04	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	227	translate	P1	Any
 ed96e59428	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	261	internal-id	-				
 b6aa20e6b4	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	261	preserve	-	Attribute...			
 671682c3bf	Penumbra/UI/AdvancedWindow/Meta/AtrMetaDrawer.cs	271	translate	P1	Supported attribute need to have the format `atrx_*` and a maximum length of 30 characters.		支援的屬性必須符合 `atrx_*` 格式，且長度不超過 30 個字元。	
-c4e5bd3290	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	21	preserve	-	Racial Model Edits (EQDP)###EQDP			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
-4f1da293f5	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	38	preserve	-	Copy all current EQDP manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+db65272aa5	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	21	translate	P1	Racial Model Edits (EQDP)	model=模型#glossary	種族模型編輯 (EQDP)	
+4f1da293f5	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	38	translate	P1	Copy all current EQDP manipulations to clipboard.		複製目前所有 EQDP 修改至剪貼簿。	
 4dd98f824e	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	43	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 b1cdbce9fa	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	44	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
 9f74b196ae	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	44	translate	P1	This combination of race and gender can not be used.		此種族與性別組合無法使用。	advanced editing window
@@ -3404,20 +3405,21 @@ e75a0f2ed7	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	92	preserve	-	{0}
 4a6728706d	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	97	translate	P1	Model Race	!Race=出賽#Addon:9133:0;model=模型#glossary;Race=種族#Lobby:2015:3	模型種族	
 0d934db015	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	101	translate	P1	Gender	Gender=性別#Addon:15606:0	性別	
 b568ddf3ed	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	105	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
-f88a4d8581	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	113	preserve	-	Material##eqdp	Material=必要素材#Addon:10372:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
+094a4c38ae	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	113	translate	P1	Material	!Material=必要素材#Addon:10372:0	材質	
 434a9bbdb3	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	113	preserve	-	\u0000			
-5f9d9711fd	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	120	preserve	-	Model##eqdp			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
+fa6d77d248	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	120	translate	P1	Model	model=模型#glossary	模型	
 b7e71f5ee4	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	120	preserve	-	\u0000			
 d17791744b	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	131	internal-id	-	##eqdpPrimaryId			
-46bc534da5	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	134	preserve	-	Model Set ID - You can usually find this as the 'e	ID=編號#Addon:1897:0		contains #### inside the text; Loc.T would cut it at ##
+39f8fc12a6	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	134	translate	P1	Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.	model=模型#glossary;!ID=編號#Addon:1897:0	模型組 ID — 通常可在道具路徑的「e{0}」部分找到。\n除非你明確需要，否則通常不應留為 <= 1。	
+c26ca26d1e	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	134	internal-id	-				
 2fa4f980cd	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	142	internal-id	-	##eqdpRace			
 5687ade979	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	143	translate	P1	Model Race	!Race=出賽#Addon:9133:0;model=模型#glossary;Race=種族#Lobby:2015:3	模型種族	
 3c94c566f2	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	151	internal-id	-	##eqdpGender			
 cb0b3c62ed	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	152	translate	P1	Gender	Gender=性別#Addon:15606:0	性別	
 19a46f0cdc	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	160	internal-id	-	##eqdpSlot			
 ad48b4b352	Penumbra/UI/AdvancedWindow/Meta/EqdpMetaDrawer.cs	161	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
-9b05a64ed4	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	21	preserve	-	Equipment Parameter Edits (EQP)###EQP	Equipment=裝備#Addon:11333:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
-9dbff296ff	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	38	preserve	-	Copy all current EQP manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+4643639b44	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	21	translate	P1	Equipment Parameter Edits (EQP)	Equipment=裝備#Addon:11333:0	裝備參數編輯 (EQP)	
+9dbff296ff	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	38	translate	P1	Copy all current EQP manipulations to clipboard.		複製目前所有 EQP 修改至剪貼簿。	
 f817a0cf03	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	42	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 873acbf837	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	42	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
 2101e18f0d	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	84	preserve	-	{0}			
@@ -3425,11 +3427,12 @@ d4c9b6e487	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	85	translate	P1	Mode
 ac012cf160	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	89	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
 9a916b255b	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	114	internal-id	-	##eqp			
 22736dad6d	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	124	internal-id	-	##eqpPrimaryId			
-467e296909	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	127	preserve	-	Model Set ID - You can usually find this as the 'e	ID=編號#Addon:1897:0		contains #### inside the text; Loc.T would cut it at ##
+744669f863	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	127	translate	P1	Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.	model=模型#glossary;!ID=編號#Addon:1897:0	模型組 ID — 通常可在道具路徑的「e{0}」部分找到。\n除非你明確需要，否則通常不應留為 <= 1。	
+e0f66bf503	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	127	internal-id	-				
 6718331688	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	135	internal-id	-	##eqpSlot			
 d1728f4e04	Penumbra/UI/AdvancedWindow/Meta/EqpMetaDrawer.cs	136	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
-efbeac9375	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	20	preserve	-	Extra Skeleton Parameters (EST)###EST	skeleton=骨架#glossary;Parameters=狀態參數#Addon:9373:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
-c1705c66fd	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	37	preserve	-	Copy all current EST manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+38dc396d4d	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	20	translate	P1	Extra Skeleton Parameters (EST)	skeleton=骨架#glossary;!Parameters=狀態參數#Addon:9373:0	額外骨架參數 (EST)	
+c1705c66fd	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	37	translate	P1	Copy all current EST manipulations to clipboard.		複製目前所有 EST 修改至剪貼簿。	
 5f1d719458	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	41	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 f92739f7ca	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	41	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
 893f4474cf	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	91	preserve	-	{0}			
@@ -3439,15 +3442,16 @@ f92739f7ca	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	41	translate	P1	This
 da9426dde8	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	104	translate	P1	Extra Skeleton Type	skeleton=骨架#glossary	額外骨架類型	
 9cc0f1f557	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	111	internal-id	-	##estValue			
 23bcc262c3	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	120	internal-id	-	##estPrimaryId			
-960d57a980	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	123	preserve	-	Model Set ID - You can usually find this as the 'e	ID=編號#Addon:1897:0		contains #### inside the text; Loc.T would cut it at ##
+a89d7301a9	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	123	translate	P1	Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.	model=模型#glossary;!ID=編號#Addon:1897:0	模型組 ID — 通常可在道具路徑的「e{0}」部分找到。\n除非你明確需要，否則通常不應留為 <= 1。	
+a0b64f5671	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	123	internal-id	-				
 9714677be7	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	131	internal-id	-	##estRace			
 c08f3ccd1d	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	132	translate	P1	Model Race	!Race=出賽#Addon:9133:0;model=模型#glossary;Race=種族#Lobby:2015:3	模型種族	
 add4333ef8	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	140	internal-id	-	##estGender			
 d1c5d1f0eb	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	141	translate	P1	Gender	Gender=性別#Addon:15606:0	性別	
 7587544c26	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	149	internal-id	-	##estSlot			
 41b0fb092a	Penumbra/UI/AdvancedWindow/Meta/EstMetaDrawer.cs	150	translate	P1	Extra Skeleton Type	skeleton=骨架#glossary	額外骨架類型	
-289d4311ba	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	16	preserve	-	Global Equipment Parameter Edits (Global EQP)###GEQP	Equipment=裝備#Addon:11333:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
-ba81bb2154	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	33	preserve	-	Copy all current global EQP manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+c62cef8d7c	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	16	translate	P1	Global Equipment Parameter Edits (Global EQP)	Equipment=裝備#Addon:11333:0	全域裝備參數編輯 (Global EQP)	
+ba81bb2154	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	33	translate	P1	Copy all current global EQP manipulations to clipboard.		複製目前所有全域 EQP 修改至剪貼簿。	
 96426be030	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	37	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 48eec61936	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	37	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
 a4f836ea3f	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	75	translate	P1	Global EQP Type		全域 EQP 類型	
@@ -3456,8 +3460,8 @@ da340915d8	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	81	translate	P
 fd90f13f5d	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	88	internal-id	-				
 281dbcf559	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	113	internal-id	-	##geqpCond			
 d768053222	Penumbra/UI/AdvancedWindow/Meta/GlobalEqpMetaDrawer.cs	116	translate	P1	The Model ID for the item that should not be hidden.	!ID=編號#Addon:1897:0;model=模型#glossary	不應被隱藏之物品的模型 ID。	
-c00f17f679	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	19	preserve	-	Visor/Gimmick Edits (GMP)###GMP	visor=面罩#glossary		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
-218ed77181	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	36	preserve	-	Copy all current Gmp manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+876f473257	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	19	translate	P1	Visor/Gimmick Edits (GMP)	visor=面罩#glossary;gimmick=機關#glossary	面罩／機關編輯 (GMP)	
+218ed77181	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	36	translate	P1	Copy all current Gmp manipulations to clipboard.		複製目前所有 GMP 修改至剪貼簿。	
 785b12ac2c	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	40	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 9cb4f6d97a	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	40	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
 a4cd3c2b47	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	77	preserve	-	{0}			
@@ -3467,19 +3471,20 @@ b8e46932c5	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	86	translate	P1	Gimm
 8fc8c94460	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	93	internal-id	-	##gmpAnimated			
 42b6df9125	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	93	translate	P1	Gimmick Animated	gimmick=機關#glossary	機關有動畫	advanced editing window
 0fa61a6c8d	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	101	internal-id	-	##gmpRotationA			
-29f4c4f76c	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	101	preserve	-	Rotation A in Degrees	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
+29f4c4f76c	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	101	translate	P1	Rotation A in Degrees	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉 A（度）	
 13438b000b	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	109	internal-id	-	##gmpRotationB			
-434fda453f	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	109	preserve	-	Rotation B in Degrees	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
+434fda453f	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	109	translate	P1	Rotation B in Degrees	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉 B（度）	
 ae70ca7fe1	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	117	internal-id	-	##gmpRotationC			
-65cca08e86	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	117	preserve	-	Rotation C in Degrees	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
+65cca08e86	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	117	translate	P1	Rotation C in Degrees	Rotation=切換顯示的幣種#Addon:5769:0;Rotation=旋轉#Addon:14712:0	旋轉 C（度）	
 347f97360f	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	126	internal-id	-	##gmpUnkA			
-f03c0c2b3b	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	126	preserve	-	Animation Type A?			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
+f03c0c2b3b	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	126	translate	P1	Animation Type A?		動畫類型 A？	
 5c8fccbd34	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	134	internal-id	-	##gmpUnkB			
-4c67693c35	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	134	preserve	-	Animation Type B?			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
+4c67693c35	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	134	translate	P1	Animation Type B?		動畫類型 B？	
 d69ed5fa43	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	146	internal-id	-	##gmpPrimaryId			
-382315c8cc	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	149	preserve	-	Model Set ID - You can usually find this as the 'e	ID=編號#Addon:1897:0		contains #### inside the text; Loc.T would cut it at ##
-8407489516	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	20	preserve	-	Variant Edits (IMC)###IMC			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
-e653818db3	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	39	preserve	-	Copy all current IMC manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+bfc7222688	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	149	translate	P1	Model Set ID - You can usually find this as the 'e{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.	model=模型#glossary;!ID=編號#Addon:1897:0	模型組 ID — 通常可在道具路徑的「e{0}」部分找到。\n除非你明確需要，否則通常不應留為 <= 1。	
+1d1d3d1ae6	Penumbra/UI/AdvancedWindow/Meta/GmpMetaDrawer.cs	149	internal-id	-				
+91f345b232	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	20	translate	P1	Variant Edits (IMC)		變體編輯 (IMC)	
+e653818db3	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	39	translate	P1	Copy all current IMC manipulations to clipboard.		複製目前所有 IMC 修改至剪貼簿。	
 3ff2a77e41	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	42	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 00bde804bc	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	42	translate	P1	This IMC file does not exist.		此 IMC 檔案不存在。	advanced editing window
 e30d9c8a35	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	42	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
@@ -3495,32 +3500,32 @@ bcd198f4a2	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	112	translate	P1	Var
 15dfee3e1a	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	157	internal-id	-	##imcType			
 4cb239be83	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	158	translate	P1	Object Type		物件類型	
 3d5f889001	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	183	internal-id	-	##imcPrimaryId			
-edb3b21950	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	185	preserve	-	Primary ID - You can usually find this as the 'x	ID=編號#Addon:1897:0		contains #### inside the text; Loc.T would cut it at ##
-2f54328187	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	186	preserve	-	This should generally not be left <= 1 unless you explicitly want that.			u8: consumer takes only ReadOnlySpan<byte>; concatenated with a u8 literal that contains #### inside the text; Loc.T would cut it at ##
-91241e905b	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	194	internal-id	-	##imcSecondaryId			
-647275f51d	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	195	translate	P1	Secondary ID	!ID=編號#Addon:1897:0	次要 ID	
-6090bdc3ae	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	203	internal-id	-	##imcVariant			
-3b8d8a2893	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	204	translate	P1	Variant ID	!ID=編號#Addon:1897:0	變體 ID	
-600e1b20d4	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	218	internal-id	-	##slot			
-1948719ab3	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	221	internal-id	-	##slot			
-26eefca1ba	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	226	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
-b04619868e	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	234	internal-id	-	##materialId			
-9c840e14ed	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	234	preserve	-	Material ID	Material=必要素材#Addon:10372:0;ID=編號#Addon:1897:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
-bdb604716f	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	244	internal-id	-	##mAnimId			
-00896d675a	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	244	preserve	-	Material Animation ID	Material=必要素材#Addon:10372:0;ID=編號#Addon:1897:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
-7b91c025e9	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	254	internal-id	-	##decalId			
-98041e51eb	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	254	preserve	-	Decal ID	ID=編號#Addon:1897:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
-4c171e1d1b	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	264	internal-id	-	##vfxId			
-c810cbb071	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	264	preserve	-	VFX ID	ID=編號#Addon:1897:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
-6185e13f1f	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	274	internal-id	-	##soundId			
-c71562a145	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	274	preserve	-	Sound ID	ID=編號#Addon:1897:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.DragInput/Checkmark label)
-498d507e57	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	291	internal-id	-	##attribute			
-9fb79cf6ad	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	291	internal-id	-	ABCDEFGHIJ			advanced editing window; ImGui ID or width sample
-35d0f1080c	Penumbra/UI/AdvancedWindow/Meta/MetaDrawer.cs	107	preserve	-	{0}\nDefault Value: {1}			hole is a ReadOnlySpan<byte> tooltip; Loc.F cannot format it
-a22e97468a	Penumbra/UI/AdvancedWindow/Meta/MetaDrawer.cs	149	preserve	-	Copy this manipulation to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+8826b202a2	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	185	translate	P1	Primary ID - You can usually find this as the 'x{0}' part of an item path.\nThis should generally not be left <= 1 unless you explicitly want that.	!ID=編號#Addon:1897:0	主要 ID — 通常可在道具路徑的「x{0}」部分找到。\n除非你明確需要，否則通常不應留為 <= 1。	
+232274f790	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	185	internal-id	-				
+91241e905b	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	193	internal-id	-	##imcSecondaryId			
+647275f51d	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	194	translate	P1	Secondary ID	!ID=編號#Addon:1897:0	次要 ID	
+6090bdc3ae	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	202	internal-id	-	##imcVariant			
+3b8d8a2893	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	203	translate	P1	Variant ID	!ID=編號#Addon:1897:0	變體 ID	
+600e1b20d4	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	217	internal-id	-	##slot			
+1948719ab3	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	220	internal-id	-	##slot			
+26eefca1ba	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	225	translate	P1	Equip Slot	Equip=裝備#Addon:96:0;Equip=變更裝備#Addon:757:0;Equip=僱員裝備#Addon:778:0;Equip=應用#Addon:3193:0	裝備部位	
+b04619868e	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	233	internal-id	-	##materialId			
+9c840e14ed	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	233	translate	P1	Material ID	!Material=必要素材#Addon:10372:0;!ID=編號#Addon:1897:0	材質 ID	
+bdb604716f	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	243	internal-id	-	##mAnimId			
+00896d675a	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	243	translate	P1	Material Animation ID	!Material=必要素材#Addon:10372:0;!ID=編號#Addon:1897:0	材質動畫 ID	
+7b91c025e9	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	253	internal-id	-	##decalId			
+98041e51eb	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	253	translate	P1	Decal ID	!ID=編號#Addon:1897:0	貼花 ID	
+4c171e1d1b	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	263	internal-id	-	##vfxId			
+c810cbb071	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	263	translate	P1	VFX ID	!ID=編號#Addon:1897:0	VFX ID	
+6185e13f1f	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	273	internal-id	-	##soundId			
+c71562a145	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	273	translate	P1	Sound ID	!ID=編號#Addon:1897:0	音效 ID	
+498d507e57	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	290	internal-id	-	##attribute			
+9fb79cf6ad	Penumbra/UI/AdvancedWindow/Meta/ImcMetaDrawer.cs	290	internal-id	-	ABCDEFGHIJ			advanced editing window; ImGui ID or width sample
+35d0f1080c	Penumbra/UI/AdvancedWindow/Meta/MetaDrawer.cs	107	translate	P1	{0}\nDefault Value: {1}		{0}\n預設值：{1}	
+a22e97468a	Penumbra/UI/AdvancedWindow/Meta/MetaDrawer.cs	149	translate	P1	Copy this manipulation to clipboard.		複製此修改至剪貼簿。	
 a771877c74	Penumbra/UI/AdvancedWindow/Meta/MetaDrawer.cs	152	translate	P1	Delete this meta manipulation.		刪除此中繼資料修改。	
-60877b2b2c	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	20	preserve	-	Racial Scaling Edits (RSP)###RSP			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
-32a492be5f	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	37	preserve	-	Copy all current RSP manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+785263b333	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	20	translate	P1	Racial Scaling Edits (RSP)		種族縮放編輯 (RSP)	
+32a492be5f	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	37	translate	P1	Copy all current RSP manipulations to clipboard.		複製目前所有 RSP 修改至剪貼簿。	
 5016fffac6	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	41	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 3b9af0cf74	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	41	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
 703c7b2978	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	84	translate	P1	Model Set ID	!ID=編號#Addon:1897:0;model=模型#glossary	模型組 ID	
@@ -3530,9 +3535,9 @@ a771877c74	Penumbra/UI/AdvancedWindow/Meta/MetaDrawer.cs	152	translate	P1	Delete
 12282f14c9	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	105	translate	P1	Racial Clan		部族	
 d652ebb3a6	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	113	internal-id	-	##rspAttribute			
 b2d035fa76	Penumbra/UI/AdvancedWindow/Meta/RspMetaDrawer.cs	114	translate	P1	Scaling Attribute	Attribute=目標屬性#Addon:2457:0;Attribute=屬性#Addon:2479:0;Attribute=性能#Addon:4430:0	縮放屬性	
-d6a454acd4	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	22	preserve	-	Shape Keys (SHP)###SHP			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.Label)
+62e4562d38	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	22	translate	P1	Shape Keys (SHP)		形狀鍵 (SHP)	
 43bf3e3c28	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	24	preserve	-	shpx_			
-472bf0455e	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	41	preserve	-	Copy all current SHP manipulations to clipboard.			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (MetaDrawer.CopyToClipboardButton)
+472bf0455e	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	41	translate	P1	Copy all current SHP manipulations to clipboard.		複製目前所有 SHP 修改至剪貼簿。	
 bd48a918fe	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	47	translate	P1	Stage this edit.	!Stage=階段#Addon:6647:0;!Stage=關卡#Addon:12492:0	暫存此編輯。	advanced editing window
 0a293f647b	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	49	translate	P1	This entry does not contain a valid shape key.		此項目不包含有效的形狀鍵。	advanced editing window
 8f3460b523	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	50	translate	P1	This entry is already edited.		此項目已編輯過。	advanced editing window
@@ -3552,11 +3557,12 @@ edb552afd0	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	129	translate	P1	Con
 599db21950	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	159	translate	P1	Enable this shape key for all model IDs.	model=模型#glossary	為所有模型 ID 啟用此形狀鍵。	
 64e7744ef5	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	165	translate	P1	All IDs		所有 ID	
 a49472f375	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	171	internal-id	-	##shpPrimaryId			
-81944d3dc7	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	178	preserve	-	Primary ID - You can usually find this as the 'e	ID=編號#Addon:1897:0		contains #### inside the text; Loc.T would cut it at ##
+e3c19396ef	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	178	translate	P1	Primary ID - You can usually find this as the 'e{0}' part of an item path or similar for customizations.	!ID=編號#Addon:1897:0	主要 ID — 通常可在道具路徑的「e{0}」部分或外貌的類似位置找到。	
+dc0f9144e2	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	178	internal-id	-				
 53c69a86ea	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	187	internal-id	-				
 f357abb4a4	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	226	translate	P1	Model Slot	model=模型#glossary	模型部位	
 639a40a92e	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	239	internal-id	-				
-13ba1dd4c4	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	239	preserve	-	Shape Key...			u8: consumer takes only ReadOnlySpan<byte> (ImUtf8.InputText hint with a byte buffer)
+13ba1dd4c4	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	239	translate	P1	Shape Key...		形狀鍵...	
 76839b8cdb	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	249	translate	P1	Supported shape keys need to have the format `shpx_*` and a maximum length of 30 characters.		支援的形狀鍵必須符合 `shpx_*` 格式，且長度不超過 30 個字元。	
 6c02ab7184	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	267	internal-id	-				
 684f56e205	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	267	preserve	-	{0}			
@@ -3571,22 +3577,22 @@ f5a5486a02	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	297	preserve	-	{0} (
 494d583212	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	301	translate	P1	Any Gender & Race	Gender=性別#Addon:15606:0;!Race=出賽#Addon:9133:0;Race=種族#Lobby:2015:3	任何性別與種族	
 5ff11d1da0	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	310	preserve	-	{0} ({1})			
 029f9054d7	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	321	translate	P1	Only activate this shape key for this gender & race code.		僅對此性別與種族代碼啟用此形狀鍵。	
-269bea3f1f	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	349	preserve	-	All Slots			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-0a7042aefd	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	350	preserve	-	Equipment: Head	Equipment=裝備#Addon:11333:0;Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-9978080a17	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	351	preserve	-	Equipment: Body	Equipment=裝備#Addon:11333:0;Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-429a3bd4fc	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	352	preserve	-	Equipment: Hands	Equipment=裝備#Addon:11333:0;Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-d9c17d8518	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	353	preserve	-	Equipment: Legs	Equipment=裝備#Addon:11333:0;Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-5221c13bb2	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	354	preserve	-	Equipment: Feet	Equipment=裝備#Addon:11333:0;Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-d70e913c81	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	355	preserve	-	Equipment: Ears	Equipment=裝備#Addon:11333:0;Ears=耳部#Addon:746:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-8e0924eaa1	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	356	preserve	-	Equipment: Neck	Equipment=裝備#Addon:11333:0;Neck=頸部#Addon:747:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-41a2070d2d	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	357	preserve	-	Equipment: Wrists	Equipment=裝備#Addon:11333:0;Wrists=腕部#Addon:748:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-f525876498	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	358	preserve	-	Equipment: Right Finger	Equipment=裝備#Addon:11333:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-438e0bfafe	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	359	preserve	-	Equipment: Left Finger	Equipment=裝備#Addon:11333:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-04600c8a2f	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	360	preserve	-	Equipment: Glasses	Equipment=裝備#Addon:11333:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-94db0b73b1	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	361	preserve	-	Customization: Hair	customization=外貌#glossary		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-f593923876	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	362	preserve	-	Customization: Face	customization=外貌#glossary		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-9560e32974	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	363	preserve	-	Customization: Ears	customization=外貌#glossary;Ears=耳部#Addon:746:0		advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
-86989f1aa2	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	364	preserve	-	Unknown			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ShpMetaDrawer slot names)
+269bea3f1f	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	349	translate	P1	All Slots		所有部位	
+0a7042aefd	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	350	translate	P1	Equipment: Head	Equipment=裝備#Addon:11333:0;Head=頭部#Addon:740:0;Head=頭部裝備#Addon:4950:0;Head=・頭部#Addon:11983:0	裝備：頭部	
+9978080a17	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	351	translate	P1	Equipment: Body	Equipment=裝備#Addon:11333:0;Body=信件內容#Addon:445:0;Body=身體#Addon:741:0;Body=身體裝備#Addon:4952:0;Body=・身體#Addon:11984:0	裝備：身體	
+429a3bd4fc	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	352	translate	P1	Equipment: Hands	Equipment=裝備#Addon:11333:0;Hands=手臂#Addon:742:0;Hands=・手臂#Addon:11985:0	裝備：手臂	
+d9c17d8518	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	353	translate	P1	Equipment: Legs	Equipment=裝備#Addon:11333:0;Legs=腿部#Addon:744:0;Legs=腿部裝備#Addon:4954:0;Legs=・腿部#Addon:11986:0	裝備：腿部	
+5221c13bb2	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	354	translate	P1	Equipment: Feet	Equipment=裝備#Addon:11333:0;Feet=腳部#Addon:745:0;Feet=・腳部#Addon:11987:0	裝備：腳部	
+d70e913c81	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	355	translate	P1	Equipment: Ears	Equipment=裝備#Addon:11333:0;Ears=耳部#Addon:746:0	裝備：耳部	
+8e0924eaa1	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	356	translate	P1	Equipment: Neck	Equipment=裝備#Addon:11333:0;Neck=頸部#Addon:747:0	裝備：頸部	
+41a2070d2d	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	357	translate	P1	Equipment: Wrists	Equipment=裝備#Addon:11333:0;Wrists=腕部#Addon:748:0	裝備：腕部	
+f525876498	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	358	translate	P1	Equipment: Right Finger	Equipment=裝備#Addon:11333:0	裝備：右手指	
+438e0bfafe	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	359	translate	P1	Equipment: Left Finger	Equipment=裝備#Addon:11333:0	裝備：左手指	
+04600c8a2f	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	360	translate	P1	Equipment: Glasses	Equipment=裝備#Addon:11333:0	裝備：眼鏡	
+94db0b73b1	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	361	translate	P1	Customization: Hair	customization=外貌#glossary	外貌：髮型	
+f593923876	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	362	translate	P1	Customization: Face	customization=外貌#glossary	外貌：臉部	
+9560e32974	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	363	translate	P1	Customization: Ears	customization=外貌#glossary;Ears=耳部#Addon:746:0	外貌：耳部	
+86989f1aa2	Penumbra/UI/AdvancedWindow/Meta/ShpMetaDrawer.cs	364	translate	P1	Unknown		不明	
 6d4e38517c	Penumbra/UI/AdvancedWindow/ModEditWindow.Deformers.cs	34	internal-id	-	Hellsguard - Female (Child)____0000	Hellsguard=紅焰之民#Tribe:10:0;Female=女性#Addon:15609:0		ImGui ID or width sample
 0d8984945f	Penumbra/UI/AdvancedWindow/ModEditWindow.Deformers.cs	39	internal-id	-				
 6578d20fb7	Penumbra/UI/AdvancedWindow/ModEditWindow.Deformers.cs	39	preserve	-	Filter...			
@@ -4066,7 +4072,7 @@ e8856135c9	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	174	translate	P1	   |   {
 7756c4a099	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	180	translate	P1	   |   {0} Swaps		   |   {0} 個替換	advanced editing window
 ae2b1de834	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	218	internal-id	-				
 c640356f97	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	222	internal-id	-				
-3961695814	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	237	preserve	-	Item Swap	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0		u8 ITab.Label; OtterGui TabBar takes only bytes
+3961695814	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	237	translate	P1	Item Swap	Item=道具#Addon:355:0;Item=裝備#Addon:856:0;Item=道具名#Addon:2163:0;Item=物品#Addon:2167:0;Item=物品名#Addon:3403:0;Item=所需道具#Addon:4376:0;Item=籌備委託品#Addon:4576:0;Item=接受道具#Addon:4930:0;Item=搜尋範圍#Addon:12206:0	道具替換	
 ea2f6ac3d1	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	259	translate	P1	All Races and Genders		所有種族與性別	advanced editing window
 4b2d764aac	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	262	preserve	-	({0}) {1} {2} 			
 9915c0ec1d	Penumbra/UI/AdvancedWindow/ModEditWindow.cs	268	internal-id	-				
@@ -4238,9 +4244,9 @@ b8fef9db8d	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	359	preserve	-	{0}{1
 2c98855fde	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	439	translate	P1	Export this file.		匯出此檔案。	
 0bbf3fa90b	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	446	log	-	Export {0} to...			
 f502f3b289	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	458	log	-	Could not export {0}:\n{1}			
-5964d6c118	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	470	preserve	-	(managed by external tools)			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ResourceTreeViewer path status)
-feca10a40b	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	471	preserve	-	(not found)			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ResourceTreeViewer path status)
-b8c1b16043	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	472	preserve	-	(unavailable)			advanced editing window; u8: consumer takes only ReadOnlySpan<byte> (ResourceTreeViewer path status)
+5964d6c118	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	470	translate	P1	(managed by external tools)		（由外部工具管理）	
+feca10a40b	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	471	translate	P1	(not found)		（找不到）	
+b8c1b16043	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	472	translate	P1	(unavailable)		（無法使用）	
 3a3889905d	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	478	translate	P1	The actual path to this file is unavailable, because it is managed by external tools.		無法取得此檔案的實際路徑，因為它由外部工具管理。	advanced editing window
 3ac69fa9f3	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	480	translate	P1	The actual path to this file is unavailable, because it seems to have been moved or deleted since it was loaded.		無法取得此檔案的實際路徑，因為它在載入後似乎已被移動或刪除。	advanced editing window
 09ef845184	Penumbra/UI/AdvancedWindow/ResourceTreeViewer.cs	481	translate	P1	The actual path to this file is unavailable.		無法取得此檔案的實際路徑。	advanced editing window
@@ -5116,37 +5122,36 @@ a42840d12e	Penumbra/UI/Classes/Colors.cs	113	translate	P1	The default tint for a
 e5e35c379b	Penumbra/UI/Classes/MigrationSectionDrawer.cs	35	translate	P1	Automatically Migrate V5 Models to V6 on Import		匯入時自動將 V5 模型遷移至 V6	
 0245aa0390	Penumbra/UI/Classes/MigrationSectionDrawer.cs	41	translate	P1	This increments the version marker and restructures the bone table to the new version.	bone=骨骼#glossary	這會遞增版本標記，並將骨骼表重組為新版本。	
 625b279b45	Penumbra/UI/Classes/MigrationSectionDrawer.cs	54	translate	P1	Create Backups During Manual Migration		手動遷移時建立備份	
-064bb993e5	Penumbra/UI/Classes/MigrationSectionDrawer.cs	58	preserve	-	Cancel the migration. This does not revert already finished migrations.			u8: consumer takes only ReadOnlySpan<byte>
+064bb993e5	Penumbra/UI/Classes/MigrationSectionDrawer.cs	58	translate	P1	Cancel the migration. This does not revert already finished migrations.		取消遷移。這不會復原已完成的遷移。	
 0e64a3e64f	Penumbra/UI/Classes/MigrationSectionDrawer.cs	62	translate	P1	Migrate Model Files From V5 to V6	model=模型#glossary	將模型檔案從 V5 遷移至 V6	
 bc07aa8d3c	Penumbra/UI/Classes/MigrationSectionDrawer.cs	62	preserve	-	\u0000			
-14a4264b77	Penumbra/UI/Classes/MigrationSectionDrawer.cs	66	preserve	-	Cancel the migration. This does not revert already finished migrations.			u8: consumer takes only ReadOnlySpan<byte>
-cb4e08cab8	Penumbra/UI/Classes/MigrationSectionDrawer.cs	68	preserve	-	No model files found.			u8: consumer takes only ReadOnlySpan<byte>
-20e67acb25	Penumbra/UI/Classes/MigrationSectionDrawer.cs	68	preserve	-	migrated			u8: consumer takes only ReadOnlySpan<byte>
+cb4e08cab8	Penumbra/UI/Classes/MigrationSectionDrawer.cs	68	translate	P1	No model files found.	model=模型#glossary	找不到模型檔案。	
+20e67acb25	Penumbra/UI/Classes/MigrationSectionDrawer.cs	68	translate	P1	migrated		已遷移	
 8c6573e1a4	Penumbra/UI/Classes/MigrationSectionDrawer.cs	73	translate	P1	Migrate Material Files to Dawntrail	!Material=必要素材#Addon:10372:0;Dawntrail=黃金之章#Addon:8175:0	將材質檔案遷移至黃金之章	
 6cd194eae3	Penumbra/UI/Classes/MigrationSectionDrawer.cs	73	preserve	-	\u0000			
-cdc7527910	Penumbra/UI/Classes/MigrationSectionDrawer.cs	79	preserve	-	No material files found.			u8: consumer takes only ReadOnlySpan<byte>
-b231f697ee	Penumbra/UI/Classes/MigrationSectionDrawer.cs	79	preserve	-	migrated			u8: consumer takes only ReadOnlySpan<byte>
-49cd5290f4	Penumbra/UI/Classes/MigrationSectionDrawer.cs	84	preserve	-	Cancel the cleanup. This is not revertible.			u8: consumer takes only ReadOnlySpan<byte>
+cdc7527910	Penumbra/UI/Classes/MigrationSectionDrawer.cs	79	translate	P1	No material files found.		找不到材質檔案。	
+b231f697ee	Penumbra/UI/Classes/MigrationSectionDrawer.cs	79	translate	P1	migrated		已遷移	
+49cd5290f4	Penumbra/UI/Classes/MigrationSectionDrawer.cs	84	translate	P1	Cancel the cleanup. This is not revertible.		取消清理。此操作無法復原。	
 53060958a6	Penumbra/UI/Classes/MigrationSectionDrawer.cs	88	translate	P1	Delete Existing Model Backup Files	model=模型#glossary	刪除現有的模型備份檔案	
 f436bb0fc1	Penumbra/UI/Classes/MigrationSectionDrawer.cs	88	preserve	-	\u0000			
-fe016fb5e4	Penumbra/UI/Classes/MigrationSectionDrawer.cs	94	preserve	-	No model backup files found.			u8: consumer takes only ReadOnlySpan<byte>
-7be4f63788	Penumbra/UI/Classes/MigrationSectionDrawer.cs	94	preserve	-	deleted			u8: consumer takes only ReadOnlySpan<byte>
+fe016fb5e4	Penumbra/UI/Classes/MigrationSectionDrawer.cs	94	translate	P1	No model backup files found.	model=模型#glossary	找不到模型備份檔案。	
+7be4f63788	Penumbra/UI/Classes/MigrationSectionDrawer.cs	94	translate	P1	deleted		已刪除	
 75c75dd69b	Penumbra/UI/Classes/MigrationSectionDrawer.cs	99	translate	P1	Delete Existing Material Backup Files	!Material=必要素材#Addon:10372:0	刪除現有的材質備份檔案	
 477aa1ffe5	Penumbra/UI/Classes/MigrationSectionDrawer.cs	99	preserve	-	\u0000			
-5b03e78659	Penumbra/UI/Classes/MigrationSectionDrawer.cs	105	preserve	-	No material backup files found.			u8: consumer takes only ReadOnlySpan<byte>
-988686a1a7	Penumbra/UI/Classes/MigrationSectionDrawer.cs	105	preserve	-	deleted			u8: consumer takes only ReadOnlySpan<byte>
-19aca54e4f	Penumbra/UI/Classes/MigrationSectionDrawer.cs	109	preserve	-	Cancel the restoration. This does not revert already finished restoration.			u8: consumer takes only ReadOnlySpan<byte>
+5b03e78659	Penumbra/UI/Classes/MigrationSectionDrawer.cs	105	translate	P1	No material backup files found.		找不到材質備份檔案。	
+988686a1a7	Penumbra/UI/Classes/MigrationSectionDrawer.cs	105	translate	P1	deleted		已刪除	
+19aca54e4f	Penumbra/UI/Classes/MigrationSectionDrawer.cs	109	translate	P1	Cancel the restoration. This does not revert already finished restoration.		取消還原。這不會復原已完成的還原。	
 010eaae6dd	Penumbra/UI/Classes/MigrationSectionDrawer.cs	113	translate	P1	Restore Model Backups	!Restore=恢復預設#Addon:4117:0;!Restore=開始復原#Addon:4768:0;model=模型#glossary	還原模型備份	
 943c3d0bb0	Penumbra/UI/Classes/MigrationSectionDrawer.cs	113	preserve	-	\u0000			
-25c7a8a4e9	Penumbra/UI/Classes/MigrationSectionDrawer.cs	119	preserve	-	No model backup files found.			u8: consumer takes only ReadOnlySpan<byte>
-93782fd3bb	Penumbra/UI/Classes/MigrationSectionDrawer.cs	119	preserve	-	restored			u8: consumer takes only ReadOnlySpan<byte>
+25c7a8a4e9	Penumbra/UI/Classes/MigrationSectionDrawer.cs	119	translate	P1	No model backup files found.	model=模型#glossary	找不到模型備份檔案。	
+93782fd3bb	Penumbra/UI/Classes/MigrationSectionDrawer.cs	119	translate	P1	restored		已還原	
 330434c0fe	Penumbra/UI/Classes/MigrationSectionDrawer.cs	124	translate	P1	Restore Material Backups	!Restore=恢復預設#Addon:4117:0;!Restore=開始復原#Addon:4768:0;!Material=必要素材#Addon:10372:0	還原材質備份	
 ca1969b1d0	Penumbra/UI/Classes/MigrationSectionDrawer.cs	124	preserve	-	\u0000			
-2907d4eb84	Penumbra/UI/Classes/MigrationSectionDrawer.cs	130	preserve	-	No material backup files found.			u8: consumer takes only ReadOnlySpan<byte>
-cc08223168	Penumbra/UI/Classes/MigrationSectionDrawer.cs	130	preserve	-	restored			u8: consumer takes only ReadOnlySpan<byte>
-a1334b0961	Penumbra/UI/Classes/MigrationSectionDrawer.cs	139	preserve	-	Spinner			u8: consumer takes only ReadOnlySpan<byte>
+2907d4eb84	Penumbra/UI/Classes/MigrationSectionDrawer.cs	130	translate	P1	No material backup files found.		找不到材質備份檔案。	
+cc08223168	Penumbra/UI/Classes/MigrationSectionDrawer.cs	130	translate	P1	restored		已還原	
+a1334b0961	Penumbra/UI/Classes/MigrationSectionDrawer.cs	139	internal-id	-	Spinner			
 5ef6b6bab9	Penumbra/UI/Classes/MigrationSectionDrawer.cs	145	translate	P1	Cancel		取消	
-f7dd4250f6	Penumbra/UI/Classes/MigrationSectionDrawer.cs	161	preserve	-	{0} files {1}, {2} files failed, {3} files found.			u8: consumer takes only ReadOnlySpan<byte>
+f7dd4250f6	Penumbra/UI/Classes/MigrationSectionDrawer.cs	161	translate	P1	{0} files {1}, {2} files failed, {3} files found.		{0} 個檔案{1}，{2} 個檔案失敗，共找到 {3} 個檔案。	
 0a540d79ce	Penumbra/UI/CollectionTab/CollectionCombo.cs	44	translate	P1	Control and mouse wheel to scroll.	!Control=加工精度#Addon:275:0	按住 Control 並使用滑鼠滾輪捲動。	
 1f6b9e3e18	Penumbra/UI/CollectionTab/CollectionPanel.cs	60	translate	P1	A collection is a set of mod configurations. You can have as many collections as you desire.\n	collection=合集#glossary;mod=模組#glossary	合集是一組模組設定。你可以擁有任意數量的合集。\n	
 a7e6184b4a	Penumbra/UI/CollectionTab/CollectionPanel.cs	61	translate	P1	The collection you are currently editing in the mod tab can be selected here and is highlighted.\n	collection=合集#glossary;mod=模組#glossary	你目前在模組分頁中編輯的合集可在此選取，並會加以標示。\n	
@@ -5344,9 +5349,9 @@ b3a5044aef	Penumbra/UI/Knowledge/KnowledgeWindow.cs	25	translate	P0	Penumbra Kno
 5e65f00221	Penumbra/UI/Knowledge/KnowledgeWindow.cs	45	internal-id	-				
 db3a1545cc	Penumbra/UI/Knowledge/KnowledgeWindow.cs	45	preserve	-	Filter...			
 76707ebaab	Penumbra/UI/Knowledge/KnowledgeWindow.cs	49	internal-id	-	KnowledgeSelector			
-c82a8f0f32	Penumbra/UI/Knowledge/KnowledgeWindow.cs	68	preserve	-	No Selection			u8: consumer takes only ReadOnlySpan<byte>
+c82a8f0f32	Penumbra/UI/Knowledge/KnowledgeWindow.cs	68	translate	P1	No Selection		未選擇	
 a6b5a4645c	Penumbra/UI/Knowledge/KnowledgeWindow.cs	72	internal-id	-	KnowledgeMain			
-21bd3b84bd	Penumbra/UI/Knowledge/RaceCodeTab.cs	10	preserve	-	Race Codes	Race=出賽#Addon:9133:0		u8 ITab.Label; OtterGui TabBar takes only bytes
+21bd3b84bd	Penumbra/UI/Knowledge/RaceCodeTab.cs	10	translate	P1	Race Codes	!Race=出賽#Addon:9133:0	種族代碼	
 cb8b012d31	Penumbra/UI/Knowledge/RaceCodeTab.cs	13	internal-id	-	deformersracecodesmodel			search tags
 4cd405bd84	Penumbra/UI/Knowledge/RaceCodeTab.cs	18	internal-id	-	adults			
 8397fa3abd	Penumbra/UI/Knowledge/RaceCodeTab.cs	36	internal-id	-	children			
@@ -5429,7 +5434,7 @@ bcdcb61f3d	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	105	internal-id	-
 2342ee3c67	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	136	translate	P1	Delete this option group.\nHold {0} while clicking to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;option group=選項群組#glossary	刪除此選項群組。\n按住 {0} 並點擊以刪除。	
 54f5410ac1	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	145	internal-id	-				
 ca1bedbb79	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	159	translate	P1	Group Priority		群組優先順序	
-6b210129c3	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	165	preserve	-	Edit group description.			u8: consumer takes only ReadOnlySpan<byte>
+6b210129c3	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	165	translate	P1	Edit group description.		編輯群組說明。	
 ed305ea6d4	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	176	translate	P1	Can not move this group further upwards.		無法再將此群組上移。	
 6ca3d98d83	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	178	translate	P1	Move this group up to group {0}.		將此群組上移至群組 {0}。	
 141c6cfc8b	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	187	translate	P1	Can not move this group further downwards.		無法再將此群組下移。	
@@ -5441,20 +5446,19 @@ ed305ea6d4	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	176	translate	P1	Can
 a406488ecc	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	226	internal-id	-				
 b3faa5f575	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	228	translate	P1	Set {0} as the default choice for this group.		將 {0} 設為此群組的預設選擇。	
 f4f48e0566	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	235	internal-id	-				
-98f22776ea	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	237	preserve	-	{0} {1} per default in this group.			u8: consumer takes only ReadOnlySpan<byte>
-ca039800d6	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	237	preserve	-	Disable			u8: consumer takes only ReadOnlySpan<byte>
-0973ead9ea	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	237	preserve	-	Enable			u8: consumer takes only ReadOnlySpan<byte>
-fc993ac22f	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	243	preserve	-	Edit option description.			u8: consumer takes only ReadOnlySpan<byte>
-4f0d2ad184	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	252	internal-id	-				
-1be11542de	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	254	translate	P1	Option priority inside the mod.	mod=模組#glossary	模組內的選項優先順序。	
-dd9eaf8b76	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	262	internal-id	-				
-109f0aee50	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	273	translate	P1	Delete this option.		刪除此選項。	
-e52afafe23	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	276	translate	P1	Delete this option.\nHold {0} while clicking to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	刪除此選項。\n按住 {0} 並點擊以刪除。	
-3271f458ef	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	283	translate	P1	Option #{0}		選項 #{0}	
-d682f68abc	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	294	internal-id	-				
-d75c051a13	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	294	translate	P1	Add new option...		新增選項...	
-1703faabc2	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	320	translate	P1	Dragging option {0} from group {1}...		正在從群組 {1} 拖曳選項 {0}...	
-9b2e14b333	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	367	translate	P1	Option #88.		選項 #88.	
+05a4018b68	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	238	translate	P1	Disable {0} per default in this group.		在此群組中預設停用 {0}。	
+2ff4470850	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	239	translate	P1	Enable {0} per default in this group.		在此群組中預設啟用 {0}。	
+fc993ac22f	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	245	translate	P1	Edit option description.		編輯選項說明。	
+4f0d2ad184	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	254	internal-id	-				
+1be11542de	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	256	translate	P1	Option priority inside the mod.	mod=模組#glossary	模組內的選項優先順序。	
+dd9eaf8b76	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	264	internal-id	-				
+109f0aee50	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	275	translate	P1	Delete this option.		刪除此選項。	
+e52afafe23	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	278	translate	P1	Delete this option.\nHold {0} while clicking to delete.	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0	刪除此選項。\n按住 {0} 並點擊以刪除。	
+3271f458ef	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	285	translate	P1	Option #{0}		選項 #{0}	
+d682f68abc	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	296	internal-id	-				
+d75c051a13	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	296	translate	P1	Add new option...		新增選項...	
+1703faabc2	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	322	translate	P1	Dragging option {0} from group {1}...		正在從群組 {1} 拖曳選項 {0}...	
+9b2e14b333	Penumbra/UI/ModsTab/Groups/ModGroupEditDrawer.cs	369	translate	P1	Option #88.		選項 #88.	
 024e8806c5	Penumbra/UI/ModsTab/Groups/MultiModGroupEditDrawer.cs	42	translate	P1	Convert to Single Group	Convert=轉換#Addon:8647:0;Convert=確定#Addon:13730:0;Convert=變為界內#Addon:13735:0	轉換為單選群組	
 f4d6c9322d	Penumbra/UI/ModsTab/Groups/MultiModGroupEditDrawer.cs	56	translate	P1	Add a new option to this group.		為此群組新增選項。	
 48d181b265	Penumbra/UI/ModsTab/Groups/MultiModGroupEditDrawer.cs	57	translate	P1	Please enter a name for the new option.		請為新選項輸入名稱。	
@@ -5571,7 +5575,7 @@ dd42209e3e	Penumbra/UI/ModsTab/ModFilter.cs	55	translate	P1	Inherited Configurat
 d0269e809a	Penumbra/UI/ModsTab/ModFilter.cs	56	translate	P1	Own Configuration	!Own=自己#Addon:7615:0;!Own=子鳥#Addon:9402:0	此合集直接設定	
 084a2613be	Penumbra/UI/ModsTab/ModPanel.cs	48	internal-id	-	Tabs			
 c92d23d838	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	194	preserve	-	{0}{1}			
-bab63f3177	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	209	preserve	-	Changed Items	Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0		u8 ITab.Label; OtterGui TabBar takes only bytes
+bab63f3177	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	209	translate	P1	Changed Items	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0	變更項目	
 b8ab7eae1e	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	221	preserve	-	ModPanelChangedItemsCache			
 515ab0163a	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	236	internal-id	-				
 487c500eb2	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	244	internal-id	-				
@@ -5587,7 +5591,7 @@ db380f6649	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	310	translate	P1	Remov
 a29c4c90d8	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	325	translate	P1	Remove from Default Preferred Changed Items	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0	從預設偏好變更項目中移除	
 e3a31e4a2c	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	329	translate	P1	Reset Local Preferred Items to Default	Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0	將本機偏好物品重設為預設值	
 9ec86fc53f	Penumbra/UI/ModsTab/ModPanelChangedItemsTab.cs	332	translate	P1	Clear Local and Default Preferred Items not Changed by the Mod	Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0;mod=模組#glossary	清除未被此模組變更的本機與預設偏好物品	
-4711637e25	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	27	preserve	-	Collections			u8 ITab.Label; OtterGui TabBar takes only bytes
+4711637e25	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	27	translate	P1	Collections		合集	
 7a36ff71b5	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	34	translate	P1	This Mod is directly configured in 1 collection.	mod=模組#glossary;collection=合集#glossary	此模組在 1 個合集中有直接設定。	
 6057f193e7	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	36	translate	P1	This mod is entirely unused.	mod=模組#glossary	此模組完全未被使用。	
 d2126e9049	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	38	translate	P1	This Mod is directly configured in {0} collections.	mod=模組#glossary	此模組在 {0} 個合集中有直接設定。	
@@ -5602,11 +5606,11 @@ b927ff096f	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	52	translate	P1	State		
 8c2415d3a4	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	72	translate	P1	Enable		啟用	
 9d387240a9	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	82	translate	P1	Disable		停用	
 23e7bf3e74	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	92	translate	P1	Inherit		繼承	
-d0ffad5ff4	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	105	preserve	-	Unconfigured			u8: consumer takes only ReadOnlySpan<byte>
-32de6518b1	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	106	preserve	-	Enabled			u8: consumer takes only ReadOnlySpan<byte>
-9289180a54	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	107	preserve	-	Disabled			u8: consumer takes only ReadOnlySpan<byte>
-214dbb0f3e	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	108	preserve	-	Unknown			u8: consumer takes only ReadOnlySpan<byte>
-69ad96660e	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	26	preserve	-	Conflicts			u8 ITab.Label; OtterGui TabBar takes only bytes
+d0ffad5ff4	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	105	translate	P1	Unconfigured		未設定	
+32de6518b1	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	106	translate	P1	Enabled		已啟用	
+9289180a54	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	107	translate	P1	Disabled		已停用	
+214dbb0f3e	Penumbra/UI/ModsTab/ModPanelCollectionsTab.cs	108	translate	P1	Unknown		不明	
+69ad96660e	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	26	translate	P1	Conflicts		衝突	
 42959e66a3	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	43	internal-id	-	conflicts			
 9f645ff586	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	49	translate	P1	Priority		優先順序	
 3cbfd1f7b1	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	52	translate	P1	Conflicting Mod	mod=模組#glossary	衝突的模組	
@@ -5620,7 +5624,7 @@ ccdff26f2d	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	84	internal-id	-
 0b963a7f40	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	175	internal-id	-				
 14330f7cd2	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	197	translate	P1	Set the priority of the currently selected mod to this mods priority plus one. ({0} -> {1})	mod=模組#glossary	將目前所選模組的優先順序設為此模組的優先順序加一。（{0} -> {1}）	
 682ae305b5	Penumbra/UI/ModsTab/ModPanelConflictsTab.cs	203	translate	P1	Set the priority of this mod to the currently selected mods priority minus one. ({0} -> {1})	mod=模組#glossary	將此模組的優先順序設為目前所選模組的優先順序減一。（{0} -> {1}）	
-ba374d8cd3	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	22	preserve	-	Description			u8 ITab.Label; OtterGui TabBar takes only bytes
+ba374d8cd3	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	22	translate	P1	Description		說明	
 8ab41d275d	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	26	internal-id	-				
 9bdb2ff8af	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	36	translate	P1	Local Tags: 		本機標籤：	
 c0a497576f	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	37	translate	P1	Custom tags you can set personally that will not be exported to the mod data but only set for you.\n	mod=模組#glossary	你可以自行設定的自訂標籤，不會匯出至模組資料，只會為你設定。\n	
@@ -5629,7 +5633,7 @@ f22f80262e	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	49	translate	P1	Mod Tag
 3be514c0d7	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	49	translate	P1	Tags assigned by the mod creator and saved with the mod data. To edit these, look at Edit Mod.	mod=模組#glossary	由模組作者指派並隨模組資料儲存的標籤。若要編輯，請參閱 Edit Mod。	
 c4fc429f6c	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	51	translate	P1	Local 		本機	
 3f01f5dec5	Penumbra/UI/ModsTab/ModPanelDescriptionTab.cs	51	translate	P1	Mod 	mod=模組#glossary	模組	
-b26223e0c7	Penumbra/UI/ModsTab/ModPanelEditTab.cs	40	preserve	-	Edit Mod			u8 ITab.Label; OtterGui TabBar takes only bytes
+b26223e0c7	Penumbra/UI/ModsTab/ModPanelEditTab.cs	40	translate	P1	Edit Mod	mod=模組#glossary	編輯模組	
 81a919a44c	Penumbra/UI/ModsTab/ModPanelEditTab.cs	44	internal-id	-				
 266c40ec6c	Penumbra/UI/ModsTab/ModPanelEditTab.cs	57	translate	P1	Mod Path	mod=模組#glossary	模組路徑	
 a5167c371f	Penumbra/UI/ModsTab/ModPanelEditTab.cs	74	translate	P1	Mod Tags: 	mod=模組#glossary	模組標籤：	
@@ -5692,7 +5696,7 @@ af37c85140	Penumbra/UI/ModsTab/ModPanelHeader.cs	103	translate	P1	Open Website		
 1cf5e520d8	Penumbra/UI/ModsTab/ModPanelHeader.cs	103	translate	P1	from  {0}		來源：{0}	
 bf9159d1db	Penumbra/UI/ModsTab/ModPanelHeader.cs	220	translate	P1	by 		作者：	
 8b60330a0b	Penumbra/UI/ModsTab/ModPanelHeader.cs	255	translate	P1	from 		來源：	
-d9f46ab879	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	33	preserve	-	Settings			u8 ITab.Label; OtterGui TabBar takes only bytes
+d9f46ab879	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	33	translate	P1	Settings		設定	
 4df4ec1b86	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	43	internal-id	-				
 eca4fd00ac	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	80	translate	P1	These settings are temporarily set by {0}{1}		這些設定由 {0}{1} 暫時設定	
 fb9201f17f	Penumbra/UI/ModsTab/ModPanelSettingsTab.cs	80	translate	P1	 and locked.		並已鎖定。	
@@ -5784,7 +5788,7 @@ ec3230be97	Penumbra/UI/PredefinedTagManager.cs	122	translate	P1	Add Predefined T
 c4a5fa207c	Penumbra/UI/PredefinedTagManager.cs	279	translate	P1	This tag is already present in the other set of tags.		此標籤已存在於另一組標籤中。	
 0ec146d95f	Penumbra/UI/ResourceWatcher/ResourceWatcher.cs	62	log	-	[ResourceLoader] [REQ] {0} was requested asynchronously.			
 e121c8f4bd	Penumbra/UI/ResourceWatcher/ResourceWatcher.cs	65	log	-	[ResourceLoader] [LOAD] Resolved {0} for {1} from collection {2} for object 0x{3:X}.			
-ef13a7e9ca	Penumbra/UI/ResourceWatcher/ResourceWatcher.cs	98	preserve	-	Resource Logger			resource logger; u8 ITab.Label; OtterGui TabBar takes only bytes
+ef13a7e9ca	Penumbra/UI/ResourceWatcher/ResourceWatcher.cs	98	translate	P0	Resource Logger		資源記錄器	
 e79ba9f86b	Penumbra/UI/ResourceWatcher/ResourceWatcher.cs	106	translate	P1	Enable		啟用	
 4a68cc1b50	Penumbra/UI/ResourceWatcher/ResourceWatcher.cs	115	translate	P1	Clear		清除	
 7098c52504	Penumbra/UI/ResourceWatcher/ResourceWatcher.cs	120	translate	P1	Store Only Matching	!Store=收入倉庫#Addon:6840:0	僅儲存相符項目	
@@ -5844,7 +5848,7 @@ ccf4e34674	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	336	translate	P1	
 3a28d98f19	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	340	translate	P1	Loading asynchronously ({0}).		正在非同步載入（{0}）。	resource logger
 1f1813c007	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	342	translate	P1	Failed to load ({0}).		載入失敗（{0}）。	resource logger
 fd5931d349	Penumbra/UI/ResourceWatcher/ResourceWatcherTable.cs	363	preserve	-	0x{0:X}			
-04389142b3	Penumbra/UI/Tabs/ChangedItemsTab.cs	26	preserve	-	Changed Items	Items=道具訊息#Addon:1926:0;Items=其他#Addon:1966:0;Items=物品#Addon:3650:0;Items=特殊道具#Addon:10409:0		u8 ITab.Label; OtterGui TabBar takes only bytes
+04389142b3	Penumbra/UI/Tabs/ChangedItemsTab.cs	26	translate	P0	Changed Items	!Items=道具訊息#Addon:1926:0;!Items=其他#Addon:1966:0;!Items=物品#Addon:3650:0;!Items=特殊道具#Addon:10409:0	變更項目	
 266ab1ebe8	Penumbra/UI/Tabs/ChangedItemsTab.cs	37	internal-id	-				
 039580bd0f	Penumbra/UI/Tabs/ChangedItemsTab.cs	48	internal-id	-				
 b7286f26e7	Penumbra/UI/Tabs/ChangedItemsTab.cs	53	internal-id	-	items			ImGui ID or width sample
@@ -5857,7 +5861,7 @@ e95ac36584	Penumbra/UI/Tabs/ChangedItemsTab.cs	72	internal-id	-	##changedItemsMo
 92ce5a9f6d	Penumbra/UI/Tabs/ChangedItemsTab.cs	113	translate	P1	Hold Control and click to jump to mod.\n	Hold=按住#Addon:7793:0;Hold=保留#Addon:8136:0;!Control=加工精度#Addon:275:0;mod=模組#glossary	按住 Control 並點擊可跳至該模組。\n	
 cf17e412d7	Penumbra/UI/Tabs/ChangedItemsTab.cs	115	translate	P1	Other mods affecting this item:\n		其他影響此物品的模組：\n	
 b6e5a7350e	Penumbra/UI/Tabs/ChangedItemsTab.cs	115	preserve	-	\n			
-e48207e035	Penumbra/UI/Tabs/CollectionsTab.cs	58	preserve	-	Collections			u8 ITab.Label; OtterGui TabBar takes only bytes
+e48207e035	Penumbra/UI/Tabs/CollectionsTab.cs	58	translate	P0	Collections		合集	
 55d5b309bc	Penumbra/UI/Tabs/CollectionsTab.cs	62	internal-id	-	nnnnnnnnnnnnnnnnnnnnnnnnnn			ImGui ID or width sample
 534252e1b1	Penumbra/UI/Tabs/CollectionsTab.cs	91	translate	P1	Simple Assignments		簡易指派	
 db67b38db3	Penumbra/UI/Tabs/CollectionsTab.cs	98	translate	P1	Individual Assignments		個別指派	
@@ -6326,7 +6330,7 @@ f81f0cb852	Penumbra/UI/Tabs/Debug/TexHeaderDrawer.cs	85	translate	P2	LoD Offset 
 0ff34732be	Penumbra/UI/Tabs/Debug/TexHeaderDrawer.cs	86	translate	P2	LoD Offset 12			
 2dcf18f292	Penumbra/UI/Tabs/Debug/TexHeaderDrawer.cs	96	preserve	-	{0}			
 0989ef3429	Penumbra/UI/Tabs/Debug/TexHeaderDrawer.cs	106	log	-	Size {0} does not include a header.			
-cc184e0620	Penumbra/UI/Tabs/EffectiveTab.cs	23	preserve	-	Effective Changes			u8 ITab.Label; OtterGui TabBar takes only bytes
+cc184e0620	Penumbra/UI/Tabs/EffectiveTab.cs	23	translate	P0	Effective Changes		生效變更	
 16338c70e5	Penumbra/UI/Tabs/EffectiveTab.cs	30	internal-id	-				
 c0fc196382	Penumbra/UI/Tabs/EffectiveTab.cs	36	internal-id	-				
 f500af6c0c	Penumbra/UI/Tabs/EffectiveTab.cs	40	internal-id	-				
@@ -6336,8 +6340,8 @@ f500af6c0c	Penumbra/UI/Tabs/EffectiveTab.cs	40	internal-id	-
 5e8e43416f	Penumbra/UI/Tabs/EffectiveTab.cs	84	internal-id	-				
 e7b5816500	Penumbra/UI/Tabs/EffectiveTab.cs	84	translate	P1	Filter file path...		篩選檔案路徑...	
 5d7805bfdb	Penumbra/UI/Tabs/EffectiveTab.cs	144	translate	P1	\nChanged by {0}.		\n由 {0} 變更。	
-7f39120478	Penumbra/UI/Tabs/MessagesTab.cs	10	preserve	-	Messages	Messages=訊息#Addon:2581:0		u8 ITab.Label; OtterGui TabBar takes only bytes
-b32415e0c6	Penumbra/UI/Tabs/ModsTab.cs	42	preserve	-	Mods			u8 ITab.Label; OtterGui TabBar takes only bytes
+7f39120478	Penumbra/UI/Tabs/MessagesTab.cs	10	translate	P0	Messages	Messages=訊息#Addon:2581:0	訊息	
+b32415e0c6	Penumbra/UI/Tabs/ModsTab.cs	42	translate	P0	Mods		模組	
 470a4feb81	Penumbra/UI/Tabs/ModsTab.cs	63	internal-id	-				
 b76f8cc1be	Penumbra/UI/Tabs/ModsTab.cs	78	log	-	Exception thrown during ModPanel Render:\n{0}			
 f475b2b3b4	Penumbra/UI/Tabs/ModsTab.cs	79	log	-	{0} Mods\n			
@@ -6368,8 +6372,8 @@ bbed36d93b	Penumbra/UI/Tabs/ModsTab.cs	136	translate	P1	Focus	!Focus=主要活�
 3275ae5db8	Penumbra/UI/Tabs/ModsTab.cs	142	preserve	-	furniture			redraw command argument
 1fa4b01e83	Penumbra/UI/Tabs/ModsTab.cs	159	translate	P1	Execute '/penumbra redraw {0}'.{1}	Execute=執行#Addon:103:0;Execute=開始搜尋#Addon:327:0;Execute=確認#Addon:3762:0;Execute=發動胡思亂想#Addon:5633:0;!redraw=重繪#glossary	執行 '/penumbra redraw {0}'。{1}	
 7e3588a194	Penumbra/UI/Tabs/ModsTab.cs	160	translate	P1	Execute '/penumbra redraw'.{0}	Execute=執行#Addon:103:0;Execute=開始搜尋#Addon:327:0;Execute=確認#Addon:3762:0;Execute=發動胡思亂想#Addon:5633:0;!redraw=重繪#glossary	執行 '/penumbra redraw'。{0}	
-9fd8d5e078	Penumbra/UI/Tabs/OnScreenTab.cs	12	preserve	-	On-Screen			u8 ITab.Label; OtterGui TabBar takes only bytes
-5ef1b63083	Penumbra/UI/Tabs/ResourceTab.cs	20	preserve	-	Resource Manager			u8 ITab.Label; OtterGui TabBar takes only bytes
+9fd8d5e078	Penumbra/UI/Tabs/OnScreenTab.cs	12	translate	P0	On-Screen		畫面中	
+5ef1b63083	Penumbra/UI/Tabs/ResourceTab.cs	20	translate	P0	Resource Manager		資源管理員	
 955d48e156	Penumbra/UI/Tabs/ResourceTab.cs	30	internal-id	-				
 ed1ca63901	Penumbra/UI/Tabs/ResourceTab.cs	30	preserve	-	Filter...			
 4433e57d46	Penumbra/UI/Tabs/ResourceTab.cs	32	internal-id	-				
@@ -6388,7 +6392,7 @@ ad909c38e1	Penumbra/UI/Tabs/ResourceTab.cs	102	translate	P1	Click to copy byte-w
 8e78d8446f	Penumbra/UI/Tabs/ResourceTab.cs	115	translate	P1	({0:D2}) {1} (Ex {2}) - {3}		({0:D2}) {1} (Ex {2}) - {3}	
 8b4a8e4a19	Penumbra/UI/Tabs/ResourceTab.cs	128	preserve	-	({0:X8}) {1}{2}{3} - {4}###{5}{6}			
 c825b431c3	Penumbra/UI/Tabs/ResourceTab.cs	129	preserve	-	({0:X8}) {1}{2}{3}{4} - {5}###{6}{7}			
-f2fe6a10f7	Penumbra/UI/Tabs/SettingsTab.cs	32	preserve	-	Settings			u8 ITab.Label; OtterGui TabBar takes only bytes
+f2fe6a10f7	Penumbra/UI/Tabs/SettingsTab.cs	32	translate	P0	Settings		設定	
 cd9bca0c63	Penumbra/UI/Tabs/SettingsTab.cs	113	internal-id	-				
 12375af3f4	Penumbra/UI/Tabs/SettingsTab.cs	118	translate	P1	Lock Main Window		鎖定主視窗	
 53d246a725	Penumbra/UI/Tabs/SettingsTab.cs	118	translate	P1	Prevent the main window from being resized or moved.		防止主視窗被調整大小或移動。	
@@ -6579,8 +6583,8 @@ f8bae6624d	Penumbra/UI/Tabs/SettingsTab.cs	1012	preserve	-	SDR			technical term
 5c178249c3	Penumbra/UI/Tabs/SettingsTab.cs	1042	translate	P1	Enable HTTP API		啟用 HTTP API	
 184b907945	Penumbra/UI/Tabs/SettingsTab.cs	1043	translate	P1	Enables other applications, e.g. Anamnesis, to use some Penumbra functions, like requesting redraws.		允許其他應用程式（例如 Anamnesis）使用部分 Penumbra 功能，例如請求重繪。	
 f245b564be	Penumbra/UI/Tabs/SettingsTab.cs	1050	internal-id	-				
-7e2cd23962	Penumbra/UI/Tabs/SettingsTab.cs	1057	translate	P2	Enable Debug Mode			
-5132876cb4	Penumbra/UI/Tabs/SettingsTab.cs	1058	translate	P2	[DEBUG] Enable the Debug Tab and Resource Manager Tab as well as some additional data collection. Also open the config window on plugin load.	plugin=插件#glossary		
+7e2cd23962	Penumbra/UI/Tabs/SettingsTab.cs	1057	translate	P1	Enable Debug Mode		啟用除錯模式	
+5132876cb4	Penumbra/UI/Tabs/SettingsTab.cs	1058	translate	P1	[DEBUG] Enable the Debug Tab and Resource Manager Tab as well as some additional data collection. Also open the config window on plugin load.	plugin=插件#glossary	[除錯] 啟用除錯分頁與資源管理員分頁以及部分額外資料收集，並在載入插件時開啟設定視窗。	
 34dbd99158	Penumbra/UI/Tabs/SettingsTab.cs	1064	translate	P1	Reload Resident Resources	!Resources=開拓素材#Addon:14334:0	重新載入常駐資源	
 218f649b0e	Penumbra/UI/Tabs/SettingsTab.cs	1065	translate	P1	Reload some specific files that the game keeps in memory at all times.\nYou usually should not need to do this.	!In Memory=第一個朋友#Quest:69517:0	重新載入遊戲一直保留在記憶體中的某些特定檔案。\n通常你不需要這麼做。	
 c40fc34cb7	Penumbra/UI/Tabs/SettingsTab.cs	1073	translate	P1	Reload Fonts		重新載入字型	

@@ -19,7 +19,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     : MetaDrawer<ShpIdentifier, ShpEntry>(editor, metaFiles), IService
 {
     public override ReadOnlySpan<byte> Label
-        => "Shape Keys (SHP)###SHP"u8;
+        => Loc.U8("Shape Keys (SHP)###SHP");
 
     private ShapeAttributeString _buffer = ShapeAttributeString.TryRead("shpx_"u8, out var s) ? s : ShapeAttributeString.Empty;
     private bool                 _identifierValid;
@@ -38,7 +38,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     protected override void DrawNew()
     {
         ImGui.TableNextColumn();
-        CopyToClipboardButton("Copy all current SHP manipulations to clipboard."u8,
+        CopyToClipboardButton(Loc.U8("Copy all current SHP manipulations to clipboard."),
             new Lazy<JToken?>(() => MetaDictionary.SerializeTo([], Editor.Shp)));
 
         ImGui.TableNextColumn();
@@ -175,7 +175,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
             }
         }
 
-        ImUtf8.HoverTooltip("Primary ID - You can usually find this as the 'e####' part of an item path or similar for customizations."u8);
+        ImUtf8.HoverTooltip(Loc.F("Primary ID - You can usually find this as the 'e{0}' part of an item path or similar for customizations.", "####"));
 
         return ret;
     }
@@ -236,7 +236,7 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
         using (new ImRaii.ColorStyle().Push(ImGuiCol.Border, Colors.RegexWarningBorder, !valid).Push(ImGuiStyleVar.FrameBorderSize, 1f, !valid))
         {
             ImGui.SetNextItemWidth(unscaledWidth * ImUtf8.GlobalScale);
-            if (ImUtf8.InputText("##shpShape"u8, span, out int newLength, "Shape Key..."u8))
+            if (ImUtf8.InputText("##shpShape"u8, span, out int newLength, Loc.U8("Shape Key...")))
             {
                 buffer.ForceLength((byte)newLength);
                 valid = buffer.ValidateCustomShapeString();
@@ -346,21 +346,21 @@ public sealed class ShpMetaDrawer(ModMetaEditor editor, MetaFileManager metaFile
     public static ReadOnlySpan<byte> SlotName(HumanSlot slot)
         => slot switch
         {
-            HumanSlot.Unknown => "All Slots"u8,
-            HumanSlot.Head    => "Equipment: Head"u8,
-            HumanSlot.Body    => "Equipment: Body"u8,
-            HumanSlot.Hands   => "Equipment: Hands"u8,
-            HumanSlot.Legs    => "Equipment: Legs"u8,
-            HumanSlot.Feet    => "Equipment: Feet"u8,
-            HumanSlot.Ears    => "Equipment: Ears"u8,
-            HumanSlot.Neck    => "Equipment: Neck"u8,
-            HumanSlot.Wrists  => "Equipment: Wrists"u8,
-            HumanSlot.RFinger => "Equipment: Right Finger"u8,
-            HumanSlot.LFinger => "Equipment: Left Finger"u8,
-            HumanSlot.Glasses => "Equipment: Glasses"u8,
-            HumanSlot.Hair    => "Customization: Hair"u8,
-            HumanSlot.Face    => "Customization: Face"u8,
-            HumanSlot.Ear     => "Customization: Ears"u8,
-            _                 => "Unknown"u8,
+            HumanSlot.Unknown => Loc.U8("All Slots"),
+            HumanSlot.Head    => Loc.U8("Equipment: Head"),
+            HumanSlot.Body    => Loc.U8("Equipment: Body"),
+            HumanSlot.Hands   => Loc.U8("Equipment: Hands"),
+            HumanSlot.Legs    => Loc.U8("Equipment: Legs"),
+            HumanSlot.Feet    => Loc.U8("Equipment: Feet"),
+            HumanSlot.Ears    => Loc.U8("Equipment: Ears"),
+            HumanSlot.Neck    => Loc.U8("Equipment: Neck"),
+            HumanSlot.Wrists  => Loc.U8("Equipment: Wrists"),
+            HumanSlot.RFinger => Loc.U8("Equipment: Right Finger"),
+            HumanSlot.LFinger => Loc.U8("Equipment: Left Finger"),
+            HumanSlot.Glasses => Loc.U8("Equipment: Glasses"),
+            HumanSlot.Hair    => Loc.U8("Customization: Hair"),
+            HumanSlot.Face    => Loc.U8("Customization: Face"),
+            HumanSlot.Ear     => Loc.U8("Customization: Ears"),
+            _                 => Loc.U8("Unknown"),
         };
 }

@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text;
 using System.Text.Json;
 using Dalamud.Plugin;
 
@@ -12,6 +14,7 @@ internal static class Loc
     private static IDalamudPluginInterface? pluginInterface;
     private static IReadOnlyDictionary<string, string>? catalog;
     private static volatile bool active;
+    private static readonly ConcurrentDictionary<string, byte[]> Utf8 = new();
 
     public static void Init(IDalamudPluginInterface pluginInterface)
     {
@@ -53,6 +56,19 @@ internal static class Loc
             return english;
 
         return suffix < 0 ? translated : translated + english[suffix..];
+    }
+
+    // For a consumer that takes only ReadOnlySpan<byte> (a u8 literal's type): null-terminated UTF-8 span.
+    public static ReadOnlySpan<byte> U8(string english)
+    {
+        var bytes = Utf8.GetOrAdd(T(english), static text =>
+        {
+            var count = Encoding.UTF8.GetByteCount(text);
+            var buf   = new byte[count + 1];
+            Encoding.UTF8.GetBytes(text, buf);
+            return buf;
+        });
+        return bytes.AsSpan(0, bytes.Length - 1);
     }
 
     public static string F(string englishTemplate, params object?[] args) =>

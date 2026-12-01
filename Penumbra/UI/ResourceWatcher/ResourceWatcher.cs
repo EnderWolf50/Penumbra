@@ -95,7 +95,7 @@ public sealed class ResourceWatcher : IDisposable, ITab, IUiService
     }
 
     public ReadOnlySpan<byte> Label
-        => "Resource Logger"u8;
+        => Loc.U8("Resource Logger###Resource Logger");
 
     public void DrawContent()
     {
