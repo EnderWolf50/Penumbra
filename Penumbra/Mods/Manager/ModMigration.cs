@@ -22,7 +22,38 @@ public static partial class ModMigration
     public static bool Migrate(ModCreator creator, SaveService saveService, Mod mod, JObject json, ref uint fileVersion)
         => MigrateV0ToV1(creator, saveService, mod, json, ref fileVersion)
          || MigrateV1ToV2(saveService, mod, ref fileVersion)
-         || MigrateV2ToV3(mod, ref fileVersion);
+         || MigrateV2ToV3(mod, ref fileVersion)
+         || MigrateV4ToV3(creator, saveService, mod, json, ref fileVersion);
+
+    /// <summary> Write the default data and groups a version 4 meta holds inline to the default and group files this version reads. </summary>
+    private static bool MigrateV4ToV3(ModCreator creator, SaveService saveService, Mod mod, JObject json, ref uint fileVersion)
+    {
+        if (fileVersion != 4)
+            return false;
+
+        var files = SplitV4Meta(json);
+        // meta.json is rewritten last, so a run that stopped before it leaves group files that would load as extra groups.
+        foreach (var file in saveService.FileNames.GetOptionGroupFiles(mod).ToArray())
+            file.Delete();
+
+        var onlyAscii = creator.Config.ReplaceNonAsciiOnImport;
+        WriteIndented(saveService.FileNames.OptionGroupFile(mod.ModPath.FullName, -1, string.Empty, onlyAscii), files.Default);
+        foreach (var (group, index) in files.Groups.WithIndex())
+        {
+            var name = group[nameof(IModGroup.Name)]?.Value<string>() ?? string.Empty;
+            WriteIndented(saveService.FileNames.OptionGroupFile(mod.ModPath.FullName, index, name, onlyAscii), group);
+        }
+
+        if (files.UnsupportedKeys.Count > 0)
+            Penumbra.Log.Warning(
+                $"Mod {mod.Name} uses {string.Join(", ", files.UnsupportedKeys)} from a newer Penumbra, which this version can not apply. Its groups and options are shown and applied without them.");
+
+        fileVersion = 3;
+        return true;
+    }
+
+    private static void WriteIndented(string path, JObject json)
+        => File.WriteAllText(path, json.ToString(Formatting.Indented));
 
     private static bool MigrateV2ToV3(Mod _, ref uint fileVersion)
     {

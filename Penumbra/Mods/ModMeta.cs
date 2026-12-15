@@ -8,7 +8,8 @@ namespace Penumbra.Mods;
 
 public readonly struct ModMeta(Mod mod) : ISavable
 {
-    public const uint FileVersion = 3;
+    public const uint FileVersion               = 3;
+    public const uint NewestReadableFileVersion = 4;
 
     public string ToFilename(FilenameService fileNames)
         => fileNames.ModMetaPath(mod);
@@ -60,6 +61,8 @@ public readonly struct ModMeta(Mod mod) : ISavable
             var json = JObject.Parse(text);
 
             var newFileVersion = json[nameof(FileVersion)]?.Value<uint>() ?? 0;
+            if (newFileVersion > NewestReadableFileVersion)
+                throw new Exception($"Mod meta version {newFileVersion} is newer than the newest version {NewestReadableFileVersion} this Penumbra reads.");
 
             // Empty name gets checked after loading and is not allowed.
             var newName = json[nameof(Mod.Name)]?.Value<string>() ?? string.Empty;
