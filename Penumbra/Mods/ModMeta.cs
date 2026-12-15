@@ -118,13 +118,6 @@ public readonly struct ModMeta(Mod mod) : ISavable
                 mod.DefaultPreferredItems =  defaultItems;
             }
 
-            if (newFileVersion != FileVersion)
-                if (ModMigration.Migrate(creator, editor.SaveService, mod, json, ref newFileVersion))
-                {
-                    changes |= ModDataChangeType.Migration;
-                    editor.SaveService.ImmediateSave(new ModMeta(mod));
-                }
-
             // Required features get checked during parsing, in which case the new required features signal invalid.
             if (requiredFeatures != mod.RequiredFeatures)
             {
@@ -133,6 +126,16 @@ public readonly struct ModMeta(Mod mod) : ISavable
             }
 
             changes |= ModLocalData.UpdateTags(mod, modTags, null);
+
+            // The migrated meta is saved from the mod, so only after every field it writes is set,
+            // and never for a mod this version refuses, whose unsupported feature names it would replace with Invalid.
+            if (newFileVersion != FileVersion
+             && requiredFeatures is not FeatureFlags.Invalid
+             && ModMigration.Migrate(creator, editor.SaveService, mod, json, ref newFileVersion))
+            {
+                changes |= ModDataChangeType.Migration;
+                editor.SaveService.ImmediateSave(new ModMeta(mod));
+            }
 
             return changes;
         }
