@@ -10,6 +10,13 @@ public static partial class ModMigration
 
     private static readonly string[] ConditionalLayoutKeys = ["Condition", "ParentSetting", "Layout"];
 
+    /// <summary> The feature newer Penumbra requires of a mod whose groups or options use the conditional layout keys or an option color, all of which the conversion drops. </summary>
+    private const string LayoutFeature = "Layout";
+
+    /// <summary> The required features of a meta this version can load: a version 4 meta loses its Layout requirement along with what needs it. </summary>
+    internal static IEnumerable<string> ReadableRequiredFeatures(uint fileVersion, IEnumerable<string> features)
+        => fileVersion == 4 ? features.Where(feature => feature != LayoutFeature) : features;
+
     /// <summary> Split a version 4 meta, which holds its default data and groups inline, into the files version 3 reads them from. </summary>
     /// <remarks> Throws on a malformed meta, before anything is written. </remarks>
     internal static V3Files SplitV4Meta(JObject meta)

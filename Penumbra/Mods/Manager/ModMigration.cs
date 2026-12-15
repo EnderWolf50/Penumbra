@@ -1,5 +1,7 @@
+using Dalamud.Interface.ImGuiNotification;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using OtterGui.Classes;
 using OtterGui.Extensions;
 using Penumbra.Api.Enums;
 using Penumbra.Mods.Editor;
@@ -45,8 +47,10 @@ public static partial class ModMigration
         }
 
         if (files.UnsupportedKeys.Count > 0)
-            Penumbra.Log.Warning(
-                $"Mod {mod.Name} uses {string.Join(", ", files.UnsupportedKeys)} from a newer Penumbra, which this version can not apply. Its groups and options are shown and applied without them.");
+            Penumbra.Messager.NotificationMessage(
+                Loc.F(
+                    "Mod {0} was made with a newer Penumbra and uses conditional or nested groups ({1}), which this version can not apply. All its groups and options are shown, and every option applies without its conditions.",
+                    mod.Name, string.Join(", ", files.UnsupportedKeys)), NotificationType.Warning);
 
         fileVersion = 3;
         return true;

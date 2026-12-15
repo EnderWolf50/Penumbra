@@ -75,7 +75,8 @@ public readonly struct ModMeta(Mod mod) : ISavable
             var modTags        = (json[nameof(Mod.ModTags)] as JArray)?.Values<string>().OfType<string>();
             var defaultItems = (json[nameof(Mod.DefaultPreferredItems)] as JArray)?.Values<ulong>().Select(i => (CustomItemId)i).ToHashSet()
              ?? [];
-            var requiredFeatureArray = (json[nameof(Mod.RequiredFeatures)] as JArray)?.Values<string>() ?? [];
+            var requiredFeatureArray = ModMigration.ReadableRequiredFeatures(newFileVersion,
+                (json[nameof(Mod.RequiredFeatures)] as JArray)?.Values<string>().OfType<string>() ?? []);
             var requiredFeatures     = FeatureChecker.ParseFlags(mod.ModPath.Name, newName.Length > 0 ? newName : mod.Name.Length > 0 ? mod.Name : "Unknown", requiredFeatureArray!);
 
             ModDataChangeType changes = 0;

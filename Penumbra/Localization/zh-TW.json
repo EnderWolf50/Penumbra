@@ -1105,6 +1105,7 @@
   "Mod directory \"{0}\" does not exist.": "模組目錄「{0}」不存在。",
   "Mod with Temporary Settings": "有暫時設定的模組",
   "Mod {0} / {1}": "模組 {0} / {1}",
+  "Mod {0} was made with a newer Penumbra and uses conditional or nested groups ({1}), which this version can not apply. All its groups and options are shown, and every option applies without its conditions.": "模組 {0} 由較新版的 Penumbra 製作，使用了本版本無法套用的條件式或巢狀群組（{1}）。它的所有群組與選項都會顯示，每個選項也會不受條件限制地套用。",
   "Model": "模型",
   "Model Clip Out Distance": "模型裁切距離",
   "Model Race": "模型種族",

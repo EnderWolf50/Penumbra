@@ -2254,18 +2254,32 @@ f360aa34f9	Penumbra/Mods/Manager/ModManager.cs	309	log	-	Mod base directory {0} 
 eb179ea1b1	Penumbra/Mods/Manager/ModManager.cs	351	log	-	Could not scan for mods:\n{0}			
 8f593bbb78	Penumbra/Mods/Manager/ModManager.cs	358	parser	-	.			
 bebe6da604	Penumbra/Mods/Manager/ModManager.cs	370	preserve	-	\u0000			
-9ecf595e09	Penumbra/Mods/Manager/ModMigration.cs	16	parser	-	group_\\d{3}_			
-53e6dd051f	Penumbra/Mods/Manager/ModMigration.cs	19	parser	-	^group_			
-18cf495ba3	Penumbra/Mods/Manager/ModMigration.cs	45	parser	-	group_{0:D3}_			
-06ab6b6cba	Penumbra/Mods/Manager/ModMigration.cs	53	log	-	Could not rename group file {0} to {1} during migration:\n{2}			
-147a5e30dd	Penumbra/Mods/Manager/ModMigration.cs	67	preserve	-	FileSwaps			
-6b019e72f2	Penumbra/Mods/Manager/ModMigration.cs	68	external-schema	-	Groups			
-676ece770f	Penumbra/Mods/Manager/ModMigration.cs	78	log	-	Could not add {0} because it already points to {1}.			
-ad079e1de7	Penumbra/Mods/Manager/ModMigration.cs	98	log	-	Could not delete meta file {0} during migration:\n{1}			
-76284f3ff5	Penumbra/Mods/Manager/ModMigration.cs	103	preserve	-	metadata_manipulations.json			
-65f6f86f32	Penumbra/Mods/Manager/ModMigration.cs	111	log	-	Could not delete old meta file {0} during migration:\n{1}			
-9ec21911dd	Penumbra/Mods/Manager/ModMigration.cs	171	parser	-	.meta			
-0518843bf7	Penumbra/Mods/Manager/ModMigration.cs	171	parser	-	.rgsp			
+b9b80f20e8	Penumbra/Mods/Manager/ModMigration.V4.cs	11	external-schema	-	Condition			JSON key of the version 4 meta
+b072cabd90	Penumbra/Mods/Manager/ModMigration.V4.cs	11	preserve	-	ParentSetting			
+b6e2203ecc	Penumbra/Mods/Manager/ModMigration.V4.cs	11	external-schema	-	Layout			JSON key of the version 4 meta
+86db2bbdb1	Penumbra/Mods/Manager/ModMigration.V4.cs	14	external-schema	-	Layout			JSON key of the version 4 meta
+cd7bc82c90	Penumbra/Mods/Manager/ModMigration.V4.cs	24	preserve	-	DefaultData			
+5125a74f3e	Penumbra/Mods/Manager/ModMigration.V4.cs	28	log	-	DefaultData is a {0}, not an object.			
+3e8ff444ad	Penumbra/Mods/Manager/ModMigration.V4.cs	31	external-schema	-	Groups			JSON key of the version 4 meta
+41219a5110	Penumbra/Mods/Manager/ModMigration.V4.cs	35	log	-	Groups is a {0}, not an array.			
+46b4537fb2	Penumbra/Mods/Manager/ModMigration.V4.cs	39	external-schema	-	Options			JSON key of the version 4 meta
+ffa428e6c9	Penumbra/Mods/Manager/ModMigration.V4.cs	48	log	-	A group is a {0}, not an object.			
+c04ae79754	Penumbra/Mods/Manager/ModMigration.V4.cs	51	external-schema	-	Options			JSON key of the version 4 meta
+1020915cb9	Penumbra/Mods/Manager/ModMigration.V4.cs	51	external-schema	-	Containers			JSON key of the version 4 meta
+9ecf595e09	Penumbra/Mods/Manager/ModMigration.cs	18	parser	-	group_\\d{3}_			
+53e6dd051f	Penumbra/Mods/Manager/ModMigration.cs	21	parser	-	^group_			
+96d99013ba	Penumbra/Mods/Manager/ModMigration.cs	52	translate	P1	Mod {0} was made with a newer Penumbra and uses conditional or nested groups ({1}), which this version can not apply. All its groups and options are shown, and every option applies without its conditions.	mod=模組#glossary	模組 {0} 由較新版的 Penumbra 製作，使用了本版本無法套用的條件式或巢狀群組（{1}）。它的所有群組與選項都會顯示，每個選項也會不受條件限制地套用。	
+ac17ac5dd5	Penumbra/Mods/Manager/ModMigration.cs	53	preserve	-	, 			
+18cf495ba3	Penumbra/Mods/Manager/ModMigration.cs	80	parser	-	group_{0:D3}_			
+06ab6b6cba	Penumbra/Mods/Manager/ModMigration.cs	88	log	-	Could not rename group file {0} to {1} during migration:\n{2}			
+147a5e30dd	Penumbra/Mods/Manager/ModMigration.cs	102	preserve	-	FileSwaps			
+6b019e72f2	Penumbra/Mods/Manager/ModMigration.cs	103	external-schema	-	Groups			
+676ece770f	Penumbra/Mods/Manager/ModMigration.cs	113	log	-	Could not add {0} because it already points to {1}.			
+ad079e1de7	Penumbra/Mods/Manager/ModMigration.cs	133	log	-	Could not delete meta file {0} during migration:\n{1}			
+76284f3ff5	Penumbra/Mods/Manager/ModMigration.cs	138	preserve	-	metadata_manipulations.json			
+65f6f86f32	Penumbra/Mods/Manager/ModMigration.cs	146	log	-	Could not delete old meta file {0} during migration:\n{1}			
+9ec21911dd	Penumbra/Mods/Manager/ModMigration.cs	206	parser	-	.meta			
+0518843bf7	Penumbra/Mods/Manager/ModMigration.cs	206	parser	-	.rgsp			
 4e5f3631ac	Penumbra/Mods/Manager/OptionEditor/ImcModGroupEditor.cs	31	preserve	-				
 147dd2113a	Penumbra/Mods/Manager/OptionEditor/ModGroupEditor.cs	211	translate	P0	Could not name option {0} because option with same filename {1} already exists.		無法命名選項 {0}，因為已有選項使用相同的檔名 {1}。	
 e9466940da	Penumbra/Mods/Manager/OptionEditor/ModOptionEditor.cs	42	log	-	Mod group with name {0} exists, but is of the wrong type.			
@@ -2315,9 +2329,10 @@ c153e34b2f	Penumbra/Mods/ModCreator.cs	418	log	-	Deleting the old group file at 
 e44477eee8	Penumbra/Mods/ModCreator.cs	451	log	-	Could not read mod group from {0}:\n{1}			
 f574f60c59	Penumbra/Mods/ModCreator.cs	470	log	-	Could not delete incorporated meta file {0}:\n{1}			
 1a56b126cf	Penumbra/Mods/ModLocalData.cs	59	log	-	Could not load local mod data:\n{0}			
-6c18542e21	Penumbra/Mods/ModMeta.cs	53	log	-	No mod meta found for {0}.			
-a0c47417cc	Penumbra/Mods/ModMeta.cs	76	preserve	-	Unknown			
-810e346cb0	Penumbra/Mods/ModMeta.cs	141	log	-	Could not load mod meta for {0}:\n{1}			
+6c18542e21	Penumbra/Mods/ModMeta.cs	54	log	-	No mod meta found for {0}.			
+843aa709ef	Penumbra/Mods/ModMeta.cs	65	log	-	Mod meta version {0} is newer than the newest version {1} this Penumbra reads.			
+a0c47417cc	Penumbra/Mods/ModMeta.cs	80	preserve	-	Unknown			
+810e346cb0	Penumbra/Mods/ModMeta.cs	148	log	-	Could not load mod meta for {0}:\n{1}			
 b52c7d455a	Penumbra/Mods/Settings/Setting.cs	95	log	-	Could not deserialize setting {0} to unsigned long:\n{1}			
 66e6d37420	Penumbra/Mods/Settings/Setting.cs	102	log	-	Could not deserialize setting {0} to long:\n{1}			
 7fbf661b3c	Penumbra/Mods/Settings/TemporaryModSettings.cs	7	preserve	-	yourself			temporary settings source name
